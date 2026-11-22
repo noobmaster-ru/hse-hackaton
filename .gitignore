@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.secrets/
+.ssh/
+credentials/
+*.key
+*.pem
+*.p12
+*.sqlite*
+*.log
+executor/image.id

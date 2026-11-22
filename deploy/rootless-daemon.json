@@ -1,0 +1,1 @@
+{"runtimes": {"runsc": {"path": "/usr/local/bin/codehacker-scoped-runsc"}}, "iptables": false, "ip6tables": false, "bridge": "none"}

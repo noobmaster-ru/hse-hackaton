@@ -1,0 +1,10 @@
+[Unit]
+Description=Restricted CodeHacker execution socket
+[Socket]
+ListenStream=/run/codehacker-exec.sock
+SocketMode=0660
+SocketGroup=codehacker
+Accept=yes
+MaxConnections=4
+[Install]
+WantedBy=sockets.target

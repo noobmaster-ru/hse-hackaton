@@ -1,0 +1,2602 @@
+{
+  "p03369": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "oxox\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03369, problem statement and output specification. The topping string has exactly three characters."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "oxa\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03369, problem statement and output specification. Only o and x mark toppings."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03369, problem statement and stored 1x test 2 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03369, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03085": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "AA\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03085, problem statement and output specification. Only one base is supplied."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "Z\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03085, problem statement and output specification. The base is one of A,C,G,T."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "A\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03085, problem statement and stored 1x test 0 (zero based). The output repeats the input base; neither A/T nor C/G can pair a base with itself."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03085, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "259_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "0 1 1\n1 0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "259_B, problem statement and output specification. The matrix requires three rows."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1 1\n1 0 1\n1 1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "259_B, problem statement and output specification. The main diagonal must contain three zeroes."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1 1 1\n1 2 1\n1 1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "259_B, problem statement and stored 1x test 0 (zero based). The row totals 3, 4 and 3 cannot form a magic square."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "259_B, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "142_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "142_A, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "142_A, problem statement and output specification. n is at least 1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0 17\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "142_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "142_A, problem statement and stored 1x test 2 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "18_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 2 3\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "18_B, problem statement and output specification. The platform header needs four integers."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1 2 2\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "18_B, problem statement and output specification. The platform width l must be less than m."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "18_B, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 8
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "18_B, problem statement and stored 1x test 8 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "1272_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2\nLR\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "1272_B, problem statement and output specification. Two declared cases need two instruction strings."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1\nLRX\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "1272_B, problem statement and output specification. Directions belong to LRUD."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            "1\nR\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "1272_B, problem statement and stored 1x test 3 (zero based). The first route takes one step right and cannot return to the origin."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "1272_B, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p02983": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "4\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p02983, problem statement and output specification. Both interval endpoints are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "4 4\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p02983, problem statement and output specification. L must be strictly less than R."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p02983, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p02983, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "932_G": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "aB\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "932_G, problem statement and output specification. The string must consist of lowercase Latin letters."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "abc\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "932_G, problem statement and output specification. The string length must be even."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "932_G, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "932_G, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03994": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "a\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03994, problem statement and output specification. The operation count follows the string."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "A\n1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03994, problem statement and output specification. The string contains only lowercase English letters."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03994, problem statement and stored 1x test 0 (zero based). The transformed string must contain lowercase letters only."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03994, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "271_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "271_A, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "999\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "271_A, problem statement and output specification. The year must be at least 1000."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "271_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "271_A, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01568": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01568, problem statement and output specification. One segment and both start/end points must follow."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0 0\n0 0\n1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01568, problem statement and output specification. A dataset must have 1 to 300 segments."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "-2\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01568, problem statement and stored 1x test 0 (zero based). The answer is a nonnegative pipe length or the sentinel -1. The value -2 is outside that range."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 5
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01568, problem statement and stored 1x test 5 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "287_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "....\n....\n....\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "287_A, problem statement and output specification. The grid has four rows."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "X...\n....\n....\n....\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "287_A, problem statement and output specification. Every cell is . or #."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            "YES\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "287_A, problem statement and stored 1x test 3 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "287_A, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p04048": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "5\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p04048, problem statement and output specification. Both N and X are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "5 5\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p04048, problem statement and output specification. X cannot exceed N-1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p04048, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p04048, problem statement and stored 1x test 2 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "259_D": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "259_D, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "6\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "259_D, problem statement and output specification. The ballot count m must be at least 7."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "259_D, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 10
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "259_D, problem statement and stored 1x test 10 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p00975": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "3 3\n0 0\n1 0\n0 1\n1 2\n2 3\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p00975, problem statement and output specification. Each of three declared edges must be listed."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "3 3\n0 0\n1 0\n0 1\n1 2\n2 3\n3 4\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p00975, problem statement and output specification. Endpoints are numbered from 1 to n; endpoint 4 exceeds n=3."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p00975, problem statement and stored 1x test 0 (zero based). The graph has at least one edge; its two endpoints cannot share color 1."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            "5\n5\n5\n5\n5\n5\n5\n5\n5\n5\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p00975, problem statement and stored 1x test 1 (zero based). An assigned color must be in {1,2,3,4}; every listed color equals 5."
+        }
+      ]
+    }
+  },
+  "1037_G": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "a\n1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "1037_G, problem statement and output specification. A query requires both endpoints."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "a\n1\n1 2\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "1037_G, problem statement and output specification. The query must stay inside the one-character string."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "Bob\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "1037_G, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "1037_G, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01329": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2 2\nS.\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01329, problem statement and output specification. The declared warehouse must have two grid rows."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "51 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01329, problem statement and output specification. The number of warehouse rows cannot exceed 50."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01329, problem statement and stored 1x test 2 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01329, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03474": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 1\n0-\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03474, problem statement and output specification. The candidate postal code has length A+B+1."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1\n0-A\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03474, problem statement and output specification. Only digits and hyphens are permitted in the candidate."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "No\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03474, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03474, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "488_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "488_A, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1000000001\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "488_A, problem statement and output specification. The initial floor a cannot exceed one billion."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "488_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "488_A, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "70_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "70_A, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "-1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "70_A, problem statement and output specification. The cookie parameter n is nonnegative."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "70_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "70_A, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03773": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "9\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03773, problem statement and output specification. Both A and B are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "24 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03773, problem statement and output specification. The hours are integers from 0 through 23."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03773, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03773, problem statement and stored 1x test 2 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "457_F": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n\n1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "457_F, problem statement and output specification. The tree needs one node description."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "457_F, problem statement and output specification. The count of test cases must be positive."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "457_F, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 13
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "457_F, problem statement and stored 1x test 13 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "954_I": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "ab\ng\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "954_I, problem statement and output specification. Strings contain only a through f."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "a\nab\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "954_I, problem statement and output specification. The pattern cannot be longer than the text."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "954_I, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "954_I, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "519_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "........\n........\n........\n........\n........\n........\n........\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "519_A, problem statement and output specification. The board must have eight rows."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "?.......\n........\n........\n........\n........\n........\n........\n........\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "519_A, problem statement and output specification. Question mark is neither a chess piece nor an empty square."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "White\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "519_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 7
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "519_A, problem statement and stored 1x test 7 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "1078_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 2 3\n0 0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "1078_A, problem statement and output specification. The two endpoints require four coordinates."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0 0 1\n0 0 1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "1078_A, problem statement and output specification. The line coefficients a and b must not both be zero."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            "-1000\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "1078_A, problem statement and stored 1x test 3 (zero based). A route distance is nonnegative."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 8
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "1078_A, problem statement and stored 1x test 8 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "373_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 2\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "373_B, problem statement and output specification. The problem requires w, m and k."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "373_B, problem statement and output specification. The per-digit cost k must be positive."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "373_B, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "373_B, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "1056_E": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "01\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "1056_E, problem statement and output specification. Both signal and received text are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "00\nab\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "1056_E, problem statement and output specification. The signal must include both 0 and 1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "1056_E, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "1056_E, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p02820": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2 1\n1 1 1\nr\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p02820, problem statement and output specification. There must be N opponent moves."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2 2\n1 1 1\nrr\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p02820, problem statement and output specification. K must not exceed N-1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p02820, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p02820, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "13_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "13_A, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "13_A, problem statement and output specification. The base conversion parameter A must be at least 3."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1/0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "13_A, problem statement and stored 1x test 0 (zero based). A reduced rational average cannot have denominator zero."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 8
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "13_A, problem statement and stored 1x test 8 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03491": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2 2\n00\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03491, problem statement and output specification. N binary strings must be given."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2 2\n0\n00\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03491, problem statement and output specification. The initial strings must be prefix-free."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            "Alice\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03491, problem statement and stored 1x test 3 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03491, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p02843": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p02843, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p02843, problem statement and output specification. The requested price X must be positive."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p02843, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p02843, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01571": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 1\nabc\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01571, problem statement and output specification. At least one dictionary entry must follow the text."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1\nabc\nABC\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01571, problem statement and output specification. Dictionary words contain lowercase letters only."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01571, problem statement and stored 1x test 4 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 10
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01571, problem statement and stored 1x test 10 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01193": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1/2=\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01193, problem statement and output specification. The calculator input has no division key."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1=2=\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01193, problem statement and output specification. The equals key appears only at the end of a test line."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 6
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01193, problem statement and stored 1x test 6 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 14
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01193, problem statement and stored 1x test 14 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03125": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03125, problem statement and output specification. Both positive integers are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03125, problem statement and output specification. A cannot exceed B."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03125, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03125, problem statement and stored 1x test 3 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01909": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "U\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01909, problem statement and output specification. The spell count K must follow the movement string."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "UX\n0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01909, problem statement and output specification. Movements are restricted to U,L,D,R."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01909, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01909, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p03351": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p03351, problem statement and output specification. The maximum radio distance d is required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1 1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p03351, problem statement and output specification. The radio distance d must be at least 1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 5
+            },
+            "Yes\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p03351, problem statement and stored 1x test 5 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 15
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p03351, problem statement and stored 1x test 15 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "45_F": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "45_F, problem statement and output specification. Both the animal count and boat capacity are required."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "45_F, problem statement and output specification. The boat capacity n must be positive."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "45_F, problem statement and stored 1x test 2 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "45_F, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "39_G": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "39_G, problem statement and output specification. The target value must be followed by a function definition."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1\nint f(int n){while(n)return 1;}\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "39_G, problem statement and output specification. Loops are excluded by the function grammar."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 9
+            },
+            "-2\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "39_G, problem statement and stored 1x test 9 (zero based). The result is a nonnegative 15-bit argument or the sentinel -1."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 10
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "39_G, problem statement and stored 1x test 10 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "2_C": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "0 0 1\n4 0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "2_C, problem statement and output specification. Three stadiums must be described."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0 0 1\n4 0 1\n8 0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "2_C, problem statement and output specification. The three stadium centers must be noncollinear."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            "north east\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "2_C, problem statement and stored 1x test 2 (zero based). A coordinate pair consists of two real numbers; these words cannot denote a point."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "2_C, problem statement and stored 1x test 1 (zero based). A stored nonempty answer witnesses a solvable instance. One coordinate does not specify a point in the plane."
+        }
+      ]
+    }
+  },
+  "1182_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 2\n.\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "1182_B, problem statement and output specification. Each row must have exactly w characters."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1\nX\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "1182_B, problem statement and output specification. A grid cell is a period or an asterisk."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 2
+            },
+            "YES\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "1182_B, problem statement and stored 1x test 2 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 3
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "1182_B, problem statement and stored 1x test 3 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "570_C": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 1\na\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "570_C, problem statement and output specification. Each declared query requires an index and a character."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1\na\n2 .\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "570_C, problem statement and output specification. A replacement index must not exceed the string length."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 10
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "570_C, problem statement and stored 1x test 10 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 11
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "570_C, problem statement and stored 1x test 11 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p00890": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2 1 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p00890, problem statement and output specification. A dataset declaring one edge must describe it."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2 1 0\n1 3 10\n0 0 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p00890, problem statement and output specification. The endpoint 3 exceeds the declared node count 2."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p00890, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p00890, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p00122": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "6 1\n1\n0\n0 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p00122, problem statement and output specification. Each sprinkler must supply a complete pair of coordinates."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "6 1\none\n0 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p00122, problem statement and output specification. The sprinkler count n is an integer."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "OK\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p00122, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p00122, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "189_B": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "189_B, problem statement and output specification. Both rectangle dimensions must be supplied."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "189_B, problem statement and output specification. The width must be at least 1."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "189_B, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "189_B, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p00859": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2 1\n1 2\n0 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p00859, problem statement and output specification. Every edge needs endpoints and a weight on its line."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2 1\n1 1 1\n0 0\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p00859, problem statement and output specification. The graph is simple and excludes self-loops."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p00859, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 4
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p00859, problem statement and stored 1x test 4 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p02555": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "x\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p02555, problem statement and output specification. The statement requires one integer and x is not a decimal integer."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2001\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p02555, problem statement and output specification. The input sum S cannot exceed 2000."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p02555, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p02555, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p00256": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "2012.12\n#\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p00256, problem statement and output specification. A date uses three Gregorian fields or five Mayan fields."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "2013.2.29\n#\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p00256, problem statement and output specification. The Gregorian date 29 February 2013 does not exist."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "2013.2.30\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p00256, problem statement and stored 1x test 0 (zero based). An impossible February date cannot be a Gregorian conversion; it also lacks the five fields required for a Mayan conversion."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 9
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p00256, problem statement and stored 1x test 9 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "p01585": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1\n0 0 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "p01585, problem statement and output specification. Each tank needs four coordinates."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1\n0 0 10001 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "p01585, problem statement and output specification. Every coordinate has absolute value at most 10000."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "p01585, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "p01585, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "54_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "3 1\n1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "54_A, problem statement and output specification. One declared holiday needs one day number."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "3 1\n2 2 2\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "54_A, problem statement and output specification. Listed holiday days must be distinct."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 0
+            },
+            "0\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "54_A, problem statement and stored 1x test 0 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 1
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "54_A, problem statement and stored 1x test 1 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  },
+  "487_A": {
+    "validator": {
+      "training": [
+        {
+          "args": [
+            "1 1 1\n1 1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-training",
+          "provenance": "487_A, problem statement and output specification. Three item prices must follow the two character records."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            "1 1 1\n1 1 1\n0 1 1\n"
+          ],
+          "expected": false,
+          "label": "invalid-input-holdout",
+          "provenance": "487_A, problem statement and output specification. Each price must lie between 1 and 100."
+        }
+      ]
+    },
+    "checker": {
+      "training": [
+        {
+          "args": [
+            {
+              "test_index": 7
+            },
+            "1\n"
+          ],
+          "expected": false,
+          "label": "invalid-output-training",
+          "provenance": "487_A, problem statement and stored 1x test 7 (zero based). The task requires a determined answer on this input. Its first answer token differs from the pinned 1x answer; the remaining tokens match."
+        }
+      ],
+      "holdout": [
+        {
+          "args": [
+            {
+              "test_index": 12
+            },
+            ""
+          ],
+          "expected": false,
+          "label": "invalid-output-holdout",
+          "provenance": "487_A, problem statement and stored 1x test 12 (zero based). The problem requires output for this stored nonempty-answer case. Omitting the complete answer leaves required data missing."
+        }
+      ]
+    }
+  }
+}

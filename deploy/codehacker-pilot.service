@@ -1,0 +1,17 @@
+[Unit]
+Description=CodeHacker 50-task pilot (manual start)
+Requires=codehacker-exec.socket
+After=codehacker-exec.socket network-online.target
+[Service]
+Type=oneshot
+User=codehacker
+Group=codehacker
+WorkingDirectory=/opt/codehacker/app
+ExecStart=/usr/bin/python3 /opt/codehacker/app/pilot.py --approved
+StateDirectory=codehacker
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+LimitCORE=0
+UMask=0077

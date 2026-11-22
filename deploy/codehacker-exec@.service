@@ -1,0 +1,17 @@
+[Unit]
+Description=Single fixed-policy CodeHacker sandbox request
+[Service]
+User=ch-executor
+Group=ch-executor
+ExecStart=/usr/bin/python3 -I /opt/codehacker/app/executor/broker.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+InaccessiblePaths=-/run/credentials/codehacker-pilot.service
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+LimitCORE=0
+MemoryMax=384M

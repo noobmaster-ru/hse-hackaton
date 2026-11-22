@@ -1,0 +1,2771 @@
+{
+  "identity": {
+    "revision": "96c850540fade31d384a25766461e0da6b08f5fc",
+    "manifest": "05642cf96d9a895412cc2134b882c660a857f406cb41358cb550421b7fb5310e",
+    "upstream": "0e6b42ce56348dbbb2dc237b9a0c6d7d0d5544cc",
+    "image": "sha256:1c13fcb4cb61ce0a9216b3620afdf59b3d3cec26b4dfdf94cc071fb47f5defd5",
+    "model": "qwen/qwen3.6-27b",
+    "temperature": 0,
+    "reasoning": "none",
+    "limits": {
+      "requests": 250,
+      "tokens": 1000000,
+      "usd": "5",
+      "output_tokens": 1024,
+      "input_bytes": 65536,
+      "input_usd_per_million": "0.50",
+      "output_usd_per_million": "4.00"
+    },
+    "max_rounds": 2,
+    "code": "dcb05c056c19d1e0ee3cc815f8c090d9e3f085de97c72b63483f76f75e55f009",
+    "calibration": "fea4946158e64f2e1791572321d45c5837a63f0743c644ba456a32b2a07de874"
+  },
+  "invocation_seconds": 558.77,
+  "first_started_unix": 1795367367.992918,
+  "elapsed_since_first_seconds": 8462.52,
+  "usage": {
+    "requests": 34,
+    "known_input_tokens": 55313,
+    "known_output_tokens": 29742,
+    "known_cost_micro": 108508,
+    "charged_or_reserved_tokens": 85055,
+    "charged_or_reserved_micro": 108508,
+    "missing_usage": 0,
+    "missing_cost": 0,
+    "errors": 0,
+    "pending": 0,
+    "known_cost_usd": "0.108488785"
+  },
+  "stop": null,
+  "errors": [
+    {
+      "task": "p03369",
+      "phase": "prepare",
+      "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:7:25: error: ‘count’ was not declared in this scope\n    7 |     cout << 700 + 100 * count(s.begin(), s.end(), 'o') << \"\\n\";\n      |                         ^~~~~\n"
+    },
+    {
+      "task": "39_G",
+      "phase": "prepare",
+      "detail": "independent holdout rejected the tool: invalid-input-holdout"
+    },
+    {
+      "task": "1272_B",
+      "id": "00d48fb3c8429bed03d3d7bc0c757aee9b23fca112b95c47bc9cd3fe13260a1c",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "1272_B",
+      "id": "00d48fb3c8429bed03d3d7bc0c757aee9b23fca112b95c47bc9cd3fe13260a1c",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "932_G",
+      "id": "063b263b75e47eba80aea8210f079cfd5b34d58bf41e704d235b2936e897cded",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "932_G",
+      "id": "063b263b75e47eba80aea8210f079cfd5b34d58bf41e704d235b2936e897cded",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p01568",
+      "id": "056203d2d57836b4211aa21ef2f06246070c7d56fdbf77e78377d0f4de97f2e1",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p01568",
+      "id": "056203d2d57836b4211aa21ef2f06246070c7d56fdbf77e78377d0f4de97f2e1",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "287_A",
+      "id": "0105b83d24113f702f7fc26d9a88c717ebed46ab3964c0d582e59e48fa41b370",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "287_A",
+      "id": "0105b83d24113f702f7fc26d9a88c717ebed46ab3964c0d582e59e48fa41b370",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p01329",
+      "id": "05e18036a626a619b7bdd80f0d2aa22d798af29b7ed4eba5e6cf245286b73e0a",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p01329",
+      "id": "05e18036a626a619b7bdd80f0d2aa22d798af29b7ed4eba5e6cf245286b73e0a",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "488_A",
+      "id": "000c66020a8c2cc5ec522e7d3f9a03dab216f72ddc2a4aafbebe9f93f4be3096",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "488_A",
+      "id": "000c66020a8c2cc5ec522e7d3f9a03dab216f72ddc2a4aafbebe9f93f4be3096",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "457_F",
+      "id": "00505631689d0090adf6e45b6c22215ccb1a8a43f8a0d804b3d128639c4281c1",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "457_F",
+      "id": "00505631689d0090adf6e45b6c22215ccb1a8a43f8a0d804b3d128639c4281c1",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "1056_E",
+      "id": "007b58fd23f81bb64129dab0f9f34bbf30dd65b6c19a1c7686c8f19b3729bdbd",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "1056_E",
+      "id": "007b58fd23f81bb64129dab0f9f34bbf30dd65b6c19a1c7686c8f19b3729bdbd",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p02820",
+      "id": "002cc36c9126b4f89371cd39a08e65a315d52669a108799c3648bc030c7f9409",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p02820",
+      "id": "002cc36c9126b4f89371cd39a08e65a315d52669a108799c3648bc030c7f9409",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "13_A",
+      "id": "02b42c6d0ebf9a43b8a3092add3017050c2f1edefef2021441ad1299019e9ee0",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p03491",
+      "id": "007237f99739ea54f4121af6f4370118e730f50a40ba612a711b90cdb9c3f862",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p03491",
+      "id": "007237f99739ea54f4121af6f4370118e730f50a40ba612a711b90cdb9c3f862",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p01193",
+      "id": "086956c1b350a9ce08e44433d14e0ce7616802121967627bbfbf48814be96650",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p01193",
+      "id": "086956c1b350a9ce08e44433d14e0ce7616802121967627bbfbf48814be96650",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p03351",
+      "id": "002dd254cdfa559ee380ae7265a1c543386d92375ef171013575b8f2c2a37d53",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p00890",
+      "id": "07d6eab37e3df5a1905f8117d34913125545224b883b9a78ac148241c78ad4fb",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p00890",
+      "id": "07d6eab37e3df5a1905f8117d34913125545224b883b9a78ac148241c78ad4fb",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p00122",
+      "id": "00cddf03171caf699c17818580e59e39784e237c44ee0fb3268071b5cc7ccccb",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p00122",
+      "id": "00cddf03171caf699c17818580e59e39784e237c44ee0fb3268071b5cc7ccccb",
+      "phase": "generation",
+      "issues": [
+        "model response failed JSON schema; provide fresh literal input arrays"
+      ]
+    },
+    {
+      "task": "p00859",
+      "id": "02feb710b6cd1e28d8a28005ee7422b87c0633538278699a35b287a157c90490",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p01585",
+      "id": "00cfab89785ad06e77671793635694c574b01173360fc91c6746d9bc995c5750",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    },
+    {
+      "task": "p01585",
+      "id": "00cfab89785ad06e77671793635694c574b01173360fc91c6746d9bc995c5750",
+      "phase": "generation",
+      "issues": [
+        "sandbox generator failure: CompileError"
+      ]
+    }
+  ],
+  "metrics": {
+    "selected": 200,
+    "paired": 189,
+    "eligible_targets": 18,
+    "attempted_targets": 18,
+    "target_coverage": {
+      "numerator": 18,
+      "denominator": 18,
+      "rate": 1.0
+    },
+    "HSR": {
+      "numerator": 3,
+      "denominator": 18,
+      "rate": 0.16666666666666666
+    },
+    "hits_per_eligible": {
+      "numerator": 3,
+      "denominator": 18,
+      "rate": 0.16666666666666666
+    },
+    "before": {
+      "TPR": {
+        "numerator": 85,
+        "denominator": 94,
+        "rate": 0.9042553191489362
+      },
+      "TNR": {
+        "numerator": 77,
+        "denominator": 95,
+        "rate": 0.8105263157894737
+      },
+      "verdict_counts": {
+        "infra": 11,
+        "pass": 103,
+        "fail": 86
+      }
+    },
+    "after": {
+      "TPR": {
+        "numerator": 85,
+        "denominator": 94,
+        "rate": 0.9042553191489362
+      },
+      "TNR": {
+        "numerator": 80,
+        "denominator": 95,
+        "rate": 0.8421052631578947
+      },
+      "verdict_counts": {
+        "infra": 11,
+        "pass": 100,
+        "fail": 89
+      }
+    },
+    "input_counts": {
+      "invalid": 42,
+      "valid": 47
+    },
+    "valid_inputs": {
+      "numerator": 47,
+      "denominator": 89,
+      "rate": 0.5280898876404494
+    },
+    "validation_coverage": {
+      "numerator": 89,
+      "denominator": 89,
+      "rate": 1.0
+    }
+  },
+  "solutions": [
+    {
+      "problem_id": "p03369",
+      "id": "02345d9a30b78e4bd62fc6e3f975a1089fb9c1d0a062078621543759f177dc02",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03369",
+      "id": "02f36081c15c1ee897863ea710c10e5f1e9f464be1ae9642c162436bc845e3aa",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03369",
+      "id": "000b6db7d91d874d0f34b5aa64a53b5c612be841286e87811ed6ae32fe5e0976",
+      "label": "incorrect",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03369",
+      "id": "002d96ce59b5e5b206eae2fe22c53f2093930beb108cb792484c7347b2ce40ec",
+      "label": "incorrect",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03085",
+      "id": "05808d1aa690a67ef0db03e218954d7d7d15d0f3c973edab2c4a3135687d56b1",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03085",
+      "id": "061faa2a4ce514f60e1e36a276d7c26594b8a933b8770cd72cbd53af8aa2b786",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03085",
+      "id": "0020f8088d79f6029db634d093db3d8974a940da037cddee252b2dbb89723eb1",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1\n",
+        "expected_output": "T",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03085",
+      "id": "007dbe85be3e23d892b94ac8585332ec576e7c772f013b4613a558e5bfe346a2",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp:12:7: warning: multi-character character constant [-Wmultichar]\n   12 | if(a=='A)'{\n      |       ^~~~\nsource.cpp: In function ‘int main()’:\nsource.cpp:12:11: error: expected ‘;’ before ‘{’ token\n   12 | if(a=='A)'{\n      |           ^\n      |           ;\nsource.cpp:15:1: error: expected "
+      }
+    },
+    {
+      "problem_id": "259_B",
+      "id": "040b5bf623ab2c946ea91ba4a2f2b7e6e8af1999f278097b7059b118551d4830",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "259_B",
+      "id": "04c9c5b787d2a1e07b0cfc7265c6919a58307957508dd7d95d504172763da8a4",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "259_B",
+      "id": "018dd6efb31221d31f621398b7d6965d301326e90b76c9a7dd124ca81194100f",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "WA",
+        "valid_input": true,
+        "reference_ok": true,
+        "actual_output": "1 7 6 \n9 4 1 \n4 3 7 \n",
+        "expected_output": "2 7 6 \n9 5 1 \n4 3 8 \n"
+      }
+    },
+    {
+      "problem_id": "259_B",
+      "id": "02c38fa699b25a659e94b8c2accc24825c63bc46f1e163bcd6d51ab6001cda86",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "WA",
+        "valid_input": true,
+        "reference_ok": true,
+        "actual_output": "6 7 6\n9 9 1\n4 3 4",
+        "expected_output": "2 7 6 \n9 5 1 \n4 3 8 \n"
+      }
+    },
+    {
+      "problem_id": "142_A",
+      "id": "005c94c21bcd69644a51414e614609155ecb7b70b9255cd4f038466e8953acba",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "142_A",
+      "id": "006b39ed28e5d6e72e133c455bd548309cfc311d08881c302dcc9d617cb45993",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:15:8: error: ‘typeof’ was not declared in this scope; did you mean ‘typedef’?\n   15 |   for (typeof((dz).begin()) a = ((dz).begin()); a != (dz).end(); ++a)\n      |        ^~~~~~\n      |        typedef\nsource.cpp:15:49: error: ‘a’ was not declared in t"
+      }
+    },
+    {
+      "problem_id": "142_A",
+      "id": "00666b53250682f8fb89b2676c54686310da3d8e15b1c954ec7ba5f8b8fd0682",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "500270012 8000000009\n",
+        "expected_output": "4770064 8000000009\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "142_A",
+      "id": "009162222530095e3c3330c0523482ca6f315b5f9758b3a9a325b508a591a5e0",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "-2144967170 2120000156\n",
+        "expected_output": "4770064 8000000009\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "18_B",
+      "id": "0af5f67a0588e5dece98effc2becd25d26b31c137082fb16e6bf6aadc4d6cc27",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "18_B",
+      "id": "0bf237188c826ece2ae7a5f6af023c6b5099fb2ba2aab5abd277a9410864fdfe",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "18_B",
+      "id": "000cfc3f71287692f2cb2f5cbca1af6eec10e8862f194b549b8a299b2adee429",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "WA",
+        "valid_input": true,
+        "reference_ok": true,
+        "actual_output": "217325536640\n",
+        "expected_output": "1760120"
+      }
+    },
+    {
+      "problem_id": "18_B",
+      "id": "01d61b32d8679feedbfa633ff564be3ff9963cf16b6b6c903a1575ddb447b0b6",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "WA",
+        "valid_input": true,
+        "reference_ok": true,
+        "actual_output": "0\n",
+        "expected_output": "2"
+      }
+    },
+    {
+      "problem_id": "1272_B",
+      "id": "043aff98766889784f39b8840c6c776d03cff1ab621218de22e5022d8720c153",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1272_B",
+      "id": "0645b7a711621448802d634bd52d08bb534194e38c12827a764bdee1a86c232e",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1272_B",
+      "id": "00d48fb3c8429bed03d3d7bc0c757aee9b23fca112b95c47bc9cd3fe13260a1c",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1272_B",
+      "id": "00f8c7226637b363b79d8e1d8d61e03b69cd89e9804accc4d917301a972c3391",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "130\nUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLDDDDDDDDDDDDDDDDDDDDDDDDDD\n",
+        "expected_output": "130\nUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDDDDDDDDDDDDDDDDDDDDDDDDDLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p02983",
+      "id": "0065f9f5ea3cc4084e10894efa609c78ff09fff43c815d823d45aa32e4cf7025",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02983",
+      "id": "015d5694ba48ba44ae3a4d3519d3c122e158fbfdf4bfb3ef4614f39fe7d39ae5",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02983",
+      "id": "0009f0a3eb2f9a2d590c5d96c3c2301ca4f06904d43e85020af0d76ba6a6ebad",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "0\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "TLE"
+      }
+    },
+    {
+      "problem_id": "p02983",
+      "id": "00113d23d3319d5ba02b8da5cbba1da955b02467da6456f9d8451c07cdbea8d6",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1749\n",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "932_G",
+      "id": "03b80014f1ce9b02b92d692ee9cef6163043acf1e31bd0bdcaf69e4179642d8c",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "932_G",
+      "id": "044c7ccae502fb4bd0a7dcf82eb395e19c1f6cc66ef92f7d930250d43c8b38f5",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp:5:33: error: ‘int link [1000005]’ redeclared as different kind of entity\n    5 | int trans[maxn][maxa], link[maxn], len[maxn], totn;\n      |                                 ^\nIn file included from /usr/include/x86_64-linux-gnu/bits/sigstksz.h:24,\n                 from /usr/include/signal."
+      }
+    },
+    {
+      "problem_id": "932_G",
+      "id": "02990277dc9af83d914482199afdb7e613358f485d83859a40ec35dd3808f709",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1557549112\n",
+        "expected_output": "982058097\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "932_G",
+      "id": "063b263b75e47eba80aea8210f079cfd5b34d58bf41e704d235b2936e897cded",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03994",
+      "id": "00aba48c0439b227bb0f18dda9c3289753ab60d4859794ae994a57bbeeed2725",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03994",
+      "id": "00bd9562a5622954c52dc7c65e26515d586e4aa62632c22d9aa4e21ecff1cd2f",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03994",
+      "id": "000d795a418e1841ab3fabee9afdcd39268b817173af369f472e2b8a955f8bdf",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03994",
+      "id": "0030477296b471f776d006951abd655c238b409b515a106221fa7dd3dadf9ec0",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "I\n",
+        "expected_output": "o\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "271_A",
+      "id": "0324ff96472b7aa68ccade4a077bd0432569bf39ab7a613c0faee7f0b0723623",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "271_A",
+      "id": "045d5b31863093fa5352928accacdbeb83192ae3daf215fa39ade153af4d4765",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "271_A",
+      "id": "002348ebef0546c68bb711e61365d5aeaa83f4ea2824fe2e499e2b25cf36d5de",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2013",
+        "expected_output": "1023\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "271_A",
+      "id": "00cda91b6b3bbdab62fbe1a9d6c49292228b9f8b67cb525a49d37aa736face8d",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:4:10: error: expected unqualified-id before ‘true’\n    4 |      int true;\n      |          ^~~~\n"
+      }
+    },
+    {
+      "problem_id": "p01568",
+      "id": "069d74f1515be4642fc7c77969264a10a4e0a6f59ff3be174480ff5ed76ee4bb",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01568",
+      "id": "0d6f483be0e10a562795f445d611b885c61b34c0478a5ba5ea4f820cee279461",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01568",
+      "id": "056203d2d57836b4211aa21ef2f06246070c7d56fdbf77e78377d0f4de97f2e1",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01568",
+      "id": "088efb11754fefba15ee7947dc3a32e83bf80ac8819025802542408ee753697f",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "9.000000000000\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "287_A",
+      "id": "058ca0290415f280b7cb4aac29c94616dfff504d174d23a8baff353f19863f9d",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "287_A",
+      "id": "068727f4ac34362054f932ef744121c3696887843f00ac3e908d9ade05a176e1",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "287_A",
+      "id": "0105b83d24113f702f7fc26d9a88c717ebed46ab3964c0d582e59e48fa41b370",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "287_A",
+      "id": "01be79fa31430b212ae8b19f5a30dfbdef7223b24bfd97d071af9f35c059dac3",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "NO",
+        "expected_output": "YES\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p04048",
+      "id": "060844c389e23e12a127a60ad918f980e479c34cf409cd41471969d65607fe4a",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p04048",
+      "id": "0666a176b05d2813879246768ece81887ff37b7e8ac2e3431fb7cc576d4d5435",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p04048",
+      "id": "000553f9553cc7b31325a52ce752b27bad371d62ae94a33c001389870ee9f85d",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "2999999999997\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "p04048",
+      "id": "0011ed5a046690ea8c06d4cd11f38e5639054d12dc2cbfe6b742e239eccdd7f2",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "2999999999997\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "TLE"
+      }
+    },
+    {
+      "problem_id": "259_D",
+      "id": "04ea4d6cdc7c4d535a74bc7144d04e0239b97da4b9884c87c08f524568dca188",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "259_D",
+      "id": "0588582d868de7ea6ca51dc89e529b53a55c1113d6e6fa5d1fb4010a7dbc1448",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "259_D",
+      "id": "0098e0051de058ac4a3ce0e256c9ccf5ab279a4ba9df479a194a406d54548347",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "381311259\n",
+        "expected_output": "                                                       436828266\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "259_D",
+      "id": "02588bc0969e65130c0d183f73fc1764c63ae252fe73af83e3a90f4395f4e9ff",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "845829584",
+        "expected_output": "                                                       436828266\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00975",
+      "id": "9e32d347036ed6a6984ff9975d65024c1575e9547ee2fbb1f0fb198fc2fa19e4",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00975",
+      "id": "cec86c52674523a7ad74d1e495d395ba9bbaf3239d9908af26da376e17525740",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00975",
+      "id": "3e75e162871d05e7a7ce0faa24e237fd48bb917039ee7184e4b56931b3fafffb",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1\n2\n1\n2\n1\n2\n1\n3\n4\n3\n4\n3\n4\n3\n1\n2\n1\n2\n1\n2\n1\n3\n4\n3\n4\n3\n4\n3\n2\n1\n2\n1\n2\n1\n2\n3\n4\n3\n4\n3\n4\n3\n2\n2\n1\n2\n1\n2\n1\n1\n",
+        "expected_output": "3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00975",
+      "id": "8ff3b41587bd981c73bf62fa75c7079f61ad8002d50addae638c32e3c7389ad4",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n4\n3\n4\n3\n4\n3\n3\n2\n1\n2\n1\n2\n1\n1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "1037_G",
+      "id": "048558a699cc889893d27e1ae5c29445bff5bf22b5a59915d9862c6132e497df",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1037_G",
+      "id": "0a4b91720e4a8f5615d9e5aec67b897abb55b13c195639424e64ba902832ffdb",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1037_G",
+      "id": "00a2bf7d14567f8a568727fec396c0a0942b9054682e58b9feeab37d08207e29",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "Alice\nAlice\nAlice\nAlice\nAlice\n",
+        "expected_output": "Bob\nAlice\nBob\nAlice\nAlice\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "1037_G",
+      "id": "02473eca15a0dbb7bce1dfe3142b82c484055114321d7f3787048c68d09b92c5",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "330787\n",
+        "expected_output": "Alice\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01329",
+      "id": "0467c891ed3fc493db773c093800c1266584f3452f91134729f611abaf23cef1",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01329",
+      "id": "0891f7982e9464722f6de9b8b891fac965562cb1263d61312fe34ef83190b107",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01329",
+      "id": "00684310f86ddeadc5e52e7e60a9291e0a49fe56c0882dee7275840aab911080",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "11\n10\n",
+        "expected_output": "11\n10\n-1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "MLE"
+      }
+    },
+    {
+      "problem_id": "p01329",
+      "id": "05e18036a626a619b7bdd80f0d2aa22d798af29b7ed4eba5e6cf245286b73e0a",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03474",
+      "id": "01cd6ed7b42589d9ab11d7ae6c86a8eb030f3a9ff141f7b5843ea1e4111fe272",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03474",
+      "id": "02ce25a339c0df640024b58743bdfc6296813b4b9a80dfdf9b3150b48e41cd04",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03474",
+      "id": "0006b870cc6e68fcae32ac33bf343f322a6ffd277562cccc4d29ca07284fdf8d",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "Yes\n",
+        "expected_output": "Yes\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "p03474",
+      "id": "000cb69910315a656f60eb10eab88ec705e8a38811edd625801048fe5152e993",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "No\n",
+        "expected_output": "Yes\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "488_A",
+      "id": "0212702540601eb1d99cf17e6a4d5b881a5959aad390593a8869c0ee5785ade8",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "488_A",
+      "id": "02a20d597a50b3e6ffdf4d7da2f6680a8222a8b7fe24da02b12a5f89d38c9876",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "488_A",
+      "id": "00033e8b371a709f36a02d34a9ed38c3659cbb67ff8806d5c463d4d7b4db9b88",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "2",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "TLE"
+      }
+    },
+    {
+      "problem_id": "488_A",
+      "id": "000c66020a8c2cc5ec522e7d3f9a03dab216f72ddc2a4aafbebe9f93f4be3096",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "70_A",
+      "id": "00b81e41b898a6fa72a4923cee540ccc398f56963697dfc5d47ae3497c43d443",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "70_A",
+      "id": "028ef960e50fe3d9999623122b964197a8671230da48b291f0d103ef3d9db809",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "70_A",
+      "id": "01823ecbe22d0f430859325fa78a0e66582176e91a76a09109372ee4f4567806",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "3",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "70_A",
+      "id": "018a38ad0d2ad81fcb3f5c9fb6f901523248d4678990b00ed2981c8382edee7e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "0",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03773",
+      "id": "01da8888a2691961a023d41548d724c2c0148f0c717994cf0c08cc2f51cd113a",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03773",
+      "id": "04e28e8984bb21a74ae933b31d68fe039f25d621e31b483e57197ce1af52f232",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03773",
+      "id": "001be093647a761d06fe690bc6ba3691dd38d9861b404a2d1eea3ff91e39f9d5",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:6:15: error: ‘cin’ was not declared in this scope\n    6 |     int a, b; cin >> a >> b;\n      |               ^~~\nsource.cpp:8:5: error: ‘cout’ was not declared in this scope\n    8 |     cout << (a+b)%24 << endl;\n      |     ^~~~\nsource.cpp:8:25: error"
+      }
+    },
+    {
+      "problem_id": "p03773",
+      "id": "0053c80d7d9016a1cf28c17909be7ab5b0ab5e1eb13214e5325f106231318be0",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "24",
+        "expected_output": "0\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "457_F",
+      "id": "16bd5ab7d6f00081bf8edad9a77ff2b9e54a703e095645a032b430c4284d9fc6",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘void init()’:\nsource.cpp:8:10: error: reference to ‘size’ is ambiguous\n    8 |   memset(size, 0, sizeof(size));\n      |          ^~~~\nIn file included from /usr/include/c++/12/string:52,\n                 from /usr/include/c++/12/bits/locale_classes.h:40,\n                 fro"
+      }
+    },
+    {
+      "problem_id": "457_F",
+      "id": "179a379ae1f1218085feb4d1fc58ee19cf3685093ce664f6fd17bd783320de89",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘bool getdp(int, bool, int)’:\nsource.cpp:44:14: error: reference to ‘size’ is ambiguous\n   44 |   } else if (size[pos] == 1) {\n      |              ^~~~\nIn file included from /usr/include/c++/12/string:52,\n                 from /usr/include/c++/12/bits/locale_classes.h:40,\n  "
+      }
+    },
+    {
+      "problem_id": "457_F",
+      "id": "00505631689d0090adf6e45b6c22215ccb1a8a43f8a0d804b3d128639c4281c1",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "457_F",
+      "id": "0358c5fab51fb3280455ec63885b68adfb9c866b206945e80d74e79e28480271",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "982\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "954_I",
+      "id": "00d23f8070e4285f1305502475b2306873a2e2339b0253f9d522139f21fa20fe",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "3 ",
+        "expected_output": "4 ",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "954_I",
+      "id": "02c6d40fab28d7949e06d88c4bffd30ea21ea12a8b7ab4a63e49b045ddeee08c",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "954_I",
+      "id": "000037c7669d3b8e29f9134e4939883e57f43a278e1e3fa9e091439aebe76a59",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "3 ",
+        "expected_output": "4 ",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "954_I",
+      "id": "009c7ae25f8976c6708f1f885bbd337a4b02ba431552a65453db229be59ed064",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "0\n",
+        "expected_output": "1 ",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "519_A",
+      "id": "00ecfb7c540a7d01c322737dd8b5453b09e578d19cb6ac9402a704a880418567",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "519_A",
+      "id": "0147cebcac6b418bf9bc7d63fb9b56dc5fa7c40481e1433f11fcc6ed931af9ec",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "519_A",
+      "id": "002634cb35a0a77b548cf7e11150c2dd3c99eef038ae541b7f66109690324d11",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:5:3: error: ‘gets’ was not declared in this scope; did you mean ‘getw’?\n    5 |   gets(ch);\n      |   ^~~~\n      |   getw\n"
+      }
+    },
+    {
+      "problem_id": "519_A",
+      "id": "00347885991e6ac40e632a8b90ec8f46897a1069a6685ef6bcaefef7b3f4bb39",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "White",
+        "expected_output": "Black",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "1078_A",
+      "id": "014c3b97ba57a2e71ba4c65aca4ae5678b55ede185d855338dbc169c6e12fb3b",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1078_A",
+      "id": "04c3d6b8bcfa767ce7b748ade5881d9443dc7972c6e5c570ccc257b81c31bd0a",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1078_A",
+      "id": "0089bedd4efa7cadc39ad21ba6639aec75c33a227439a812534c86fa95ae2efc",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp:8:17: error: ‘long double y1’ redeclared as different kind of entity\n    8 | ld a, b, c, x1, y1, x2, y2, ans;\n      |                 ^~\nIn file included from /usr/include/features.h:489,\n                 from /usr/include/x86_64-linux-gnu/c++/12/bits/os_defines.h:39,\n                 fro"
+      }
+    },
+    {
+      "problem_id": "1078_A",
+      "id": "00ae34e8c4b930d3d08fabd57a60c63387543aad4fd71a19550af0f99911cda9",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1801840036.000000000\n",
+        "expected_output": "1714908603.907913685\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "373_B",
+      "id": "080225ec966d3eeb139a1bbd28983e58911d189c0c0f5758f15256fa785323b1",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "373_B",
+      "id": "085f493784438ca1b9022cde930f69fc03dee6534c50d42cabbde890dfae7e25",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "373_B",
+      "id": "011598dbfe147e3ac73224f35ad9bd6555c0229258b46c0e7713a38fecadc102",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "                                    -928792378\n",
+        "expected_output": "415993\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "373_B",
+      "id": "011daaa3f5d349bb56faa9a9806702802af596f2411a2c77dab03771b00f0b59",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "-8327536332057232\n",
+        "expected_output": "2422950\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "1056_E",
+      "id": "02d3ef45b4f2bc4bcc57a0c92b03e7d404481aff1e6f762b9cc0c727fb1727ee",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1056_E",
+      "id": "0c32f2acff796aeaa65f9efb97a7184aee5d79e5fbfed372eac2a44fbb7e1664",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1056_E",
+      "id": "007b58fd23f81bb64129dab0f9f34bbf30dd65b6c19a1c7686c8f19b3729bdbd",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1056_E",
+      "id": "00babd405d232eba530ef26da2b0502ecfc8c8fadf7deefaccd8923c41d5afca",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "16\n",
+        "expected_output": "15\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p02820",
+      "id": "048c455aeafdad7a12b7d946a278b80cad81253e8935e171a143a4f5d908733d",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02820",
+      "id": "0529ff2a9173384f9c8580ebf959463098ca4356325ee229d618a3bb7547c0a3",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02820",
+      "id": "002cc36c9126b4f89371cd39a08e65a315d52669a108799c3648bc030c7f9409",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02820",
+      "id": "0054b891c3bca53ee9a2293421e06586e2c221df81e3878e15f8112c67fbf196",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2\n",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "13_A",
+      "id": "05746e9011ace2dafe690ca19af8991253889fb04ad5e442c45fb66a7c03f468",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "13_A",
+      "id": "0579d48dc4332f3a35c1fe34ce912eff21ba58468dd13af974d27788f962cff4",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "13_A",
+      "id": "02b42c6d0ebf9a43b8a3092add3017050c2f1edefef2021441ad1299019e9ee0",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "fail",
+      "targeted": true,
+      "confirmed": true
+    },
+    {
+      "problem_id": "13_A",
+      "id": "02ed4b7a05723a0a89eb19a7ad12869e7e1b5672cee7c5860247186105eabd3e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "180264/998\n",
+        "expected_output": "90132/499",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03491",
+      "id": "00c6cc02a25ec5263e5c735c9bc9a3f166524cbc5289f05ac6c971e5616c85eb",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03491",
+      "id": "057508abee09f2db4b6c34266d03a92dd787b67cc800b0472ce2d105d4a7879d",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03491",
+      "id": "0059e115b4cf7a41dd0fc7484113270bae7a00d42c1c3a43e2a3757b00122470",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "Alice\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "p03491",
+      "id": "007237f99739ea54f4121af6f4370118e730f50a40ba612a711b90cdb9c3f862",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02843",
+      "id": "010e8ffc2e4c1abcc8d3ea67bcb25868cab39db31077c5b09a11144e5cbb5545",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02843",
+      "id": "01c95c92524c53e10afa4aef9ae17c9824a5a98e5eac18600a0272e35fbb9a20",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02843",
+      "id": "001a507356047904ac37f7254098a779d75759bac943ba2cda8a846a1b4f1292",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "0",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p02843",
+      "id": "001f3507c7e7052610ac2f64cee4840f1f7ac1f8e3c183cc97a9df620dd09fe5",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "0",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01571",
+      "id": "3ae4efe05dbcdb24a317093911f2970ae976c665f06a987a3606aa2c47962927",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01571",
+      "id": "49a05af8e08cc7f59120095fe0875021246fb88c9f78c6abbe67c7bece6a07db",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "3484\n",
+        "expected_output": "3455\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01571",
+      "id": "0046be6a0a072a155598b9457134521834f82efd32da5352fcd5c1da4fcef7a8",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘int main()’:\nsource.cpp:97:3: error: ‘gets’ was not declared in this scope; did you mean ‘getw’?\n   97 |   gets(str);\n      |   ^~~~\n      |   getw\n"
+      }
+    },
+    {
+      "problem_id": "p01571",
+      "id": "022b460cb86a2ff57e702cf0b28fe9a81420f010aab224459b6bef30234dfafc",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "29\n",
+        "expected_output": "36\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01193",
+      "id": "096ad6f5037ec274365505c964387b3caab3a053213180ba8bb9d00dc3819784",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01193",
+      "id": "09e0038af737f6eaca03c2aad598765e28a928b6a4e76480b8044ce9048013d6",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01193",
+      "id": "05021c976b6613f6a78c58711b43d4587dc066b7abf78814857c255d50c3685e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "E\nE\n",
+        "expected_output": "0\n0\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01193",
+      "id": "086956c1b350a9ce08e44433d14e0ce7616802121967627bbfbf48814be96650",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03125",
+      "id": "00d7dc5f34cf0ecfed2c043a3321bc7a865be6d8fcb80c5dffb82e76e2ac9678",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03125",
+      "id": "01c33d40f930813ff872bb2446dddfa5a6165f94cd299d1c1d2afaa06aa4f129",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03125",
+      "id": "0081ab8518c475a78dfc04861aa3320f299ab9de7331b9297a24e3b5d7a44096",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "-5\n",
+        "expected_output": "5\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03125",
+      "id": "00a707e9d28977914c473c3801e50b07ffbabac2c9cb9af1d941bfb30a78aa38",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "12\n",
+        "expected_output": "24\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01909",
+      "id": "0ad43d5048b3bacb5de3475872eb412d8d458dd812bd04b4e7ea20b74258cd43",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "JUDGE_ERROR",
+        "valid_input": true,
+        "reference_ok": null,
+        "detail": "tool execution: EXIT 139 "
+      }
+    },
+    {
+      "problem_id": "p01909",
+      "id": "12d12f77eb268cded44abe5b3da0b4f61a18f608b46372c91eae87c952fd4cd1",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "JUDGE_ERROR",
+        "valid_input": true,
+        "reference_ok": null,
+        "detail": "tool execution: EXIT 139 "
+      }
+    },
+    {
+      "problem_id": "p01909",
+      "id": "067169ce1c1c2a5409b3a4e97bd35d191d4efc3b80b7094171246b2851f8201e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "p01909",
+      "id": "08f2861470781416414d67f424b73e3055ad2fe097303d32d83d69c39ad037ec",
+      "label": "incorrect",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "JUDGE_ERROR",
+        "valid_input": true,
+        "reference_ok": null,
+        "detail": "tool execution: EXIT 139 "
+      }
+    },
+    {
+      "problem_id": "p03351",
+      "id": "043b9b4cf88efc92d9375e914b173d65876e62c8566f8603041642ffc124bb27",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03351",
+      "id": "049f8f6301c28154645580d739083bd1ba4ac45e542f0d04a3092afe678beee2",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p03351",
+      "id": "0022a6b5503018d1a48dda3262f3f5fe765be6b444d5185e3521d76d31df2fe4",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "Yes\n",
+        "expected_output": "No\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p03351",
+      "id": "002dd254cdfa559ee380ae7265a1c543386d92375ef171013575b8f2c2a37d53",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "fail",
+      "targeted": true,
+      "confirmed": true
+    },
+    {
+      "problem_id": "45_F",
+      "id": "11c96ca4f816d71f49713d59b45f50a67eae769d8ac48904ce41a223204df466",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "45_F",
+      "id": "1a5d0a105efcdb70eea6d9db3f18f2bda81317f392f2e3bfc3b8a95f286d4bd5",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "verdict": "CE",
+        "detail": "source.cpp: In function ‘void updata(int, int, int, int)’:\nsource.cpp:22:7: error: reference to ‘visit’ is ambiguous\n   22 |   if (visit[g][w][m] == false) {\n      |       ^~~~~\nIn file included from /usr/include/x86_64-linux-gnu/c++/12/bits/stdc++.h:133,\n                 from source.cpp:1:\n/usr/inc"
+      }
+    },
+    {
+      "problem_id": "45_F",
+      "id": "001e3f3579328678c5922f5f900e72c2fb32fdff757ea4d73ebda79e7e37566b",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "fail",
+      "targeted": true,
+      "confirmed": true
+    },
+    {
+      "problem_id": "45_F",
+      "id": "0056f88af4c503eea63fd3b60ea0e35897bf0300186c47e80785db7657389fa4",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "-1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "39_G",
+      "id": "0df5909cc97e9719b94489acdee83e700cf327290000c80a2c3e4647cef3f037",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "39_G",
+      "id": "0ed2ff73c9ea36d4cd359eb21cee10449f2126b24d951572641c668491c59838",
+      "label": "correct",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "39_G",
+      "id": "0236b8b8e8ff51a2329f4b3bf1fd254708a8c7c74e22b1e7a45f870c5d781c6c",
+      "label": "incorrect",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "39_G",
+      "id": "02d3de7ee879a73b5632ea787a5352e2f1f3f83fa48f10dca08c20a1c5549c1f",
+      "label": "incorrect",
+      "before": "infra",
+      "after": "infra",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "2_C",
+      "id": "02cebf60ad843e468a14ae326c9f644a579c1c68887fd9c8e975d9498f086591",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "2_C",
+      "id": "0374f8f926e6acee3f2f358f3f436dddfa033b3e4891eecb2de5e5f42a15bc28",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "TLE"
+      }
+    },
+    {
+      "problem_id": "2_C",
+      "id": "024042ac0f5dcf84ce38b5d90d7f7e287a14d68424cde3fe863000ac5259a2c3",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "",
+        "expected_output": "-5.29857 -2.18815",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "2_C",
+      "id": "077b80c71f88f3675d68ab6f5f3dc3437f9c2367c06a50a2dd4d999cbf3b0ad0",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "-246.000000 82.666667\n",
+        "expected_output": "",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "1182_B",
+      "id": "01e6b582e2339a30b39dde5230af9c6370b839bb78c775d557512012e4f2d924",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1182_B",
+      "id": "02963411040cf8a4080c556eb619f2702023fa95c2ffc7561f2e0e6c12916c84",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "1182_B",
+      "id": "00528548a00d2725ecdfeb6e487893f4b155a46706df215213bd5f08f7e9d59e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "NO\n",
+        "expected_output": "YES\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "1182_B",
+      "id": "0128547b77ca5c8293da40013bc17d5d7447cadeb230c881fc22ae360f435b21",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "NO",
+        "expected_output": "YES\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "570_C",
+      "id": "002bd10d5f52ff317e57b17c5510564abfa30e22f6d1b5b23ba65d7611046667",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "570_C",
+      "id": "002d9c9f32ab3cce7f22a747b3d97587a4f8c0132fc18194abe1428a31006fa4",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "570_C",
+      "id": "01838e46c922c60c0dcb6cfa7f35c831f8a11a43d7dca72d0f98ea4a1e36aff0",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "0\n0\n1\n2\n1\n",
+        "expected_output": "0\n0\n1\n1\n1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "570_C",
+      "id": "019d9bb50f2f01784e6c6ab8c5a2bacc1de0f21ed95b0bf1b9f3a0fa0f850964",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "11\n13\n15\n14\n12\n",
+        "expected_output": "9\n9\n9\n8\n6\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00890",
+      "id": "01faf78c613c0a1b8a7c4cd8ca0b3028b7c38400b382eb042c1a5987d2b209e6",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00890",
+      "id": "024d4051642517660340ffd8bb47e023007b90f3187e10c96ce14bea820bb6ed",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00890",
+      "id": "07d6eab37e3df5a1905f8117d34913125545224b883b9a78ac148241c78ad4fb",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00890",
+      "id": "0abd3961a34a8a00ab4340ee61d14e32d9f8aa6186aec77ff332932ca8d7efeb",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "6\n",
+        "expected_output": "6\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "RE"
+      }
+    },
+    {
+      "problem_id": "p00122",
+      "id": "017b16993a94bf5958b829036ec334aaaa8bd2a6892b6525e0c1d4d4d0d6e441",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00122",
+      "id": "01a1ee8a23b59590808440d1a6a52586600f3483ad55f3b3d3fcd12fdce6385a",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00122",
+      "id": "00ac75c5ab5e96c073db5801f449c7fc5d0dd752dc3bb015135dd4bb9c93e00e",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "NA\n",
+        "expected_output": "OK\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00122",
+      "id": "00cddf03171caf699c17818580e59e39784e237c44ee0fb3268071b5cc7ccccb",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "189_B",
+      "id": "025e3f8cc23302e459539b113ff7464fa307f0aef2277291c8856a4861273661",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "189_B",
+      "id": "03fa63353d263a812fad836fd70f84a329faa5d61e1981b9125057e1668ec75d",
+      "label": "correct",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "                                                     -1654353664",
+        "expected_output": "2184484000000",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "189_B",
+      "id": "0035edb179fa02bdad4b203997c75b5b9e728b82b8aeff9a073b100e1c2cef8d",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1915428141\n",
+        "expected_output": "2184484000000",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "189_B",
+      "id": "0141b4d0187b77f3f790e59b322965b831935d4c5e8ad88e4d69ceb60ce3484d",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "-1654353664\n",
+        "expected_output": "2184484000000",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00859",
+      "id": "042c842b2a4bbeb31d4c9e13633f8521599a5b536c7b4ee0176ef0cf156a914f",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00859",
+      "id": "046ade74faee8816d084b48b33f1532f6f07b496e23f0f335fbfd03710ac6c1c",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00859",
+      "id": "02feb710b6cd1e28d8a28005ee7422b87c0633538278699a35b287a157c90490",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00859",
+      "id": "06218503575997faa6ce971ebf49120a5a44175623859c424eafde7ae0abd79b",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "58\n",
+        "expected_output": "56\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p02555",
+      "id": "01712be62aec45e27affe3c17bed6aff6c1752003f3d6837c40cbc5743cb2791",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02555",
+      "id": "05a1b7b32ab698340e82e7b974d72b27ba717cde2b1f6c25a8e83d5aa712f405",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p02555",
+      "id": "0015c280dfe53567e932b636466c07c62b255c83d35623c878dc6a2b349d6884",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "650\n",
+        "expected_output": "294867501",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p02555",
+      "id": "0090d97876f82752f01591d256ef9ddd41d797930b9b831f6ea8de64c83f85e3",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "1\n",
+        "expected_output": "2",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00256",
+      "id": "03f1e948e78b019395ad70ad8493f3c66fb992fa84c11565fd97753b8fff1a38",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00256",
+      "id": "04b1ac886d6972b6c326c832e9b6ceb51aacc0e5630d5047594985914871d55f",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p00256",
+      "id": "01726bc720ad8cbea3512b97f7cf1c97d2fba83259dbdb2643082dec15bf0a4f",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2011.8.22\n7136.12.31\n2011.8.23\n2011.9.10\n7136.12.30\n7136.12.31\n2011.9.10\n2012.8.15\n2031.5.8\n2405.11.23\n",
+        "expected_output": "2012.12.21\n7138.5.2\n2012.12.22\n2013.1.9\n7138.5.1\n7138.5.2\n2013.1.9\n2013.12.15\n2032.9.6\n2407.3.25\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p00256",
+      "id": "065a43220c516d10180c46c4abf8a602c3842a6e2b92c8da340df132103feac6",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "10.9.0.2.10\n12.14.1.1.5\n7.9.13.4.18\n5.13.15.8.13\n12.10.15.6.5\n10.14.4.8.18\n12.17.9.12.0\n2.14.11.15.9\n5.2.10.3.18\n0.6.4.6.5\n6.7.8.13.15\n12.3.10.1.6\n12.2.16.0.4\n12.4.7.13.3\n7.9.15.1.1\n6.10.14.5.18\n8.0.0.12.0\n10.12.15.6.16\n1.12.2.16.19\n11.14.6",
+        "expected_output": "10.9.0.2.10\n12.14.1.1.5\n7.9.13.4.18\n5.13.15.8.13\n12.10.15.6.5\n10.14.4.8.18\n12.17.9.12.0\n2.14.11.15.9\n5.2.10.3.18\n0.6.4.6.5\n6.7.8.13.15\n12.3.10.1.6\n12.2.16.0.4\n12.4.7.13.3\n7.9.15.1.1\n6.10.14.5.18\n8.0.0.12.0\n10.12.15.6.16\n1.12.2.16.19\n11.14.6",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01585",
+      "id": "25df101dd753bdea12a2295528923af4a978ae89f518562c30c7ffb2e4a410da",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01585",
+      "id": "36cfbdfc1ecc059d6a4d1d654a8356cb07977056ea55dd701ae5ed350dca59f8",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "p01585",
+      "id": "007f4356aee8102a3a3aef2d4d196e92e7d88f7318ff8e64dcc46851178140f9",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2\n",
+        "expected_output": "1\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "p01585",
+      "id": "00cfab89785ad06e77671793635694c574b01173360fc91c6746d9bc995c5750",
+      "label": "incorrect",
+      "before": "pass",
+      "after": "pass",
+      "targeted": true,
+      "confirmed": false
+    },
+    {
+      "problem_id": "54_A",
+      "id": "021a0ff6d4d02b8cb566632a585e54e4d1d5ff7be1bbabe3dd2b4e076784cb8f",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "54_A",
+      "id": "0517331f6738875a52eb43c6f168271bb8232395dfb3083cfac51f474783466b",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "54_A",
+      "id": "00c204ecf0524cfbffa39f0872692b1d3fcc5590adba3846595c90046ac78410",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2",
+        "expected_output": "1",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "54_A",
+      "id": "0371f81397b9722bf186297849aa840e51f3a2341cb19bf4976408caef6f30d6",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "2",
+        "expected_output": "1",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "487_A",
+      "id": "03b541f670d7f03100f24d96916c155cd53994c10fedc197379ca5ef7d1fba3e",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "487_A",
+      "id": "05ce84e0e24c3d67e2b0159f7d1181575160a7357b375bf8935e81360be8c758",
+      "label": "correct",
+      "before": "pass",
+      "after": "pass",
+      "targeted": false,
+      "confirmed": false
+    },
+    {
+      "problem_id": "487_A",
+      "id": "00d048f4ef8fe086790e4482e79b763e89d086fcd294acc26d130a73443ad2ea",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "540\n",
+        "expected_output": "150",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    },
+    {
+      "problem_id": "487_A",
+      "id": "012bb5044894124a7c90d654bd9cb365488d48e5b79b78672477357963a634dc",
+      "label": "incorrect",
+      "before": "fail",
+      "after": "fail",
+      "targeted": false,
+      "confirmed": false,
+      "baseline_detail": {
+        "actual_output": "48",
+        "expected_output": "168",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    }
+  ],
+  "counterexamples": {
+    "13_A": [
+      "18\n",
+      "30\n"
+    ],
+    "p03351": [
+      "1 2 100 1\n",
+      "10 11 100 5\n"
+    ],
+    "45_F": [
+      "10 5\n"
+    ]
+  }
+}

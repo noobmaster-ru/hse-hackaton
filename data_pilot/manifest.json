@@ -1,0 +1,1012 @@
+{
+  "dataset": "ByteDance-Seed/Code-Contests-Plus",
+  "revision": "96c850540fade31d384a25766461e0da6b08f5fc",
+  "config": "1x",
+  "split": "train",
+  "shard": "ccplus_1x/part-00000-of-00020.parquet",
+  "shard_sha256": "4501a6ab694177803a90d03089f8082f8664dc62905a7961842335a514d5db79",
+  "url": "https://huggingface.co/datasets/ByteDance-Seed/Code-Contests-Plus/resolve/96c850540fade31d384a25766461e0da6b08f5fc/ccplus_1x/part-00000-of-00020.parquet",
+  "selection": "First eligible unique IDs in shard order. Supplied validator and checker, nonempty stored tests, UTF-8 input/output at most 256 KiB each. Distinct C++ sources sorted by SHA256 after removing label conflicts. First correct source reserved as reference, then two correct and two incorrect.",
+  "tasks": [
+    {
+      "row": 4,
+      "id": "p03369",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 095 - Something on It",
+      "tests": 8,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "1f1dca63634229587893ed156e4bd9c1a57a904ae6344b86707190689cad69fa",
+      "reference": "010de3f62ee075884858fb64a8cf3d91b05c8d4a366201b33cb41dbe77f59484",
+      "correct": [
+        "02345d9a30b78e4bd62fc6e3f975a1089fb9c1d0a062078621543759f177dc02",
+        "02f36081c15c1ee897863ea710c10e5f1e9f464be1ae9642c162436bc845e3aa"
+      ],
+      "incorrect": [
+        "000b6db7d91d874d0f34b5aa64a53b5c612be841286e87811ed6ae32fe5e0976",
+        "002d96ce59b5e5b206eae2fe22c53f2093930beb108cb792484c7347b2ce40ec"
+      ],
+      "task_bytes": 7231,
+      "task_sha256": "77542097c87fe46ffc02e944e828de9d796056543164de8696f08ffb2def7256"
+    },
+    {
+      "row": 6,
+      "id": "p03085",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 122 - Double Helix",
+      "tests": 4,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "d4c2ee8b633d2093c83e732c2beee948206255e05e5822d2db1fd491d54883e5",
+      "reference": "04061584f5a9ce4c6826a0bfd5902059992422cfd5a9c205351b17b7b1c83140",
+      "correct": [
+        "05808d1aa690a67ef0db03e218954d7d7d15d0f3c973edab2c4a3135687d56b1",
+        "061faa2a4ce514f60e1e36a276d7c26594b8a933b8770cd72cbd53af8aa2b786"
+      ],
+      "incorrect": [
+        "0020f8088d79f6029db634d093db3d8974a940da037cddee252b2dbb89723eb1",
+        "007dbe85be3e23d892b94ac8585332ec576e7c772f013b4613a558e5bfe346a2"
+      ],
+      "task_bytes": 5289,
+      "task_sha256": "b9d91844f5d7b9d178318adae611dca13185667aa726f204639674d3805a7959"
+    },
+    {
+      "row": 7,
+      "id": "259_B",
+      "source": "Codeforces",
+      "title": "Little Elephant and Magic Square",
+      "tests": 5,
+      "checker_sha256": "9b8783fe2af0b9fd93bc02a0b574825c8a955b8b47abaf994f630b7364f3b278",
+      "validator_sha256": "6b6998e109883a3e5bd0752bfdb3f4281e006208237cdd71073cb50db3cd42e8",
+      "reference": "0023c2171eb88739f3b6f9adb4c8008458e4f394c4fe7d92d36407257328bb4d",
+      "correct": [
+        "040b5bf623ab2c946ea91ba4a2f2b7e6e8af1999f278097b7059b118551d4830",
+        "04c9c5b787d2a1e07b0cfc7265c6919a58307957508dd7d95d504172763da8a4"
+      ],
+      "incorrect": [
+        "018dd6efb31221d31f621398b7d6965d301326e90b76c9a7dd124ca81194100f",
+        "02c38fa699b25a659e94b8c2accc24825c63bc46f1e163bcd6d51ab6001cda86"
+      ],
+      "task_bytes": 19138,
+      "task_sha256": "e622fc5758fc3dbc39eb4d43b348bd927d0933489a6ef0cfa53a60fefa278aa1"
+    },
+    {
+      "row": 10,
+      "id": "142_A",
+      "source": "Codeforces",
+      "title": "Help Farmer",
+      "tests": 13,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "65bd6c0e97e19415a7619d52268492e4a5486a55aac426292089d064bb9bec0a",
+      "reference": "00213f62116ec0fe4e8b9b591f36d4ca2e5ccc236e2d804d5f0ae9f9e858dbdf",
+      "correct": [
+        "005c94c21bcd69644a51414e614609155ecb7b70b9255cd4f038466e8953acba",
+        "006b39ed28e5d6e72e133c455bd548309cfc311d08881c302dcc9d617cb45993"
+      ],
+      "incorrect": [
+        "00666b53250682f8fb89b2676c54686310da3d8e15b1c954ec7ba5f8b8fd0682",
+        "009162222530095e3c3330c0523482ca6f315b5f9758b3a9a325b508a591a5e0"
+      ],
+      "task_bytes": 12022,
+      "task_sha256": "3275ac798336813566622a0e5b0b461d829e46625fb85b3e96795a78c06edd5c"
+    },
+    {
+      "row": 11,
+      "id": "18_B",
+      "source": "Codeforces",
+      "title": "Platforms",
+      "tests": 11,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "0ba0fdb4b2ef080e372368de173d3af0154005d0c4c1655f09052be92bb4f716",
+      "reference": "036fab5b1813cd56bc7be991680a6249dfda1b4ff14ceadfc8b301a5a29a6351",
+      "correct": [
+        "0af5f67a0588e5dece98effc2becd25d26b31c137082fb16e6bf6aadc4d6cc27",
+        "0bf237188c826ece2ae7a5f6af023c6b5099fb2ba2aab5abd277a9410864fdfe"
+      ],
+      "incorrect": [
+        "000cfc3f71287692f2cb2f5cbca1af6eec10e8862f194b549b8a299b2adee429",
+        "01d61b32d8679feedbfa633ff564be3ff9963cf16b6b6c903a1575ddb447b0b6"
+      ],
+      "task_bytes": 10924,
+      "task_sha256": "f536797c30789a156b7fbf549caa63ca4f0acb07aa16f48853e6801c4f50fc0c"
+    },
+    {
+      "row": 12,
+      "id": "1272_B",
+      "source": "Codeforces",
+      "title": "Snow Walking Robot",
+      "tests": 7,
+      "checker_sha256": "f0ee08bb61ae9da91efbaa78338399dacbd9e79896c0316fd63db1bb12c1d59f",
+      "validator_sha256": "797119d86314de910ef2e437498164247bb0201d24b8609b816163df63786a35",
+      "reference": "0013bfb337d5d639ac79f6cc412897b9a9e9cb547d2f85d31f6552481f7be00c",
+      "correct": [
+        "043aff98766889784f39b8840c6c776d03cff1ab621218de22e5022d8720c153",
+        "0645b7a711621448802d634bd52d08bb534194e38c12827a764bdee1a86c232e"
+      ],
+      "incorrect": [
+        "00d48fb3c8429bed03d3d7bc0c757aee9b23fca112b95c47bc9cd3fe13260a1c",
+        "00f8c7226637b363b79d8e1d8d61e03b69cd89e9804accc4d917301a972c3391"
+      ],
+      "task_bytes": 292337,
+      "task_sha256": "b77ba9ba721f37fdf0db747b0fbb44082dfb8628893d7e00e2000d67c1abc1df"
+    },
+    {
+      "row": 13,
+      "id": "p02983",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 133 - Remainder Minimization 2019",
+      "tests": 12,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "a86eb274ede5253075b149e089be6e881b30f144fb42e687b1ecca307b34cbaf",
+      "reference": "003db393eb9dd2266db9cdc0bf7e26530cc31dfcdeaa1e04c3e9118e050741b3",
+      "correct": [
+        "0065f9f5ea3cc4084e10894efa609c78ff09fff43c815d823d45aa32e4cf7025",
+        "015d5694ba48ba44ae3a4d3519d3c122e158fbfdf4bfb3ef4614f39fe7d39ae5"
+      ],
+      "incorrect": [
+        "0009f0a3eb2f9a2d590c5d96c3c2301ca4f06904d43e85020af0d76ba6a6ebad",
+        "00113d23d3319d5ba02b8da5cbba1da955b02467da6456f9d8451c07cdbea8d6"
+      ],
+      "task_bytes": 8474,
+      "task_sha256": "acb9b045a2ba4cce8aa82b2943db7f04f6052251e986d4375e238edd2e49401d"
+    },
+    {
+      "row": 14,
+      "id": "932_G",
+      "source": "Codeforces",
+      "title": "Palindrome Partition",
+      "tests": 14,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "20dcb6c48b31033bea3895d99660ddf7a680ae37dafd09cb2a2ab81d4cd506fc",
+      "reference": "035ad926e7e43951a4689b4b378deda0504d9c772ce462fbefdb507d93dbe074",
+      "correct": [
+        "03b80014f1ce9b02b92d692ee9cef6163043acf1e31bd0bdcaf69e4179642d8c",
+        "044c7ccae502fb4bd0a7dcf82eb395e19c1f6cc66ef92f7d930250d43c8b38f5"
+      ],
+      "incorrect": [
+        "02990277dc9af83d914482199afdb7e613358f485d83859a40ec35dd3808f709",
+        "063b263b75e47eba80aea8210f079cfd5b34d58bf41e704d235b2936e897cded"
+      ],
+      "task_bytes": 21473,
+      "task_sha256": "4fa1e83aa66227f2837ae94924ad7cd466b59a4c5c2ab3f08b371434c2496282"
+    },
+    {
+      "row": 16,
+      "id": "p03994",
+      "source": "AtCoder",
+      "title": "CODE FESTIVAL 2016 qual A - Next Letter",
+      "tests": 14,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "b7102c9f2819e765287da694425c318fe14dc45db1ceac356147b1b3cf4c5c4e",
+      "reference": "007015dc5df766420639c3c4f4e62bf351fab83a656252db75235aadd5027d52",
+      "correct": [
+        "00aba48c0439b227bb0f18dda9c3289753ab60d4859794ae994a57bbeeed2725",
+        "00bd9562a5622954c52dc7c65e26515d586e4aa62632c22d9aa4e21ecff1cd2f"
+      ],
+      "incorrect": [
+        "000d795a418e1841ab3fabee9afdcd39268b817173af369f472e2b8a955f8bdf",
+        "0030477296b471f776d006951abd655c238b409b515a106221fa7dd3dadf9ec0"
+      ],
+      "task_bytes": 19556,
+      "task_sha256": "36a0da334454a0b2eb8ca5c566459d1ca3a4f4742b0308c20905fdc356e8a39f"
+    },
+    {
+      "row": 17,
+      "id": "271_A",
+      "source": "Codeforces",
+      "title": "Beautiful Year",
+      "tests": 12,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "b9ab8339343e7b2c435012f40843021ebc037c7908bc621c10da44ac783053e2",
+      "reference": "0145537e4917970c25d04f55c1d83176f52fc60d3e509b4a51900c5e6180f190",
+      "correct": [
+        "0324ff96472b7aa68ccade4a077bd0432569bf39ab7a613c0faee7f0b0723623",
+        "045d5b31863093fa5352928accacdbeb83192ae3daf215fa39ade153af4d4765"
+      ],
+      "incorrect": [
+        "002348ebef0546c68bb711e61365d5aeaa83f4ea2824fe2e499e2b25cf36d5de",
+        "00cda91b6b3bbdab62fbe1a9d6c49292228b9f8b67cb525a49d37aa736face8d"
+      ],
+      "task_bytes": 7992,
+      "task_sha256": "05283ee41d5046b64e394223feca5cc148b1e04426c7f7cd59a3dbed9724ee4a"
+    },
+    {
+      "row": 18,
+      "id": "p01568",
+      "source": "AIZU",
+      "title": "Repairing",
+      "tests": 11,
+      "checker_sha256": "5310dec2de665ec1f6623db295a92f74fb0ff95e69d0fba5b63826cb093787de",
+      "validator_sha256": "3424610548204d958db238838b367749b003b4cfa9ede1a1488c3e1d5247aeec",
+      "reference": "04d755b99eec8cafa3f087440273fa25df155fdc22a9aa63bce53c898e491867",
+      "correct": [
+        "069d74f1515be4642fc7c77969264a10a4e0a6f59ff3be174480ff5ed76ee4bb",
+        "0d6f483be0e10a562795f445d611b885c61b34c0478a5ba5ea4f820cee279461"
+      ],
+      "incorrect": [
+        "056203d2d57836b4211aa21ef2f06246070c7d56fdbf77e78377d0f4de97f2e1",
+        "088efb11754fefba15ee7947dc3a32e83bf80ac8819025802542408ee753697f"
+      ],
+      "task_bytes": 119802,
+      "task_sha256": "f2f9b9e1e21357b7e78c5e1f2a1f27ee3e988be9e5603c703e1e0255a282bb3f"
+    },
+    {
+      "row": 19,
+      "id": "287_A",
+      "source": "Codeforces",
+      "title": "IQ Test",
+      "tests": 12,
+      "checker_sha256": "743810846e2ad7f869570c3678148cd06b241200ea73cba40b2339ecc6d43ad9",
+      "validator_sha256": "a514a89fe2617b148ccf9bb93993ba0b87212ca2f854e53e67f367cc4a3a0171",
+      "reference": "001820b999a807f37e4002471efb7c0ac619be5f17046cb5dddbcd1409fff560",
+      "correct": [
+        "058ca0290415f280b7cb4aac29c94616dfff504d174d23a8baff353f19863f9d",
+        "068727f4ac34362054f932ef744121c3696887843f00ac3e908d9ade05a176e1"
+      ],
+      "incorrect": [
+        "0105b83d24113f702f7fc26d9a88c717ebed46ab3964c0d582e59e48fa41b370",
+        "01be79fa31430b212ae8b19f5a30dfbdef7223b24bfd97d071af9f35c059dac3"
+      ],
+      "task_bytes": 14395,
+      "task_sha256": "3e55ce62249f460ee12c39bd4458e139f50c385fb9318a0803886bfc6defc336"
+    },
+    {
+      "row": 20,
+      "id": "p04048",
+      "source": "AtCoder",
+      "title": "AtCoder Grand Contest 001 - Mysterious Light",
+      "tests": 11,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "c9baeca3c5fc2e6b3382e8ee53178a98ce7ed7d8d6ee93ad96d711d871bbd9e8",
+      "reference": "0476ed47950007bf3b3c71e744d2670f9922b87e0e726cdc8ef6f1d967b726d4",
+      "correct": [
+        "060844c389e23e12a127a60ad918f980e479c34cf409cd41471969d65607fe4a",
+        "0666a176b05d2813879246768ece81887ff37b7e8ac2e3431fb7cc576d4d5435"
+      ],
+      "incorrect": [
+        "000553f9553cc7b31325a52ce752b27bad371d62ae94a33c001389870ee9f85d",
+        "0011ed5a046690ea8c06d4cd11f38e5639054d12dc2cbfe6b742e239eccdd7f2"
+      ],
+      "task_bytes": 9143,
+      "task_sha256": "dfd1314d173a845487f9dddcebe702a4bb37908d390b985dc850279eb799a071"
+    },
+    {
+      "row": 21,
+      "id": "259_D",
+      "source": "Codeforces",
+      "title": "Little Elephant and Elections",
+      "tests": 15,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "8e84834a512fa8506933097f6e7df5e6bfeb14ea7de202b3b9647d9a782f7110",
+      "reference": "03d3fae21167276359e4ee57a66b6aebd38a9bade54f40c04df9c403a485e07c",
+      "correct": [
+        "04ea4d6cdc7c4d535a74bc7144d04e0239b97da4b9884c87c08f524568dca188",
+        "0588582d868de7ea6ca51dc89e529b53a55c1113d6e6fa5d1fb4010a7dbc1448"
+      ],
+      "incorrect": [
+        "0098e0051de058ac4a3ce0e256c9ccf5ab279a4ba9df479a194a406d54548347",
+        "02588bc0969e65130c0d183f73fc1764c63ae252fe73af83e3a90f4395f4e9ff"
+      ],
+      "task_bytes": 17340,
+      "task_sha256": "4f04e236ce5b1d96182092dcf6ad211a26c7e386b04d1f0e706af359ac32d30f"
+    },
+    {
+      "row": 23,
+      "id": "p00975",
+      "source": "AIZU",
+      "title": "Four-Coloring",
+      "tests": 11,
+      "checker_sha256": "9637ed0dff9a1164a4109d238597eb5db2156b628ebe307370574f3c739212c8",
+      "validator_sha256": "505c9b5616d6269d57e36a78201a72b89e71179c0001194334062647570f4d32",
+      "reference": "702ecd22e4b8d03a7a021a98514f6e16d32fc54b725ede7fa5c6ac1ca9292495",
+      "correct": [
+        "9e32d347036ed6a6984ff9975d65024c1575e9547ee2fbb1f0fb198fc2fa19e4",
+        "cec86c52674523a7ad74d1e495d395ba9bbaf3239d9908af26da376e17525740"
+      ],
+      "incorrect": [
+        "3e75e162871d05e7a7ce0faa24e237fd48bb917039ee7184e4b56931b3fafffb",
+        "8ff3b41587bd981c73bf62fa75c7079f61ad8002d50addae638c32e3c7389ad4"
+      ],
+      "task_bytes": 289417,
+      "task_sha256": "38c163d2eab630c9d921b152aa88d7966665f660e05de4bb8438007b9c9e2a83"
+    },
+    {
+      "row": 24,
+      "id": "1037_G",
+      "source": "Codeforces",
+      "title": "A Game on Strings",
+      "tests": 14,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "675d4fc31359c2f03cc731ebcf98c061418375cc2cd3efa00292c758e8ab34b7",
+      "reference": "04307860eb965aeb58318046972cbcc54199371a72122d93509cf36ad867967a",
+      "correct": [
+        "048558a699cc889893d27e1ae5c29445bff5bf22b5a59915d9862c6132e497df",
+        "0a4b91720e4a8f5615d9e5aec67b897abb55b13c195639424e64ba902832ffdb"
+      ],
+      "incorrect": [
+        "00a2bf7d14567f8a568727fec396c0a0942b9054682e58b9feeab37d08207e29",
+        "02473eca15a0dbb7bce1dfe3142b82c484055114321d7f3787048c68d09b92c5"
+      ],
+      "task_bytes": 67168,
+      "task_sha256": "de69f5558d0bd9de46238a9e18a82aee1f7ae465971b0eab474394ea7621124e"
+    },
+    {
+      "row": 25,
+      "id": "p01329",
+      "source": "AIZU",
+      "title": "Stolen Jewel",
+      "tests": 15,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "7bafe747461b019d2763de40c9081bd72c00724b37fe43009bd744e5213a98cd",
+      "reference": "02f58832b62c02b5dcf518f424851719fc1c5e580087ee1f19e1f39f4bbf348c",
+      "correct": [
+        "0467c891ed3fc493db773c093800c1266584f3452f91134729f611abaf23cef1",
+        "0891f7982e9464722f6de9b8b891fac965562cb1263d61312fe34ef83190b107"
+      ],
+      "incorrect": [
+        "00684310f86ddeadc5e52e7e60a9291e0a49fe56c0882dee7275840aab911080",
+        "05e18036a626a619b7bdd80f0d2aa22d798af29b7ed4eba5e6cf245286b73e0a"
+      ],
+      "task_bytes": 63936,
+      "task_sha256": "48f54130bf0acec2f53c5f5edab024e1e9955d082e3d1646ef5f479e74b95d1f"
+    },
+    {
+      "row": 27,
+      "id": "p03474",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 084 - Postal Code",
+      "tests": 12,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "573c71bf8c8f7690c8a8fc86a50a3575143e1305465de4e4af2e95ca0cd07773",
+      "reference": "0053d72af3320e6731700f9d7f04031d9b27caf52aa82df46d5963ace18835d8",
+      "correct": [
+        "01cd6ed7b42589d9ab11d7ae6c86a8eb030f3a9ff141f7b5843ea1e4111fe272",
+        "02ce25a339c0df640024b58743bdfc6296813b4b9a80dfdf9b3150b48e41cd04"
+      ],
+      "incorrect": [
+        "0006b870cc6e68fcae32ac33bf343f322a6ffd277562cccc4d29ca07284fdf8d",
+        "000cb69910315a656f60eb10eab88ec705e8a38811edd625801048fe5152e993"
+      ],
+      "task_bytes": 9900,
+      "task_sha256": "991b6359e2d33e2fb18b79254829d7c9281a2a1b320916b8a5a3df4957c9cc15"
+    },
+    {
+      "row": 28,
+      "id": "488_A",
+      "source": "Codeforces",
+      "title": "Giga Tower",
+      "tests": 12,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "898dca3916b4c822aeb44ade74bb23dfd0693b6c1acb076425b6e636bfc7b749",
+      "reference": "00b052469bc4e355c44aadd8f1eb5f4d307fe987cb918a9d35da944307fdf144",
+      "correct": [
+        "0212702540601eb1d99cf17e6a4d5b881a5959aad390593a8869c0ee5785ade8",
+        "02a20d597a50b3e6ffdf4d7da2f6680a8222a8b7fe24da02b12a5f89d38c9876"
+      ],
+      "incorrect": [
+        "00033e8b371a709f36a02d34a9ed38c3659cbb67ff8806d5c463d4d7b4db9b88",
+        "000c66020a8c2cc5ec522e7d3f9a03dab216f72ddc2a4aafbebe9f93f4be3096"
+      ],
+      "task_bytes": 11475,
+      "task_sha256": "b3e9138e3f698127b5b03ca805e35e718d00ea0bc10f8f7a1c3b9be261a608bc"
+    },
+    {
+      "row": 29,
+      "id": "70_A",
+      "source": "Codeforces",
+      "title": "Cookies",
+      "tests": 16,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "3787bcafcec489615069dcc520c95d106bcdbe34e1ab5d3f983633c49febfad7",
+      "reference": "00b1ee35f8917034781ebe98c8c94f8675ed44fbc71df986f7d706eb1ead3d62",
+      "correct": [
+        "00b81e41b898a6fa72a4923cee540ccc398f56963697dfc5d47ae3497c43d443",
+        "028ef960e50fe3d9999623122b964197a8671230da48b291f0d103ef3d9db809"
+      ],
+      "incorrect": [
+        "01823ecbe22d0f430859325fa78a0e66582176e91a76a09109372ee4f4567806",
+        "018a38ad0d2ad81fcb3f5c9fb6f901523248d4678990b00ed2981c8382edee7e"
+      ],
+      "task_bytes": 7849,
+      "task_sha256": "3f3cb5ec01591bde4c61368b03f199cfc932ead023a176103de1699e1350e502"
+    },
+    {
+      "row": 30,
+      "id": "p03773",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 057 - Remaining Time",
+      "tests": 11,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "746905da595191e06ca8871e50daa6e9f46a1b4f544a96fe6dd7fef3a2e32a49",
+      "reference": "000d422515f95b0c9b00e8e07a585d58f9fe70c867bb14ef54ca9bac7892ea1d",
+      "correct": [
+        "01da8888a2691961a023d41548d724c2c0148f0c717994cf0c08cc2f51cd113a",
+        "04e28e8984bb21a74ae933b31d68fe039f25d621e31b483e57197ce1af52f232"
+      ],
+      "incorrect": [
+        "001be093647a761d06fe690bc6ba3691dd38d9861b404a2d1eea3ff91e39f9d5",
+        "0053c80d7d9016a1cf28c17909be7ab5b0ab5e1eb13214e5325f106231318be0"
+      ],
+      "task_bytes": 7482,
+      "task_sha256": "2aec1976a3f530331009d57952870ac750ce7ee18ae938b1095257273734948f"
+    },
+    {
+      "row": 31,
+      "id": "457_F",
+      "source": "Codeforces",
+      "title": "An easy problem about trees",
+      "tests": 17,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "7037a71ee04f52577360bd40456c852fabf4c1ca54aefa48138f723b250e9d66",
+      "reference": "10f28dbfd3463e2ea390dfff8718cfa9dfa09d8db6352c9cdfc433bc6dfaa329",
+      "correct": [
+        "16bd5ab7d6f00081bf8edad9a77ff2b9e54a703e095645a032b430c4284d9fc6",
+        "179a379ae1f1218085feb4d1fc58ee19cf3685093ce664f6fd17bd783320de89"
+      ],
+      "incorrect": [
+        "00505631689d0090adf6e45b6c22215ccb1a8a43f8a0d804b3d128639c4281c1",
+        "0358c5fab51fb3280455ec63885b68adfb9c866b206945e80d74e79e28480271"
+      ],
+      "task_bytes": 58281,
+      "task_sha256": "df68e6cb49ba72536f5129c8638fbdd29646ce2fb982dd31002c3ad0a82d7a20"
+    },
+    {
+      "row": 32,
+      "id": "954_I",
+      "source": "Codeforces",
+      "title": "Yet Another String Matching Problem",
+      "tests": 11,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "c81131da43bfb768371c0e9701450dfcab92332957b2744336d4caca4494e76a",
+      "reference": "00874fa149bac2e24fff3dce8b1d2a4e7520ca30fb803dfb14427df8aafb38c5",
+      "correct": [
+        "00d23f8070e4285f1305502475b2306873a2e2339b0253f9d522139f21fa20fe",
+        "02c6d40fab28d7949e06d88c4bffd30ea21ea12a8b7ab4a63e49b045ddeee08c"
+      ],
+      "incorrect": [
+        "000037c7669d3b8e29f9134e4939883e57f43a278e1e3fa9e091439aebe76a59",
+        "009c7ae25f8976c6708f1f885bbd337a4b02ba431552a65453db229be59ed064"
+      ],
+      "task_bytes": 47892,
+      "task_sha256": "99f38ce8458bef7d4bdc399e9585a8f2d6eac67117426d8a30182074587dd1e2"
+    },
+    {
+      "row": 34,
+      "id": "519_A",
+      "source": "Codeforces",
+      "title": "A and B and Chess",
+      "tests": 11,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "bc787cdd6611151d042bc918b869faa01e8b5de72bfff6b5a80ed87d3f5f2893",
+      "reference": "008103d9c00a994143529cd08bab0432cbdd128d8af968aab0e78c260cc1ea05",
+      "correct": [
+        "00ecfb7c540a7d01c322737dd8b5453b09e578d19cb6ac9402a704a880418567",
+        "0147cebcac6b418bf9bc7d63fb9b56dc5fa7c40481e1433f11fcc6ed931af9ec"
+      ],
+      "incorrect": [
+        "002634cb35a0a77b548cf7e11150c2dd3c99eef038ae541b7f66109690324d11",
+        "00347885991e6ac40e632a8b90ec8f46897a1069a6685ef6bcaefef7b3f4bb39"
+      ],
+      "task_bytes": 19685,
+      "task_sha256": "5822320676253203e5c5a70217f040ee6f4d6c07ba5837d0e45cae49678f4362"
+    },
+    {
+      "row": 35,
+      "id": "1078_A",
+      "source": "Codeforces",
+      "title": "Barcelonian Distance",
+      "tests": 17,
+      "checker_sha256": "5310dec2de665ec1f6623db295a92f74fb0ff95e69d0fba5b63826cb093787de",
+      "validator_sha256": "21bb5c794ed82261ea17d261f36f59d44f3897f09debda71d7a68ef02f36defb",
+      "reference": "01368f212e574d7b9f41ae81c3fdca7f1e2f6e360ca1a24188b85280cb1ed562",
+      "correct": [
+        "014c3b97ba57a2e71ba4c65aca4ae5678b55ede185d855338dbc169c6e12fb3b",
+        "04c3d6b8bcfa767ce7b748ade5881d9443dc7972c6e5c570ccc257b81c31bd0a"
+      ],
+      "incorrect": [
+        "0089bedd4efa7cadc39ad21ba6639aec75c33a227439a812534c86fa95ae2efc",
+        "00ae34e8c4b930d3d08fabd57a60c63387543aad4fd71a19550af0f99911cda9"
+      ],
+      "task_bytes": 20233,
+      "task_sha256": "6ba242be5becfdd34cdd3ee02777dd135708644e1d91f15b0b0344b58f2a86fc"
+    },
+    {
+      "row": 36,
+      "id": "373_B",
+      "source": "Codeforces",
+      "title": "Making Sequences is Fun",
+      "tests": 16,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "a25c4a95a6dc6ed018c0b2e62ce76359b5660dc477292a29d6eda26833418136",
+      "reference": "015eac45807ff6f08ffe151b105a03dd0b7d16f3266a01b8c3fa2fea92c59c40",
+      "correct": [
+        "080225ec966d3eeb139a1bbd28983e58911d189c0c0f5758f15256fa785323b1",
+        "085f493784438ca1b9022cde930f69fc03dee6534c50d42cabbde890dfae7e25"
+      ],
+      "incorrect": [
+        "011598dbfe147e3ac73224f35ad9bd6555c0229258b46c0e7713a38fecadc102",
+        "011daaa3f5d349bb56faa9a9806702802af596f2411a2c77dab03771b00f0b59"
+      ],
+      "task_bytes": 13814,
+      "task_sha256": "2c633ac3367c4d365f5f58d3665dac9a2a4a53c13d1a18e36585be81a7f0ef1d"
+    },
+    {
+      "row": 37,
+      "id": "1056_E",
+      "source": "Codeforces",
+      "title": "Check Transcription",
+      "tests": 16,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "4e471265f0088d337dabc7cb0c7bf34686c459305f3cba31ea897a52a51dded7",
+      "reference": "021359d02ad48f35e0c6803d190667cdca8a64bd8d37e87602219b340b7aa48b",
+      "correct": [
+        "02d3ef45b4f2bc4bcc57a0c92b03e7d404481aff1e6f762b9cc0c727fb1727ee",
+        "0c32f2acff796aeaa65f9efb97a7184aee5d79e5fbfed372eac2a44fbb7e1664"
+      ],
+      "incorrect": [
+        "007b58fd23f81bb64129dab0f9f34bbf30dd65b6c19a1c7686c8f19b3729bdbd",
+        "00babd405d232eba530ef26da2b0502ecfc8c8fadf7deefaccd8923c41d5afca"
+      ],
+      "task_bytes": 47055,
+      "task_sha256": "a3664ebf61430a58c15fe6c4bc60cf8d6e27c1717a156780483651794ef567bb"
+    },
+    {
+      "row": 38,
+      "id": "p02820",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 149 - Prediction and Restriction",
+      "tests": 11,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "f78cee2b7e5c5354f8572e6a91f01eee3dcb6a05e60fba954e4d06809126a324",
+      "reference": "03bba12186507f5c4bade0ee06f035fc65db7ee95f8b811bdf5d4cdd75c86869",
+      "correct": [
+        "048c455aeafdad7a12b7d946a278b80cad81253e8935e171a143a4f5d908733d",
+        "0529ff2a9173384f9c8580ebf959463098ca4356325ee229d618a3bb7547c0a3"
+      ],
+      "incorrect": [
+        "002cc36c9126b4f89371cd39a08e65a315d52669a108799c3648bc030c7f9409",
+        "0054b891c3bca53ee9a2293421e06586e2c221df81e3878e15f8112c67fbf196"
+      ],
+      "task_bytes": 162111,
+      "task_sha256": "c48d6c6e36b77d6da24bf1e5511d1b715a861349272cfe4d16a133d49a3016be"
+    },
+    {
+      "row": 39,
+      "id": "13_A",
+      "source": "Codeforces",
+      "title": "Numbers",
+      "tests": 12,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "cd9d06f829c7a826deb3532a6280bea48d385f53087041c1147a18b984864fda",
+      "reference": "0052601b612932646920758516cd1539ea1517cfb15ac54ac39b85b985f75a70",
+      "correct": [
+        "05746e9011ace2dafe690ca19af8991253889fb04ad5e442c45fb66a7c03f468",
+        "0579d48dc4332f3a35c1fe34ce912eff21ba58468dd13af974d27788f962cff4"
+      ],
+      "incorrect": [
+        "02b42c6d0ebf9a43b8a3092add3017050c2f1edefef2021441ad1299019e9ee0",
+        "02ed4b7a05723a0a89eb19a7ad12869e7e1b5672cee7c5860247186105eabd3e"
+      ],
+      "task_bytes": 8971,
+      "task_sha256": "7f4a212b4e760cca7871154a7d9e3d1b7b7a13086d784051511c5c1dd9e0510f"
+    },
+    {
+      "row": 40,
+      "id": "p03491",
+      "source": "AtCoder",
+      "title": "AtCoder Regular Contest 087 - Prefix-free Game",
+      "tests": 13,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "132e78bfaba5e0a14449f2b6bfa7ffc5eb1a59ec8a7bfc7461a9a167100a11aa",
+      "reference": "00105653d67732b4dc491c1d89503bcb24a1525d1ec1d9bc445b718b1e14c949",
+      "correct": [
+        "00c6cc02a25ec5263e5c735c9bc9a3f166524cbc5289f05ac6c971e5616c85eb",
+        "057508abee09f2db4b6c34266d03a92dd787b67cc800b0472ce2d105d4a7879d"
+      ],
+      "incorrect": [
+        "0059e115b4cf7a41dd0fc7484113270bae7a00d42c1c3a43e2a3757b00122470",
+        "007237f99739ea54f4121af6f4370118e730f50a40ba612a711b90cdb9c3f862"
+      ],
+      "task_bytes": 121689,
+      "task_sha256": "54abba0ecbdbf72bc275f0e15836abc12390d5b68d643d938840ea46c90797cf"
+    },
+    {
+      "row": 41,
+      "id": "p02843",
+      "source": "AtCoder",
+      "title": "Sumitomo Mitsui Trust Bank Programming Contest 2019 - 100 to 105",
+      "tests": 12,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "3acdfc49cf3eafa7797f38571200aaf3151a2e42f4a5fdee11905fa147e3a0e1",
+      "reference": "010c3f44e618b463c74e109fbfea5a3c56c7ccde6ce5111101eb1aef17eb3379",
+      "correct": [
+        "010e8ffc2e4c1abcc8d3ea67bcb25868cab39db31077c5b09a11144e5cbb5545",
+        "01c95c92524c53e10afa4aef9ae17c9824a5a98e5eac18600a0272e35fbb9a20"
+      ],
+      "incorrect": [
+        "001a507356047904ac37f7254098a779d75759bac943ba2cda8a846a1b4f1292",
+        "001f3507c7e7052610ac2f64cee4840f1f7ac1f8e3c183cc97a9df620dd09fe5"
+      ],
+      "task_bytes": 6358,
+      "task_sha256": "582857620980d53fe65c9b304ebe79356ccc06ae4462a4e92d01ad16b4dc72c0"
+    },
+    {
+      "row": 42,
+      "id": "p01571",
+      "source": "AIZU",
+      "title": "Adhoc Translation",
+      "tests": 16,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "332668bd15d8c050798015b898e62fd20875f2f051ebba9dc712097914de7c9b",
+      "reference": "2165069de6048e8870412d5eb5bf88e99d95b349008cda0b7adf99bc72d92a9c",
+      "correct": [
+        "3ae4efe05dbcdb24a317093911f2970ae976c665f06a987a3606aa2c47962927",
+        "49a05af8e08cc7f59120095fe0875021246fb88c9f78c6abbe67c7bece6a07db"
+      ],
+      "incorrect": [
+        "0046be6a0a072a155598b9457134521834f82efd32da5352fcd5c1da4fcef7a8",
+        "022b460cb86a2ff57e702cf0b28fe9a81420f010aab224459b6bef30234dfafc"
+      ],
+      "task_bytes": 220554,
+      "task_sha256": "0dc6db16486342959ccfe5696339c3645ea40d596d4d562ee6cbb8ebb86ff7e6"
+    },
+    {
+      "row": 43,
+      "id": "p01193",
+      "source": "AIZU",
+      "title": "First Experience",
+      "tests": 17,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "dd45ab25c02594f24a5dfeecba627a2f04fee8e803a23f2b96dfd2e94eef6c16",
+      "reference": "08bcdca8548deeef476fd930c83364f1b840fc662c81e50f5b6655e9db15610d",
+      "correct": [
+        "096ad6f5037ec274365505c964387b3caab3a053213180ba8bb9d00dc3819784",
+        "09e0038af737f6eaca03c2aad598765e28a928b6a4e76480b8044ce9048013d6"
+      ],
+      "incorrect": [
+        "05021c976b6613f6a78c58711b43d4587dc066b7abf78814857c255d50c3685e",
+        "086956c1b350a9ce08e44433d14e0ce7616802121967627bbfbf48814be96650"
+      ],
+      "task_bytes": 21861,
+      "task_sha256": "c1eb81bc237c1511cbf938bd545f2bc122f0397aa5a8522ae0f5ee1c99bee342"
+    },
+    {
+      "row": 44,
+      "id": "p03125",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 118 - B +/- A",
+      "tests": 17,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "24dc1dd10043ef5ae5083eb1d15e3091ae72dfc839dfe78092519d7fbe11ced3",
+      "reference": "00cfb6d30d7dd64deac14512fdd3e5e398e7be6d1bd0ad9099c372fa9f65b9b6",
+      "correct": [
+        "00d7dc5f34cf0ecfed2c043a3321bc7a865be6d8fcb80c5dffb82e76e2ac9678",
+        "01c33d40f930813ff872bb2446dddfa5a6165f94cd299d1c1d2afaa06aa4f129"
+      ],
+      "incorrect": [
+        "0081ab8518c475a78dfc04861aa3320f299ab9de7331b9297a24e3b5d7a44096",
+        "00a707e9d28977914c473c3801e50b07ffbabac2c9cb9af1d941bfb30a78aa38"
+      ],
+      "task_bytes": 9889,
+      "task_sha256": "95cec446b87c8356858030787ff84f922dd3f4be125de999973019da41bd98d9"
+    },
+    {
+      "row": 45,
+      "id": "p01909",
+      "source": "AIZU",
+      "title": "Graduation Ceremony",
+      "tests": 15,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "a77acac1e31ab96429d431ba61161dc8a6bbde96211fbb2b485ec209520c79bd",
+      "reference": "02ff7a79bb88e57c305d2f00dd8110d97dd5717951b7cf1de108405848a0a793",
+      "correct": [
+        "0ad43d5048b3bacb5de3475872eb412d8d458dd812bd04b4e7ea20b74258cd43",
+        "12d12f77eb268cded44abe5b3da0b4f61a18f608b46372c91eae87c952fd4cd1"
+      ],
+      "incorrect": [
+        "067169ce1c1c2a5409b3a4e97bd35d191d4efc3b80b7094171246b2851f8201e",
+        "08f2861470781416414d67f424b73e3055ad2fe097303d32d83d69c39ad037ec"
+      ],
+      "task_bytes": 68859,
+      "task_sha256": "1e16cd163b17aeece00f93703b7285241365a973f6c5481bdba9323e42b8787d"
+    },
+    {
+      "row": 46,
+      "id": "p03351",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 097 - Colorful Transceivers",
+      "tests": 19,
+      "checker_sha256": "743810846e2ad7f869570c3678148cd06b241200ea73cba40b2339ecc6d43ad9",
+      "validator_sha256": "20ed6891f8b4bde27bf044bdf4c14522232a8a0260d56e692a50b23954255804",
+      "reference": "013a8deec822bcfd02b1452cdace3d8e0aec8bd2dfe0baae3f7cc3c5779a4100",
+      "correct": [
+        "043b9b4cf88efc92d9375e914b173d65876e62c8566f8603041642ffc124bb27",
+        "049f8f6301c28154645580d739083bd1ba4ac45e542f0d04a3092afe678beee2"
+      ],
+      "incorrect": [
+        "0022a6b5503018d1a48dda3262f3f5fe765be6b444d5185e3521d76d31df2fe4",
+        "002dd254cdfa559ee380ae7265a1c543386d92375ef171013575b8f2c2a37d53"
+      ],
+      "task_bytes": 10009,
+      "task_sha256": "4b24439b9ab428ccfadcc22b1df6d56b7c78f55f6e8fca4ddd05986f5474ba67"
+    },
+    {
+      "row": 47,
+      "id": "45_F",
+      "source": "Codeforces",
+      "title": "Goats and Wolves",
+      "tests": 18,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "be9000e4b780cef11f9db2f275c6946decfc20f891618934540aa2d9a6f21930",
+      "reference": "0fe89ddf1b68c28b6c1314233d6d7c3400e4c3d20a2d4878528bd268e7448853",
+      "correct": [
+        "11c96ca4f816d71f49713d59b45f50a67eae769d8ac48904ce41a223204df466",
+        "1a5d0a105efcdb70eea6d9db3f18f2bda81317f392f2e3bfc3b8a95f286d4bd5"
+      ],
+      "incorrect": [
+        "001e3f3579328678c5922f5f900e72c2fb32fdff757ea4d73ebda79e7e37566b",
+        "0056f88af4c503eea63fd3b60ea0e35897bf0300186c47e80785db7657389fa4"
+      ],
+      "task_bytes": 13732,
+      "task_sha256": "cd56eb79889991329f529fd722eefbdb0e893feeb6ba03c99e67a79e58237cc7"
+    },
+    {
+      "row": 48,
+      "id": "39_G",
+      "source": "Codeforces",
+      "title": "Inverse Function",
+      "tests": 15,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "582ab2ca7b0cb5ab20c021249ec4b00e200c3c607e3bbd75787f6245758fe677",
+      "reference": "006e0b962c65920a2ef51d4f3458a4681d532aa04b7f27944b4a7d6c93a074cb",
+      "correct": [
+        "0df5909cc97e9719b94489acdee83e700cf327290000c80a2c3e4647cef3f037",
+        "0ed2ff73c9ea36d4cd359eb21cee10449f2126b24d951572641c668491c59838"
+      ],
+      "incorrect": [
+        "0236b8b8e8ff51a2329f4b3bf1fd254708a8c7c74e22b1e7a45f870c5d781c6c",
+        "02d3de7ee879a73b5632ea787a5352e2f1f3f83fa48f10dca08c20a1c5549c1f"
+      ],
+      "task_bytes": 33259,
+      "task_sha256": "e114ad8124eb68901dcb141d84ae9aee98ace0b28d3ca9477559c7e9fad39433"
+    },
+    {
+      "row": 49,
+      "id": "2_C",
+      "source": "Codeforces",
+      "title": "Commentator problem",
+      "tests": 13,
+      "checker_sha256": "5310dec2de665ec1f6623db295a92f74fb0ff95e69d0fba5b63826cb093787de",
+      "validator_sha256": "52ff1c3695a70c9546cdc7f654127993d969d9a44ef45707bc0b5d20ac211a66",
+      "reference": "0064a557666d344516b6d68e1150626f063fd4022b45acd8af2f90a8260d30dd",
+      "correct": [
+        "02cebf60ad843e468a14ae326c9f644a579c1c68887fd9c8e975d9498f086591",
+        "0374f8f926e6acee3f2f358f3f436dddfa033b3e4891eecb2de5e5f42a15bc28"
+      ],
+      "incorrect": [
+        "024042ac0f5dcf84ce38b5d90d7f7e287a14d68424cde3fe863000ac5259a2c3",
+        "077b80c71f88f3675d68ab6f5f3dc3437f9c2367c06a50a2dd4d999cbf3b0ad0"
+      ],
+      "task_bytes": 17060,
+      "task_sha256": "a13e8be5e1975e81d954a240dbeab3520fe26b664ec8212edd91b240319a7499"
+    },
+    {
+      "row": 52,
+      "id": "1182_B",
+      "source": "Codeforces",
+      "title": "Plus from Picture",
+      "tests": 18,
+      "checker_sha256": "743810846e2ad7f869570c3678148cd06b241200ea73cba40b2339ecc6d43ad9",
+      "validator_sha256": "c77a3a9bbd0738de231aa2f1e2c1d4cddde6837b6f050136ccd6a750fae6e31b",
+      "reference": "0124b0dffb81010b913a65d85b46964d8ac5fd12e552693ba4213f160c11e0ea",
+      "correct": [
+        "01e6b582e2339a30b39dde5230af9c6370b839bb78c775d557512012e4f2d924",
+        "02963411040cf8a4080c556eb619f2702023fa95c2ffc7561f2e0e6c12916c84"
+      ],
+      "incorrect": [
+        "00528548a00d2725ecdfeb6e487893f4b155a46706df215213bd5f08f7e9d59e",
+        "0128547b77ca5c8293da40013bc17d5d7447cadeb230c881fc22ae360f435b21"
+      ],
+      "task_bytes": 809944,
+      "task_sha256": "5720ecc1b7273b7c32e34d6b7cda2d3a39ff20d3f1f900fbdce58c632347eeda"
+    },
+    {
+      "row": 53,
+      "id": "570_C",
+      "source": "Codeforces",
+      "title": "Replacement",
+      "tests": 12,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "5bd0148a136765f356dd6366033dc13469f088738f04c49897c426dcfe77d8be",
+      "reference": "000a1318ff5db912ed80f0504c6ecea8f87e6f8a1e30ea6642223e80e216c400",
+      "correct": [
+        "002bd10d5f52ff317e57b17c5510564abfa30e22f6d1b5b23ba65d7611046667",
+        "002d9c9f32ab3cce7f22a747b3d97587a4f8c0132fc18194abe1428a31006fa4"
+      ],
+      "incorrect": [
+        "01838e46c922c60c0dcb6cfa7f35c831f8a11a43d7dca72d0f98ea4a1e36aff0",
+        "019d9bb50f2f01784e6c6ab8c5a2bacc1de0f21ed95b0bf1b9f3a0fa0f850964"
+      ],
+      "task_bytes": 80612,
+      "task_sha256": "ff3dfd84f6c47711404da5bc0ac032e3bef38d147166de42d52b5bba00aa9408"
+    },
+    {
+      "row": 54,
+      "id": "p00890",
+      "source": "AIZU",
+      "title": "Test Case Tweaking",
+      "tests": 13,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "62610f22f7642a6f9aadef4de6c3bc2688175a39418edeb99a0938611e462cca",
+      "reference": "01f45208ed8a857b5c41286bf8cff36e520b6b8db628179b4858dac8879a0a20",
+      "correct": [
+        "01faf78c613c0a1b8a7c4cd8ca0b3028b7c38400b382eb042c1a5987d2b209e6",
+        "024d4051642517660340ffd8bb47e023007b90f3187e10c96ce14bea820bb6ed"
+      ],
+      "incorrect": [
+        "07d6eab37e3df5a1905f8117d34913125545224b883b9a78ac148241c78ad4fb",
+        "0abd3961a34a8a00ab4340ee61d14e32d9f8aa6186aec77ff332932ca8d7efeb"
+      ],
+      "task_bytes": 37208,
+      "task_sha256": "393256e0a19b914c827a40ba6af48e58ca84527c200d869b0c383e0ce33daf49"
+    },
+    {
+      "row": 55,
+      "id": "p00122",
+      "source": "AIZU",
+      "title": "Summer of Pyonkichi",
+      "tests": 14,
+      "checker_sha256": "34fbe104822dac0ba49f88a5a8bd55429983f54a1f67bfd57ce981d08274489f",
+      "validator_sha256": "026202d9e0e4ab273e5e87d10f11dac2cfab3e0e2dd2540120a27db47b908cf2",
+      "reference": "003c3c890bc2971e873428428da78dbca4ca6794fba6ff240d96bf8999f290fa",
+      "correct": [
+        "017b16993a94bf5958b829036ec334aaaa8bd2a6892b6525e0c1d4d4d0d6e441",
+        "01a1ee8a23b59590808440d1a6a52586600f3483ad55f3b3d3fcd12fdce6385a"
+      ],
+      "incorrect": [
+        "00ac75c5ab5e96c073db5801f449c7fc5d0dd752dc3bb015135dd4bb9c93e00e",
+        "00cddf03171caf699c17818580e59e39784e237c44ee0fb3268071b5cc7ccccb"
+      ],
+      "task_bytes": 20157,
+      "task_sha256": "78695c188a96ee4c1b0819a5d1e9b8571a8f37651c0ce8d195f5a0cee4d372ac"
+    },
+    {
+      "row": 56,
+      "id": "189_B",
+      "source": "Codeforces",
+      "title": "Counting Rhombi",
+      "tests": 18,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "f00bff0290558979286ed210aeef741ccd888829443be8155fefeb402ce0172b",
+      "reference": "01c4e2a6ef658b422d8a19c5041e6d6709cf798a3a68283dd04ca1c038dafd67",
+      "correct": [
+        "025e3f8cc23302e459539b113ff7464fa307f0aef2277291c8856a4861273661",
+        "03fa63353d263a812fad836fd70f84a329faa5d61e1981b9125057e1668ec75d"
+      ],
+      "incorrect": [
+        "0035edb179fa02bdad4b203997c75b5b9e728b82b8aeff9a073b100e1c2cef8d",
+        "0141b4d0187b77f3f790e59b322965b831935d4c5e8ad88e4d69ceb60ce3484d"
+      ],
+      "task_bytes": 8604,
+      "task_sha256": "81ad435f449644c1a6c1d16329c1b172b94ac72992563ebfd28fcda60d167e85"
+    },
+    {
+      "row": 58,
+      "id": "p00859",
+      "source": "AIZU",
+      "title": "Slim Span",
+      "tests": 18,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "3132a254b80c35ff33e1a30554f8b4c54fc3721d5c73fed3611884473ec38bca",
+      "reference": "0371e2ba52605674cbddd4dbe014958c582b2289a87b445f2a54197470fa7851",
+      "correct": [
+        "042c842b2a4bbeb31d4c9e13633f8521599a5b536c7b4ee0176ef0cf156a914f",
+        "046ade74faee8816d084b48b33f1532f6f07b496e23f0f335fbfd03710ac6c1c"
+      ],
+      "incorrect": [
+        "02feb710b6cd1e28d8a28005ee7422b87c0633538278699a35b287a157c90490",
+        "06218503575997faa6ce971ebf49120a5a44175623859c424eafde7ae0abd79b"
+      ],
+      "task_bytes": 30515,
+      "task_sha256": "fe5fc59e060c1f8412bdc19020e9cee19f45d545ce35517cbf629e623d6f023e"
+    },
+    {
+      "row": 60,
+      "id": "p02555",
+      "source": "AtCoder",
+      "title": "AtCoder Beginner Contest 178 - Redistribution",
+      "tests": 17,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "beb67fe6c1fe3ab31c563e679cc7f680df7862e1b0a71b3a2076cecc67a4c9bc",
+      "reference": "012725e0a86853a48aa2b603137319f3a1f5a9c2129f642a395dd67566e11f62",
+      "correct": [
+        "01712be62aec45e27affe3c17bed6aff6c1752003f3d6837c40cbc5743cb2791",
+        "05a1b7b32ab698340e82e7b974d72b27ba717cde2b1f6c25a8e83d5aa712f405"
+      ],
+      "incorrect": [
+        "0015c280dfe53567e932b636466c07c62b255c83d35623c878dc6a2b349d6884",
+        "0090d97876f82752f01591d256ef9ddd41d797930b9b831f6ea8de64c83f85e3"
+      ],
+      "task_bytes": 9419,
+      "task_sha256": "4074e134bbd09539061f8de1803bb1606e4a6e2cde347b49f0540cb94dfa1e99"
+    },
+    {
+      "row": 62,
+      "id": "p00256",
+      "source": "AIZU",
+      "title": "Mayan Crucial Prediction",
+      "tests": 13,
+      "checker_sha256": "c03c2900482fc0fd67676c31469b6cfc0cc8ac923cdeea47df6b1872e1121b2d",
+      "validator_sha256": "e9e1f049cdc37888419af37103d931c0b70f256acc6ecb6c8807eb5b6665ac61",
+      "reference": "00687e3cb9773e68aa94f1fd6468867061913a067988b3d27f2f41b0d91f3e40",
+      "correct": [
+        "03f1e948e78b019395ad70ad8493f3c66fb992fa84c11565fd97753b8fff1a38",
+        "04b1ac886d6972b6c326c832e9b6ceb51aacc0e5630d5047594985914871d55f"
+      ],
+      "incorrect": [
+        "01726bc720ad8cbea3512b97f7cf1c97d2fba83259dbdb2643082dec15bf0a4f",
+        "065a43220c516d10180c46c4abf8a602c3842a6e2b92c8da340df132103feac6"
+      ],
+      "task_bytes": 82649,
+      "task_sha256": "7b8aecaf179e56166134058780888e4b148a5dac3c453e3a0fc83882a16a6d93"
+    },
+    {
+      "row": 64,
+      "id": "p01585",
+      "source": "AIZU",
+      "title": "Mickle's Beam",
+      "tests": 17,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "a4f0789917c886668aacc30df57925de10fbea9abf588a45439bee5823b96b11",
+      "reference": "119d0fd59a48d0b693ad189645bf99444d2837810ceff706febccf1c3b4a14a6",
+      "correct": [
+        "25df101dd753bdea12a2295528923af4a978ae89f518562c30c7ffb2e4a410da",
+        "36cfbdfc1ecc059d6a4d1d654a8356cb07977056ea55dd701ae5ed350dca59f8"
+      ],
+      "incorrect": [
+        "007f4356aee8102a3a3aef2d4d196e92e7d88f7318ff8e64dcc46851178140f9",
+        "00cfab89785ad06e77671793635694c574b01173360fc91c6746d9bc995c5750"
+      ],
+      "task_bytes": 79215,
+      "task_sha256": "ff7d8efb3558b717ca6bc0b36b0d5a0221261cf04096574923e9325f76b0251a"
+    },
+    {
+      "row": 65,
+      "id": "54_A",
+      "source": "Codeforces",
+      "title": "Presents",
+      "tests": 20,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "1e11361898f68dbd1653b45e21ef98798eeb46c2c18cdf1390f3bfdf4a2b0226",
+      "reference": "01bbe97a8483dd49637cbd4c22b57cc3bbd762e83f3a3e7651c7fd4863221c9b",
+      "correct": [
+        "021a0ff6d4d02b8cb566632a585e54e4d1d5ff7be1bbabe3dd2b4e076784cb8f",
+        "0517331f6738875a52eb43c6f168271bb8232395dfb3083cfac51f474783466b"
+      ],
+      "incorrect": [
+        "00c204ecf0524cfbffa39f0872692b1d3fcc5590adba3846595c90046ac78410",
+        "0371f81397b9722bf186297849aa840e51f3a2341cb19bf4976408caef6f30d6"
+      ],
+      "task_bytes": 15325,
+      "task_sha256": "67c8e88e2b70e3f4329cbb80170e66b1628427dc622119296d6e3b80df865602"
+    },
+    {
+      "row": 67,
+      "id": "487_A",
+      "source": "Codeforces",
+      "title": "Fight the Monster",
+      "tests": 14,
+      "checker_sha256": "07fe224f43f71ab7fd6132888f7ab6f0c6fca657817792ae16f502494c0da349",
+      "validator_sha256": "362896f224a351ece83af9d7bf07b2cc68630b09832d2fd068d1b95bda39b93e",
+      "reference": "0051c7d6bb83d01ea679411e73fdb438ef03ca3098bdf151f4be056d712af1b3",
+      "correct": [
+        "03b541f670d7f03100f24d96916c155cd53994c10fedc197379ca5ef7d1fba3e",
+        "05ce84e0e24c3d67e2b0159f7d1181575160a7357b375bf8935e81360be8c758"
+      ],
+      "incorrect": [
+        "00d048f4ef8fe086790e4482e79b763e89d086fcd294acc26d130a73443ad2ea",
+        "012bb5044894124a7c90d654bd9cb365488d48e5b79b78672477357963a634dc"
+      ],
+      "task_bytes": 14673,
+      "task_sha256": "4ef806522be12d20363c85e1217911f68c6e47ef057248a27f65e8fedda70a77"
+    }
+  ]
+}

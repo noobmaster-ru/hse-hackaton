@@ -1,0 +1,12 @@
+[Unit]
+Description=Rootless Docker for CodeHacker executor
+[Service]
+Environment=PATH=/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/share/docker.io/contrib
+Environment=DOCKERD_ROOTLESS_ROOTLESSKIT_NET=slirp4netns
+ExecStart=/bin/sh /usr/share/docker.io/contrib/dockerd-rootless.sh
+Environment=DBUS_SYSTEM_BUS_ADDRESS=unix:path=%t/bus
+Delegate=yes
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

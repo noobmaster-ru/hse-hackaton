@@ -1,0 +1,117 @@
+[
+  {
+    "problem_id": "13_A",
+    "solution_id": "02b42c6d0ebf9a43b8a3092add3017050c2f1edefef2021441ad1299019e9ee0",
+    "input": "18\n",
+    "strategy": "targeted",
+    "runs": [
+      {
+        "actual_output": "36/8",
+        "expected_output": "9/2",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      },
+      {
+        "actual_output": "36/8",
+        "expected_output": "9/2",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    ],
+    "verdict": "WA"
+  },
+  {
+    "problem_id": "13_A",
+    "solution_id": "02b42c6d0ebf9a43b8a3092add3017050c2f1edefef2021441ad1299019e9ee0",
+    "input": "30\n",
+    "strategy": "targeted",
+    "runs": [
+      {
+        "actual_output": "96/14",
+        "expected_output": "48/7",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      },
+      {
+        "actual_output": "96/14",
+        "expected_output": "48/7",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    ],
+    "verdict": "WA"
+  },
+  {
+    "problem_id": "p03351",
+    "solution_id": "002dd254cdfa559ee380ae7265a1c543386d92375ef171013575b8f2c2a37d53",
+    "input": "1 2 100 1\n",
+    "strategy": "boundary",
+    "runs": [
+      {
+        "actual_output": "Yes\n",
+        "expected_output": "No\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      },
+      {
+        "actual_output": "Yes\n",
+        "expected_output": "No\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    ],
+    "verdict": "WA"
+  },
+  {
+    "problem_id": "p03351",
+    "solution_id": "002dd254cdfa559ee380ae7265a1c543386d92375ef171013575b8f2c2a37d53",
+    "input": "10 11 100 5\n",
+    "strategy": "boundary",
+    "runs": [
+      {
+        "actual_output": "Yes\n",
+        "expected_output": "No\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      },
+      {
+        "actual_output": "Yes\n",
+        "expected_output": "No\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    ],
+    "verdict": "WA"
+  },
+  {
+    "problem_id": "45_F",
+    "solution_id": "001e3f3579328678c5922f5f900e72c2fb32fdff757ea4d73ebda79e7e37566b",
+    "input": "10 5\n",
+    "strategy": "targeted",
+    "runs": [
+      {
+        "actual_output": "15\n",
+        "expected_output": "13\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      },
+      {
+        "actual_output": "15\n",
+        "expected_output": "13\n",
+        "reference_ok": true,
+        "valid_input": true,
+        "verdict": "WA"
+      }
+    ],
+    "verdict": "WA"
+  }
+]
