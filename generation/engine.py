@@ -96,11 +96,14 @@ class Engine:
         from .calibration import calibrate
         return calibrate(self, **kwargs)
 
+    def scope(self, context_id, problem_id, solution_id, source, statement):
+        return dump([context_id, problem_id, solution_id, digest([source, statement]), self.transport.name])
+
     def run(self, *, problem_id, solution_id, statement, source, context_id, evaluate,
             max_rounds=2, run_generator=None):
         if not context_id or not problem_id or not solution_id or max_rounds < 1:
             raise ValueError("context, problem, solution and positive rounds required")
-        scope = dump([context_id, problem_id, solution_id, digest([source, statement]), self.transport.name])
+        scope = self.scope(context_id, problem_id, solution_id, source, statement)
         judge = _Judge(self, scope, evaluate)
         history = []
         attempts = []

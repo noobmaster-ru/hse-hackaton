@@ -140,6 +140,16 @@ class Ledger:
                                 (reason, key))
             raise RequestUncertain(reason) from None
 
+    def has_requests(self, scope):
+        return self.db.execute("SELECT 1 FROM requests WHERE scope=? LIMIT 1", (scope,)).fetchone() is not None
+
+    def assessments(self, scope):
+        records = self.db.execute(
+            "SELECT record FROM assessments WHERE json_extract(record,'$.scope')=?", (scope,),
+        )
+        for (record,) in records:
+            yield json.loads(record)
+
     def saved(self, key):
         row = self.db.execute("SELECT record FROM assessments WHERE id=?", (key,)).fetchone()
         return json.loads(row[0]) if row else None
