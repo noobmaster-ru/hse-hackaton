@@ -2,6 +2,9 @@
 import hashlib
 import json
 import sqlite3
+import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
 
@@ -49,8 +52,10 @@ class Limits:
 
 
 class Ledger:
-    def __init__(self, path, limits=None):
+    def __init__(self, path, limits=None, *, model=MODEL):
         self.limits = limits or Limits()
+        self.model = model
+        self._trace = ContextVar('ledger_trace', default={})
         self.db = sqlite3.connect(path, timeout=30)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
@@ -63,10 +68,42 @@ class Ledger:
                 response TEXT, provider TEXT, response_id TEXT, http_status INTEGER, error TEXT, usage_json TEXT,
                 started TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, finished TEXT
             );
+            CREATE TABLE IF NOT EXISTS trace_events (
+                sequence INTEGER PRIMARY KEY,
+                record TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS assessments (
                 id TEXT PRIMARY KEY, record TEXT NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
         """)
+
+    @contextmanager
+    def trace_scope(self, **fields):
+        token = self._trace.set({**self._trace.get(), **fields})
+        try:
+            yield
+        finally:
+            self._trace.reset(token)
+
+    def event(self, event, status, *, started=None, **fields):
+        context = self._trace.get()
+        if "run_id" not in context:
+            return
+        record = {
+            **context, **fields, "event": event, "status": status,
+            "timestamp_unix": time.time(),
+            "duration_ms": round((time.monotonic() - started) * 1000, 3)
+            if started is not None else None,
+        }
+        with self.db:
+            self.db.execute("INSERT INTO trace_events(record) VALUES(?)", (dump(record),))
+
+    def export_trace(self, path):
+        temp = path.with_suffix(".tmp")
+        with temp.open("w", encoding="utf-8") as output:
+            for sequence, record in self.db.execute("SELECT sequence,record FROM trace_events ORDER BY sequence"):
+                output.write(dump({"sequence": sequence, **json.loads(record)}) + "\n")
+        temp.replace(path)
 
     def totals(self):
         stats = dict(self.db.execute("""
@@ -89,7 +126,7 @@ class Ledger:
         limits = self.limits
         price_in = Decimal(limits.input_usd_per_million)
         price_out = Decimal(limits.output_usd_per_million)
-        body = {"model": MODEL, "messages": messages, "temperature": 0, "max_tokens": limits.output_tokens,
+        body = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": limits.output_tokens,
                 "reasoning": {"effort": "none"}, "provider": {"require_parameters": True,
                       "max_price": {"prompt": float(price_in), "completion": float(price_out), "request": 0}}}
         key = digest([transport.name, scope, body])
@@ -100,13 +137,28 @@ class Ledger:
         reserve_tokens = prompt_bound + limits.output_tokens
         reserve_micro = int((prompt_bound * price_in + limits.output_tokens * price_out)
                             .to_integral_value(rounding=ROUND_CEILING))
+        started = time.monotonic()
+        try:
+            old = self._reserve(key, scope, body, prompt_bytes, reserve_tokens, reserve_micro)
+        except BudgetStop as error:
+            self.event("model_request", "budget_stop", started=started, request_id=key, reason=str(error))
+            raise
+        if old is not None:
+            if old["state"] == "done":
+                self.event("model_request", "cache_hit", started=started, request_id=key)
+                return old["response"]
+            self.event("model_request", "delivery_uncertain", started=started, request_id=key)
+            raise RequestUncertain(old["error"] or "previous request is in flight or delivery is unknown")
+        self.event("model_request", "reserved", request_id=key)
+        return self._dispatch(transport, body, key, started)
+
+    def _reserve(self, key, scope, body, prompt_bytes, reserve_tokens, reserve_micro):
+        limits = self.limits
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             old = self.db.execute("SELECT state,response,error FROM requests WHERE id=?", (key,)).fetchone()
-            if old:
-                if old["state"] == "done":
-                    return old["response"]
-                raise RequestUncertain(old["error"] or "previous request is in flight or delivery is unknown")
+            if old is not None:
+                return old
             totals = self.totals()
             if prompt_bytes > limits.input_bytes:
                 raise BudgetStop("prompt byte limit")
@@ -118,6 +170,9 @@ class Ledger:
                 raise BudgetStop("cost limit")
             self.db.execute("INSERT INTO requests(id,scope,body,state,reserve_tokens,reserve_micro) "
                             "VALUES(?,?,?,'pending',?,?)", (key, scope, dump(body), reserve_tokens, reserve_micro))
+        return None
+
+    def _dispatch(self, transport, body, key, started):
         try:
             reply = transport(body)
             counts = [reply.usage.get(k) for k in ("prompt_tokens", "completion_tokens")]
@@ -132,13 +187,18 @@ class Ledger:
                                 "input_tokens=?,output_tokens=?,cost_micro=?,usage_json=?,finished=CURRENT_TIMESTAMP WHERE id=?",
                                 (reply.text, reply.provider, reply.response_id, reply.status, *counts, cost,
                                  dump(reply.usage), key))
-            return reply.text
         except Exception as error:
             reason = str(error) if isinstance(error, ModelError) else type(error).__name__
             with self.db:
                 self.db.execute("UPDATE requests SET state='failed',error=?,finished=CURRENT_TIMESTAMP WHERE id=?",
                                 (reason, key))
+            self.event("model_request", "failed", started=started, request_id=key,
+                       error_type=type(error).__name__)
             raise RequestUncertain(reason) from None
+        self.event("model_request", "completed", started=started, request_id=key,
+                   provider_response_id=reply.response_id, input_tokens=counts[0],
+                   output_tokens=counts[1], cost_micro_usd=cost)
+        return reply.text
 
     def has_requests(self, scope):
         return self.db.execute("SELECT 1 FROM requests WHERE scope=? LIMIT 1", (scope,)).fetchone() is not None

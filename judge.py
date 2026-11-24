@@ -5,6 +5,7 @@ import json
 import os
 import socket
 import tempfile
+import time
 from pathlib import Path
 
 class JudgeError(RuntimeError):
@@ -67,8 +68,9 @@ def output(r):
     return r["out"].decode("utf-8",errors="strict")
 
 class Judge:
-    def __init__(self,task):
+    def __init__(self,task, *, observe=None):
         self.task=task
+        self.observe=observe
         std=task.get("standard","c++17")
         self.compile=lambda src:compile_cpp(src,std)
         self.reference=self.compile(task["reference"])
@@ -76,15 +78,31 @@ class Judge:
         self.checker=self.compile(task.get("checker") or TOKEN_CHECKER)
         self.limits={"timeout_ms":task["time_limit_ms"],"memory_mb":task["memory_limit_mb"] or 256}
 
+    def execute(self, stage, *args, **options):
+        started = time.monotonic()
+        try:
+            result = run(*args, **options)
+        except (JudgeError, OSError, ValueError) as error:
+            if self.observe is not None:
+                self.observe(stage, "error", started=started, error_type=type(error).__name__)
+            raise
+        if self.observe is not None:
+            self.observe(
+                stage, result["status"], started=started, exit_code=result["code"],
+                stdout=result["out"][:240].decode(errors="replace"),
+                stderr=result["err"][:240],
+            )
+        return result
+
     def valid(self,text):
-        r=run(self.validator,text,timeout_ms=5000)
+        r=self.execute("validator",self.validator,text,timeout_ms=5000)
         if r["status"]!="EXIT" or r["code"] not in (0,1,2,3):
             raise JudgeError("validator failure")
         # testlib validators use _fail (3) for constraint violations on inf.
         return r["code"]==0
 
-    def accepts(self,text,actual,expected):
-        r=run(self.checker,text,("input","output","answer"),
+    def accepts(self,text,actual,expected, *, stage="checker"):
+        r=self.execute(stage,self.checker,text,("input","output","answer"),
               {"output":actual,"answer":expected},timeout_ms=5000)
         if r["status"]!="EXIT" or r["code"] not in (0,1,2,8):
             raise JudgeError(f"checker: {r['status']} {r['code']} {r['err'][:240]}")
@@ -97,12 +115,12 @@ class Judge:
             valid=self.valid(text)
             if not valid:
                 return {"verdict":"INVALID","valid_input":False,"reference_ok":None}
-            expected=output(run(self.reference,text,**self.limits)).encode()
+            expected=output(self.execute("reference",self.reference,text,**self.limits)).encode()
             answer=expected if official is None else official.encode()
-            ref_ok=self.accepts(text,expected,answer)
+            ref_ok=self.accepts(text,expected,answer,stage="reference_checker")
             if not ref_ok:
                 raise JudgeError("reference rejected")
-            r=run(program,text,**self.limits)
+            r=self.execute("submission",program,text,**self.limits)
             if r["status"]!="EXIT":
                 verdict=r["status"]
             elif r["code"]!=0:

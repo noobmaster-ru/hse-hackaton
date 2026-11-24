@@ -11,3 +11,5 @@ credentials/
 *.sqlite*
 *.log
 executor/image.id
+
+/runs/
