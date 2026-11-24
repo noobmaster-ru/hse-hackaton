@@ -1,0 +1,172 @@
+"""Strict text-response contracts. All limits here also bound retained histories."""
+
+import json
+import math
+import re
+
+from .provider import ResponseError
+
+
+def object_only(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ResponseError("Duplicate JSON object key")
+    return dict(pairs)
+
+
+def exact(obj, *keys):
+    if not isinstance(obj, dict) or set(obj) != set(keys):
+        raise ResponseError("Expected exactly the fields " + ", ".join(keys))
+
+
+def string(value, name, *, empty=False, max_bytes=65536):
+    if not isinstance(value, str) or (not empty and not value.strip()):
+        raise ResponseError(f"{name} must be a string" + ("" if empty else " with content"))
+    try:
+        length = len(value.encode("utf-8"))
+    except UnicodeEncodeError:
+        raise ResponseError(f"{name} contains an unpaired Unicode surrogate") from None
+    if length > max_bytes:
+        raise ResponseError(f"{name} exceeded the byte limit")
+
+
+def strings(values, name, low, high):
+    if not isinstance(values, list) or not low <= len(values) <= high:
+        raise ResponseError(f"{name} must be an array with {low} to {high} entries")
+    for value in values:
+        string(value, name, max_bytes=4096)
+
+
+def citation(value, statement):
+    string(value, "clause", max_bytes=4096)
+    if value not in statement:
+        raise ResponseError("A clause must be an exact contiguous quotation of the statement")
+
+
+# Compare a returned limit only when the quote identifies a single quantity of that kind.
+# An unfamiliar language, a descriptive passage or an ambiguous range keeps its model citation.
+_TIME_UNITS = {
+    1: r"s|sec(?:ond)?s?|с|сек|секунд(?:а|ы|у)?",
+    .001: r"ms|msec|milliseconds?|мс|мсек|миллисекунд(?:а|ы|у)?",
+}
+_MEMORY_UNITS = {
+    1 / 1024: r"ki?b|kbytes?|kilobytes?|kibibytes?|к(?:и)?б|кбайт(?:а|ов)?|килобайт(?:а|ов)?|кибибайт(?:а|ов)?",
+    1: r"mi?b|mbytes?|megabytes?|mebibytes?|м(?:и)?б|мбайт(?:а|ов)?|мегабайт(?:а|ов)?|мебибайт(?:а|ов)?",
+    1024: r"gi?b|gbytes?|gigabytes?|gibibytes?|г(?:и)?б|гбайт(?:а|ов)?|гигабайт(?:а|ов)?|гибибайт(?:а|ов)?",
+}
+_LIMIT_MARKERS = {
+    "time_seconds": r"(?:time\s*limit|лимит\s+времени|ограничение\s+(?:по\s+)?времени)",
+    "memory_mib": r"(?:memory\s*limit|лимит\s+памяти|ограничение\s+(?:по\s+)?памяти)",
+}
+_NUMBER = r"(?<![\w.,/+-])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?"
+
+
+def verify_quoted_limit(key, value, quote):
+    units = _TIME_UNITS if key == "time_seconds" else _MEMORY_UNITS
+    matches = []
+    for scale, names in units.items():
+        for match in re.finditer(rf"({_NUMBER})\s*(?:{names})(?!\w)", quote, re.I):
+            number = "".join(match[1].split())
+            # A comma with three trailing digits can denote a decimal or a thousands group.
+            if re.fullmatch(r"[1-9]\d*,\d{3}", number):
+                return
+            matches.append((match, float(number.replace(",", ".")) * scale))
+    if len(matches) != 1:
+        return
+    match, parsed = matches[0]
+    before, after = quote[:match.start()], quote[match.end():]
+    bare_quantity = not before.strip(" \t\r\n:(") and not after.strip(" \t\r\n.;)")
+    marker = re.search(_LIMIT_MARKERS[key], before, re.I)
+    if not bare_quantity and not marker:
+        return
+    if marker:
+        # A previous number or range/arithmetic expression makes the association uncertain.
+        intervening = before[marker.end():]
+        if re.search(r"[\d/+\-]|[–—]", intervening):
+            return
+    if not math.isclose(value, parsed, rel_tol=1e-10, abs_tol=1e-12):
+        raise ResponseError(f"{key} disagrees with the numeric limit in its quoted clause")
+
+
+def check_extract(obj, statement):
+    exact(obj, "rules", "time_seconds", "time_clause", "memory_mib", "memory_clause")
+    strings(obj["rules"], "rules", 0, 160)
+    for key, evidence in (("time_seconds", "time_clause"), ("memory_mib", "memory_clause")):
+        value, quote = obj[key], obj[evidence]
+        if value is None and quote is None:
+            continue
+        if type(value) not in (float, int) or not 0 < value <= 2**40 or not math.isfinite(value):
+            raise ResponseError(f"{key} must be a finite positive number or null")
+        citation(quote, statement)
+        verify_quoted_limit(key, value, quote)
+
+
+def check_extract_output(obj, statement):
+    if not isinstance(obj, dict) or obj.get("form") not in ("single_integer", "custom"):
+        raise ResponseError("Output form must be single_integer or custom")
+    check_extract({key: value for key, value in obj.items() if key != "form"}, statement)
+
+
+def check_build(obj, statement):
+    exact(obj, "code")
+    string(obj["code"], "code", max_bytes=131072)
+
+
+def clause_index(statement):
+    """Map nonblank physical line numbers to exact original text, including edge whitespace."""
+    lines = re.split(r"\r\n|\r|\n", statement)
+    return {number: line for number, line in enumerate(lines, 1) if line.strip()}
+
+
+def check_review(obj, statement):
+    exact(obj, "accepted", "findings", "fixtures")
+    if type(obj["accepted"]) is not bool:
+        raise ResponseError("accepted must be a boolean")
+    strings(obj["findings"], "findings", 0, 32)
+    if obj["accepted"] == bool(obj["findings"]):
+        raise ResponseError("List concrete findings on rejection and use an empty list on acceptance")
+
+    fixtures = obj["fixtures"]
+    categories = ("normal", "boundary", "malformed")
+    exact(fixtures, *categories)
+    clauses = clause_index(statement)
+    normalized = []
+    for category in categories:
+        fixture = fixtures[category]
+        exact(fixture, "stdin", "stdout", "expected", "clause_id")
+        for field in ("stdin", "stdout"):
+            string(fixture[field], field, empty=True, max_bytes=16384)
+        expected = fixture["expected"]
+        if type(expected) is not bool:
+            raise ResponseError("expected must be a boolean")
+        if category == "normal" and not expected or category == "malformed" and expected:
+            raise ResponseError("Normal must be valid and malformed must be invalid")
+        clause_id = fixture["clause_id"]
+        if type(clause_id) is not int or clause_id not in clauses:
+            raise ResponseError("clause_id must identify an indexed statement line")
+        normalized.append({"category": category, "stdin": fixture["stdin"],
+                           "stdout": fixture["stdout"], "expected": expected,
+                           "clause": clauses[clause_id]})
+    obj["fixtures"] = normalized
+
+
+def check_generate(obj, statement):
+    exact(obj, "stdin", "hypothesis")
+    if obj["stdin"] is None and obj["hypothesis"] is None:
+        return
+    string(obj["stdin"], "stdin", empty=True)
+    hypothesis = obj["hypothesis"]
+    string(hypothesis, "hypothesis", max_bytes=1600)
+    if len(hypothesis) > 400 or len(hypothesis.splitlines()) != 1:
+        raise ResponseError("hypothesis must be a single line of at most 400 characters")
+
+
+def parse(text, operation, statement):
+    checks = {"extract": check_extract, "extract_output": check_extract_output,
+              "build": check_build, "review": check_review,
+              "generate": check_generate}
+    try:
+        obj = json.loads(text, object_pairs_hook=object_only)
+    except (ValueError, RecursionError):
+        raise ResponseError("Expected one complete JSON object") from None
+    checks[operation](obj, statement)
+    return obj
