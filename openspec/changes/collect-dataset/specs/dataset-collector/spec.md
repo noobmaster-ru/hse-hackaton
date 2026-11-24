@@ -1,0 +1,25 @@
+## ADDED Requirements
+
+### Requirement: Collect one observation per manifest entry
+
+The collector SHALL emit exactly five fields per entry in manifest order and preserve the original statement, selected stdin, hypothesis and available output bytes.
+
+#### Scenario: A rejected draft is repaired
+- **WHEN** a later generator attempt supplies the final candidate
+- **THEN** use that attempt's exact input and hypothesis, read submission stdout from the original run and execute the reference on the same bytes.
+
+#### Scenario: No final candidate
+- **WHEN** the generator abstains or input checks exhaust the repair budget
+- **THEN** retain the statement, emit null for all four remaining fields and skip reference execution.
+
+#### Scenario: The programs produce different outputs
+- **WHEN** both programs emit stdout
+- **THEN** the reference field contains its own sandbox output and the submission field contains the original pipeline output, with one submission execution at most.
+
+#### Scenario: Missing, empty and binary outputs
+- **WHEN** a stream is missing, captured as zero bytes or contains invalid UTF-8
+- **THEN** serialize it as null, the empty string or a tagged base64 object, respectively.
+
+#### Scenario: Manifest order and isolation
+- **WHEN** a manifest contains several entries, including duplicates
+- **THEN** preserve their order, run each entry independently and keep reference data outside the generation pipeline.

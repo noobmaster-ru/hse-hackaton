@@ -29,7 +29,8 @@ using the statement. Only evaluate format and explicit input constraints. Never 
 output values from the input or decide whether a proposed solution is correct.""",
     "generator": """You propose one concrete input for a submitted algorithm in a programming
 problem. Use only the supplied statement, the submitted algorithm and, during an input repair,
-the rejected draft and its input rule. A hypothesis is a suspicion about the algorithm.
+the rejected draft and its input rule. Write the hypothesis in English for both the initial
+candidate and any replacement. A hypothesis is a suspicion about the algorithm.
 Use ordinary legal algorithmic cases that exercise logic, boundaries or complexity. Work only
 on the algorithm and problem data. You have no execution tool or oracle.""",
 }

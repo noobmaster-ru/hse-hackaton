@@ -14,6 +14,30 @@ From Windows, use `wsl -- ssh root@work-server.example`. Replace the two argumen
 
 The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Paths within a report are relative to that report. A hard interruption during Docker dispatch leaves an intermediate report marked `interrupted` with an unknown execution count. Check the report and journal for the last completed phase.
 
+## Collect a dataset
+
+Run the collector from `/root/hackathon_v2` on the work server.
+
+```sh
+sh run.sh --collect manifest.json observations.jsonl
+```
+
+The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifest directory. Supply a C++ reference compatible with the project's GNU C++17 sandbox.
+
+```json
+[
+  {
+    "statement": "cases/01/statement.txt",
+    "submission": "cases/01/incorrect.cpp",
+    "reference": "cases/01/reference.cpp"
+  }
+]
+```
+
+The JSONL contains one row per entry, in order, with `statement`, `candidate_stdin`, `hypothesis`, `reference_stdout` and `submission_stdout`. The submission runs through the usual pipeline. The collector takes its recorded stdout and runs the reference in a separate sandbox on the exact final stdin. After an input repair, the row uses the replacement draft's original English hypothesis. Reference diagnostics stay in the run's `reference/` directory.
+
+JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config` and `--state` options also work in collection mode.
+
 ## Runtime setup
 
 The deployment uses Python 3.11+, Docker Engine on Linux with cgroup v2, and the Docker Compose plugin. On the designated server:
