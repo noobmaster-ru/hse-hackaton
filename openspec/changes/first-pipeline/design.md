@@ -41,4 +41,4 @@ Each unprivileged Docker container has one CPU, no network, a read-only root, a 
 ## Future offline calibration
 
 
-Dataset row → pipeline → candidate input and observed output → execute external reference on exactly that input → store (candidate input, reference output, submission output) with dataset/problem/submission/run IDs, statuses and artifact hashes. Missing or interrupted executions keep an explicit missing value. Confirm Astra's ingestion interface before implementing it. Dataset runs, scoring, ablations and sweeps are future changes.
+The [dataset collector](../collect-dataset/design.md) writes one observation per manifest entry. It uses the pipeline's recorded submission output and runs an available reference on the same final candidate input. Future calibration work includes scoring, ablations and sweeps, with dataset, problem, submission and run IDs, statuses and artifact hashes. Confirm Astra's ingestion interface before implementing it.

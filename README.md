@@ -2,7 +2,7 @@
 
 Propose one complete test input for a programming problem and one C++ submission. The run records what the submitted program actually did. A normal exit with structurally valid output gives `semantic_unknown`. The official judge determines whether the proposed input exposes a wrong answer.
 
-The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. Start with the validator failures when continuing this experiment. [Results, next changes and verification steps](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md)
+The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. See the [baseline results and recommendations](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md) and the [pipeline verification checklist](openspec/changes/first-pipeline/tasks.md) for completed and pending checks.
 
 ## Run one pair on the work server
 
@@ -39,6 +39,8 @@ The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifes
 The JSONL contains one row per entry, in order, with `statement`, `candidate_stdin`, `hypothesis`, `reference_stdout` and `submission_stdout`. The submission runs through the usual pipeline. The collector takes its recorded stdout and runs the reference in a separate sandbox on the exact final stdin. After an input repair, the row uses the replacement draft's original English hypothesis. Reference diagnostics stay in the run's `reference/` directory.
 
 JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config` and `--state` options also work in collection mode.
+
+See the [dataset collector specification](openspec/changes/collect-dataset/specs/dataset-collector/spec.md) for the observation contract and edge cases.
 
 ## Runtime setup
 
@@ -98,4 +100,4 @@ cd /root/hackathon_v2
 V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 
-The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in `acceptance/1423B`. See the OpenSpec change in `openspec/changes/first-pipeline` for the external scoring boundary, artifact interfaces and future offline calibration design.
+The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in [acceptance/1423B](acceptance/1423B/). See [first-pipeline in OpenSpec](openspec/changes/first-pipeline/) for the external scoring boundary, artifact interfaces and future offline calibration design.
