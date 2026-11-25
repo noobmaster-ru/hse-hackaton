@@ -67,6 +67,8 @@ static void launch(const std::string& phase) {
               "/job/main.cpp", "-o", "/tmp/program", nullptr);
     } else if (phase == "validator") {
         execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", nullptr);
+    } else if (phase == "validator_input") {
+        execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", "--input", nullptr);
     } else if (phase == "validator_syntax") {
         execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", "--syntax-only", nullptr);
     } else if (phase == "execute") {

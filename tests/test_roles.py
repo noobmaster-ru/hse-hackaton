@@ -17,10 +17,14 @@ SPEC = {"rules": [RULE], "time_seconds": None, "time_clause": None,
         "memory_mib": None, "memory_clause": None}
 OUTPUT_SPEC = dict(SPEC, form="single_integer")
 CODE = {"code": "def validate(stdin, stdout):\n    return None\n"}
+INPUT_CODE = {"code": "def validate_input(stdin):\n    return None\n"}
 REVIEW = {"accepted": True, "findings": [], "fixtures": {
     "normal": {"stdin": "2\n", "stdout": "7\n", "expected": True, "clause_id": 3},
     "boundary": {"stdin": "0\n", "stdout": "0", "expected": True, "clause_id": 3},
     "malformed": {"stdin": "1\n", "stdout": "x", "expected": False, "clause_id": 3}}}
+INPUT_REVIEW = {**REVIEW, "fixtures": {
+    name: {key: value for key, value in fixture.items() if key != "stdout"}
+    for name, fixture in REVIEW["fixtures"].items()}}
 
 
 class RecordingTransport:
@@ -101,11 +105,11 @@ class RoleTests(unittest.TestCase):
         self.assertIn("1_0", prompts[2])
 
     def test_input_scope_covers_lexical_syntax_and_surplus_data(self):
-        transport = RecordingTransport(SPEC, CODE, REVIEW)
+        transport = RecordingTransport(SPEC, INPUT_CODE, INPUT_REVIEW)
         agents = Agents(CONFIG, Mock(), transport)
         agents.extract("input", STATEMENT)
         agents.build("input", STATEMENT, SPEC, None, [], 0)
-        agents.review("input", STATEMENT, SPEC, CODE["code"], 0)
+        result = agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0)
         prompts = [request["messages"][-1]["content"] for request in transport.requests]
         for prompt in prompts:
             self.assertIn("including additional tokens or rows", prompt)
@@ -113,6 +117,20 @@ class RoleTests(unittest.TestCase):
             self.assertIn("signed ASCII decimal syntax", prompt)
         self.assertIn("Inspect EOF handling explicitly", prompts[2])
         self.assertIn("[+-]?[0-9]+", prompts[1])
+        self.assertIn("validate_input(stdin: bytes)", prompts[1])
+        self.assertNotIn("stdout", prompts[1])
+        self.assertNotIn('"stdout"', prompts[2])
+        schema = transport.requests[-1]["response_format"]["json_schema"]
+        self.assertEqual(schema["name"], "review_input")
+        for fixture in schema["schema"]["properties"]["fixtures"]["properties"].values():
+            self.assertEqual(set(fixture["required"]), {"stdin", "expected", "clause_id"})
+            self.assertFalse(fixture["additionalProperties"])
+        self.assertTrue(all("stdout" not in fixture for fixture in result["fixtures"]))
+        for stdout in ("", "Yes\n"):
+            fixtures = dict(INPUT_REVIEW["fixtures"])
+            fixtures["normal"] = dict(fixtures["normal"], stdout=stdout)
+            with self.subTest(stdout=stdout), self.assertRaises(ResponseError):
+                parse(json.dumps(dict(INPUT_REVIEW, fixtures=fixtures)), "review_input", STATEMENT)
 
     def test_hypothesis_single_line_with_unicode_character_limit(self):
         obj = {"stdin": "1\n", "hypothesis": "字" * 400}
@@ -156,12 +174,12 @@ class RoleTests(unittest.TestCase):
         self.assertEqual(trace.event.call_args.args[2]["status"], "interrupted")
 
     def test_single_integer_review_explains_lexical_labels_and_isolates_feedback(self):
-        transport = RecordingTransport(REVIEW, SPEC, REVIEW)
+        transport = RecordingTransport(REVIEW, SPEC, INPUT_REVIEW)
         agents = Agents(CONFIG, Mock(), transport)
         message = "The previous malformed fixture is a syntactically valid integer."
         agents.review("output", STATEMENT, OUTPUT_SPEC, CODE["code"], 1, feedback=message)
         agents.extract("input", STATEMENT)
-        agents.review("input", STATEMENT, SPEC, CODE["code"], 0)
+        agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0)
         output_prompt = transport.requests[0]["messages"][-1]["content"]
         self.assertIn("Malformed stdout MUST have a lexical or token-count error", output_prompt)
         self.assertIn("two integer tokens", output_prompt)
@@ -206,16 +224,16 @@ class RoleTests(unittest.TestCase):
         clause = "  Пусть $$$1 \\leq n \\leq 10^4$$$.  "
         statement = "Задача.\r\n\r\n" + clause
         trace = Mock()
-        transport = RecordingTransport(REVIEW)
+        transport = RecordingTransport(INPUT_REVIEW)
         agents = Agents(CONFIG, trace, transport)
-        result = agents.review("input", statement, SPEC, CODE["code"], 0)
+        result = agents.review("input", statement, SPEC, INPUT_CODE["code"], 0)
         messages = transport.requests[0]["messages"]
         self.assertIn(statement, messages[1]["content"])
         self.assertIn("1 | Задача.\n3 | " + clause, messages[1]["content"])
         self.assertNotIn("2 | ", messages[1]["content"])
         self.assertEqual([f["category"] for f in result["fixtures"]], ["normal","boundary","malformed"])
         self.assertTrue(all(f["clause"] == clause and "clause_id" not in f for f in result["fixtures"]))
-        self.assertEqual(json.loads(trace.event.call_args.args[2]["response"]), REVIEW)
+        self.assertEqual(json.loads(trace.event.call_args.args[2]["response"]), INPUT_REVIEW)
 
     def test_invalid_review_categories_labels_and_ids(self):
         statement = "header\n\n" + RULE

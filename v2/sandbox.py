@@ -262,11 +262,19 @@ class Sandbox:
         return dict(result, status="ok" if error is None else "syntax_error", error=error)
 
     def validate(self, code, stdin, stdout):
-        with _job_directory("validator") as job:
+        return self._validate(code, stdin, stdout)
+
+    def validate_input(self, code, stdin):
+        return self._validate(code, stdin, None)
+
+    def _validate(self, code, stdin, stdout):
+        phase = "validator_input" if stdout is None else "validator"
+        with _job_directory(phase) as job:
             _write(job, "validator.py", code.encode("utf-8"))
             _write(job, "stdin", stdin)
-            _write(job, "stdout", stdout)
-            observed, answer, diagnostics, _ = self._phase("validator", job, self._limits("validator"))
+            if stdout is not None:
+                _write(job, "stdout", stdout)
+            observed, answer, diagnostics, _ = self._phase(phase, job, self._limits("validator"))
         result = {"status": "crash", "rule": None, "observation": observed}
         if "failure" in observed:
             result["status"] = "infrastructure_error"

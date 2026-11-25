@@ -44,13 +44,11 @@ value and units from the original statement into its clause field. If absent, us
 both the value and the clause. Return JSON using the following exact fields:
 {schema}
 Fill in the extracted values.""",
-    "build": """Write a complete Python 3 module defining validate(stdin: bytes, stdout: bytes)
+    "build": """Write a complete Python 3 module defining {entrypoint}
 for the {kind} specification. Return None when it accepts; otherwise return a nonempty English
 string identifying the exact violated rule. Treat decoding or parsing failures as rejections.
 Use the standard library. Do not use files, network, subprocesses, external tools, or print.
-For an input validator, examine stdin only. For an output validator, check stdout and consult
-stdin only for output shape. Permit all structural alternatives, including values that may
-be mathematically wrong. Do not substitute sample outputs or perform any semantic computation.
+Permit all structural alternatives. Do not perform any semantic computation.
 For numbers, distinguish format or explicitly stated representation from the answer's value.
 Implement the statement's whitespace and line conventions; do not invent whitespace restrictions.
 Base validation rules on the statement. Return the complete Python module in code.""",
@@ -59,9 +57,9 @@ Return the complete Python module in code.""",
     "review": """Review the {kind} validator for structural omissions and invented constraints.
 Return a JSON object with these exact fields:
 {{"accepted":true,"findings":[],"fixtures":{{
-"normal":{{"stdin":"...","stdout":"...","expected":true,"clause_id":1}},
-"boundary":{{"stdin":"...","stdout":"...","expected":true,"clause_id":1}},
-"malformed":{{"stdin":"...","stdout":"...","expected":false,"clause_id":1}}
+"normal":{{"stdin":"...",{fixture_stdout}"expected":true,"clause_id":1}},
+"boundary":{{"stdin":"...",{fixture_stdout}"expected":true,"clause_id":1}},
+"malformed":{{"stdin":"...",{fixture_stdout}"expected":false,"clause_id":1}}
 }}}}
 Fill each of the three slots once. Choose a supporting line from the supplied index and put
 its integer ID in clause_id. Use the actual supporting IDs. Produce one ordinary valid case,
@@ -69,8 +67,7 @@ one scalar boundary case (expected may be true or false), and one definitely mal
 Expected labels follow the statement even if the code disagrees. An omitted required token or
 an invalid token type can exercise malformed syntax. If there are multiple legal formats,
 choose a malformed case outside all of them. Never infer a negative label from answer values.
-For input checks leave stdout empty. For output checks use legal stdin and exercise only stdout
-structure. Prefer minimum sizes and a single changed token. Target at most 6 short lines and
+Prefer minimum sizes and a single changed token. Target at most 6 short lines and
 300 bytes per fixture. Never expand a large count or long literal, even in an invalid case.
 Use accepted=true with empty findings when code passes review. Otherwise use accepted=false
 and list only concrete defects for the builder.""",
@@ -94,7 +91,7 @@ Include no reasoning transcript, alternatives or revisions.""",
 # Keep output-only guidance out of the input validator's conversation.
 EXTRACT_TEMPLATE = {"rules": ["one rule per string"], "time_seconds": None, "time_clause": None,
                     "memory_mib": None, "memory_clause": None}
-BUILD_EXAMPLE = {"code": "def validate(stdin: bytes, stdout: bytes):\n    return None\n"}
+VALIDATOR_ENTRYPOINTS = {"input": "validate_input(stdin: bytes)", "output": "validate(stdin: bytes, stdout: bytes)"}
 GENERATE_EXAMPLE = {"stdin": "2 3\n", "hypothesis": "The unequal branch returns the wrong count."}
 
 
@@ -109,16 +106,22 @@ _NULLABLE_NUMBER = {"type": ["number", "null"]}
 _STRINGS = {"type": "array", "items": _STRING}
 _EXTRACT_PROPERTIES = {"rules": _STRINGS, "time_seconds": _NULLABLE_NUMBER, "time_clause": _NULLABLE_STRING,
                        "memory_mib": _NULLABLE_NUMBER, "memory_clause": _NULLABLE_STRING}
-_FIXTURE = object_schema({"stdin": _STRING, "stdout": _STRING, "expected": {"type": "boolean"},
-                          "clause_id": {"type": "integer"}})
+_FIXTURE_PROPERTIES = {"stdin": _STRING, "expected": {"type": "boolean"}, "clause_id": {"type": "integer"}}
+
+
+def review_schema(fixture_properties):
+    return object_schema({"accepted": {"type": "boolean"}, "findings": _STRINGS,
+                          "fixtures": object_schema({name: object_schema(fixture_properties) for name in
+                                                     ("normal", "boundary", "malformed")})})
+
+
 RESPONSE_SCHEMAS = {
     "extract": object_schema(_EXTRACT_PROPERTIES),
     "extract_output": object_schema({**_EXTRACT_PROPERTIES, "form": {"enum": ["single_integer", "custom"],
                                                                   "type": "string"}}),
     "build": object_schema({"code": _STRING}),
-    "review": object_schema({"accepted": {"type": "boolean"}, "findings": _STRINGS,
-                             "fixtures": object_schema({name: _FIXTURE for name in
-                                                        ("normal", "boundary", "malformed")})}),
+    "review": review_schema({**_FIXTURE_PROPERTIES, "stdout": _STRING}),
+    "review_input": review_schema(_FIXTURE_PROPERTIES),
     "generate": object_schema({"stdin": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING}),
 }
 
@@ -138,13 +141,19 @@ statement directly prescribes a representation restriction. For example, 'print 
 or -1 if unavailable' permits syntactically valid 0 and -2. 'Print exactly A or B' directly
 prescribes an enumeration. Distinguish explicit output syntax from semantic inferences."""
 
-OUTPUT_REVIEW = """For the boundary slot of a numeric-output review, use a structurally valid
+OUTPUT_REVIEW = """Use legal stdin and exercise only stdout structure.
+For the boundary slot of a numeric-output review, use a structurally valid
 value that looks semantically implausible. For an unrestricted integer, use -2 or 0 rather
 than the named sentinel or a plausible answer. Leading zeros or a sign can vary the spelling
 when the statement permits them. Mark it expected=true. For the malformed slot use a token
 outside every allowed output syntax, such as 1_0 for a decimal integer. Explicit structural
 ranges and enumerations still apply. For nonnumeric shapes, choose an analogous legal
 boundary value independently of any expected solution."""
+
+INPUT_SCOPE = """Determine input validity using only stdin and the statement's input requirements.
+Include constraints on input values even if they appear outside the Input section.
+Leave output requirements out of the input rules and implementation."""
+
 
 INPUT_COMPLETENESS = """When the statement specifies a finite complete input layout, consume
 every required field and every declared repetition. After the final field reject any extra
@@ -153,7 +162,9 @@ unless the statement makes it significant. Account for optional sections or inpu
 EOF when the statement allows them. For integer fields, check signed ASCII decimal syntax
 before conversion. Do not accept Python numeric literal syntax such as 1_0."""
 
-INPUT_REVIEW = """Inspect EOF handling explicitly. A validator that parses a valid prefix and
+INPUT_REVIEW = """Review validate_input(stdin) and label fixtures solely by whether their stdin
+satisfies the input requirements. Reject code that depends on submission output.
+Inspect EOF handling explicitly. A validator that parses a valid prefix and
 ignores surplus non-whitespace bytes does not validate a finite complete layout. Reject that
 validator and give the builder a concrete finding. For its malformed fixture you can append
 unexpected data to an otherwise valid fixture. Confirm that integer conversion cannot bypass
@@ -209,36 +220,46 @@ class Agents:
         history = initial if operation == "build" else self.histories.setdefault(key, initial)
         data = {"Problem statement": statement, **artifacts} if len(history) == 1 else artifacts
         schema = EXTRACT_TEMPLATE
+        entrypoint = VALIDATOR_ENTRYPOINTS.get(kind)
         if kind == "output" and operation == "extract":
             schema = {**schema, "form": "single_integer"}
         if operation == "build" and "Python syntax error" in artifacts:
             instruction = TASK["fix_syntax"]
             data = {"Python syntax error": data.pop("Python syntax error"), **data}
         else:
-            instruction = TASK["repair" if repair else operation].format(kind=kind, schema=json.dumps(schema))
+            instruction = TASK["repair" if repair else operation].format(
+                kind=kind, schema=json.dumps(schema), entrypoint=entrypoint,
+                fixture_stdout='"stdout":"...",' if kind == "output" else "")
             if kind == "output" and operation == "extract":
                 instruction += "\n" + OUTPUT_FORM
             if kind == "output":
                 instruction += "\n" + OUTPUT_SCOPE
+                if operation == "build":
+                    instruction += ("\nCheck stdout and consult stdin only for output shape. Permit structurally"
+                                    " valid but mathematically wrong values. Do not substitute sample outputs.")
                 if operation == "review":
                     instruction += "\n" + OUTPUT_REVIEW
                     if artifacts["Extracted specification"].get("form") == "single_integer":
                         instruction += "\n" + SINGLE_INTEGER_REVIEW
             if kind == "input":
-                instruction += "\n" + INPUT_COMPLETENESS
+                instruction += "\n" + INPUT_SCOPE + "\n" + INPUT_COMPLETENESS
                 if operation == "review":
                     instruction += "\n" + INPUT_REVIEW
             if operation in ("build", "review"):
                 instruction += "\n" + INTEGER_GRAMMAR
         if operation == "build":
             instruction += ("\nThis example shows the response format. Implement the checks from the specification.\n"
-                            + json.dumps(BUILD_EXAMPLE)
+                            + json.dumps({"code": f"def {entrypoint}:\n    return None\n"})
                             + '\nEnd the Python source with a newline. Close the JSON object after the closing quote.')
         if operation == "generate":
             instruction += "\nUse this shape. Replace the example values with your answer.\n" + json.dumps(GENERATE_EXAMPLE)
         user = {"role": "user", "content": instruction + "\n\n" + data_blocks(data)}
         settings = self.config["model_settings"]
-        contract = "extract_output" if operation == "extract" and kind == "output" else operation
+        contract = operation
+        if operation == "extract" and kind == "output":
+            contract = "extract_output"
+        elif operation == "review" and kind == "input":
+            contract = "review_input"
         request = {"model": self.config["model"], "messages": [*history, user],
                    "temperature": settings["temperature"], "max_tokens": settings["max_tokens"],
                    "reasoning": {"enabled": False}, "provider": {"require_parameters": True},

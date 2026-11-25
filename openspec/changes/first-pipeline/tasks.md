@@ -15,3 +15,9 @@
 - [x] Verify syntax checking before review, including automatic removal of a standalone trailing brace, focused builder feedback and repair exhaustion.
 - [x] Run the full 60-test suite with Docker and replay stored TrickyBugs50 responses against the updated parser and syntax repair.
 - [ ] Send live requests through OpenRouter to verify the new strict JSON Schemas with Qwen for every operation.
+
+## Input validator interface
+
+- [x] Rebuild the work-server sandbox and verify that input fixtures and live checks use the same one-argument entry point.
+- [x] Replay the saved reviews for the 25 stdout-dependent TrickyBugs50 validators against the new input schema. Verify that the old `abc164_b` module cannot run as an input validator.
+- [ ] Rebuild and check the same 25 input validators against their official and archived inputs with live Qwen. Attempt `validator-contract-fixes-20261125T214240Z` stopped before model calls because the configured OpenRouter key file was missing.

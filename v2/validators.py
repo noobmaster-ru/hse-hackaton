@@ -55,7 +55,11 @@ def fixture_review(kind, iteration, code, fixtures, sandbox, trace):
     observed = []
     for fixture in fixtures:
         started = time.time()
-        result = sandbox.validate(code, fixture["stdin"].encode(), fixture["stdout"].encode())
+        stdin = fixture["stdin"].encode()
+        if kind == "input":
+            result = sandbox.validate_input(code, stdin)
+        else:
+            result = sandbox.validate(code, stdin, fixture["stdout"].encode())
         status = result["status"]
         agrees = status == ("accept" if fixture["expected"] else "reject")
         evidence = {"fixture": fixture, "observed": result, "agrees": agrees}
@@ -164,7 +168,8 @@ def accepted_validator(kind, statement, config, agents, sandbox, trace, director
         runtime_id = sandbox.validator_runtime_id()
     except SandboxUnavailable as error:
         raise StageFailure("infrastructure_error", str(error)) from error
-    identity = {"kind": kind, "abi": "validate(bytes, bytes) -> str|None/v1", "statement": statement,
+    abi = "validate_input(bytes) -> str|None/v1" if kind == "input" else "validate(bytes, bytes) -> str|None/v1"
+    identity = {"kind": kind, "abi": abi, "statement": statement,
                 "runtime_image_id": runtime_id,
                 "prompts_schemas": VALIDATOR_VERSION, "implementation": implementation_id(),
                 "validator_repairs": budget,

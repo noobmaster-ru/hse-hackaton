@@ -67,6 +67,8 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 
 The builder extracts rules and constructs one validator at a time. A single unrestricted integer output has a built-in decimal-syntax implementation. The sandbox compiles each new Python validator without executing it before review. A standalone unmatched `}` on the final nonblank line is removed and the module is compiled again. Any remaining syntax error goes back to the builder within the existing repair budget. The evaluator independently labels fixtures against numbered statement lines. The orchestrator runs all retained fixtures, returns disagreements to the builder and caches only accepted validators. A second source for the same statement gets a fresh proposal and a fresh submission job. Passing the review and its finite fixture set does not prove a generated validator covers every legal input.
 
+Input review and the live input check both call `validate_input(stdin)`. The input fixture schema and the input sandbox job carry only stdin. Output review and the live output check call `validate(stdin, stdout)` so the checker can use input fields to determine output shape. The cache key includes the validator interface, prompt/schema fingerprint and sandbox image ID. After deploying this interface, the first check builds fresh validators.
+
 | Setting | Development profile |
 | --- | --- |
 | Validator repair budget | 2 per validator |
