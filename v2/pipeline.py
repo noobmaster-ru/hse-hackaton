@@ -166,7 +166,7 @@ class Run:
                 return data, "unexecuted"
             self.stage("input_check", "started")
             started = time.time()
-            result = self.sandbox.validate(self.validators["input"]["code"], data, b"")
+            result = self.sandbox.validate_input(self.validators["input"]["code"], data)
             record["validation"] = result
             self.report["validation"]["input"] = result
             self.stage("input_check", result["status"], iteration=iteration)

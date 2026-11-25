@@ -55,6 +55,19 @@ class DockerSandboxTests(unittest.TestCase):
             self.assertEqual(self.runner.validate("raise ValueError()", b"", b"")["status"], "crash")
         self.assertEqual([call.args[0] for call in phases.call_args_list], ["validator"] * 3)
 
+    def test_input_validator_gets_one_argument_and_no_stdout_fixture(self):
+        code = ("from pathlib import Path\n"
+                "def validate_input(stdin):\n"
+                "    if Path('/job/stdout').exists():\n"
+                "        raise RuntimeError('unexpected stdout fixture')\n"
+                "    return None if stdin == b'a\\r\\n' else 'mismatch'\n")
+        accepted = self.runner.validate_input(code, b"a\r\n")
+        refused = self.runner.validate_input(code, b"a")
+        old_abi = self.runner.validate_input("def validate(stdin, stdout): return None\n", b"a")
+        self.assertEqual((accepted["status"], accepted["observation"]["phase"]), ("accept", "validator_input"))
+        self.assertEqual((refused["status"], refused["rule"]), ("reject", "mismatch"))
+        self.assertEqual(old_abi["status"], "crash")
+
     def test_validator_syntax_uses_the_runtime_without_executing_code(self):
         accepted = self.runner.check_validator_syntax("raise RuntimeError('must not execute')\n")
         failed = self.runner.check_validator_syntax("x = 1\r\n}\r\n")

@@ -1,5 +1,9 @@
 # Self-hosted traces
 
+Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record stdin and its label. Output fixture events also record stdout.
+
+The `validator.fixture_relabel` event records the old fixture and its replacement. The `fixture_conflicts` field in `validator.evaluation` lists unresolved labels sent back to the evaluator.
+
 Run these commands as root on the work server from `/root/hackathon_v2`. Docker Engine and the Compose v2 plugin are required.
 
 ```sh

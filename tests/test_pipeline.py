@@ -53,8 +53,9 @@ class ScriptedTransport:
             for data, expected, category in [("4\n", True, "normal"), ("0\n", True, "boundary"),
                                              (malformed, False, "malformed")]:
                 fixtures[category] = {"stdin": data if kind == "input" else "4\n",
-                                      "stdout": "" if kind == "input" else data,
                                       "expected": expected, "clause_id": 1}
+                if kind == "output":
+                    fixtures[category]["stdout"] = data
             value = {"accepted": True, "findings": [], "fixtures": fixtures}
         else:
             draft = next(self.drafts)
@@ -82,7 +83,13 @@ class SandboxDouble:
                     "column": exc.offset, "source": (exc.text or "").rstrip("\r\n")}}
         return {"status": "ok"}
 
+    def validate_input(self, code, stdin):
+        return self._validate(code, stdin, None)
+
     def validate(self, code, stdin, stdout):
+        return self._validate(code, stdin, stdout)
+
+    def _validate(self, code, stdin, stdout):
         self.validation_calls.append((code, stdin, stdout))
         if code == "broken":
             accepted = True
@@ -194,8 +201,8 @@ class PipelineTests(unittest.TestCase):
         repair = next(c[-1]["content"] for c in model.calls if "mismatches" in c[-1]["content"])
         for token in ("oops", "expected", "observed", "clause"):
             self.assertIn(token, repair)
-        self.assertIn(("input", b"oops", b""), box.validation_calls)
-        self.assertIn(("input", b"missing", b""), box.validation_calls)
+        self.assertIn(("input", b"oops", None), box.validation_calls)
+        self.assertIn(("input", b"missing", None), box.validation_calls)
         r, _, _, box = exercise(self.state, broken_validator=True, never_repair=True,
                                  switches={"validator_cache": False})
         self.assertEqual(r["status"], "validator_failure")
@@ -292,16 +299,79 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(any(f["stdout"] == "0\n" and not f["expected"] for f in accepted["fixtures"]))
 
     def test_validator_crash_on_candidate_is_not_a_rejection(self):
-        original = SandboxDouble.validate
-        def crashing(sandbox, code, stdin, stdout):
-            if stdin == GOOD.encode() and code == "input":
+        original = SandboxDouble.validate_input
+        def crashing(sandbox, code, stdin):
+            if stdin == GOOD.encode():
                 return {"status": "crash", "rule": None, "diagnostics": "synthetic crash"}
-            return original(sandbox, code, stdin, stdout)
-        with patch.object(SandboxDouble, "validate", crashing):
+            return original(sandbox, code, stdin)
+        with patch.object(SandboxDouble, "validate_input", crashing):
             r, _, _, box = exercise(self.state)
         self.assertEqual(r["status"], "validator_failure")
         self.assertEqual(len(r["drafts"]), 1)
         self.assertEqual(len(box.jobs), 0)
+
+    def test_corrected_label_replaces_old_label_for_same_fixture_bytes(self):
+        original = ScriptedTransport.complete
+        reviews = []
+
+        def reply(transport, request):
+            response = original(transport, request)
+            prompt = request["messages"][-1]["content"]
+            if prompt.startswith("Review the input"):
+                reviews.append(prompt)
+                data = json.loads(response.text)
+                fixtures = data["fixtures"]
+                if len(reviews) == 1:
+                    fixtures["malformed"]["stdin"] = "5\n"
+                else:
+                    fixtures["normal"]["stdin"] = "5\n"
+                return Reply(json.dumps(data), {})
+            return response
+
+        with patch.object(ScriptedTransport, "complete", reply):
+            report, directory, _, box = exercise(self.state)
+        self.assertEqual(report["status"], "semantic_unknown")
+        self.assertEqual(len(reviews), 2)
+        self.assertEqual(box.validation_calls.count(("input", b"5\n", None)), 2)
+        accepted = json.loads((directory / "input-validator.json").read_bytes())
+        self.assertEqual([fixture["expected"] for fixture in accepted["fixtures"] if fixture["stdin"] == "5\n"],
+                         [True])
+        output = json.loads((directory / "output-validator.json").read_bytes())
+        self.assertEqual(len(output["fixtures"]), 3)
+        self.assertEqual({fixture["stdin"] for fixture in output["fixtures"]}, {"4\n"})
+
+    def test_conflicting_labels_wait_for_one_label_on_the_same_bytes(self):
+        original = ScriptedTransport.complete
+        for resolved in (True, False):
+            with self.subTest(resolved=resolved), tempfile.TemporaryDirectory() as state:
+                reviews = []
+
+                def reply(transport, request):
+                    response = original(transport, request)
+                    prompt = request["messages"][-1]["content"]
+                    if prompt.startswith("Review the input"):
+                        reviews.append(prompt)
+                        data = json.loads(response.text)
+                        fixtures = data["fixtures"]
+                        if len(reviews) == 1:
+                            fixtures["malformed"]["stdin"] = fixtures["normal"]["stdin"]
+                        elif not resolved:
+                            fixtures["normal"]["stdin"] = "4\r\n"
+                        return Reply(json.dumps(data), {})
+                    return response
+
+                with patch.object(ScriptedTransport, "complete", reply):
+                    report, _, model, box = exercise(state)
+                self.assertIn("conflicting_fixture_labels", reviews[1])
+                self.assertEqual(model.builder_calls, 1)
+                self.assertEqual(box.validation_calls.count(("input", b"4\n", None)), int(resolved))
+                if resolved:
+                    self.assertEqual(report["status"], "semantic_unknown")
+                    self.assertEqual(len(reviews), 2)
+                else:
+                    self.assertEqual(report["status"], "validator_failure")
+                    self.assertEqual(len(reviews), 3)
+                    self.assertEqual(box.jobs, [])
 
     def test_bad_model_reply_leaves_a_report(self):
         with patch.object(ScriptedTransport, "complete", return_value=Reply("{}", {})):

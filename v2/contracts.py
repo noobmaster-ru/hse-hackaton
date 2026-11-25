@@ -117,7 +117,7 @@ def clause_index(statement):
     return {number: line for number, line in enumerate(lines, 1) if line.strip()}
 
 
-def check_review(obj, statement):
+def check_review(obj, statement, *, input_only=False):
     exact(obj, "accepted", "findings", "fixtures")
     if type(obj["accepted"]) is not bool:
         raise ResponseError("accepted must be a boolean")
@@ -130,10 +130,11 @@ def check_review(obj, statement):
     exact(fixtures, *categories)
     clauses = clause_index(statement)
     normalized = []
+    streams = ("stdin",) if input_only else ("stdin", "stdout")
     for category in categories:
         fixture = fixtures[category]
-        exact(fixture, "stdin", "stdout", "expected", "clause_id")
-        for field in ("stdin", "stdout"):
+        exact(fixture, *streams, "expected", "clause_id")
+        for field in streams:
             string(fixture[field], field, empty=True, max_bytes=16384)
         expected = fixture["expected"]
         if type(expected) is not bool:
@@ -143,10 +144,13 @@ def check_review(obj, statement):
         clause_id = fixture["clause_id"]
         if type(clause_id) is not int or clause_id not in clauses:
             raise ResponseError("clause_id must identify an indexed statement line")
-        normalized.append({"category": category, "stdin": fixture["stdin"],
-                           "stdout": fixture["stdout"], "expected": expected,
+        normalized.append({"category": category, **{field: fixture[field] for field in streams}, "expected": expected,
                            "clause": clauses[clause_id]})
     obj["fixtures"] = normalized
+
+
+def check_input_review(obj, statement):
+    check_review(obj, statement, input_only=True)
 
 
 def check_generate(obj, statement):
@@ -230,7 +234,7 @@ def response_object(text):
 
 def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
-              "build": check_build, "review": check_review,
+              "build": check_build, "review": check_review, "review_input": check_input_review,
               "generate": check_generate}
     obj, source = response_object(text)
     checks[operation](obj, statement)

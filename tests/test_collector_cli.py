@@ -23,7 +23,7 @@ ACCEPTED = " \t07\r\n"
 REASON = 'The fixed "0" misses the nonzero input.  '
 SPEC = {"rules": ["One decimal integer."], "time_seconds": None, "memory_mib": None,
         "time_clause": None, "memory_clause": None}
-INPUT_VALIDATOR = """def validate(stdin, stdout):
+INPUT_VALIDATOR = """def validate_input(stdin):
     token = stdin.strip()
     return None if token.isdigit() and 0 <= int(token) <= 9 else "Expected an integer from 0 to 9."
 """
@@ -33,8 +33,9 @@ def review(input_check):
     fixtures = {}
     for name, value, expected in (("normal", "5", True), ("boundary", "0", True), ("malformed", "x", False)):
         fixtures[name] = {"stdin": value if input_check else "5",
-                          "stdout": "" if input_check else value,
                           "expected": expected, "clause_id": 1 if input_check else 2}
+        if not input_check:
+            fixtures[name]["stdout"] = value
     return {"accepted": True, "findings": [], "fixtures": fixtures}
 
 

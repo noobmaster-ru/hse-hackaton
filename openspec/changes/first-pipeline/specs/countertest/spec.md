@@ -27,9 +27,21 @@ The system SHALL run three separately prompted roles using qwen/qwen3.6-27b and 
 - **WHEN** two processes receive the same statement and different sources
 - **THEN** reuse accepted validators using their versioned identity, generate anew, and exclude all submission-specific data from every validator model request.
 
+#### Scenario: An input validator is reviewed or invoked on a candidate
+- **WHEN** the system evaluates a labeled input fixture or checks proposed stdin
+- **THEN** call the same `validate_input(stdin)` entry point in a sandbox supplied with stdin and validator source. The input fixture schema SHALL reject a `stdout` field.
+
 #### Scenario: Evaluator disagreement
 - **WHEN** a labeled fixture fails or the evaluator requests a repair
 - **THEN** retain the fixture, observed result and clause, rebuild within budget, and recheck all retained fixtures. Exhaustion terminates before generation.
+
+#### Scenario: An evaluator corrects a prior fixture label
+- **WHEN** a later review supplies one expectation for the exact streams of a retained fixture
+- **THEN** replace the prior label for those streams and run the fixture once per round.
+
+#### Scenario: An evaluator submits two opposite labels for identical streams
+- **WHEN** one review supplies conflicting expectations for the same input fixture bytes or the same pair of output fixture streams
+- **THEN** suspend that fixture, ask the evaluator to resolve its label and block acceptance until a later review labels those streams consistently. Exhaustion gives `validator_failure`.
 
 #### Scenario: Missing evidence
 - **WHEN** a check is disabled or a provider, parser, validator or tracer fails
