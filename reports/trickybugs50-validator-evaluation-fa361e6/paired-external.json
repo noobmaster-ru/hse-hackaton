@@ -1,0 +1,40 @@
+{
+  "combined_controls_previous_to_current": {
+    "input": {
+      "failed_controls": {
+        "malformed_response": 2,
+        "pass": 22,
+        "validator_failure": 1
+      },
+      "malformed_response": {
+        "malformed_response": 5,
+        "pass": 2
+      },
+      "pass": {
+        "malformed_response": 1,
+        "pass": 15
+      },
+      "validator_failure": {
+        "malformed_response": 1,
+        "pass": 1
+      }
+    },
+    "output": {
+      "pass": {
+        "pass": 49,
+        "validator_failure": 1
+      }
+    }
+  },
+  "prior_14_nbsp_previous_to_current": {
+    "accept": {
+      "accept": 2,
+      "malformed_response": 1,
+      "reject": 7
+    },
+    "reject": {
+      "accept": 1,
+      "reject": 3
+    }
+  }
+}

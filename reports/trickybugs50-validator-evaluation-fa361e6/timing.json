@@ -1,0 +1,48 @@
+{
+  "all": {
+    "at_or_above_limit_without_flag": 0,
+    "count": 1245,
+    "elapsed_at_or_above_limit": 0,
+    "limits_seconds": [
+      3
+    ],
+    "max_elapsed_seconds": 0.289389,
+    "max_observation_source": "external-evidence/abc119_d/input/2fe99e43b6698ed93f26400651830fccbe6babcf189462c3d00e04cc9a6cc9fa.json",
+    "wall_timeout_true": 0
+  },
+  "by_group": {
+    "external": {
+      "at_or_above_limit_without_flag": 0,
+      "count": 414,
+      "elapsed_at_or_above_limit": 0,
+      "limits_seconds": [
+        3
+      ],
+      "max_elapsed_seconds": 0.289389,
+      "max_observation_source": "external-evidence/abc119_d/input/2fe99e43b6698ed93f26400651830fccbe6babcf189462c3d00e04cc9a6cc9fa.json",
+      "wall_timeout_true": 0
+    },
+    "generation": {
+      "at_or_above_limit_without_flag": 0,
+      "count": 427,
+      "elapsed_at_or_above_limit": 0,
+      "limits_seconds": [
+        3
+      ],
+      "max_elapsed_seconds": 0.0968425,
+      "max_observation_source": "results/abc156_c/input/events.jsonl#9",
+      "wall_timeout_true": 0
+    },
+    "output_format": {
+      "at_or_above_limit_without_flag": 0,
+      "count": 404,
+      "elapsed_at_or_above_limit": 0,
+      "limits_seconds": [
+        3
+      ],
+      "max_elapsed_seconds": 0.0606042,
+      "max_observation_source": "arc084_d-empty.json",
+      "wall_timeout_true": 0
+    }
+  }
+}

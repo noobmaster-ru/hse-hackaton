@@ -1,0 +1,94 @@
+{
+  "old_25_inputs_that_required_stdout": {
+    "malformed_response": 2,
+    "passed_same_positives": 22,
+    "validator_failure": 1
+  },
+  "roles": {
+    "input": {
+      "accepted_by_round": {
+        "1": 35,
+        "2": 5
+      },
+      "paired_on_original_archive": {
+        "old_0_new_0": 9,
+        "old_0_new_1": 25,
+        "old_1_new_0": 1,
+        "old_1_new_1": 15
+      },
+      "pass_all_positive_by_round": {
+        "1": 35,
+        "2": 5
+      },
+      "pass_positives_and_output_controls_if_applicable_by_round": {
+        "1": 35,
+        "2": 5
+      },
+      "stage": {
+        "accepted": 40,
+        "malformed_response": 9,
+        "validator_failure": 1
+      }
+    },
+    "output": {
+      "accepted_by_round": {
+        "1": 49
+      },
+      "paired_on_original_archive": {
+        "old_1_new_0": 1,
+        "old_1_new_1": 49
+      },
+      "pass_all_positive_by_round": {
+        "1": 49
+      },
+      "pass_positives_and_output_controls_if_applicable_by_round": {
+        "1": 47
+      },
+      "stage": {
+        "accepted": 49,
+        "validator_failure": 1
+      }
+    }
+  },
+  "tasks_with_both_passing_positives": [
+    "abc100_a",
+    "abc112_b",
+    "abc119_d",
+    "abc122_d",
+    "abc123_d",
+    "abc127_e",
+    "abc129_d",
+    "abc133_c",
+    "abc136_f",
+    "abc145_f",
+    "abc147_d",
+    "abc153_e",
+    "abc154_a",
+    "abc156_c",
+    "abc158_f",
+    "abc159_d",
+    "abc160_d",
+    "abc164_b",
+    "abc172_c",
+    "abc172_f",
+    "agc004_a",
+    "agc004_b",
+    "agc005_d",
+    "agc014_a",
+    "agc014_c",
+    "agc021_e",
+    "agc023_c",
+    "agc025_b",
+    "agc033_a",
+    "agc038_d",
+    "agc045_b",
+    "agc046_f",
+    "arc069_d",
+    "arc075_c",
+    "arc076_b",
+    "arc082_a",
+    "arc090_b",
+    "arc100_d",
+    "arc102_c"
+  ]
+}

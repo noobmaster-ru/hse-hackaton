@@ -1,0 +1,410 @@
+{
+  "fixed_manifest_sha256": "46ae10ad6ade3607c31c5fe86e17318a26da8a6017e57bd31d07382518cc4a98",
+  "release": "https://doi.org/10.5281/zenodo.10252289",
+  "archive_md5": "93d10f3872957c2a3e549cb0d74e3275",
+  "replacements": [
+    "abc122_d"
+  ],
+  "pairs": [
+    {
+      "task": "abc154_a",
+      "release_case": "problems/p02777/original_test_cases/sys_test6",
+      "fixed_release_case": "problems/p02777/original_test_cases/sys_test6",
+      "replaced": false,
+      "input_sha256": "3c5340a6ca010f7f39b29632615f4d21c53ae57b8811d4aedd2d68110be689e0",
+      "output_sha256": "350195e792e3f97da28b8c02fe2f90f2c128d5713ea1414caa32c5c3c98c64cf"
+    },
+    {
+      "task": "abc164_b",
+      "release_case": "problems/p02700/original_test_cases/sys_test9",
+      "fixed_release_case": "problems/p02700/original_test_cases/sys_test9",
+      "replaced": false,
+      "input_sha256": "f1b21d4ca18481b3f7c1fcea0deb930f504c6a267d4b864d5c42538b61152f41",
+      "output_sha256": "31375587f8bedb1f33f6eca3d8cee94ab70845a6dd1a7c7eeb929f4aa7dc10ab"
+    },
+    {
+      "task": "abc100_a",
+      "release_case": "problems/p03323/original_test_cases/sys_test4",
+      "fixed_release_case": "problems/p03323/original_test_cases/sys_test4",
+      "replaced": false,
+      "input_sha256": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81",
+      "output_sha256": "9e694792856d1d35c9ea90b9b5b9e0fd5bec3c9e5a83a38480ba8f6fe0a429dd"
+    },
+    {
+      "task": "abc156_c",
+      "release_case": "problems/p02767/original_test_cases/sys_test8",
+      "fixed_release_case": "problems/p02767/original_test_cases/sys_test8",
+      "replaced": false,
+      "input_sha256": "73a9ae63f6b5a8d638c134ebc16dd4c2c5daa833b06fb67352cd2c1300684b37",
+      "output_sha256": "be459f4757467e564f2375089d600b5dbd8a0cff16023ba0997de768c0139e1a"
+    },
+    {
+      "task": "abc112_b",
+      "release_case": "problems/p03239/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p03239/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "a95b0191ddb6580975cfd215620677a6772ce53c6ff4ba7ee0d61a63ae49acc8",
+      "output_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+    },
+    {
+      "task": "abc157_b",
+      "release_case": "problems/p02760/original_test_cases/sys_test8",
+      "fixed_release_case": "problems/p02760/original_test_cases/sys_test8",
+      "replaced": false,
+      "input_sha256": "f9b0b19c756f69b160ded392b9b538b48e05c6a22f00b93d636d784d449b2e8b",
+      "output_sha256": "927580bf287560d4a26a5d6e129f91ffa9cb63031b1a8c772be6ec584e65e82b"
+    },
+    {
+      "task": "abc123_b",
+      "release_case": "problems/p03076/original_test_cases/sys_test4",
+      "fixed_release_case": "problems/p03076/original_test_cases/sys_test4",
+      "replaced": false,
+      "input_sha256": "3d69ab228d00cda3295f5dba75555640a4a2d5df1136ef25047fd758248aa229",
+      "output_sha256": "38c62c0e8256ed8bcb1b23a308d84d8271d6d77121b6e739a993139ee42fa950"
+    },
+    {
+      "task": "agc014_a",
+      "release_case": "problems/p03723/original_test_cases/sys_test2",
+      "fixed_release_case": "problems/p03723/original_test_cases/sys_test2",
+      "replaced": false,
+      "input_sha256": "7a47988e9796578429ee5eed97792eb2503a18bffb1648c3408ca963f9897924",
+      "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "task": "arc082_a",
+      "release_case": "problems/p03613/original_test_cases/sys_test8",
+      "fixed_release_case": "problems/p03613/original_test_cases/sys_test8",
+      "replaced": false,
+      "input_sha256": "9201802f5a2462d97eceff02e1f4a89a65c57033bf375ea7a7f92596b7658ada",
+      "output_sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "task": "abc159_d",
+      "release_case": "problems/p02732/original_test_cases/sys_test2",
+      "fixed_release_case": "problems/p02732/original_test_cases/sys_test2",
+      "replaced": false,
+      "input_sha256": "742182e27275ab3fce61b67746d267629193bfbdc4d065a4efbd7757498cff09",
+      "output_sha256": "4237b8ca753e738c0220ef1877bf9988d4023fce9c09412c38bbc8bba536bd47"
+    },
+    {
+      "task": "agc004_a",
+      "release_case": "problems/p04005/original_test_cases/sys_test0",
+      "fixed_release_case": "problems/p04005/original_test_cases/sys_test0",
+      "replaced": false,
+      "input_sha256": "12274aa4e07fea5aa4a59a9139e5c0f4da63ba338832fe172f2c4758cd7bcd99",
+      "output_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "task": "abc133_c",
+      "release_case": "problems/p02983/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p02983/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "a33e3b66d42e817e0a4228bbf42c60d6f51d55ebdbd56aee828534694e19b0b4",
+      "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "task": "agc034_a",
+      "release_case": "problems/p03017/original_test_cases/sys_test2",
+      "fixed_release_case": "problems/p03017/original_test_cases/sys_test2",
+      "replaced": false,
+      "input_sha256": "385fd3a55e5e5bb2d6a52ea572694fdd3231c4dd4e5f087d075062520775dd23",
+      "output_sha256": "31375587f8bedb1f33f6eca3d8cee94ab70845a6dd1a7c7eeb929f4aa7dc10ab"
+    },
+    {
+      "task": "abc129_c",
+      "release_case": "problems/p03013/original_test_cases/sys_test31",
+      "fixed_release_case": "problems/p03013/original_test_cases/sys_test31",
+      "replaced": false,
+      "input_sha256": "da9a316f569dfb97abca4e747c58ca5ffd39473c0cd155157a75a926611d3c9b",
+      "output_sha256": "1500a7e853bb888ba8ac31c5051ee1d38da294fdc99670b189b57cecaac98ad8"
+    },
+    {
+      "task": "abc160_d",
+      "release_case": "problems/p02726/original_test_cases/sys_test0",
+      "fixed_release_case": "problems/p02726/original_test_cases/sys_test0",
+      "replaced": false,
+      "input_sha256": "f029e51f0842a78ce2b635ebd85d1476dc65379f0231e1287312f3e232fd87d8",
+      "output_sha256": "d976d523073bf13cf058cbdd4c780b9314fade8e4a11000586dbb5182e14bb19"
+    },
+    {
+      "task": "abc172_c",
+      "release_case": "problems/p02623/original_test_cases/sys_test7",
+      "fixed_release_case": "problems/p02623/original_test_cases/sys_test7",
+      "replaced": false,
+      "input_sha256": "243a96373ce94e6f3bece2fe79cfd7bc9ed3403031d04161cc1ba08839fbeb7a",
+      "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "task": "abc153_e",
+      "release_case": "problems/p02787/original_test_cases/sys_test13",
+      "fixed_release_case": "problems/p02787/original_test_cases/sys_test13",
+      "replaced": false,
+      "input_sha256": "c5cdf115f98292f663f629e3544736c4131484e321343fd9be532097a7c1b975",
+      "output_sha256": "90d7ec0f0acef104d8b6252794295f661a0149634868d02a1ae0c358099638f5"
+    },
+    {
+      "task": "abc129_d",
+      "release_case": "problems/p03014/original_test_cases/sys_test4",
+      "fixed_release_case": "problems/p03014/original_test_cases/sys_test4",
+      "replaced": false,
+      "input_sha256": "75cb822425c57fa2d4f188597c81d65483237c151ad00b95fd77f6d66fdbc41f",
+      "output_sha256": "f807fe6dc767be2e7021d41540114b33b30fa7784f6de5521251f23a3eb66468"
+    },
+    {
+      "task": "agc033_a",
+      "release_case": "problems/p03053/original_test_cases/sys_test8",
+      "fixed_release_case": "problems/p03053/original_test_cases/sys_test8",
+      "replaced": false,
+      "input_sha256": "b86024129f58f637d044c3314e464209c9826bf36d5d3e0a51b4cd00dc0fdfbe",
+      "output_sha256": "bec4c0b05bdca335d3f6f76051d1054cb36e2dd3f3b963d4222cf221059dea8b"
+    },
+    {
+      "task": "abc147_d",
+      "release_case": "problems/p02838/original_test_cases/sys_test3",
+      "fixed_release_case": "problems/p02838/original_test_cases/sys_test3",
+      "replaced": false,
+      "input_sha256": "8ef59ec3447cbac86bd95c817a26448c145833de30103ab6d43907fe71536e0b",
+      "output_sha256": "baa5154968cca2d5d3e0bd90f072ef183b21d044debf8007674f7913579c4bb0"
+    },
+    {
+      "task": "abc154_e",
+      "release_case": "problems/p02781/original_test_cases/sys_test16",
+      "fixed_release_case": "problems/p02781/original_test_cases/sys_test16",
+      "replaced": false,
+      "input_sha256": "b2bc71d4fc06a2260b211aff6188dbe31f20d5b4a4d1b167ebed98b899f60407",
+      "output_sha256": "2dc39f24e1a6dc2de7eb86d88654f4e4763b14fe0b8aec6bae2fa44f47de9c62"
+    },
+    {
+      "task": "abc119_d",
+      "release_case": "problems/p03112/original_test_cases/sys_test3",
+      "fixed_release_case": "problems/p03112/original_test_cases/sys_test3",
+      "replaced": false,
+      "input_sha256": "6d3e5136b26db62a624a46ba01ca349e37cb0d6d6e5134d8ed635d0bbb03baf7",
+      "output_sha256": "eef17a7aed4c97ff3f74fa0f8309c88e3a7218cf9781eb08e306b685560bcf58"
+    },
+    {
+      "task": "arc090_b",
+      "release_case": "problems/p03452/original_test_cases/sys_test31",
+      "fixed_release_case": "problems/p03452/original_test_cases/sys_test31",
+      "replaced": false,
+      "input_sha256": "5d2beac13fe4c706a9fd144e9fba893875b3091496f68332273b03179666fd0a",
+      "output_sha256": "927580bf287560d4a26a5d6e129f91ffa9cb63031b1a8c772be6ec584e65e82b"
+    },
+    {
+      "task": "abc123_d",
+      "release_case": "problems/p03078/original_test_cases/sys_test11",
+      "fixed_release_case": "problems/p03078/original_test_cases/sys_test11",
+      "replaced": false,
+      "input_sha256": "23bac75879c3c084e126825e8e2dd11ef2cd6d50daeaba4a1a3d854402d64d5f",
+      "output_sha256": "ff0eabbb4d0b6166f40af242d67ac0f3b4fde7e3a13eae2f32e441e95bbd18b3"
+    },
+    {
+      "task": "abc122_d",
+      "release_case": "problems/p03088/original_test_cases/sys_test0",
+      "fixed_release_case": "problems/p03088/original_test_cases/sys_test9",
+      "replaced": true,
+      "input_sha256": "4393447bd3c1d55ea7f97417ecb1b36a691ccaacaaf2ebd21c59a5acf825fb7b",
+      "output_sha256": "02a596a65d3b95e737d6992e8a168a045c8299eed524a891e0888f699002f8db"
+    },
+    {
+      "task": "arc076_b",
+      "release_case": "problems/p03684/original_test_cases/sys_test13",
+      "fixed_release_case": "problems/p03684/original_test_cases/sys_test13",
+      "replaced": false,
+      "input_sha256": "839ec1c3d053dd970be094bf03a42086bbcf7e28dec75ea9c8891d0e8203a450",
+      "output_sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "task": "arc061_b",
+      "release_case": "problems/p04000/original_test_cases/sys_test11",
+      "fixed_release_case": "problems/p04000/original_test_cases/sys_test11",
+      "replaced": false,
+      "input_sha256": "43772242cd8c209a79abd91aa666c94349580050c9fb08217c0ebfeb5918cbf4",
+      "output_sha256": "43d9c9fa469fe4896f840e694feaa55b8a569cb9c23e6eb7e5de4e689db514b2"
+    },
+    {
+      "task": "agc025_b",
+      "release_case": "problems/p03332/original_test_cases/sys_test9",
+      "fixed_release_case": "problems/p03332/original_test_cases/sys_test9",
+      "replaced": false,
+      "input_sha256": "1903fb05139dac9e5a5fc5afaafbe9cce4fdb92e9dac489a0d116973cc1161f0",
+      "output_sha256": "f5c6d58a812e324079aa9ce890976c248f75b7bd780d076ed93a745bae2f7b6d"
+    },
+    {
+      "task": "agc014_c",
+      "release_case": "problems/p03725/original_test_cases/sys_test3",
+      "fixed_release_case": "problems/p03725/original_test_cases/sys_test3",
+      "replaced": false,
+      "input_sha256": "18722648ae9bd37c992d7286294762e39e26ba2a069428fd0914f43e46e244f9",
+      "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "task": "agc004_b",
+      "release_case": "problems/p04006/original_test_cases/sys_test10",
+      "fixed_release_case": "problems/p04006/original_test_cases/sys_test10",
+      "replaced": false,
+      "input_sha256": "248a9fc05625adb96fb4402cd807c6a2921929acb297f8a61c2001a30d131f40",
+      "output_sha256": "ae6c2837650057360f08706a77f507e27aab8dfb8759f169a3f2479a1ec30ee0"
+    },
+    {
+      "task": "abc127_e",
+      "release_case": "problems/p03039/original_test_cases/sys_test22",
+      "fixed_release_case": "problems/p03039/original_test_cases/sys_test22",
+      "replaced": false,
+      "input_sha256": "f7bd70ac076a0668857ec1ee183c1c7b1b5221562ed60a7a758ce6dd8d7e89ff",
+      "output_sha256": "999dda5e56c674d80182c9c053822db809222444f808527e1afb9c18579ce338"
+    },
+    {
+      "task": "arc075_c",
+      "release_case": "problems/p03703/original_test_cases/sys_test14",
+      "fixed_release_case": "problems/p03703/original_test_cases/sys_test14",
+      "replaced": false,
+      "input_sha256": "5d942611e194bf37d3dfd4fbd8e7b35c39965287dcd18b1a4a47e93af9ba418b",
+      "output_sha256": "2d20c6bdb8ede6d6e28abbebddc054c332a48565f6e3f05c67265c4e1890a92c"
+    },
+    {
+      "task": "abc158_f",
+      "release_case": "problems/p02758/original_test_cases/sys_test13",
+      "fixed_release_case": "problems/p02758/original_test_cases/sys_test13",
+      "replaced": false,
+      "input_sha256": "7c9231750859743b3f28c091398e9d067a6fdb1493c2b97ff4d7ff476d89ff97",
+      "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "task": "abc145_f",
+      "release_case": "problems/p02864/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p02864/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "8086dac258c04e069becd147792edf4c21abc097545b953cf698b9f74e7dc38b",
+      "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "task": "abc172_f",
+      "release_case": "problems/p02626/original_test_cases/sys_test1",
+      "fixed_release_case": "problems/p02626/original_test_cases/sys_test1",
+      "replaced": false,
+      "input_sha256": "8a91158ee6b9101a2057db201e2980d506176fa329c64e496a8c0a379e2777ee",
+      "output_sha256": "82938c47fd91c7cb46c431630fadb4d413f91bfecd79f5fba55693acf01a72db"
+    },
+    {
+      "task": "abc136_f",
+      "release_case": "problems/p02956/original_test_cases/sys_test24",
+      "fixed_release_case": "problems/p02956/original_test_cases/sys_test24",
+      "replaced": false,
+      "input_sha256": "2f488708aedf43bb469f5efc254833075bb467ac41b65625b1ef599323c2633d",
+      "output_sha256": "c4a3bdeb32b3afc32255648a1aa9caeedefffd0c35075368b4a020207af3180c"
+    },
+    {
+      "task": "abc138_f",
+      "release_case": "problems/p02938/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p02938/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "9a9372f89a7b3ac28de863c7ba9cff864351b909a804daa590fb7b0ec8c7620f",
+      "output_sha256": "b12570d95626c1e61fdbba64950c9f60e8b5ce6f8ae1faaa4f1689ed71ef343a"
+    },
+    {
+      "task": "arc102_c",
+      "release_case": "problems/p03270/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p03270/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "44d38103b6ad0863bbe92ac544674373ea1ebdd0f60d3c52c34be39607407c39",
+      "output_sha256": "d6b03cbf10a2b8620a094bdf479667b486e75652c9063021d480ca7ec5cc1e3e"
+    },
+    {
+      "task": "agc023_c",
+      "release_case": "problems/p03365/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p03365/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "e5f16f82a47e099adb34cbbb2f8563c7cdb2a33353aa6803c7c48b4bc248ede5",
+      "output_sha256": "65cebb300415b668ff84c2f934097b163bc5c1f50c8124e5682bdff5abf2a519"
+    },
+    {
+      "task": "agc027_b",
+      "release_case": "problems/p03255/original_test_cases/sys_test2",
+      "fixed_release_case": "problems/p03255/original_test_cases/sys_test2",
+      "replaced": false,
+      "input_sha256": "15f957ca054b7ba2d2f025bbfb74898ebe09160bd26ed17d8b309534fe4af661",
+      "output_sha256": "da370487ef2ea95305b315854ee093b8f6a1126e05bd75cb2233305e3a5900e1"
+    },
+    {
+      "task": "agc038_d",
+      "release_case": "problems/p02906/original_test_cases/sys_test27",
+      "fixed_release_case": "problems/p02906/original_test_cases/sys_test27",
+      "replaced": false,
+      "input_sha256": "e33ee81b3da87716bca08dede25b1b9ef19ab8ed947a47a7931684a7b90ec11b",
+      "output_sha256": "927580bf287560d4a26a5d6e129f91ffa9cb63031b1a8c772be6ec584e65e82b"
+    },
+    {
+      "task": "agc012_d",
+      "release_case": "problems/p03770/original_test_cases/sys_test39",
+      "fixed_release_case": "problems/p03770/original_test_cases/sys_test39",
+      "replaced": false,
+      "input_sha256": "081eaac7ea1874f965c81e3718b5357acec96ea186afc72671215f423965f033",
+      "output_sha256": "61dbd06bd931c73010daa5951652cd746f9a7543e20b23edd990e205158483a4"
+    },
+    {
+      "task": "agc045_b",
+      "release_case": "problems/p02652/original_test_cases/sys_test34",
+      "fixed_release_case": "problems/p02652/original_test_cases/sys_test34",
+      "replaced": false,
+      "input_sha256": "ce773b87709a04bbcb0ead74fea94b1f20fa4a4d185fc06a24a9bc703dd99613",
+      "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "task": "agc005_d",
+      "release_case": "problems/p03989/original_test_cases/sys_test23",
+      "fixed_release_case": "problems/p03989/original_test_cases/sys_test23",
+      "replaced": false,
+      "input_sha256": "dd08fd7b3e80be83dbab9073a4a4fd618447415369650977c3971f82e2e354f5",
+      "output_sha256": "d7e1603cc03f78c3aa903fa885b96bbe7aa4c5e7d768baa42a16936ca6a63300"
+    },
+    {
+      "task": "arc088_d",
+      "release_case": "problems/p03484/original_test_cases/sys_test28",
+      "fixed_release_case": "problems/p03484/original_test_cases/sys_test28",
+      "replaced": false,
+      "input_sha256": "a8d750247d52c81da9578f2437a1c0f23ceb2e6c5e65b6e21e8772b14dbd620a",
+      "output_sha256": "8f5e5488b2fb251fe67a0bd2d8e7b4d115f4119ca02279ee63d71e510cfc41a0"
+    },
+    {
+      "task": "arc069_d",
+      "release_case": "problems/p03802/original_test_cases/sys_test5",
+      "fixed_release_case": "problems/p03802/original_test_cases/sys_test5",
+      "replaced": false,
+      "input_sha256": "473901cf488f837e01bed43883389b1cc2bf1809e5b59014f0e63ac48194f7cf",
+      "output_sha256": "712809593f1ff038ea4d9a65e46afce136afde486f7707a9204a6b94fb7b9352"
+    },
+    {
+      "task": "arc084_d",
+      "release_case": "problems/p03562/original_test_cases/sys_test39",
+      "fixed_release_case": "problems/p03562/original_test_cases/sys_test39",
+      "replaced": false,
+      "input_sha256": "1c8d9fa2a8fb9e7adfd85485b6e535f2619ff79b76e63751077332f864080f79",
+      "output_sha256": "dcf820f8770df82acd67a616ee9dad1c2deeab4eabbac403aed16d1e9d41baa1"
+    },
+    {
+      "task": "arc100_d",
+      "release_case": "problems/p03314/original_test_cases/sys_test6",
+      "fixed_release_case": "problems/p03314/original_test_cases/sys_test6",
+      "replaced": false,
+      "input_sha256": "4db7f7aee4a5e3d8d77e67c5b38d1e8fafdf052be8806efe53c829117bcf2225",
+      "output_sha256": "37d505aa784ccc2858403e7e057a23047407f4cf6982a05e4140ff70798f26d8"
+    },
+    {
+      "task": "agc046_f",
+      "release_case": "problems/p02638/original_test_cases/sys_test13",
+      "fixed_release_case": "problems/p02638/original_test_cases/sys_test13",
+      "replaced": false,
+      "input_sha256": "4159345dcde705a47fb264355bca64df739910fb877f8992f427cd5b42e88d53",
+      "output_sha256": "9311473c974ecf9e4ae0e6bd995cf43b83dc99ad34c3baaadc63de113ce445b3"
+    },
+    {
+      "task": "agc021_e",
+      "release_case": "problems/p03431/original_test_cases/sys_test31",
+      "fixed_release_case": "problems/p03431/original_test_cases/sys_test31",
+      "replaced": false,
+      "input_sha256": "c5d7d6e75edb0c9af120a6ce4ff90f3c5f6a920663195dbbe34e1dce7787e210",
+      "output_sha256": "b997516973fefae87ae5bc41c26525bccf0567dc01b0a0bf38e68fc1944e482d"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "finished_utc": "2026-11-25T22:06:32.825092+00:00",
+  "image": "sha256:76647189bb4ac31db3b26123ad41b9047de304dab52ba2cea8aec1cb5a39e84e",
+  "manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "prompt_schema_sha256": "fa8453535c200d56470975b100b854b5ea0c6413b3710614e1449a386bdc8fbc",
+  "provenance_sha256": "a92d8e1465f0a9ffbfe26fa5ade93934890024e48eb358a0fc61a75836b190d4",
+  "roles": {
+    "input": {
+      "accepted_by_round": {
+        "1": 35,
+        "2": 5
+      },
+      "delivery": {
+        "delivered": 50
+      },
+      "events": {
+        "construction/builder_python": 60,
+        "fixture/accept": 104,
+        "fixture/reject": 48,
+        "llm/builder.build/ok": 60,
+        "llm/builder.extract/ok": 50,
+        "llm/evaluator.review/malformed_response": 9,
+        "llm/evaluator.review/ok": 51,
+        "syntax/ok": 60
+      },
+      "failures": {
+        "Expected exactly the fields accepted, findings, fixtures": 1,
+        "Model response incomplete (finish_reason='length')": 2,
+        "Normal must be valid and malformed must be invalid": 3,
+        "findings exceeded the byte limit": 2,
+        "findings must be an array with 0 to 32 entries": 1
+      },
+      "status": {
+        "accepted": 40,
+        "malformed_response": 9,
+        "validator_failure": 1
+      }
+    },
+    "output": {
+      "accepted_by_round": {
+        "1": 49
+      },
+      "delivery": {
+        "delivered": 50
+      },
+      "events": {
+        "construction/builder_python": 17,
+        "construction/compile_builder_recipe": 35,
+        "fixture/accept": 109,
+        "fixture/reject": 51,
+        "llm/builder.build/ok": 17,
+        "llm/builder.extract/ok": 50,
+        "llm/evaluator.review/ok": 52,
+        "syntax/automatic_recheck": 3,
+        "syntax/ok": 52,
+        "syntax/syntax_error": 3,
+        "syntax_diagnostic/unmatched '}'": 3
+      },
+      "failures": {},
+      "status": {
+        "accepted": 49,
+        "validator_failure": 1
+      }
+    }
+  },
+  "source_git_revision": "fa361e6f12f77fe8bb4c49e487b6685b4440d5d9",
+  "source_sha256": {
+    "profile.json": "9e60dddb835eefa726f74c7cd40c1391802b4d2c47d8fb0a5c8edb40e107c55e",
+    "sandbox/Dockerfile": "186096ae2556847176fefe426fabfbf9088f4208036c9c51ad7495587ff839ee",
+    "sandbox/monitor.cpp": "efb18feda2a53f6477852aec2aedc92264487ef04c9823d555fa89b7d67762bf",
+    "sandbox/validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+    "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+    "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+    "v2/collector.py": "d2cbd8c57e7de62664e941d840093f18b79bd36a477efeb6a3847a0bbe179277",
+    "v2/contracts.py": "8705250dc0ed4c85b69e14f30c5e8b00d56e7a4095be9725b3200c4104e0e592",
+    "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+    "v2/dataset_run.py": "4369598d3a5b1adc3a47f37206623343e66bc9df98cb85a2d5090045ab3cc91d",
+    "v2/pipeline.py": "904be73b1595382d05ae456eec02f6124cdf1d69b66247ee2f7bfd3953084b0b",
+    "v2/provider.py": "2984c8ddb8dc2f65857f5af061c3ac97a3878711c3ea7b0a92a284c0ee1fd5b1",
+    "v2/roles.py": "03e97d81ee2c4ce5da07aae96cb47c0c5a19bf3138772e6d580d29e6a004282b",
+    "v2/sandbox.py": "d95a15d3ca4e5118b1025023dd300881c64b2c4bf7fd5f4aae825daeb800ea36",
+    "v2/trace.py": "48c4934f31bc3208b1f6a531ea0bacfbdf2f3482895708e6381e8e3e2ff55ada",
+    "v2/validators.py": "d56cbec89b9b62e3479ff5ca975d03ee4f30507cb8bbfacfe7b57ee4bedf22e8"
+  },
+  "started_utc": "2026-11-25T22:00:10.783406+00:00"
+}

@@ -8,6 +8,8 @@ The compiler diagnostics experiment compares GCC and Clang output for the refere
 
 The validator evaluation on `513069b` builds input and output validators for all 50 statements, tracks acceptance by attempt and checks each accepted validator on official samples and archived judge data. [Results and per-task evidence](reports/trickybugs50-validator-evaluation/README.md)
 
+The repeat on `fa361e6` evaluates the input-only validator interface, reviewer failures, whitespace handling and output-format controls. [Latest results](reports/trickybugs50-validator-evaluation-fa361e6/README.md) · [Analysis of the six reported issues](reports/trickybugs50-followup-20261126/README.md)
+
 ## Run one pair on the work server
 
 ```sh
