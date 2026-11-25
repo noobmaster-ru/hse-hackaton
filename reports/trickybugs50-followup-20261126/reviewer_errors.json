@@ -1,0 +1,133 @@
+{
+  "budget_repairs": 2,
+  "failed_reviews": [
+    {
+      "error": "Model response incomplete (finish_reason='length')",
+      "finish_reason": "length",
+      "kind": "input",
+      "response_bytes": 26705,
+      "round": 1,
+      "task": "abc123_b"
+    },
+    {
+      "error": "findings exceeded the byte limit",
+      "finding_bytes": [
+        7549,
+        8
+      ],
+      "finish_reason": "stop",
+      "kind": "input",
+      "response_bytes": 7968,
+      "round": 1,
+      "task": "abc123_d",
+      "top_level_keys": [
+        "accepted",
+        "findings",
+        "fixtures"
+      ]
+    },
+    {
+      "error": "Model response incomplete (finish_reason='length')",
+      "finish_reason": "length",
+      "kind": "input",
+      "response_bytes": 120850,
+      "round": 1,
+      "task": "abc129_c"
+    },
+    {
+      "error": "findings exceeded the byte limit",
+      "finding_bytes": [
+        4843,
+        8
+      ],
+      "finish_reason": "stop",
+      "kind": "input",
+      "response_bytes": 5255,
+      "round": 1,
+      "task": "abc160_d",
+      "top_level_keys": [
+        "accepted",
+        "findings",
+        "fixtures"
+      ]
+    },
+    {
+      "error": "findings exceeded the byte limit",
+      "finding_bytes": [
+        7631,
+        417
+      ],
+      "finish_reason": "stop",
+      "kind": "input",
+      "response_bytes": 8403,
+      "round": 1,
+      "task": "agc012_d",
+      "top_level_keys": [
+        "accepted",
+        "findings",
+        "fixtures"
+      ]
+    },
+    {
+      "error": "Expected exactly the fields accepted, findings, fixtures",
+      "finding_bytes": [
+        412,
+        173,
+        965,
+        242,
+        140,
+        240,
+        248,
+        284,
+        980,
+        237,
+        101,
+        110,
+        204,
+        66,
+        470,
+        82,
+        152,
+        101,
+        100,
+        93,
+        65,
+        236,
+        239,
+        25
+      ],
+      "finish_reason": "stop",
+      "kind": "input",
+      "response_bytes": 6107,
+      "round": 2,
+      "task": "agc027_b",
+      "top_level_keys": [
+        "accepted",
+        "findings"
+      ]
+    },
+    {
+      "error": "Model response incomplete (finish_reason='length')",
+      "finish_reason": "length",
+      "kind": "input",
+      "response_bytes": 27998,
+      "round": 1,
+      "task": "arc084_d"
+    }
+  ],
+  "model_max_tokens": 8192,
+  "review_errors": {
+    "Expected exactly the fields accepted, findings, fixtures": 1,
+    "Model response incomplete (finish_reason='length')": 3,
+    "findings exceeded the byte limit": 3
+  },
+  "source_revision": "513069bc2ef91ad1dc4764352f82384309e978ac",
+  "totals": {
+    "review_malformed_response": 7,
+    "review_ok": 105,
+    "syntax_ok": 112,
+    "terminal_accepted": 91,
+    "terminal_malformed_response": 7,
+    "terminal_validator_failure": 2
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "mixed_batch": {
+    "entry_types": [
+      "normal",
+      "provider_error",
+      "no_candidate",
+      "missing_submission",
+      "missing_reference",
+      "unavailable"
+    ],
+    "exit_code": 0,
+    "pipeline_statuses": [
+      "semantic_unknown",
+      "provider_error",
+      "no_candidate",
+      "semantic_unknown",
+      "semantic_unknown"
+    ],
+    "calls": [
+      "submission",
+      "reference",
+      "submission",
+      "submission",
+      "reference"
+    ],
+    "reference_statuses": [
+      "infrastructure_error",
+      "normal"
+    ],
+    "rows": [
+      {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": "1\n"
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": null,
+        "submission_stdout": "1\n"
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": null,
+        "submission_stdout": "1\n"
+      }
+    ],
+    "previous_output_preserved": false
+  },
+  "all_provider_errors": {
+    "entry_types": [
+      "provider_error",
+      "provider_error"
+    ],
+    "exit_code": 0,
+    "pipeline_statuses": [
+      "provider_error",
+      "provider_error"
+    ],
+    "calls": [],
+    "reference_statuses": [],
+    "rows": [
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      },
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      }
+    ],
+    "previous_output_preserved": false
+  },
+  "invalid_manifest": {
+    "entry_types": [],
+    "exit_code": 2,
+    "pipeline_statuses": [],
+    "calls": [],
+    "reference_statuses": [],
+    "rows": null,
+    "previous_output_preserved": true
+  },
+  "absent_candidate": {
+    "entry_types": [
+      "no_candidate"
+    ],
+    "exit_code": 0,
+    "pipeline_statuses": [
+      "no_candidate"
+    ],
+    "calls": [],
+    "reference_statuses": [],
+    "rows": [
+      {
+        "statement": "One integer.",
+        "candidate_stdin": null,
+        "hypothesis": null,
+        "reference_stdout": null,
+        "submission_stdout": null
+      }
+    ],
+    "previous_output_preserved": false
+  },
+  "switches_with_fixed_candidate_and_reference": [
+    {
+      "input_validation": false,
+      "output_validation": false,
+      "submission": false,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": false,
+      "output_validation": false,
+      "submission": true,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": false,
+      "output_validation": true,
+      "submission": false,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": false,
+      "output_validation": true,
+      "submission": true,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": true,
+      "output_validation": false,
+      "submission": false,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": true,
+      "output_validation": false,
+      "submission": true,
+      "calls": [
+        "submission",
+        "reference"
+      ],
+      "pipeline_status": "semantic_unknown",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": "1\n"
+      }
+    },
+    {
+      "input_validation": true,
+      "output_validation": true,
+      "submission": false,
+      "calls": [
+        "reference"
+      ],
+      "pipeline_status": "unexecuted",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": null
+      }
+    },
+    {
+      "input_validation": true,
+      "output_validation": true,
+      "submission": true,
+      "calls": [
+        "submission",
+        "reference"
+      ],
+      "pipeline_status": "semantic_unknown",
+      "observation": {
+        "statement": "One integer.",
+        "candidate_stdin": "1\n",
+        "hypothesis": "Fixed observation fixture.",
+        "reference_stdout": "1\n",
+        "submission_stdout": "1\n"
+      }
+    }
+  ]
+}

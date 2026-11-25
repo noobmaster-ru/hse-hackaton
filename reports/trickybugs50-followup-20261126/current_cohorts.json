@@ -1,0 +1,453 @@
+{
+  "observed_utc": "2026-11-25T21:58:35.348842+00:00",
+  "runs": {
+    "validator-contract-fixes-20261125T214240Z": {
+      "declared": [
+        "abc154_a",
+        "abc164_b",
+        "abc100_a",
+        "abc112_b",
+        "abc157_b",
+        "abc159_d",
+        "abc153_e",
+        "abc129_d",
+        "agc033_a",
+        "abc147_d",
+        "abc154_e",
+        "arc090_b",
+        "abc122_d",
+        "arc076_b",
+        "agc025_b",
+        "abc127_e",
+        "arc075_c",
+        "abc158_f",
+        "abc136_f",
+        "abc138_f",
+        "arc102_c",
+        "agc038_d",
+        "arc088_d",
+        "arc069_d",
+        "agc046_f"
+      ],
+      "source_file_sha256": {
+        "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+        "v2/sandbox.py": "d95a15d3ca4e5118b1025023dd300881c64b2c4bf7fd5f4aae825daeb800ea36",
+        "v2/validators.py": "d56cbec89b9b62e3479ff5ca975d03ee4f30507cb8bbfacfe7b57ee4bedf22e8",
+        "v2/roles.py": "03e97d81ee2c4ce5da07aae96cb47c0c5a19bf3138772e6d580d29e6a004282b",
+        "v2/pipeline.py": "904be73b1595382d05ae456eec02f6124cdf1d69b66247ee2f7bfd3953084b0b",
+        "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+        "v2/provider.py": "2984c8ddb8dc2f65857f5af061c3ac97a3878711c3ea7b0a92a284c0ee1fd5b1",
+        "v2/trace.py": "48c4934f31bc3208b1f6a531ea0bacfbdf2f3482895708e6381e8e3e2ff55ada",
+        "v2/dataset_run.py": "4369598d3a5b1adc3a47f37206623343e66bc9df98cb85a2d5090045ab3cc91d",
+        "v2/contracts.py": "8705250dc0ed4c85b69e14f30c5e8b00d56e7a4095be9725b3200c4104e0e592",
+        "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+        "v2/collector.py": "d2cbd8c57e7de62664e941d840093f18b79bd36a477efeb6a3847a0bbe179277",
+        "sandbox/Dockerfile": "186096ae2556847176fefe426fabfbf9088f4208036c9c51ad7495587ff839ee",
+        "sandbox/validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+        "sandbox/monitor.cpp": "efb18feda2a53f6477852aec2aedc92264487ef04c9823d555fa89b7d67762bf"
+      },
+      "prompt_sha256": "fa8453535c200d56470975b100b854b5ea0c6413b3710614e1449a386bdc8fbc",
+      "model": "qwen/qwen3.6-27b",
+      "records": [
+        {
+          "task": "abc154_a",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc164_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc100_a",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc112_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc157_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc159_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc153_e",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc129_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "agc033_a",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc147_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc154_e",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc090_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc122_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc076_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "agc025_b",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc127_e",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc075_c",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc158_f",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc136_f",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "abc138_f",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc102_c",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "agc038_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc088_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc069_d",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "agc046_f",
+          "status": "provider_error",
+          "error": "key_missing",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        }
+      ],
+      "summary_present": true,
+      "matched_git_blobs": {
+        "73e04cdac58c06d74d245c2f896c871a68e875da": {
+          "exact": 13,
+          "only_crlf_differs": 0,
+          "other": [
+            "v2/roles.py",
+            "v2/validators.py"
+          ]
+        },
+        "fa361e6f12f77fe8bb4c49e487b6685b4440d5d9": {
+          "exact": 15,
+          "only_crlf_differs": 0,
+          "other": []
+        }
+      }
+    },
+    "validator-contract-fixes-20261125T214636Z": {
+      "declared": [
+        "abc154_a",
+        "abc164_b",
+        "abc100_a",
+        "abc112_b",
+        "abc157_b",
+        "abc159_d",
+        "abc153_e",
+        "abc129_d",
+        "agc033_a",
+        "abc147_d",
+        "abc154_e",
+        "arc090_b",
+        "abc122_d",
+        "arc076_b",
+        "agc025_b",
+        "abc127_e",
+        "arc075_c",
+        "abc158_f",
+        "abc136_f",
+        "abc138_f",
+        "arc102_c",
+        "agc038_d",
+        "arc088_d",
+        "arc069_d",
+        "agc046_f"
+      ],
+      "source_file_sha256": {
+        "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+        "v2/sandbox.py": "d95a15d3ca4e5118b1025023dd300881c64b2c4bf7fd5f4aae825daeb800ea36",
+        "v2/validators.py": "d56cbec89b9b62e3479ff5ca975d03ee4f30507cb8bbfacfe7b57ee4bedf22e8",
+        "v2/roles.py": "03e97d81ee2c4ce5da07aae96cb47c0c5a19bf3138772e6d580d29e6a004282b",
+        "v2/pipeline.py": "904be73b1595382d05ae456eec02f6124cdf1d69b66247ee2f7bfd3953084b0b",
+        "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+        "v2/provider.py": "2984c8ddb8dc2f65857f5af061c3ac97a3878711c3ea7b0a92a284c0ee1fd5b1",
+        "v2/trace.py": "48c4934f31bc3208b1f6a531ea0bacfbdf2f3482895708e6381e8e3e2ff55ada",
+        "v2/dataset_run.py": "4369598d3a5b1adc3a47f37206623343e66bc9df98cb85a2d5090045ab3cc91d",
+        "v2/contracts.py": "8705250dc0ed4c85b69e14f30c5e8b00d56e7a4095be9725b3200c4104e0e592",
+        "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+        "v2/collector.py": "d2cbd8c57e7de62664e941d840093f18b79bd36a477efeb6a3847a0bbe179277",
+        "sandbox/Dockerfile": "186096ae2556847176fefe426fabfbf9088f4208036c9c51ad7495587ff839ee",
+        "sandbox/validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+        "sandbox/monitor.cpp": "efb18feda2a53f6477852aec2aedc92264487ef04c9823d555fa89b7d67762bf"
+      },
+      "prompt_sha256": "fa8453535c200d56470975b100b854b5ea0c6413b3710614e1449a386bdc8fbc",
+      "model": "qwen/qwen3.6-27b",
+      "records": [
+        {
+          "task": "abc154_a",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 2
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc164_b",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 2
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc100_a",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 3
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc112_b",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 3
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc157_b",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 1,
+          "official": {
+            "accept": 3
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc159_d",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 4
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc153_e",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 3
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc129_d",
+          "status": "malformed_response",
+          "error": "Model response incomplete (finish_reason='length')",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "agc033_a",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 2,
+          "official": {
+            "accept": 2
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc147_d",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 1,
+          "official": {
+            "accept": 3
+          },
+          "archived": "accept"
+        },
+        {
+          "task": "abc154_e",
+          "status": "malformed_response",
+          "error": "findings exceeded the byte limit",
+          "accepted_iteration": null,
+          "official": {},
+          "archived": null
+        },
+        {
+          "task": "arc090_b",
+          "status": "accepted",
+          "error": null,
+          "accepted_iteration": 0,
+          "official": {
+            "accept": 5
+          },
+          "archived": "accept"
+        }
+      ],
+      "summary_present": false,
+      "matched_git_blobs": {
+        "73e04cdac58c06d74d245c2f896c871a68e875da": {
+          "exact": 13,
+          "only_crlf_differs": 0,
+          "other": [
+            "v2/roles.py",
+            "v2/validators.py"
+          ]
+        },
+        "fa361e6f12f77fe8bb4c49e487b6685b4440d5d9": {
+          "exact": 15,
+          "only_crlf_differs": 0,
+          "other": []
+        }
+      }
+    }
+  }
+}
