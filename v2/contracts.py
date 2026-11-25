@@ -160,13 +160,82 @@ def check_generate(obj, statement):
         raise ResponseError("hypothesis must be a single line of at most 400 characters")
 
 
-def parse(text, operation, statement):
+def reject_constant(token):
+    raise ResponseError(f"Invalid JSON constant: {token}")
+
+
+_DECODER = json.JSONDecoder(object_pairs_hook=object_only, parse_constant=reject_constant)
+_CLOSERS = {"{": "}", "[": "]"}
+
+
+def container_spans(text):
+    """Find outer containers without treating braces inside JSON strings as delimiters."""
+    closing = []
+    quoted = escaped = False
+    for index, character in enumerate(text):
+        if not closing:
+            if character in _CLOSERS:
+                start = index
+                closing.append(_CLOSERS[character])
+        elif quoted:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                quoted = False
+        elif character == '"':
+            quoted = True
+        elif character in _CLOSERS:
+            closing.append(_CLOSERS[character])
+        elif character in ("}", "]"):
+            if character != closing.pop():
+                raise ResponseError("Mismatched JSON delimiters")
+            if not closing:
+                yield start, index + 1
+    if closing:
+        raise ResponseError("Incomplete JSON object or array")
+
+
+def response_object(text):
+    """Return one decoded object and its original JSON text."""
+    text = text.strip(" \t\r\n")
+    try:
+        try:
+            obj = _DECODER.decode(text)
+            source = text
+        except json.JSONDecodeError:
+            source = None
+            for start, end in container_spans(text):
+                fragment = text[start:end]
+                try:
+                    candidate = _DECODER.decode(fragment)
+                except json.JSONDecodeError as error:
+                    # Square-bracket notes and brace placeholders can occur in prose.
+                    # A quoted first object key indicates a malformed response instead.
+                    if fragment[0] == "{" and fragment[1:].lstrip().startswith('"'):
+                        raise ResponseError(f"Invalid JSON object: {error.msg}") from None
+                    continue
+                if source is not None:
+                    raise ResponseError("Expected one JSON object; found multiple JSON containers")
+                obj, source = candidate, fragment
+            if source is None:
+                raise ResponseError("Expected one complete JSON object")
+    except (ValueError, RecursionError):
+        raise ResponseError("Expected one complete JSON object") from None
+    if not isinstance(obj, dict):
+        raise ResponseError("Expected a JSON object at the top level")
+    return obj, source
+
+
+def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
               "build": check_build, "review": check_review,
               "generate": check_generate}
-    try:
-        obj = json.loads(text, object_pairs_hook=object_only)
-    except (ValueError, RecursionError):
-        raise ResponseError("Expected one complete JSON object") from None
+    obj, source = response_object(text)
     checks[operation](obj, statement)
-    return obj
+    return obj, source
+
+
+def parse(text, operation, statement):
+    return parse_response(text, operation, statement)[0]

@@ -34,3 +34,29 @@ The system SHALL run three separately prompted roles using qwen/qwen3.6-27b and 
 #### Scenario: Missing evidence
 - **WHEN** a check is disabled or a provider, parser, validator or tracer fails
 - **THEN** record a skipped stage or a typed failure and derive verdicts only from completed checks.
+
+### Requirement: Structured model responses
+The system SHALL request a strict JSON Schema for each operation and independently validate the decoded object against the operation's contract.
+
+#### Scenario: A single complete JSON object has surrounding text
+- **WHEN** a completed reply contains one top-level object with optional surrounding prose, Markdown fences or a legacy end marker
+- **THEN** extract the object, preserve its decoded field values, and pass it onward only if it meets the contract. Preserve the raw response in the trace and keep only the extracted JSON in retained model history.
+
+#### Scenario: A model response cannot supply a valid object
+- **WHEN** a reply contains multiple objects, is truncated, or violates the operation's JSON contract
+- **THEN** record `malformed_response` and stop before using the response's fields.
+
+### Requirement: Validator syntax before review
+The system SHALL compile each newly constructed validator using the fixture sandbox's Python interpreter before sending it for review or running fixtures. Syntax checking SHALL leave the module unexecuted.
+
+#### Scenario: Python reports a standalone closing brace at the end of the module
+- **WHEN** the syntax error identifies an unmatched `}` on the final nonblank line and that line contains only the brace and whitespace
+- **THEN** remove that line and compile again. If compilation succeeds, send the repaired source to review without spending a model repair attempt.
+
+#### Scenario: A syntax error requires the builder
+- **WHEN** the validator still fails to compile and a repair attempt remains
+- **THEN** send the compiler diagnostic and one copy of the previous module to the builder. Compile the replacement before review or fixture execution.
+
+#### Scenario: Syntax repairs are exhausted
+- **WHEN** the final allowed version still fails to compile
+- **THEN** record `validator_failure` with the syntax diagnostic and stop before candidate generation.

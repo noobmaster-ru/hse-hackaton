@@ -68,6 +68,29 @@ def fixture_review(kind, iteration, code, fixtures, sandbox, trace):
     return observed
 
 
+def check_syntax(kind, iteration, code, sandbox, trace, *, automatic_repair=False):
+    started = time.time()
+    result = sandbox.check_validator_syntax(code)
+    trace.event("validator.syntax", {"kind": kind, "iteration": iteration,
+                                     "automatic_repair": automatic_repair, "code_sha256": hashlib.sha256(
+                                         code.encode("utf-8")).hexdigest()}, result, started=started)
+    if result["status"] == "infrastructure_error":
+        raise StageFailure("infrastructure_error", "Validator syntax check unavailable; see validator.syntax")
+    if result["status"] == "compiler_failure":
+        raise StageFailure("validator_failure", "Validator syntax check did not complete; see validator.syntax")
+    return result.get("error")
+
+
+def remove_trailing_brace(code, error):
+    if error["message"] != "unmatched '}'" or not error["line"]:
+        return None
+    lines = re.split(r"(?<=\n)|(?<=\r)(?!\n)", code)
+    index = error["line"] - 1
+    if 0 <= index < len(lines) and lines[index].strip() == "}" and not "".join(lines[index + 1:]).strip():
+        return "".join(lines[:index] + lines[index + 1:])
+    return None
+
+
 def construct(kind, statement, agents, sandbox, budget, trace):
     spec = agents.extract(kind, statement)
     retained, code, feedback = {}, None, None
@@ -85,6 +108,15 @@ def construct(kind, statement, agents, sandbox, budget, trace):
             trace.event("validator.construction", {"kind": kind, "iteration": iteration, "spec": spec},
                         {"construction": construction, "code_sha256": hashlib.sha256(code.encode()).hexdigest(),
                          "code": code}, started=started)
+            error = check_syntax(kind, iteration, code, sandbox, trace)
+            if error is not None:
+                repaired = remove_trailing_brace(code, error)
+                if repaired is not None and check_syntax(kind, iteration, repaired, sandbox, trace,
+                                                         automatic_repair=True) is None:
+                    code = repaired
+                else:
+                    feedback = {"syntax_error": error}
+                    continue
         started = time.time()
         review = agents.review(kind, statement, spec, code, iteration, reviewer_feedback)
         label_errors = []
@@ -111,6 +143,11 @@ def construct(kind, statement, agents, sandbox, budget, trace):
                      **feedback}, started=started)
         if accepted:
             return {"spec": spec, "code": code, "fixtures": list(retained.values()), "iteration": iteration}
+    if feedback and "syntax_error" in feedback:
+        error = feedback["syntax_error"]
+        location = f":{error['line']}" if error["line"] is not None else ""
+        raise StageFailure("validator_failure", f"{kind} validator exhausted {budget} repairs: "
+                           f"validator.py{location}: SyntaxError: {error['message']}")
     raise StageFailure("validator_failure", f"{kind} validator exhausted {budget} repairs; see validator.evaluation")
 
 

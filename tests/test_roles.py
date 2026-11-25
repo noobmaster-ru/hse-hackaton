@@ -49,15 +49,18 @@ class RoleTests(unittest.TestCase):
         agents.build("output", STATEMENT, SPEC, None, [], 0)
         agents.review("output", STATEMENT, SPEC, CODE["code"], 0)
         agents.generate(STATEMENT, source, draft, "Only numbers.", 1)
-        for request, span in zip(transport.requests, trace.event.call_args_list, strict=True):
-            role = span.args[1]["role"]
-            if role == "generator":
-                self.assertNotIn("response_format", request)
-            else:
-                self.assertEqual(request["response_format"], {"type": "json_object"})
+        contracts = ("generate", "extract_output", "build", "review", "generate")
+        for request, span, contract in zip(transport.requests, trace.event.call_args_list, contracts, strict=True):
+            output_format = request["response_format"]
+            self.assertEqual(output_format["type"], "json_schema")
+            schema = output_format["json_schema"]
+            self.assertEqual(schema["name"], contract)
+            self.assertIs(schema["strict"], True)
+            self.assertIs(schema["schema"]["additionalProperties"], False)
+            self.assertEqual(request["provider"], {"require_parameters": True})
             self.assertEqual(span.args[1]["request"], request)
-            self.assertEqual(request["stop"], ["\nEND_RESPONSE"])
-            self.assertIn("write END_RESPONSE exactly once", request["messages"][0]["content"])
+            self.assertNotIn("stop", request)
+            self.assertNotIn("END_RESPONSE", request["messages"][0]["content"])
         for request in transport.requests[1:4]:
             messages = "\n".join(m["content"] for m in request["messages"])
             self.assertIn(STATEMENT, messages)
@@ -93,6 +96,7 @@ class RoleTests(unittest.TestCase):
             self.assertIn("Never derive an output range", prompt)
         self.assertNotIn("Never derive an output range", prompts[3])
         self.assertIn("[+-]?[0-9]+", prompts[1])
+        self.assertIn(r'return None\n"}', prompts[1])
         self.assertIn("use -2 or 0", prompts[2])
         self.assertIn("1_0", prompts[2])
 
@@ -116,8 +120,24 @@ class RoleTests(unittest.TestCase):
         for hypothesis in ("字" * 401, "First thought.\nLater thought."):
             with self.assertRaises(ResponseError):
                 parse(json.dumps(dict(obj, hypothesis=hypothesis)), "generate", STATEMENT)
-        with self.assertRaises(ResponseError):
-            parse(json.dumps(obj) + "\nEND_RESPONSE", "generate", STATEMENT)
+        self.assertEqual(parse(json.dumps(obj) + "\nEND_RESPONSE", "generate", STATEMENT), obj)
+
+    def test_extracts_only_one_complete_outer_object_and_keeps_raw_trace(self):
+        obj = {"stdin": ' {x} "\\ \r\n', "hypothesis": "The count differs."}
+        source = json.dumps(obj)
+        wrapped = f"Here is the result [draft].\n```json\n{source}\n```\nEND_RESPONSE"
+        trace = Mock()
+        transport = RecordingTransport(wrapped, obj)
+        agents = Agents(CONFIG, trace, transport)
+        self.assertEqual(agents.generate(STATEMENT, "source", None, None, 0), obj)
+        self.assertEqual(trace.event.call_args.args[2]["response"], wrapped)
+        agents.generate(STATEMENT, "source", obj, "Try again.", 1)
+        self.assertEqual(transport.requests[-1]["messages"][2]["content"], source)
+        for invalid in (source + source, "[" + source + "]", source[:-1],
+                        source + '\n{"x":', '{"stdin":"a\nb","hypothesis":"x"}',
+                        'prefix {"stdin":"a","stdin":"b","hypothesis":"x"} END_RESPONSE'):
+            with self.subTest(invalid=invalid), self.assertRaises(ResponseError):
+                parse(invalid, "generate", STATEMENT)
 
     def test_structural_form_is_required_only_for_output_extraction(self):
         for form in ("single_integer", "custom"):
