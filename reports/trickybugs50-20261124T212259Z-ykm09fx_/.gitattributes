@@ -1,0 +1,3 @@
+# Preserve the bytes used for the published experiment checksums.
+cases.csv -text whitespace=cr-at-eol
+*.json text eol=lf

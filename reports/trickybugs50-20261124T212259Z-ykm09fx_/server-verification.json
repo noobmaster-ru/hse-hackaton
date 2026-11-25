@@ -1,0 +1,14 @@
+{
+  "verified_at_utc": "2026-11-25T07:43:56.319958+00:00",
+  "directory": "/root/hackathon_v2/reports/trickybugs50-20261124T212259Z-ykm09fx_",
+  "report_sha256": "0e2e611f5a96234841bbcbaedb378ba8b672013578f19a977a1ed4301070e981",
+  "package_files_checked": 22,
+  "original_files_checked": 576,
+  "report_links_checked": 55,
+  "reproduced_on_server": {
+    "cases.csv": "067006f3cb87298318b4dc96fcef791fca1b8b31946b942d0651c0a8d84d5716",
+    "diagnostics.json": "b613e30bbf0135756f312f55c8e8193c4e08837f82c77d2f301161a4c269e315",
+    "host-evidence.json": "a4dda80f482423bc8b50d99003f91de4b51dfba08ef175fa2cb168e64578a156"
+  },
+  "result": "Checked 50 tasks, 470 distinct containers, 2817 service messages; wrote cases, diagnostics and host evidence."
+}

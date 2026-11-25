@@ -1,0 +1,72 @@
+row,task,run_id,pipeline_status,detail,llm_calls,containers,submission_runs,reference_status,comparison,official_sample_match,stdin,reference_stdout,submission_stdout,hypothesis,input_sha256,solution_sha256,pipeline_seconds
+1,abc154_a,60173f5c5a9e4ec8a2cd6eba34d2e563,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,0887c070d60d40a80656278685c60c1468fa7c6a7ffb721a39d0f43585c4158d,105.98
+2,abc164_b,e2b591c5d51148a6ab90407adee0e90f,malformed_response,generator.generate: literal END_RESPONSE,11,12,0,,no_candidate,,,,,,,b239e52987d2ac22c53677f065b95ebd9c68045e48a1a01ef89bc5ea3aeef965,54.313
+3,abc100_a,fab21bf69aab49fab9ffda364832d131,semantic_unknown,equal_bytes,9,15,1,normal,equal_bytes,,1 1,Yay!,Yay!,"The algorithm incorrectly assumes that the condition abs(A-B) <= 1 is necessary and sufficient for a valid arrangement, but the actual constraint depends on whether A and B can be placed non-adjacently on a circle of 16 pieces, which is possible if A <= 8 and B <= 8.",020a7c91e30725bb191818987340dec6040aff93923840de685e1e1d7b3d071a,38eb9960fe2b2296e6de920ee9ca46d682d9f67217065597d7b7216bc8d11ab4,35.883
+4,abc156_c,a52f8349e2f34056a2da94922d954661,validator_failure,input: unmatched '}',7,13,0,,no_candidate,,,,,,,769d0e9f2ee6d3e0057a47d5b79aedd0b8c771dfb96568e16e22a462bfdd3126,52.935
+5,abc112_b,eb552bbf09f24591b23936d396c25ccb,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,2f8618ac377ca010f30183cbaa172f1ebeb96009c0b651150f77ee30343487cb,43.528
+6,abc157_b,1840c05ae4e14eef8e28611a79fb230a,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,a755c9a8c0df6efbb56aa516ed5fd38b69b1c8cb453f43c19f89aa9f13f01659,62.805
+7,abc123_b,7d51b3d741b543578f8fbdedd75976b4,malformed_response,generator.generate: hypothesis must be a single line of at most 400 characters,6,6,0,,no_candidate,,,,,,,499d60adc2d2c07123460331b41b88fb3bcbe8b088dd465e32af35811bce45d6,31.697
+8,agc014_a,643d41a5276c422eb07b05676cdfcccd,malformed_response,generator.generate: Expected one complete JSON object,7,7,0,,no_candidate,,,,,,,7b4ed071d61026a54ae861401aba1c7891ee8250a78ac04c92382f2b422a2e61,41.245
+9,arc082_a,314d9f1af7b94234ae2b19ecbdceb71c,malformed_response,generator.generate: Model response incomplete (finish_reason='length'),6,6,0,,no_candidate,,,,,,,fbac4378d831c26c7c3f99af1d1ea61729ecd413f13d49135ba71346fcf52db1,120.486
+10,abc159_d,be85a4edec004822b14337dcc0ac7f29,malformed_response,"evaluator.review: Expected exactly the fields accepted, findings, fixtures",3,0,0,,no_candidate,,,,,,,cd60888a5ced535e5dce446d7bfd249ed87e1cdfd579bfe1348e335940efa174,28.406
+11,agc004_a,7c31a928bbed4aac9a8b71d299babfe7,semantic_unknown,different_tokens,6,12,1,normal,different_tokens,,2 3 5,"0
+","6
+","The algorithm incorrectly assumes the answer is always 0 when the largest dimension is even, ignoring cases where the product of the two smaller dimensions is odd, making a perfect split impossible.",24f94aff5fb421ef3e92587e0d1a0995130385ad2aa891caeebe3c00c83a8414,fa617236a411eee6d50e0f24b387bd7cb24bc917ea7f4034ec3dfba14edbbed6,28.874
+12,abc133_c,21dd7ebe27104636891ea74a953b6ea9,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,0 2019,"0
+",0,"The algorithm incorrectly reduces the search range by mapping L and R modulo 2019, failing to consider that the optimal pair might involve numbers outside the reduced range or that the range [L, R] might contain a multiple of 2019 which yields a remainder of 0.",b1bd219ec20bb2ddf5dc3c1f051c659b93f817dc1bd4e7b3861144d20e0db2ed,23982779491f9a09355becc04687ae3a447984542580eeaad4e460664818f4ef,22.225
+13,agc034_a,3a72c3474aed452f887484a9a18b4ab7,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,99409e651c50a7eb4e67e2932a026fdcca7c5af7e4bb3373a8ad9f27cb0b5323,101.855
+14,abc129_c,7295a0be545e452097b08eeebe44b4b0,semantic_unknown,equal_bytes,6,12,1,normal,equal_bytes,,2 0,"2
+","2
+","The algorithm accesses dp[n+2] when i=n, which is out of bounds for the array of size n+1, causing undefined behavior.",1c9338eb9c4746e1c7c03aa4af28451b10f2187952635c0988479d940a05be55,6e91d736da744c90055caf40dcfab594f35685cf8835b5fce3349d8d73e95c26,24.435
+15,abc160_d,d03394cbf029471d81fb9300af50409e,malformed_response,generator.generate: literal END_RESPONSE,9,9,0,,no_candidate,,,,,,,63b0006bc6f1230c964360e01cd1d5ce9b99c01e3eee344ec72b4b86610e0943,56.507
+16,abc172_c,7d24be8e50934cee892f5401ebb8cf29,input_rejected,input validator demanded stdout,11,14,0,,no_candidate,,,,,,,b321706b91ea14df95bf442597b4619ffe062e4c548a31fb9bbe913e03cfbfe6,77.655
+17,abc153_e,4f14837979d04aeab7a156dbb6d8c5fd,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,"10000 1
+10000 10000","10000
+",10000,"The algorithm uses int for DP values which may overflow if the minimum cost exceeds 2^31-1, although with given constraints max cost is 10^8, so this is likely safe, but the hypothesis is that the algorithm assumes H is small enough to fit in the fixed array size, which it is.",aba6953137c5fa79519d498075db31bbe373b1ca63c19db7a43c14277be4c8ec,583d102499dece6eca09a88178ac5804dc8aab442e5255050b1526a06cca3d0b,32.376
+18,abc129_d,10c3c247c2904671bd09c964b0be5790,validator_failure,input: fixture disagrees,7,11,0,,no_candidate,,,,,,,f7df34572105507456d208b4c86f6121a480b0f4854b5195e93d787af70db784,100.447
+19,agc033_a,f2b1f5f487f44b52bbedd7218bcbf679,validator_failure,input: unmatched '}',7,12,0,,no_candidate,,,,,,,63d9cf936e361c4669c73cafa30add7224a8108adea3d3470d95baeaa3f106d2,83.479
+20,abc147_d,ec7078dfcb2a45c4b0776d4b648bc9e6,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,"2
+0 0","0
+",0,"The algorithm fails to apply modulo arithmetic during the accumulation of the total sum, causing potential overflow or incorrect results for large inputs.",f31404ea44f9eae992b844e9452ca75f03817a2780332696c09d1434274dd314,fe468d803baee975011b59194240f6e3610fda9271fbfcb1cdd9ed6f2d7c9fd2,28.471
+21,abc154_e,423b3da0d6e94790b16c0de3f94e21e8,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,657e640a8c3a512788140bdc8d167a0f2430e5def400dfdfc1c4df356edb6fe4,60.437
+22,abc119_d,f02b0730bb9a4d2490d55098e6b2afd1,validator_failure,output: unmatched '}',10,12,0,,no_candidate,,,,,,,6cbf03b1794c7d41d3196ce4d605fb8adeec0f0bc1d5d123d969b452efd6e8ea,73.082
+23,arc090_b,55453e50d40e43dc99593960f702fa07,input_rejected,input constraint,8,8,0,,no_candidate,,,,,,,94c42ea27ffac2663b81df09757cb44290a9d07adaeca644deebe950713b32ac,47.544
+24,abc123_d,9bdee2ac24db48e9bfcf280f7c1a0615,malformed_response,evaluator.review: Model response incomplete (finish_reason='length'),3,0,0,,no_candidate,,,,,,,e719b5f12b609c7bd8a443e31df218aa9a3020be22a3542f8f7e5c64f9d18bee,239.851
+25,abc122_d,7221aaf8cf614df2b7aba77a762469dc,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,3f6be679a9141c019191e9a29129f93dae7aa3404e5b5536812a76199a916025,39.723
+26,arc076_b,f2cff20bfc434b2985dae30b1091dc21,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,"2
+0 0
+10 10",10,"10
+","The algorithm sorts edges by node ID instead of weight, failing to implement Kruskal's algorithm correctly.",ace6203c81f551a5699ee6b37ed1fa401be688759a4170e59e68430e34adf58e,47c1e065127e0275501f5a01bc7c841beff33d1380184d88dae5ac7a98fe5543,30.419
+27,arc061_b,cbe274bfca644595b29301f7361151e1,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,ff74129f5123e674fa4d9fd12cbbc0c0f4384cee35ab9badbbc52e0a1cbeef30,78.76
+28,agc025_b,a46456b7588c4f0e8e7a1708620830c1,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,2 1 1 2,"6
+",6,"The algorithm incorrectly counts ways where red and blue layers overlap, as it treats the choices of red and blue layers as independent combinations rather than disjoint sets.",6073f2b41cb3d6ebbe8b546236c30d191b3737db6026f81d4aa9f7081d72003c,c6eaa873b47b25743ffc97dd6bf66163ec2764efeb172380f4cf55f9a8fc3732,47.094
+29,agc014_c,795cd64b51764d45bf224b47def5e2f0,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,b23e90827c6c5b765684a7022a8b85fbaa01574d2fd103f160cd4fc63b10cdd5,111.636
+30,agc004_b,77a00b0164e248fb9cfabcb2637cb2d8,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,04728dcc1549b09ece90e450d00d99c403b84af1a770211779ebbc3be74f25aa,76.626
+31,abc127_e,9661f69f859444e995439c8e1954ae89,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,1,2 2 2,"8
+",8,"The algorithm incorrectly computes the sum of distances by using a flawed iterative accumulation for row and column contributions, leading to an incorrect numerator before division.",ea9196053c0b2037e0c48ad811e09560f0c0b9173487dd0ab6840ddd00d7b6f6,d189d9c26d630c986c6841a509b6fcb357bf512bde3c4b9139a7950b730beec6,36.467
+32,arc075_c,a4ea305064b141ec9d26e62ce2f342db,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,c3b6e8ab457e828742fb58e01c450cb5c626206d1c0f0406ffb0ccfa1062d412,60.241
+33,abc158_f,9641b2596ae84e7db5a73f668f8f22bd,semantic_unknown,equal_bytes,6,12,1,normal,equal_bytes,1,"2
+1 5
+3 3","3
+","3
+","The algorithm assumes that the set of robots activated by robot i is always a contiguous suffix of the sorted robots starting from i, which fails if a robot's range skips over a robot that is not activated but lies within the range, or if the activation chain is not contiguous in the sorted order.",1959e577ff9648558c1520a1ebe2bf789960c6f85441e180c4f6e8716a54cdf9,228180c35e3a0351027eb0c6e28c6eee8acdef88f25f1c1812887581292fbd00,35.25
+34,abc145_f,9d0e5018de4d4016b1aab8572c472aae,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,c3639d84933cc5c16643462f652338445081b20b3d6f9e1a1ef5006005709cab,68.847
+35,abc172_f,40298feb26fa4f5cafd5558eab95e4f8,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,d9a53e3f5764b0b80dd2ec4fc15c76b855a3bedcdd62c91247c1404f0e7cdffd,56.703
+36,abc136_f,3fb34db5cb8c4850b53965a1a11b0510,malformed_response,generator.generate: literal END_RESPONSE,6,6,0,,no_candidate,,,,,,,990ef85082561cdce47401850b0eca8ad3f32a04b8ca0cccf29edca922bf897c,29.695
+37,abc138_f,985761281b924b5fa325cc2d19945509,semantic_unknown,whitespace_only,6,12,1,normal,whitespace_only,,1 1,1,"1
+","The algorithm fails to count the pair (1, 1) because it treats the case l==r==0 as a special case returning 1, but for l==r==1, the logic for l>0 and l==r is flawed or missing, likely resulting in 0 or an incorrect count.",020a7c91e30725bb191818987340dec6040aff93923840de685e1e1d7b3d071a,a7bfa13f29152b5f80f4dbf8fedd0b783582f2e44a26b08f31e2c881b0ffdb38,28.42
+38,arc102_c,e924a48bffc8493789fc929857f3268d,malformed_response,generator.generate: literal END_RESPONSE,7,6,0,,no_candidate,,,,,,,c1e7c9902dab32653020018e9901f8ce944488f38b4e15e05edab1fa7bc85eb5,59.034
+39,agc023_c,f8afa26135104a24ad4c01de25e8ed98,semantic_unknown,equal_bytes,6,12,1,normal,equal_bytes,,3,"4
+","4
+","The algorithm uses a hardcoded special case for N=3 that outputs 4, which is incorrect; the correct sum of scores for N=3 is 6.",4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce,48def63f73a84a9fcd2a514fd3c31cb8a44f96724575ebac23d6ded8219de3d7,21.236
+40,agc027_b,953bb8db54e5453fa342df29513b6886,validator_failure,input: unmatched '}',7,9,0,,no_candidate,,,,,,,22fc27207ce7ace41df71f26cc2cff6f128a81fad70f1a3ed800cdf3b72260b1,59.954
+41,agc038_d,3f8deb91207743d38ca341f8ca2e5ace,validator_failure,input: unmatched '}',7,10,0,,no_candidate,,,,,,,c3329b1f79d38917fbe540309816063fbd70673753f474b4d44668ea6e80bb27,83.188
+42,agc012_d,5635bd642aee498eacbe583ff2bf0f71,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,7b726dc63d1c7709119ce473b1ba16e9a18d29cead34a2d4012d2f816ae4f4c2,100.587
+43,agc045_b,479def20df6244edae5b1f5e51afd27f,input_rejected,input validator demanded stdout,7,8,0,,no_candidate,,,,,,,53ac76e769f95d358e9078d786db3fc3df76f1e2f5e86e6210b2fa7a76fe205a,79.866
+44,agc005_d,6806702ec4224704bb8a9e4aaa0ea690,malformed_response,generator.generate: hypothesis must be a single line of at most 400 characters,9,10,0,,no_candidate,,,,,,,2162a366be36f2eca1ae12389e95d116638f6de24d61413022fd3f13eb78298c,47.531
+45,arc088_d,ec7640f45c004723a9e6dc7ee5c589b2,validator_failure,input: unmatched '}',7,11,0,,no_candidate,,,,,,,c2bbc388bac83fc1bc4422be4bc9e385011bbc11c793fcac8dcd0d902c5f201d,48.643
+46,arc069_d,315234b3f01341c889ecd023e476045c,malformed_response,generator.generate: hypothesis must be a single line of at most 400 characters,6,6,0,,no_candidate,,,,,,,fa19b59c411689622462651ac7318a47cd4ad31df3e72a17a9accd1acce70bac,34.795
+47,arc084_d,e349eea7d89c4fb0a28f2ca352389bca,malformed_response,"evaluator.review: Expected exactly the fields accepted, findings, fixtures",3,0,0,,no_candidate,,,,,,,42870a7aa82ebfdb1f48c7049feb8e4e485d884c69718a4d9020e7c9f212312b,76.245
+48,arc100_d,b1f182a0553a4cfab38a275a83ff8bec,malformed_response,generator.generate: literal END_RESPONSE,6,6,0,,no_candidate,,,,,,,d4e5c0725b915ba04bd5826d440dc96afb4ce979823d5267807f850b1fc4f173,30.493
+49,agc046_f,f8441d5f35b34f76a7e131daf68ca3d5,malformed_response,generator.generate: literal END_RESPONSE,6,6,0,,no_candidate,,,,,,,ec1ef3e3e9126c59e1c0366660d66518b9e1d4bb92dd4b1ff31b8eef7305d103,33.29
+50,agc021_e,bd4c3c15c3ee4d43a7873f5f6ce47425,malformed_response,generator.generate: literal END_RESPONSE,6,6,0,,no_candidate,,,,,,,3f7f1c300f297442725de6c41c7f4031e3511cf3317b6b0ba9e56c7a74a6c9b4,28.129

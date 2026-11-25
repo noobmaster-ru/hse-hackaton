@@ -2,6 +2,8 @@
 
 Propose one complete test input for a programming problem and one C++ submission. The run records what the submitted program actually did. A normal exit with structurally valid output gives `semantic_unknown`. The official judge determines whether the proposed input exposes a wrong answer.
 
+The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. Start with the validator failures when continuing this experiment. [Results, next changes and verification steps](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md)
+
 ## Run one pair on the work server
 
 ```sh
