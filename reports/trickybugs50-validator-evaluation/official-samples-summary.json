@@ -1,0 +1,67 @@
+{
+  "task_count": 50,
+  "test_pairs_available": 161,
+  "suite": "official",
+  "role_count": 100,
+  "roles": {
+    "input": {
+      "pipeline_accepted": 41,
+      "all_samples_passed": 16,
+      "failed_at_least_one_sample": 25,
+      "inconclusive": 0,
+      "passing_by_acceptance_attempt": {
+        "1": 14,
+        "2": 2
+      },
+      "sample_statuses": {
+        "reject": 75,
+        "accept": 52
+      },
+      "paired_stdout_control_statuses": {
+        "accept": 75
+      },
+      "tasks_with_reject_to_accept_on_filled_stdout": [
+        "abc154_a",
+        "abc164_b",
+        "abc100_a",
+        "abc112_b",
+        "abc157_b",
+        "abc159_d",
+        "abc153_e",
+        "abc129_d",
+        "agc033_a",
+        "abc147_d",
+        "abc154_e",
+        "arc090_b",
+        "abc122_d",
+        "arc076_b",
+        "agc025_b",
+        "abc127_e",
+        "arc075_c",
+        "abc158_f",
+        "abc136_f",
+        "abc138_f",
+        "arc102_c",
+        "agc038_d",
+        "arc088_d",
+        "arc069_d",
+        "agc046_f"
+      ]
+    },
+    "output": {
+      "pipeline_accepted": 50,
+      "all_samples_passed": 50,
+      "failed_at_least_one_sample": 0,
+      "inconclusive": 0,
+      "passing_by_acceptance_attempt": {
+        "1": 50
+      },
+      "sample_statuses": {
+        "accept": 161
+      },
+      "paired_stdout_control_statuses": {},
+      "tasks_with_reject_to_accept_on_filled_stdout": []
+    }
+  },
+  "tasks_with_both_validators_passing": 16
+}

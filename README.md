@@ -6,6 +6,8 @@ The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. S
 
 The compiler diagnostics experiment compares GCC and Clang output for the reference and incorrect solutions on all 50 tasks. [Paired dataset, findings and reproduction commands](reports/trickybugs50-compiler-diagnostics/README.md)
 
+The validator evaluation on `513069b` builds input and output validators for all 50 statements, tracks acceptance by attempt and checks each accepted validator on official samples and archived judge data. [Results and per-task evidence](reports/trickybugs50-validator-evaluation/README.md)
+
 ## Run one pair on the work server
 
 ```sh

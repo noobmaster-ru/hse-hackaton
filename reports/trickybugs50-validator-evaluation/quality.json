@@ -1,0 +1,78 @@
+{
+  "matched_historical_cohorts": {
+    "input_required_stdout_on_sample_1": {
+      "cohort": 8,
+      "current_both_suites": {
+        "failed_both": 3,
+        "not_accepted_by_pipeline": 1,
+        "passed_both": 4
+      },
+      "current_first_sample_flips_to_accept_with_stdout": [
+        "abc164_b",
+        "arc090_b",
+        "arc102_c"
+      ],
+      "current_stage": {
+        "accepted": 7,
+        "malformed_response": 1
+      }
+    },
+    "input_terminal_brace": {
+      "cohort": 18,
+      "current_both_suites": {
+        "failed_both": 9,
+        "not_accepted_by_pipeline": 3,
+        "passed_both": 6
+      },
+      "current_first_sample_flips_to_accept_with_stdout": [
+        "abc112_b",
+        "abc122_d",
+        "abc154_a",
+        "abc154_e",
+        "abc157_b",
+        "agc033_a",
+        "agc038_d",
+        "arc075_c",
+        "arc088_d"
+      ],
+      "current_stage": {
+        "accepted": 15,
+        "malformed_response": 2,
+        "validator_failure": 1
+      }
+    },
+    "output_terminal_brace": {
+      "cohort": 1,
+      "current_both_suites": {
+        "passed_both": 1
+      },
+      "current_first_sample_flips_to_accept_with_stdout": [],
+      "current_stage": {
+        "accepted": 1
+      }
+    }
+  },
+  "passed_both_by_acceptance_round": {
+    "input": {
+      "1": 14,
+      "2": 2
+    },
+    "output": {
+      "1": 50
+    }
+  },
+  "role_outcomes": {
+    "input": {
+      "failed_both": 25,
+      "not_accepted_by_pipeline": 9,
+      "passed_both": 16
+    },
+    "output": {
+      "passed_both": 50
+    }
+  },
+  "task_outcomes": {
+    "input+output": 16,
+    "output": 34
+  }
+}

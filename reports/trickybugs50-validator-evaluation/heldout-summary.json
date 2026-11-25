@@ -1,0 +1,39 @@
+{
+  "task_count": 50,
+  "test_pairs_available": 50,
+  "suite": "heldout",
+  "role_count": 100,
+  "roles": {
+    "input": {
+      "pipeline_accepted": 41,
+      "all_samples_passed": 16,
+      "failed_at_least_one_sample": 25,
+      "inconclusive": 0,
+      "passing_by_acceptance_attempt": {
+        "1": 14,
+        "2": 2
+      },
+      "sample_statuses": {
+        "reject": 25,
+        "accept": 16
+      },
+      "paired_stdout_control_statuses": {},
+      "tasks_with_reject_to_accept_on_filled_stdout": []
+    },
+    "output": {
+      "pipeline_accepted": 50,
+      "all_samples_passed": 50,
+      "failed_at_least_one_sample": 0,
+      "inconclusive": 0,
+      "passing_by_acceptance_attempt": {
+        "1": 50
+      },
+      "sample_statuses": {
+        "accept": 50
+      },
+      "paired_stdout_control_statuses": {},
+      "tasks_with_reject_to_accept_on_filled_stdout": []
+    }
+  },
+  "tasks_with_both_validators_passing": 16
+}

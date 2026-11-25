@@ -1,0 +1,244 @@
+{
+  "task_pairs": 50,
+  "accepted_roles_by_task": {
+    "input+output": 41,
+    "output": 9
+  },
+  "all": {
+    "requested": 100,
+    "validators_with_syntax_error": 0,
+    "unmatched_closing_brace_diagnostics": 0,
+    "successful_automatic_repairs": 0,
+    "model_calls_with_syntax_feedback": 0,
+    "successful_model_calls_requiring_json_wrapper_recovery": 0,
+    "accepted_by_last_construction": {
+      "builder_python": 56,
+      "compile_builder_recipe": 35
+    },
+    "accepted_by_number_of_constructed_candidates": {
+      "1": 84,
+      "2": 7
+    },
+    "accepted_on_attempt": {
+      "1": 84,
+      "2": 7
+    },
+    "attempts_started": {
+      "1": 100,
+      "2": 10,
+      "3": 2
+    },
+    "cache": {
+      "miss": 100
+    },
+    "constructions": {
+      "builder_python": 77,
+      "compile_builder_recipe": 35
+    },
+    "evaluation_rounds": {
+      "accepted": 91,
+      "rejected": 14
+    },
+    "evaluation_rounds_with_reason": {
+      "fixture_mismatches": 6,
+      "reviewer_findings": 9
+    },
+    "fixture_calls": {
+      "accept": 207,
+      "reject": 112
+    },
+    "fixture_disagreements": {
+      "accept_expected/reject": 6,
+      "reject_expected/accept": 3
+    },
+    "input_fixtures_with_nonempty_stdout": {
+      "True": 62
+    },
+    "model_calls": {
+      "builder.build/ok": 77,
+      "builder.extract/ok": 100,
+      "evaluator.review/malformed_response": 7,
+      "evaluator.review/ok": 105
+    },
+    "model_finish_reasons": {
+      "length": 3,
+      "stop": 286
+    },
+    "syntax_errors": {},
+    "syntax_feedback_model_calls": {},
+    "syntax_results": {
+      "initial_check/ok": 112
+    },
+    "terminal_reason": {
+      "accepted": 91,
+      "evaluation_rejected_at_budget": 2,
+      "evaluator.review / Expected exactly the fields accepted, findings, fixtures": 1,
+      "evaluator.review / Model response incomplete (finish_reason='length')": 3,
+      "evaluator.review / findings exceeded the byte limit": 3
+    },
+    "terminal_status": {
+      "accepted": 91,
+      "malformed_response": 7,
+      "validator_failure": 2
+    },
+    "trace_delivery": {
+      "delivered": 100
+    },
+    "validators_with_nonempty_stdout_in_input_fixture": {
+      "accepted": 25,
+      "malformed_response": 1
+    },
+    "wrapper_recoveries": {}
+  },
+  "input": {
+    "requested": 50,
+    "validators_with_syntax_error": 0,
+    "unmatched_closing_brace_diagnostics": 0,
+    "successful_automatic_repairs": 0,
+    "model_calls_with_syntax_feedback": 0,
+    "successful_model_calls_requiring_json_wrapper_recovery": 0,
+    "accepted_by_last_construction": {
+      "builder_python": 41
+    },
+    "accepted_by_number_of_constructed_candidates": {
+      "1": 34,
+      "2": 7
+    },
+    "accepted_on_attempt": {
+      "1": 34,
+      "2": 7
+    },
+    "attempts_started": {
+      "1": 50,
+      "2": 10,
+      "3": 2
+    },
+    "cache": {
+      "miss": 50
+    },
+    "constructions": {
+      "builder_python": 62
+    },
+    "evaluation_rounds": {
+      "accepted": 41,
+      "rejected": 14
+    },
+    "evaluation_rounds_with_reason": {
+      "fixture_mismatches": 6,
+      "reviewer_findings": 9
+    },
+    "fixture_calls": {
+      "accept": 107,
+      "reject": 62
+    },
+    "fixture_disagreements": {
+      "accept_expected/reject": 6,
+      "reject_expected/accept": 3
+    },
+    "input_fixtures_with_nonempty_stdout": {
+      "True": 62
+    },
+    "model_calls": {
+      "builder.build/ok": 62,
+      "builder.extract/ok": 50,
+      "evaluator.review/malformed_response": 7,
+      "evaluator.review/ok": 55
+    },
+    "model_finish_reasons": {
+      "length": 3,
+      "stop": 171
+    },
+    "syntax_errors": {},
+    "syntax_feedback_model_calls": {},
+    "syntax_results": {
+      "initial_check/ok": 62
+    },
+    "terminal_reason": {
+      "accepted": 41,
+      "evaluation_rejected_at_budget": 2,
+      "evaluator.review / Expected exactly the fields accepted, findings, fixtures": 1,
+      "evaluator.review / Model response incomplete (finish_reason='length')": 3,
+      "evaluator.review / findings exceeded the byte limit": 3
+    },
+    "terminal_status": {
+      "accepted": 41,
+      "malformed_response": 7,
+      "validator_failure": 2
+    },
+    "trace_delivery": {
+      "delivered": 50
+    },
+    "validators_with_nonempty_stdout_in_input_fixture": {
+      "accepted": 25,
+      "malformed_response": 1
+    },
+    "wrapper_recoveries": {}
+  },
+  "output": {
+    "requested": 50,
+    "validators_with_syntax_error": 0,
+    "unmatched_closing_brace_diagnostics": 0,
+    "successful_automatic_repairs": 0,
+    "model_calls_with_syntax_feedback": 0,
+    "successful_model_calls_requiring_json_wrapper_recovery": 0,
+    "accepted_by_last_construction": {
+      "builder_python": 15,
+      "compile_builder_recipe": 35
+    },
+    "accepted_by_number_of_constructed_candidates": {
+      "1": 50
+    },
+    "accepted_on_attempt": {
+      "1": 50
+    },
+    "attempts_started": {
+      "1": 50
+    },
+    "cache": {
+      "miss": 50
+    },
+    "constructions": {
+      "builder_python": 15,
+      "compile_builder_recipe": 35
+    },
+    "evaluation_rounds": {
+      "accepted": 50
+    },
+    "fixture_calls": {
+      "accept": 100,
+      "reject": 50
+    },
+    "model_calls": {
+      "builder.build/ok": 15,
+      "builder.extract/ok": 50,
+      "evaluator.review/ok": 50
+    },
+    "model_finish_reasons": {
+      "stop": 115
+    },
+    "syntax_errors": {},
+    "syntax_feedback_model_calls": {},
+    "syntax_results": {
+      "initial_check/ok": 50
+    },
+    "terminal_reason": {
+      "accepted": 50
+    },
+    "terminal_status": {
+      "accepted": 50
+    },
+    "trace_delivery": {
+      "delivered": 50
+    },
+    "wrapper_recoveries": {}
+  },
+  "source_git_revision": "513069bc2ef91ad1dc4764352f82384309e978ac",
+  "model": "qwen/qwen3.6-27b",
+  "validator_repair_budget": 2,
+  "prompt_schema_sha256": "a1ad59590f9b9474b4e97f54d33309064234e0238455b306bac034f00897e724",
+  "sandbox_image": "sha256:9da5732111cbdeabce5f6677c29f987b242bd68b7bea321a5a43cfccd3220090",
+  "started_utc": "2026-11-25T20:15:23.704893+00:00",
+  "finished_utc": "2026-11-25T20:21:58.980036+00:00",
+  "dataset_manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "dataset_provenance_sha256": "a92d8e1465f0a9ffbfe26fa5ade93934890024e48eb358a0fc61a75836b190d4"
+}
