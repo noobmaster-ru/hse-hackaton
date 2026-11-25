@@ -1,5 +1,7 @@
 # Implementation and verification
 
+See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbox, collector and validator issues.
+
 - [x] Verify published contract and standalone adapter.
 - [x] Implement role schemas, prompts, isolated histories and tunneled provider.
 - [x] Build isolated validator, compiler and single-launch executor.
