@@ -1,0 +1,627 @@
+{
+  "pairs": 50,
+  "profiles": {
+    "gcc_baseline": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incorrect": 2,
+        "reference": 1
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wregister": 8
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wregister": 1
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      }
+    },
+    "gcc_warnings": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 14,
+        "incorrect": 10
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 5,
+      "paired_source_warnings_on_success": {
+        "neither": 5,
+        "incorrect": 9,
+        "reference": 5,
+        "reference+incorrect": 31
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wmissing-declarations": 42,
+          "-Wconversion": 54,
+          "-Wsign-conversion": 139,
+          "-Wstrict-overflow": 196,
+          "-Wold-style-cast": 12,
+          "-Wvla": 3,
+          "-Wuseless-cast": 6,
+          "-Wshadow": 19,
+          "-Wpedantic": 2,
+          "-Wmaybe-uninitialized": 2,
+          "-Wunused-variable": 1,
+          "-Wzero-as-null-pointer-constant": 6,
+          "-Wmisleading-indentation": 2,
+          "-Wregister": 8,
+          "-Wsign-compare": 3
+        },
+        "incorrect": {
+          "-Wstrict-overflow": 592,
+          "-Wfloat-conversion": 1,
+          "-Wunused-variable": 5,
+          "-Wformat=": 2,
+          "-Wsign-conversion": 91,
+          "-Wvla": 6,
+          "-Wconversion": 48,
+          "-Wzero-as-null-pointer-constant": 5,
+          "-Wparentheses": 15,
+          "-Wregister": 1,
+          "-Wmissing-declarations": 39,
+          "-Wbuiltin-declaration-mismatch": 1,
+          "-Wshadow": 18,
+          "-Wpedantic": 2,
+          "-Wmisleading-indentation": 6,
+          "-Wmaybe-uninitialized": 3,
+          "-Wsign-compare": 2,
+          "-Wold-style-cast": 17
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wmissing-declarations": 21,
+          "-Wconversion": 18,
+          "-Wsign-conversion": 18,
+          "-Wstrict-overflow": 12,
+          "-Wold-style-cast": 7,
+          "-Wvla": 1,
+          "-Wuseless-cast": 2,
+          "-Wshadow": 6,
+          "-Wpedantic": 1,
+          "-Wmaybe-uninitialized": 1,
+          "-Wunused-variable": 1,
+          "-Wzero-as-null-pointer-constant": 4,
+          "-Wmisleading-indentation": 1,
+          "-Wregister": 1,
+          "-Wsign-compare": 2
+        },
+        "incorrect": {
+          "-Wstrict-overflow": 24,
+          "-Wfloat-conversion": 1,
+          "-Wunused-variable": 4,
+          "-Wformat=": 1,
+          "-Wsign-conversion": 12,
+          "-Wvla": 3,
+          "-Wconversion": 14,
+          "-Wzero-as-null-pointer-constant": 4,
+          "-Wparentheses": 3,
+          "-Wregister": 1,
+          "-Wmissing-declarations": 15,
+          "-Wbuiltin-declaration-mismatch": 1,
+          "-Wshadow": 8,
+          "-Wpedantic": 1,
+          "-Wmisleading-indentation": 3,
+          "-Wmaybe-uninitialized": 2,
+          "-Wsign-compare": 2,
+          "-Wold-style-cast": 3
+        }
+      }
+    },
+    "clang_warnings": {
+      "status": {
+        "reference": {
+          "ok": 49,
+          "compile_error": 1
+        },
+        "incorrect": {
+          "ok": 49,
+          "compile_error": 1
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 2,
+        "incorrect": 2
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 1,
+      "paired_source_warnings_on_success": {
+        "reference+incorrect": 45,
+        "neither": 1,
+        "incorrect": 1,
+        "reference": 1,
+        "incomplete_pair": 2
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wc++98-compat-pedantic": 195,
+          "(unnamed)": 1,
+          "-Wmissing-prototypes": 42,
+          "-Wmissing-variable-declarations": 175,
+          "-Wc++98-compat": 18,
+          "-Wsign-conversion": 136,
+          "-Wunused-macros": 16,
+          "-Wfloat-conversion": 9,
+          "-Wshorten-64-to-32": 21,
+          "-Wold-style-cast": 12,
+          "-Wexit-time-destructors": 12,
+          "-Wglobal-constructors": 12,
+          "-Wcomma": 43,
+          "-Wunused-variable": 2,
+          "-Wunused-const-variable": 5,
+          "-Wvla-extension": 3,
+          "-Wshadow": 19,
+          "-Wmissing-braces": 7,
+          "-Wc99-extensions": 2,
+          "-Wkeyword-macro": 2,
+          "-Wzero-as-null-pointer-constant": 6,
+          "-Wreserved-identifier": 5,
+          "-Wextra-semi-stmt": 7,
+          "-Wimplicit-int-conversion": 10,
+          "-Wsign-compare": 3,
+          "-Wunknown-pragmas": 1
+        },
+        "incorrect": {
+          "-Wmissing-variable-declarations": 200,
+          "-Wexit-time-destructors": 15,
+          "-Wglobal-constructors": 18,
+          "-Wc++98-compat-pedantic": 190,
+          "-Wfloat-conversion": 10,
+          "-Wunused-variable": 5,
+          "-Wcomma": 41,
+          "(unnamed)": 1,
+          "-Wformat": 2,
+          "-Wc++98-compat-extra-semi": 1,
+          "-Wsign-conversion": 85,
+          "-Wc++98-compat": 43,
+          "-Wunused-macros": 39,
+          "-Wvla-extension": 6,
+          "-Wunused-const-variable": 4,
+          "-Wshorten-64-to-32": 25,
+          "-Wzero-as-null-pointer-constant": 5,
+          "-Wkeyword-macro": 1,
+          "-Wredundant-parens": 10,
+          "-Wc++98-compat-local-type-template-args": 3,
+          "-Wmissing-prototypes": 39,
+          "-Wshadow": 18,
+          "-Wc99-extensions": 2,
+          "-Wimplicit-int-conversion": 6,
+          "-Wmisleading-indentation": 1,
+          "-Wconditional-uninitialized": 2,
+          "-Wunknown-pragmas": 1,
+          "-Wsign-compare": 2,
+          "-Wold-style-cast": 17,
+          "-Wshift-op-parentheses": 4,
+          "-Wsometimes-uninitialized": 2
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wc++98-compat-pedantic": 42,
+          "(unnamed)": 1,
+          "-Wmissing-prototypes": 21,
+          "-Wmissing-variable-declarations": 31,
+          "-Wc++98-compat": 9,
+          "-Wsign-conversion": 17,
+          "-Wunused-macros": 8,
+          "-Wfloat-conversion": 9,
+          "-Wshorten-64-to-32": 9,
+          "-Wold-style-cast": 7,
+          "-Wexit-time-destructors": 10,
+          "-Wglobal-constructors": 10,
+          "-Wcomma": 11,
+          "-Wunused-variable": 2,
+          "-Wunused-const-variable": 4,
+          "-Wvla-extension": 1,
+          "-Wshadow": 6,
+          "-Wmissing-braces": 2,
+          "-Wc99-extensions": 1,
+          "-Wkeyword-macro": 2,
+          "-Wzero-as-null-pointer-constant": 4,
+          "-Wreserved-identifier": 2,
+          "-Wextra-semi-stmt": 1,
+          "-Wimplicit-int-conversion": 3,
+          "-Wsign-compare": 2,
+          "-Wunknown-pragmas": 1
+        },
+        "incorrect": {
+          "-Wmissing-variable-declarations": 34,
+          "-Wexit-time-destructors": 8,
+          "-Wglobal-constructors": 8,
+          "-Wc++98-compat-pedantic": 46,
+          "-Wfloat-conversion": 10,
+          "-Wunused-variable": 4,
+          "-Wcomma": 15,
+          "(unnamed)": 1,
+          "-Wformat": 1,
+          "-Wc++98-compat-extra-semi": 1,
+          "-Wsign-conversion": 9,
+          "-Wc++98-compat": 8,
+          "-Wunused-macros": 7,
+          "-Wvla-extension": 3,
+          "-Wunused-const-variable": 2,
+          "-Wshorten-64-to-32": 11,
+          "-Wzero-as-null-pointer-constant": 4,
+          "-Wkeyword-macro": 1,
+          "-Wredundant-parens": 1,
+          "-Wc++98-compat-local-type-template-args": 1,
+          "-Wmissing-prototypes": 15,
+          "-Wshadow": 8,
+          "-Wc99-extensions": 1,
+          "-Wimplicit-int-conversion": 2,
+          "-Wmisleading-indentation": 1,
+          "-Wconditional-uninitialized": 1,
+          "-Wunknown-pragmas": 1,
+          "-Wsign-compare": 2,
+          "-Wold-style-cast": 3,
+          "-Wshift-op-parentheses": 1,
+          "-Wsometimes-uninitialized": 1
+        }
+      }
+    },
+    "gcc_analyzer": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 38,
+        "incorrect": 32
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 26,
+      "paired_source_warnings_on_success": {
+        "incorrect": 11,
+        "neither": 28,
+        "reference": 5,
+        "reference+incorrect": 6
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wanalyzer-too-complex": 14,
+          "-Wunused-variable": 1,
+          "-Wanalyzer-malloc-leak": 2,
+          "-Wmisleading-indentation": 2,
+          "-Wregister": 8,
+          "-Wsign-compare": 3
+        },
+        "incorrect": {
+          "-Wanalyzer-too-complex": 24,
+          "-Wunused-variable": 5,
+          "-Wformat=": 2,
+          "-Wanalyzer-use-of-uninitialized-value": 6,
+          "-Wparentheses": 15,
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1,
+          "-Wmisleading-indentation": 6,
+          "-Wsign-compare": 2
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wanalyzer-too-complex": 7,
+          "-Wunused-variable": 1,
+          "-Wanalyzer-malloc-leak": 1,
+          "-Wmisleading-indentation": 1,
+          "-Wregister": 1,
+          "-Wsign-compare": 2
+        },
+        "incorrect": {
+          "-Wanalyzer-too-complex": 6,
+          "-Wunused-variable": 4,
+          "-Wformat=": 1,
+          "-Wanalyzer-use-of-uninitialized-value": 2,
+          "-Wparentheses": 3,
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1,
+          "-Wmisleading-indentation": 3,
+          "-Wsign-compare": 2
+        }
+      }
+    },
+    "gcc_asan_ubsan": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incorrect": 2,
+        "reference": 1
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wregister": 8
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wregister": 1
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      }
+    },
+    "gcc_tsan": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incorrect": 2,
+        "reference": 1
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wregister": 8
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wregister": 1
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      }
+    },
+    "gcc_lsan": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incorrect": 2,
+        "reference": 1
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wregister": 8
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wregister": 1
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      }
+    },
+    "gcc_libstdcxx_debug": {
+      "status": {
+        "reference": {
+          "ok": 50
+        },
+        "incorrect": {
+          "ok": 50
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incorrect": 2,
+        "reference": 1
+      },
+      "source_warning_events": {
+        "reference": {
+          "-Wregister": 8
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "-Wregister": 1
+        },
+        "incorrect": {
+          "-Wregister": 1,
+          "-Wbuiltin-declaration-mismatch": 1
+        }
+      }
+    },
+    "clang_msan": {
+      "status": {
+        "reference": {
+          "ok": 49,
+          "compile_error": 1
+        },
+        "incorrect": {
+          "ok": 49,
+          "compile_error": 1
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 48,
+        "incorrect": 47
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 45,
+      "paired_source_warnings_on_success": {
+        "neither": 45,
+        "reference": 1,
+        "incorrect": 2,
+        "incomplete_pair": 2
+      },
+      "source_warning_events": {
+        "reference": {
+          "(unnamed)": 1
+        },
+        "incorrect": {
+          "(unnamed)": 1,
+          "-Wformat": 2,
+          "-Wshift-op-parentheses": 4
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "(unnamed)": 1
+        },
+        "incorrect": {
+          "(unnamed)": 1,
+          "-Wformat": 1,
+          "-Wshift-op-parentheses": 1
+        }
+      }
+    },
+    "clang_asan_ubsan_integer": {
+      "status": {
+        "reference": {
+          "ok": 49,
+          "compile_error": 1
+        },
+        "incorrect": {
+          "ok": 49,
+          "compile_error": 1
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 48,
+        "incorrect": 47
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 45,
+      "paired_source_warnings_on_success": {
+        "neither": 45,
+        "reference": 1,
+        "incorrect": 2,
+        "incomplete_pair": 2
+      },
+      "source_warning_events": {
+        "reference": {
+          "(unnamed)": 1
+        },
+        "incorrect": {
+          "(unnamed)": 1,
+          "-Wformat": 2,
+          "-Wshift-op-parentheses": 4
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {
+          "(unnamed)": 1
+        },
+        "incorrect": {
+          "(unnamed)": 1,
+          "-Wformat": 1,
+          "-Wshift-op-parentheses": 1
+        }
+      }
+    },
+    "clang_static_analyzer": {
+      "status": {
+        "reference": {
+          "ok": 49,
+          "compile_error": 1
+        },
+        "incorrect": {
+          "ok": 49,
+          "compile_error": 1
+        }
+      },
+      "successful_with_empty_stdout_and_stderr": {
+        "reference": 49,
+        "incorrect": 48
+      },
+      "successful_pairs_with_identical_stdout_and_stderr": 47,
+      "paired_source_warnings_on_success": {
+        "neither": 47,
+        "incomplete_pair": 2,
+        "incorrect": 1
+      },
+      "source_warning_events": {
+        "reference": {},
+        "incorrect": {
+          "core.UndefinedBinaryOperatorResult": 1
+        }
+      },
+      "sources_by_warning_group": {
+        "reference": {},
+        "incorrect": {
+          "core.UndefinedBinaryOperatorResult": 1
+        }
+      }
+    }
+  }
+}
