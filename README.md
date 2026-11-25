@@ -61,7 +61,9 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 
 ## Profile and decisions
 
-`profile.json` selects three isolated Qwen roles, schema-validated text completions and application-owned dispatch. The builder extracts rules and constructs one validator at a time. A single unrestricted integer output has a built-in decimal-syntax implementation. The evaluator independently labels fixtures against numbered statement lines. The orchestrator runs all retained fixtures, returns disagreements to the builder and caches only accepted validators. A second source for the same statement gets a fresh proposal and a fresh submission job. Passing the review and its finite fixture set does not prove a generated validator covers every legal input.
+`profile.json` selects three isolated Qwen roles and application-owned dispatch. Each operation requests a strict JSON Schema. The local parser validates the response against the operation's contract and can recover a single complete JSON object surrounded by text. Ambiguous, incomplete or invalid responses produce `malformed_response`.
+
+The builder extracts rules and constructs one validator at a time. A single unrestricted integer output has a built-in decimal-syntax implementation. The sandbox compiles each new Python validator without executing it before review. A standalone unmatched `}` on the final nonblank line is removed and the module is compiled again. Any remaining syntax error goes back to the builder within the existing repair budget. The evaluator independently labels fixtures against numbered statement lines. The orchestrator runs all retained fixtures, returns disagreements to the builder and caches only accepted validators. A second source for the same statement gets a fresh proposal and a fresh submission job. Passing the review and its finite fixture set does not prove a generated validator covers every legal input.
 
 | Setting | Development profile |
 | --- | --- |
@@ -85,7 +87,7 @@ The sandbox reserves one submission job on disk before compilation. Compilation 
 | `no_candidate` / `input_rejected` | Generator abstention / final rejected draft, zero submission runs |
 | `unexecuted` | Proposal available with the required input gate or submission stage disabled |
 | `compile_error` | Compiler diagnostic or compiler resource limit, zero program executions |
-| `validator_failure` | Validator crashed on a live check or exhausted review repairs |
+| `validator_failure` | Validator crashed on a live check, its syntax check could not complete, or syntax or review repairs were exhausted |
 | `provider_error` / `malformed_response` | Transport/provider failure / invalid model response |
 | `infrastructure_error` / `interrupted` | Infrastructure failure / incomplete or uncertain observation |
 
