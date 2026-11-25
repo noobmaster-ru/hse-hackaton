@@ -65,12 +65,22 @@ class ScriptedTransport:
 class SandboxDouble:
     def __init__(self, disposition, output):
         self.disposition, self.output = disposition, output
+        self.syntax_checks = []
         self.validation_calls = []
         self.jobs = []
         self.launches = 0
 
     def validator_runtime_id(self):
         return "deterministic-sandbox-v1"
+
+    def check_validator_syntax(self, code):
+        self.syntax_checks.append(code)
+        try:
+            compile(code, "validator.py", "exec")
+        except SyntaxError as exc:
+            return {"status": "syntax_error", "error": {"message": exc.msg, "line": exc.lineno,
+                    "column": exc.offset, "source": (exc.text or "").rstrip("\r\n")}}
+        return {"status": "ok"}
 
     def validate(self, code, stdin, stdout):
         self.validation_calls.append((code, stdin, stdout))
@@ -79,9 +89,9 @@ class SandboxDouble:
         elif code == SINGLE_INTEGER:
             accepted = re.fullmatch(rb"[+-]?[0-9]+", stdout.strip()) is not None
         else:
-            tokens = (stdin if code == "input" else stdout).split()
+            tokens = (stdin if code.strip() == "input" else stdout).split()
             accepted = len(tokens) == 1 and tokens[0].isdigit()
-            if accepted and code == "input":
+            if accepted and code.strip() == "input":
                 accepted = 0 <= int(tokens[0]) <= 9
         return {"status": "accept" if accepted else "reject", "rule": None if accepted else STATEMENT}
 
@@ -190,6 +200,49 @@ class PipelineTests(unittest.TestCase):
                                  switches={"validator_cache": False})
         self.assertEqual(r["status"], "validator_failure")
         self.assertEqual(len(box.jobs), 0)
+
+    def test_syntax_repair_before_review(self):
+        original = ScriptedTransport.complete
+        for bad, automatic in (("input\r\n}\r\n", True), ("# syntax-repair-sentinel\ninput =\n", False)):
+            with self.subTest(bad=bad):
+                def reply(transport, request):
+                    prompt = request["messages"][-1]["content"]
+                    if prompt.startswith("Write"):
+                        return Reply(json.dumps({"code": bad}), {})
+                    if prompt.startswith("Fix the syntax error"):
+                        self.assertEqual(len(request["messages"]), 2)
+                        self.assertEqual(prompt.count(bad), 1)
+                        self.assertRegex(prompt, r"validator\.py:2:\d+: SyntaxError: invalid syntax")
+                        self.assertLess(prompt.index("Python syntax error"), prompt.index("Previous validator"))
+                        return Reply('{"code":"input"}', {})
+                    return original(transport, request)
+
+                with patch.object(ScriptedTransport, "complete", reply):
+                    report, directory, model, box = exercise(self.state, switches={"validator_cache": False})
+                self.assertEqual(report["status"], "semantic_unknown")
+                self.assertEqual(box.syntax_checks, [bad, "input\r\n" if automatic else "input", SINGLE_INTEGER])
+                self.assertTrue(all(code != bad for code, _, _ in box.validation_calls))
+                self.assertEqual(model.review_calls, 2)
+                events = (directory / "events.jsonl").read_text()
+                self.assertIn('"automatic_repair": true' if automatic else "Fix the syntax error", events)
+
+    def test_unrepaired_syntax_exhausts_budget_without_review(self):
+        broken = "input =\n"
+        original = ScriptedTransport.complete
+
+        def reply(transport, request):
+            prompt = request["messages"][-1]["content"]
+            if prompt.startswith(("Write", "Fix the syntax error")):
+                return Reply(json.dumps({"code": broken}), {})
+            return original(transport, request)
+
+        with patch.object(ScriptedTransport, "complete", reply):
+            report, _, model, box = exercise(self.state)
+        self.assertEqual(report["status"], "validator_failure")
+        self.assertIn("SyntaxError: invalid syntax", report["error"]["detail"])
+        self.assertEqual(box.syntax_checks, [broken] * 3)
+        self.assertEqual(model.review_calls, 0)
+        self.assertEqual(box.validation_calls, [])
 
     def test_skipped_checks(self):
         r, _, _, box = exercise(self.state, switches={"input_validation": False})

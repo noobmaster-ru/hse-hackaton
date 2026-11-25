@@ -55,6 +55,14 @@ class DockerSandboxTests(unittest.TestCase):
             self.assertEqual(self.runner.validate("raise ValueError()", b"", b"")["status"], "crash")
         self.assertEqual([call.args[0] for call in phases.call_args_list], ["validator"] * 3)
 
+    def test_validator_syntax_uses_the_runtime_without_executing_code(self):
+        accepted = self.runner.check_validator_syntax("raise RuntimeError('must not execute')\n")
+        failed = self.runner.check_validator_syntax("x = 1\r\n}\r\n")
+        self.assertEqual(accepted["status"], "ok", accepted)
+        self.assertEqual(failed["status"], "syntax_error", failed)
+        self.assertEqual(failed["error"], {"line": 2, "column": 1, "message": "unmatched '}'", "source": "}"})
+        self.assertEqual(failed["observation"]["image_id"], self.runner.validator_runtime_id())
+
     def test_distinct_exact_streams_and_at_most_once(self):
         source = '#include <cstdio>\nint main(){int c;while((c=getchar())!=EOF)putchar(c);fputs("debug",stderr);}'
         with patch.object(self.runner, "_phase", wraps=self.runner._phase) as phases:

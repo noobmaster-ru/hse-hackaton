@@ -246,6 +246,21 @@ class Sandbox:
             return "file_bytes"
         return None
 
+    def check_validator_syntax(self, code):
+        with _job_directory("validator_syntax") as job:
+            _write(job, "validator.py", code.encode("utf-8"))
+            observed, answer, diagnostics, _ = self._phase("validator_syntax", job, self._limits("validator"))
+        result = {"status": "infrastructure_error", "observation": observed}
+        if "failure" in observed:
+            return result
+        if observed["exit_status"] != 0 or self._breach(observed):
+            return dict(result, status="compiler_failure", diagnostics=diagnostics.decode("utf-8", errors="replace"))
+        try:
+            error = json.loads(answer)["syntax_error"]
+        except (ValueError, KeyError, TypeError):
+            return result
+        return dict(result, status="ok" if error is None else "syntax_error", error=error)
+
     def validate(self, code, stdin, stdout):
         with _job_directory("validator") as job:
             _write(job, "validator.py", code.encode("utf-8"))
