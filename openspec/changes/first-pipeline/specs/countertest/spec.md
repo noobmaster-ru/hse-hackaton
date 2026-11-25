@@ -35,6 +35,14 @@ The system SHALL run three separately prompted roles using qwen/qwen3.6-27b and 
 - **WHEN** a labeled fixture fails or the evaluator requests a repair
 - **THEN** retain the fixture, observed result and clause, rebuild within budget, and recheck all retained fixtures. Exhaustion terminates before generation.
 
+#### Scenario: An evaluator corrects a prior fixture label
+- **WHEN** a later review supplies one expectation for the exact streams of a retained fixture
+- **THEN** replace the prior label for those streams and run the fixture once per round.
+
+#### Scenario: An evaluator submits two opposite labels for identical streams
+- **WHEN** one review supplies conflicting expectations for the same input fixture bytes or the same pair of output fixture streams
+- **THEN** suspend that fixture, ask the evaluator to resolve its label and block acceptance until a later review labels those streams consistently. Exhaustion gives `validator_failure`.
+
 #### Scenario: Missing evidence
 - **WHEN** a check is disabled or a provider, parser, validator or tracer fails
 - **THEN** record a skipped stage or a typed failure and derive verdicts only from completed checks.

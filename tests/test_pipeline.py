@@ -310,6 +310,69 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(r["drafts"]), 1)
         self.assertEqual(len(box.jobs), 0)
 
+    def test_corrected_label_replaces_old_label_for_same_fixture_bytes(self):
+        original = ScriptedTransport.complete
+        reviews = []
+
+        def reply(transport, request):
+            response = original(transport, request)
+            prompt = request["messages"][-1]["content"]
+            if prompt.startswith("Review the input"):
+                reviews.append(prompt)
+                data = json.loads(response.text)
+                fixtures = data["fixtures"]
+                if len(reviews) == 1:
+                    fixtures["malformed"]["stdin"] = "5\n"
+                else:
+                    fixtures["normal"]["stdin"] = "5\n"
+                return Reply(json.dumps(data), {})
+            return response
+
+        with patch.object(ScriptedTransport, "complete", reply):
+            report, directory, _, box = exercise(self.state)
+        self.assertEqual(report["status"], "semantic_unknown")
+        self.assertEqual(len(reviews), 2)
+        self.assertEqual(box.validation_calls.count(("input", b"5\n", None)), 2)
+        accepted = json.loads((directory / "input-validator.json").read_bytes())
+        self.assertEqual([fixture["expected"] for fixture in accepted["fixtures"] if fixture["stdin"] == "5\n"],
+                         [True])
+        output = json.loads((directory / "output-validator.json").read_bytes())
+        self.assertEqual(len(output["fixtures"]), 3)
+        self.assertEqual({fixture["stdin"] for fixture in output["fixtures"]}, {"4\n"})
+
+    def test_conflicting_labels_wait_for_one_label_on_the_same_bytes(self):
+        original = ScriptedTransport.complete
+        for resolved in (True, False):
+            with self.subTest(resolved=resolved), tempfile.TemporaryDirectory() as state:
+                reviews = []
+
+                def reply(transport, request):
+                    response = original(transport, request)
+                    prompt = request["messages"][-1]["content"]
+                    if prompt.startswith("Review the input"):
+                        reviews.append(prompt)
+                        data = json.loads(response.text)
+                        fixtures = data["fixtures"]
+                        if len(reviews) == 1:
+                            fixtures["malformed"]["stdin"] = fixtures["normal"]["stdin"]
+                        elif not resolved:
+                            fixtures["normal"]["stdin"] = "4\r\n"
+                        return Reply(json.dumps(data), {})
+                    return response
+
+                with patch.object(ScriptedTransport, "complete", reply):
+                    report, _, model, box = exercise(state)
+                self.assertIn("conflicting_fixture_labels", reviews[1])
+                self.assertEqual(model.builder_calls, 1)
+                self.assertEqual(box.validation_calls.count(("input", b"4\n", None)), int(resolved))
+                if resolved:
+                    self.assertEqual(report["status"], "semantic_unknown")
+                    self.assertEqual(len(reviews), 2)
+                else:
+                    self.assertEqual(report["status"], "validator_failure")
+                    self.assertEqual(len(reviews), 3)
+                    self.assertEqual(box.jobs, [])
+
     def test_bad_model_reply_leaves_a_report(self):
         with patch.object(ScriptedTransport, "complete", return_value=Reply("{}", {})):
             r, directory, _, box = exercise(self.state)

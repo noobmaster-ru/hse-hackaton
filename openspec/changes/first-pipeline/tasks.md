@@ -21,3 +21,8 @@
 - [x] Rebuild the work-server sandbox and verify that input fixtures and live checks use the same one-argument entry point.
 - [x] Replay the saved reviews for the 25 stdout-dependent TrickyBugs50 validators against the new input schema. Verify that the old `abc164_b` module cannot run as an input validator.
 - [ ] Rebuild and check the same 25 input validators against their official and archived inputs with live Qwen. Attempt `validator-contract-fixes-20261125T214240Z` stopped before model calls because the configured OpenRouter key file was missing.
+
+## Fixture label corrections
+
+- [x] Verify that an exact label correction replaces the earlier label, a same-round conflict requires resolution, and a pending conflict exhausts the existing budget.
+- [x] Run all 63 tests on the work server with Docker enabled.

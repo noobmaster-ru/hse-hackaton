@@ -69,6 +69,10 @@ an invalid token type can exercise malformed syntax. If there are multiple legal
 choose a malformed case outside all of them. Never infer a negative label from answer values.
 Prefer minimum sizes and a single changed token. Target at most 6 short lines and
 300 bytes per fixture. Never expand a large count or long literal, even in an invalid case.
+If correcting a prior label, repeat the exact fixture streams with the corrected expectation
+and cite the statement. For conflicting fixture labels in review feedback, repeat the exact
+streams in one slot with one expectation and a supporting clause. Resolve those before
+introducing new fixtures. Each set of streams must have a single expectation in this reply.
 Use accepted=true with empty findings when code passes review. Otherwise use accepted=false
 and list only concrete defects for the builder.""",
     "generate": """Identify one assumption in the submission that the statement does not

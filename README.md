@@ -69,6 +69,8 @@ The builder extracts rules and constructs one validator at a time. A single unre
 
 Input review and the live input check both call `validate_input(stdin)`. The input fixture schema and the input sandbox job carry only stdin. Output review and the live output check call `validate(stdin, stdout)` so the checker can use input fields to determine output shape. The cache key includes the validator interface, prompt/schema fingerprint and sandbox image ID. After deploying this interface, the first check builds fresh validators.
 
+The evaluator can correct a retained fixture by repeating its exact streams with a new expectation. Two opposite labels for the same streams in one reply require the evaluator to resolve the conflict within the existing repair budget. A pending conflict blocks acceptance until the evaluator returns a single expectation for those exact streams.
+
 | Setting | Development profile |
 | --- | --- |
 | Validator repair budget | 2 per validator |

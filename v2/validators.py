@@ -1,5 +1,6 @@
 """Build statement-only validators, exercise labeled fixtures and reuse accepted artifacts."""
 
+from collections import defaultdict
 import fcntl
 import hashlib
 import json
@@ -72,6 +73,26 @@ def fixture_review(kind, iteration, code, fixtures, sandbox, trace):
     return observed
 
 
+def retain_fixtures(kind, iteration, fixtures, retained, conflicts, trace):
+    proposed = defaultdict(list)
+    for fixture in fixtures:
+        key = (fixture["stdin"], fixture.get("stdout"))
+        proposed[key].append(fixture)
+
+    for key, labels in proposed.items():
+        if len({fixture["expected"] for fixture in labels}) > 1:
+            conflicts[key] = labels
+            retained.pop(key, None)
+            continue
+        fixture = labels[0]
+        previous = retained.get(key)
+        if previous is not None and previous["expected"] != fixture["expected"]:
+            trace.event("validator.fixture_relabel", {"kind": kind, "iteration": iteration, "previous": previous},
+                        {"replacement": fixture})
+        retained[key] = fixture
+        conflicts.pop(key, None)
+
+
 def check_syntax(kind, iteration, code, sandbox, trace, *, automatic_repair=False):
     started = time.time()
     result = sandbox.check_validator_syntax(code)
@@ -98,6 +119,7 @@ def remove_trailing_brace(code, error):
 def construct(kind, statement, agents, sandbox, budget, trace):
     spec = agents.extract(kind, statement)
     retained, code, feedback = {}, None, None
+    conflicts = {}
     reviewer_feedback = None
     scalar = kind == "output" and spec.get("form") == "single_integer"
     for iteration in range(budget + 1):
@@ -124,6 +146,7 @@ def construct(kind, statement, agents, sandbox, budget, trace):
         started = time.time()
         review = agents.review(kind, statement, spec, code, iteration, reviewer_feedback)
         label_errors = []
+        labeled = []
         for item in review["fixtures"]:
             if scalar:
                 token = item["stdout"].encode("utf-8").strip()
@@ -137,13 +160,20 @@ def construct(kind, statement, agents, sandbox, budget, trace):
                         raise StageFailure("infrastructure_error", "Fixture sandbox unavailable")
                     label_errors.append(error)
                     continue
-            retained[digest(item)] = item
-        reviewer_feedback = {"incorrect_fixture_labels": label_errors} if label_errors else None
+            labeled.append(item)
+        retain_fixtures(kind, iteration, labeled, retained, conflicts, trace)
+        label_feedback = {}
+        if label_errors:
+            label_feedback["incorrect_fixture_labels"] = label_errors
+        if conflicts:
+            label_feedback["conflicting_fixture_labels"] = list(conflicts.values())
+        reviewer_feedback = label_feedback or None
         mismatches = fixture_review(kind, iteration, code, retained.values(), sandbox, trace)
         feedback = {"findings": review["findings"], "mismatches": mismatches}
-        accepted = review["accepted"] and not mismatches and not label_errors
+        accepted = review["accepted"] and not mismatches and reviewer_feedback is None
         trace.event("validator.evaluation", {"kind": kind, "iteration": iteration},
                     {"accepted": accepted, "retained": len(retained), "label_errors": label_errors,
+                     "fixture_conflicts": list(conflicts.values()),
                      **feedback}, started=started)
         if accepted:
             return {"spec": spec, "code": code, "fixtures": list(retained.values()), "iteration": iteration}
