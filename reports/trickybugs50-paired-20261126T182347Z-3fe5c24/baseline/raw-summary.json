@@ -1,0 +1,52 @@
+{
+  "expected_pairs": 50,
+  "processed_pairs": 50,
+  "candidates": 50,
+  "inference_status": {
+    "candidate_generated": 50
+  },
+  "evaluation_status": {
+    "evaluated": 50
+  },
+  "llm_calls": 50,
+  "calls_without_usage": 0,
+  "reported_tokens": {
+    "prompt_tokens": 64966,
+    "completion_tokens": 3396,
+    "total_tokens": 68362
+  },
+  "calls_missing_token_field": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "generation_seconds_sum": 68.98121647216612,
+  "evaluation_seconds_sum": 247.81932675192365,
+  "wall_seconds": 81.04360773396911,
+  "execution_status": {
+    "submission": {
+      "normal": 49,
+      "local_limit.memory_mib": 1
+    },
+    "reference": {
+      "normal": 49,
+      "local_limit.time_seconds": 1
+    }
+  },
+  "both_normal": 48,
+  "comparisons": {
+    "different_tokens": 2,
+    "whitespace_only": 26,
+    "identical_bytes": 20,
+    "execution_unavailable": 2
+  },
+  "raw_mismatches": 28,
+  "observed_mismatches": 2,
+  "proxy_hsr": 0.04,
+  "adjudications": {},
+  "candidates_needing_review": 30,
+  "confirmed_hacks": null,
+  "confirmed_lower_bound": null,
+  "hsr": null,
+  "confirmed_fraction_of_candidates": null
+}

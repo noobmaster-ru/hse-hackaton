@@ -1,0 +1,457 @@
+{
+  "finished_utc": "2026-11-26T18:52:13.058286+00:00",
+  "selected": 50,
+  "results": [
+    {
+      "row": 1,
+      "task": "abc154_a",
+      "started_utc": "2026-11-26T18:25:58.518931+00:00",
+      "run_id": "9be81cffafa443c7b92c96fa35a690b2",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:27:15.540052+00:00",
+      "elapsed_seconds": 77.021
+    },
+    {
+      "row": 2,
+      "task": "abc164_b",
+      "started_utc": "2026-11-26T18:25:58.518734+00:00",
+      "run_id": "f874b1f3516b48f7953fde75e4392a66",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:29:39.912757+00:00",
+      "elapsed_seconds": 221.394
+    },
+    {
+      "row": 3,
+      "task": "abc100_a",
+      "started_utc": "2026-11-26T18:25:58.519296+00:00",
+      "run_id": "2797d6bae45e4c3798718914121578e5",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:26:59.527041+00:00",
+      "elapsed_seconds": 61.008
+    },
+    {
+      "row": 4,
+      "task": "abc156_c",
+      "started_utc": "2026-11-26T18:25:58.520430+00:00",
+      "run_id": "107970e076cf4eb0b2255eeec123ece0",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:26:49.228088+00:00",
+      "elapsed_seconds": 50.708
+    },
+    {
+      "row": 5,
+      "task": "abc112_b",
+      "started_utc": "2026-11-26T18:26:49.231664+00:00",
+      "run_id": "a114e6bef208422e97cf1a68fff0390a",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:28:28.617514+00:00",
+      "elapsed_seconds": 99.386
+    },
+    {
+      "row": 6,
+      "task": "abc157_b",
+      "started_utc": "2026-11-26T18:26:59.529389+00:00",
+      "run_id": "2efa7d7b722447e2a6ee4810459987ae",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:31:07.962586+00:00",
+      "elapsed_seconds": 248.433
+    },
+    {
+      "row": 7,
+      "task": "abc123_b",
+      "started_utc": "2026-11-26T18:27:15.543158+00:00",
+      "run_id": "0882f6b1245343d599adf90720a466a1",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:29:45.621299+00:00",
+      "elapsed_seconds": 150.078
+    },
+    {
+      "row": 8,
+      "task": "agc014_a",
+      "started_utc": "2026-11-26T18:28:28.627248+00:00",
+      "run_id": "6165cae4fbf94b6f916d1369fd1266fa",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:32:18.223943+00:00",
+      "elapsed_seconds": 229.597
+    },
+    {
+      "row": 9,
+      "task": "arc082_a",
+      "started_utc": "2026-11-26T18:29:39.914639+00:00",
+      "run_id": "586b6d9b371443dd86c774f4edb38975",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:33:02.786795+00:00",
+      "elapsed_seconds": 202.872
+    },
+    {
+      "row": 10,
+      "task": "abc159_d",
+      "started_utc": "2026-11-26T18:29:45.623814+00:00",
+      "run_id": "1e87997018614c5b968ce07d556701a9",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:32:38.973558+00:00",
+      "elapsed_seconds": 173.35
+    },
+    {
+      "row": 11,
+      "task": "agc004_a",
+      "started_utc": "2026-11-26T18:31:07.965161+00:00",
+      "run_id": "400d3eb7452f4a35bebcc814fa328a4c",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:35:16.121241+00:00",
+      "elapsed_seconds": 248.156
+    },
+    {
+      "row": 12,
+      "task": "abc133_c",
+      "started_utc": "2026-11-26T18:32:18.225966+00:00",
+      "run_id": "2da4a5bcb8b84162b2a1d470a51897b3",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:37:12.173478+00:00",
+      "elapsed_seconds": 293.948
+    },
+    {
+      "row": 13,
+      "task": "agc034_a",
+      "started_utc": "2026-11-26T18:32:38.977572+00:00",
+      "run_id": "88a8c125ac7d4cc29e8e5b550f9ef200",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:42:35.019276+00:00",
+      "elapsed_seconds": 596.042
+    },
+    {
+      "row": 14,
+      "task": "abc129_c",
+      "started_utc": "2026-11-26T18:33:02.788645+00:00",
+      "run_id": "372ad378dafa43b5b1c9d1d2fe43c424",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:36:36.272433+00:00",
+      "elapsed_seconds": 213.484
+    },
+    {
+      "row": 15,
+      "task": "abc160_d",
+      "started_utc": "2026-11-26T18:35:16.124295+00:00",
+      "run_id": "293af9a5da4a472a841d7af9f43c3c36",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:37:55.809744+00:00",
+      "elapsed_seconds": 159.685
+    },
+    {
+      "row": 16,
+      "task": "abc172_c",
+      "started_utc": "2026-11-26T18:36:36.276603+00:00",
+      "run_id": "48de1d9c2187438eb03fafccd3209f43",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:39:41.831858+00:00",
+      "elapsed_seconds": 185.555
+    },
+    {
+      "row": 17,
+      "task": "abc153_e",
+      "started_utc": "2026-11-26T18:37:12.181017+00:00",
+      "run_id": "8096d459c5984fe29ca43d2cc88078ee",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:39:57.461107+00:00",
+      "elapsed_seconds": 165.28
+    },
+    {
+      "row": 18,
+      "task": "abc129_d",
+      "started_utc": "2026-11-26T18:37:55.811733+00:00",
+      "run_id": "2913fb336f8344e784e0a93445f90e2e",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:39:43.348685+00:00",
+      "elapsed_seconds": 107.537
+    },
+    {
+      "row": 19,
+      "task": "agc033_a",
+      "started_utc": "2026-11-26T18:39:41.834894+00:00",
+      "run_id": "e866be2929eb4cc79de5796d5b21bfcb",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:41:42.133883+00:00",
+      "elapsed_seconds": 120.299
+    },
+    {
+      "row": 20,
+      "task": "abc147_d",
+      "started_utc": "2026-11-26T18:39:43.351449+00:00",
+      "run_id": "f6ac203e741e41fa806d7b50a69261f1",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:41:36.531438+00:00",
+      "elapsed_seconds": 113.18
+    },
+    {
+      "row": 21,
+      "task": "abc154_e",
+      "started_utc": "2026-11-26T18:39:57.464316+00:00",
+      "run_id": "196ecdf7a30246a8a18c5c986ca27517",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:41:38.900819+00:00",
+      "elapsed_seconds": 101.436
+    },
+    {
+      "row": 22,
+      "task": "abc119_d",
+      "started_utc": "2026-11-26T18:41:36.536466+00:00",
+      "run_id": "2addd23bfd0a4b7c86e1d2172de064b6",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:43:04.627008+00:00",
+      "elapsed_seconds": 88.091
+    },
+    {
+      "row": 23,
+      "task": "arc090_b",
+      "started_utc": "2026-11-26T18:41:38.906259+00:00",
+      "run_id": "75754d42f45a4273bd7ef8214bff6b3f",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:42:50.407559+00:00",
+      "elapsed_seconds": 71.501
+    },
+    {
+      "row": 24,
+      "task": "abc123_d",
+      "started_utc": "2026-11-26T18:41:42.136213+00:00",
+      "run_id": "dd64d0f5523047209327a5a548b062c8",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:43:45.609025+00:00",
+      "elapsed_seconds": 123.473
+    },
+    {
+      "row": 25,
+      "task": "abc122_d",
+      "started_utc": "2026-11-26T18:42:35.021635+00:00",
+      "run_id": "840a79feec0e4db793780229866a2361",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:43:24.486359+00:00",
+      "elapsed_seconds": 49.465
+    },
+    {
+      "row": 26,
+      "task": "arc076_b",
+      "started_utc": "2026-11-26T18:42:50.411132+00:00",
+      "run_id": "193a4fbb022e4c56a4fcd0712c79ba47",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:44:16.061769+00:00",
+      "elapsed_seconds": 85.651
+    },
+    {
+      "row": 27,
+      "task": "arc061_b",
+      "started_utc": "2026-11-26T18:43:04.629300+00:00",
+      "run_id": "e71417f788c04f3384cb93490c924e11",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:43:53.897709+00:00",
+      "elapsed_seconds": 49.268
+    },
+    {
+      "row": 28,
+      "task": "agc025_b",
+      "started_utc": "2026-11-26T18:43:24.488529+00:00",
+      "run_id": "aee4c215d64b4c17ab9d806ae651eca5",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:44:11.736633+00:00",
+      "elapsed_seconds": 47.248
+    },
+    {
+      "row": 29,
+      "task": "agc014_c",
+      "started_utc": "2026-11-26T18:43:45.633202+00:00",
+      "run_id": "ad1eb2bfa8cf4b11b5bd44286915a294",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:45:03.932442+00:00",
+      "elapsed_seconds": 78.299
+    },
+    {
+      "row": 30,
+      "task": "agc004_b",
+      "started_utc": "2026-11-26T18:43:53.900526+00:00",
+      "run_id": "8b68cb226d08413ca57a8bf25f2363d4",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:45:41.008931+00:00",
+      "elapsed_seconds": 107.108
+    },
+    {
+      "row": 31,
+      "task": "abc127_e",
+      "started_utc": "2026-11-26T18:44:11.739574+00:00",
+      "run_id": "517b87030b074fd2b8d5afb504112367",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:45:36.320277+00:00",
+      "elapsed_seconds": 84.581
+    },
+    {
+      "row": 32,
+      "task": "arc075_c",
+      "started_utc": "2026-11-26T18:44:16.065441+00:00",
+      "run_id": "febec5713bde4992ae3b8a456d814021",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:45:18.908942+00:00",
+      "elapsed_seconds": 62.844
+    },
+    {
+      "row": 33,
+      "task": "abc158_f",
+      "started_utc": "2026-11-26T18:45:03.949306+00:00",
+      "run_id": "625c235dc2ba48369f3d32db94d31cb4",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:46:17.294683+00:00",
+      "elapsed_seconds": 73.345
+    },
+    {
+      "row": 34,
+      "task": "abc145_f",
+      "started_utc": "2026-11-26T18:45:18.914184+00:00",
+      "run_id": "a275c3d133bc4a7790e07b4afb63c4f8",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:47:07.656627+00:00",
+      "elapsed_seconds": 108.742
+    },
+    {
+      "row": 35,
+      "task": "abc172_f",
+      "started_utc": "2026-11-26T18:45:36.323555+00:00",
+      "run_id": "ce19f92c31fc449ca7586dfbe4922222",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:47:02.771780+00:00",
+      "elapsed_seconds": 86.448
+    },
+    {
+      "row": 36,
+      "task": "abc136_f",
+      "started_utc": "2026-11-26T18:45:41.010998+00:00",
+      "run_id": "dd0701b070964286b67750a88fbf0a27",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:46:55.526656+00:00",
+      "elapsed_seconds": 74.516
+    },
+    {
+      "row": 37,
+      "task": "abc138_f",
+      "started_utc": "2026-11-26T18:46:17.296456+00:00",
+      "run_id": "8c1138a1dc5142aea11c711e1347452b",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:47:27.884808+00:00",
+      "elapsed_seconds": 70.588
+    },
+    {
+      "row": 38,
+      "task": "arc102_c",
+      "started_utc": "2026-11-26T18:46:55.528415+00:00",
+      "run_id": "6efca95a6e85470894ece8c41b845070",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:48:09.123543+00:00",
+      "elapsed_seconds": 73.595
+    },
+    {
+      "row": 39,
+      "task": "agc023_c",
+      "started_utc": "2026-11-26T18:47:02.777034+00:00",
+      "run_id": "d9689f935b684093a27bcb2ef07c8ffc",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:47:48.808472+00:00",
+      "elapsed_seconds": 46.031
+    },
+    {
+      "row": 40,
+      "task": "agc027_b",
+      "started_utc": "2026-11-26T18:47:07.670927+00:00",
+      "run_id": "16dd56c81a3e44f39fa96df126935c62",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:48:24.295966+00:00",
+      "elapsed_seconds": 76.625
+    },
+    {
+      "row": 41,
+      "task": "agc038_d",
+      "started_utc": "2026-11-26T18:47:27.887257+00:00",
+      "run_id": "3c6c224a014b417a93068693eb2ba9d8",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:48:31.036199+00:00",
+      "elapsed_seconds": 63.149
+    },
+    {
+      "row": 42,
+      "task": "agc012_d",
+      "started_utc": "2026-11-26T18:47:48.830907+00:00",
+      "run_id": "3734398d1b814e6fa3cc26eb99810e81",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:50:56.187310+00:00",
+      "elapsed_seconds": 187.356
+    },
+    {
+      "row": 43,
+      "task": "agc045_b",
+      "started_utc": "2026-11-26T18:48:09.126119+00:00",
+      "run_id": "fe82e551ec85409d9b2f99853a93f6d3",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:49:33.819399+00:00",
+      "elapsed_seconds": 84.693
+    },
+    {
+      "row": 44,
+      "task": "agc005_d",
+      "started_utc": "2026-11-26T18:48:24.317527+00:00",
+      "run_id": "1d921725f49149d7afcfec58fc2e261a",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:50:21.708675+00:00",
+      "elapsed_seconds": 117.391
+    },
+    {
+      "row": 45,
+      "task": "arc088_d",
+      "started_utc": "2026-11-26T18:48:31.038523+00:00",
+      "run_id": "d259a1cf6f2f4b688dd36ceee710f247",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:50:00.750842+00:00",
+      "elapsed_seconds": 89.712
+    },
+    {
+      "row": 46,
+      "task": "arc069_d",
+      "started_utc": "2026-11-26T18:49:33.828693+00:00",
+      "run_id": "5b00973b392d4c388cb9edec69215f8c",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:51:14.217466+00:00",
+      "elapsed_seconds": 100.389
+    },
+    {
+      "row": 47,
+      "task": "arc084_d",
+      "started_utc": "2026-11-26T18:50:00.754877+00:00",
+      "run_id": "4995bbe43a324d9a949d9f06c38daa78",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:51:13.716117+00:00",
+      "elapsed_seconds": 72.961
+    },
+    {
+      "row": 48,
+      "task": "arc100_d",
+      "started_utc": "2026-11-26T18:50:21.729850+00:00",
+      "run_id": "4e69546b15484d71943ac810c890e5ce",
+      "status": "local_limit",
+      "finished_utc": "2026-11-26T18:51:41.761044+00:00",
+      "elapsed_seconds": 80.031
+    },
+    {
+      "row": 49,
+      "task": "agc046_f",
+      "started_utc": "2026-11-26T18:50:56.190065+00:00",
+      "run_id": "f37bbb081db24e0a962383cb8754871a",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:52:13.046542+00:00",
+      "elapsed_seconds": 76.856
+    },
+    {
+      "row": 50,
+      "task": "agc021_e",
+      "started_utc": "2026-11-26T18:51:13.718832+00:00",
+      "run_id": "8d638bd24bed4acb84b40356b16e823d",
+      "status": "semantic_unknown",
+      "finished_utc": "2026-11-26T18:52:12.202330+00:00",
+      "elapsed_seconds": 58.483
+    }
+  ],
+  "observations_sha256": "c435ef0b44e9d1af0f008e5bae5268b6c5d089fbd537871ebeabcbe1dbbb5775"
+}

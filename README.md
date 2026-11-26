@@ -6,6 +6,8 @@ The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. S
 
 The validator-only TrickyBugs50 experiment builds each input and output validator independently, records every model response attempt, and scores the accepted modules on held-out archive data and format controls. [Results](reports/validator-stability-20261126T151233Z/REPORT.md) · [Reproduction commands](reports/validator-stability-20261126T151233Z/REPRODUCE.md)
 
+The paired experiment on `fix/validator-builder-stability@3fe5c24` found 9 confirmed wrong answers in 50 tasks with the full no-review agent and 2 in 50 with the one-call baseline. Both methods returned 50 candidates. [Paired report, adjudications and reproduction commands](reports/trickybugs50-paired-20261126T182347Z-3fe5c24/REPORT.md)
+
 ## Run one pair on the work server
 
 ```sh
