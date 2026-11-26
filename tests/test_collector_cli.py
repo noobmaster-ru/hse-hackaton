@@ -56,6 +56,8 @@ class CollectorCliTests(unittest.TestCase):
             manifest.write_text(json.dumps(entries), encoding="utf-8")
             config = json.loads((ROOT / "profile.json").read_bytes())
             config["tracing"]["enabled"] = False
+            config["generation"] = {"strategies": {"logic": True, "boundary": False},
+                                    "max_rounds": 1, "max_unique_inputs": 2}
             profile = root / "profile.json"
             profile.write_text(json.dumps(config), encoding="utf-8")
             output = root / "result.jsonl"
@@ -64,6 +66,7 @@ class CollectorCliTests(unittest.TestCase):
                              dict(SPEC, form="single_integer"), review(False),
                              {"stdin": "-1", "hypothesis": "The rejected input exercises a sign assumption."},
                              {"stdin": ACCEPTED, "hypothesis": REASON},
+                             {"selected_candidate_id": "c0002"},
                              {"stdin": None, "hypothesis": None}])
             def complete(transport, request):
                 return Reply(json.dumps(next(scripted)), {})
@@ -75,7 +78,7 @@ class CollectorCliTests(unittest.TestCase):
             launched = [(call.args[1], call.args[2]) for call in jobs.call_args_list]
             self.assertEqual(launched, [(SUBMISSION, ACCEPTED.encode()), (REFERENCE, ACCEPTED.encode())])
             self.assertNotEqual(jobs.call_args_list[0].args[4], jobs.call_args_list[1].args[4])
-            self.assertEqual(calls.call_count, 8)
+            self.assertEqual(calls.call_count, 9)
             for call in calls.call_args_list:
                 self.assertNotIn("Offline reference fixture", str(call.args[1]["messages"]))
 

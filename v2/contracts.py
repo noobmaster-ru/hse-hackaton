@@ -158,10 +158,48 @@ def check_generate(obj, statement):
     if obj["stdin"] is None and obj["hypothesis"] is None:
         return
     string(obj["stdin"], "stdin", empty=True)
-    hypothesis = obj["hypothesis"]
+    check_hypothesis(obj["hypothesis"])
+
+
+def check_hypothesis(hypothesis):
     string(hypothesis, "hypothesis", max_bytes=1600)
-    if len(hypothesis) > 400 or len(hypothesis.splitlines()) != 1:
+    if len(hypothesis) > 400 or any(c in hypothesis for c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029") or not re.search("[A-Za-z]", hypothesis):
         raise ResponseError("hypothesis must be a single line of at most 400 characters")
+
+
+def check_boundary(obj, statement):
+    exact(obj, "candidates")
+    batch = obj["candidates"]
+    if not isinstance(batch, list) or len(batch) > 3:
+        raise ResponseError("Expected up to three candidates")
+    for candidate in batch:
+        check_generate(candidate, statement)
+        if candidate["stdin"] is None:
+            raise ResponseError("Boundary abstains with an empty array")
+
+
+def check_compiler(obj, statement):
+    exact(obj, "stdin", "hypothesis", "diagnostic_id")
+    if all(value is None for value in obj.values()):
+        return
+    string(obj["stdin"], "stdin", empty=True)
+    check_hypothesis(obj["hypothesis"])
+    string(obj["diagnostic_id"], "diagnostic_id")
+
+
+def check_stress(obj, statement):
+    exact(obj, "generator_code", "hypothesis", "target")
+    if all(value is None for value in obj.values()):
+        return
+    string(obj["generator_code"], "generator_code", max_bytes=16384)
+    check_hypothesis(obj["hypothesis"])
+    if obj["target"] not in ("answer", "time_complexity"):
+        raise ResponseError("Unknown stress target")
+
+
+def check_judge(obj, statement):
+    exact(obj, "selected_candidate_id")
+    string(obj["selected_candidate_id"], "selected_candidate_id")
 
 
 def reject_constant(token):
@@ -235,7 +273,8 @@ def response_object(text):
 def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
               "build": check_build, "review": check_review, "review_input": check_input_review,
-              "generate": check_generate}
+              "generate": check_generate, "boundary": check_boundary,
+              "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge}
     obj, source = response_object(text)
     checks[operation](obj, statement)
     return obj, source

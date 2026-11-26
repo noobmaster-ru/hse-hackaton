@@ -49,14 +49,18 @@ class OpenRouter:
             "openrouter.ai", timeout=self.timeout, context=ssl.create_default_context()
         )
         try:
+            payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
             connection.request(
                 "POST", "/api/v1/chat/completions",
-                body=json.dumps(request, ensure_ascii=False).encode("utf-8"),
+                body=payload,
                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
             )
             response = connection.getresponse()
             if response.status != 200:
-                raise ProviderError(f"OpenRouter returned HTTP {response.status}")
+                detail = response.read(65536).lower()
+                context = " (context limit)" if b"context" in detail or response.status == 413 else ""
+                raise ProviderError(f"OpenRouter returned HTTP {response.status}{context}, "
+                                    f"request_bytes={len(payload)}, max_tokens={request.get('max_tokens')}")
             max_bytes = 4 * 1024 * 1024
             body = response.read(max_bytes + 1)
             if len(body) > max_bytes:

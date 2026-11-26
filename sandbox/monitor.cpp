@@ -65,6 +65,13 @@ static void launch(const std::string& phase) {
     if (phase == "compile") {
         execl("/usr/bin/g++", "g++", "-std=gnu++17", "-O2", "-pipe", "-DONLINE_JUDGE",
               "/job/main.cpp", "-o", "/tmp/program", nullptr);
+    } else if (phase == "gcc_warnings" || phase == "gcc_analyzer") {
+        const char* profile = phase == "gcc_analyzer" ? "-fanalyzer" : "-Wall";
+        execl("/usr/bin/g++", "g++", "-std=gnu++17", "-DONLINE_JUDGE", "-O0", profile,
+              "-Wall", "-Wextra", "-Wduplicated-cond", "-Wbool-compare", "-fdiagnostics-format=json",
+              "-c", "/job/main.cpp", "-o", "/dev/null", nullptr);
+    } else if (phase == "materialize") {
+        execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_materialize.py", nullptr);
     } else if (phase == "validator") {
         execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", nullptr);
     } else if (phase == "validator_input") {
@@ -77,11 +84,12 @@ static void launch(const std::string& phase) {
 }
 
 static int run(int argc, char** argv) {
-    if (argc != 5) throw std::runtime_error("expected phase, seconds, output bytes, executable bytes");
+    if (argc != 6) throw std::runtime_error("expected phase, seconds, output bytes, executable bytes");
     const std::string phase = argv[1];
     const double seconds = std::stod(argv[2]);
     const size_t limit = std::stoul(argv[3]);
     const size_t binary_limit = std::stoul(argv[4]);
+    const size_t stdout_limit = std::stoul(argv[5]);
     if (prctl(PR_SET_DUMPABLE, 0) != 0) throw std::runtime_error("could not protect monitor");
     const char* memory_path = "/sys/fs/cgroup/memory.events";
     const char* process_path = "/sys/fs/cgroup/pids.events";
@@ -113,7 +121,7 @@ static int run(int argc, char** argv) {
     for (;;) {
         struct pollfd fds[] = {{stdout_capture.fd, POLLIN, 0}, {stderr_capture.fd, POLLIN, 0}};
         if (poll(fds, 2, 2) < 0 && errno != EINTR) throw std::runtime_error("poll failed");
-        stdout_capture.drain(limit);
+        stdout_capture.drain(stdout_limit);
         stderr_capture.drain(limit);
         auto waited = wait4(child, &status, WNOHANG, &usage);
         elapsed = std::chrono::duration<double>(Clock::now() - start).count();
@@ -127,7 +135,7 @@ static int run(int argc, char** argv) {
     }
     // Detach surviving descendants. The container namespace ends with PID 1.
     kill(-child, SIGKILL);
-    stdout_capture.drain(limit); stderr_capture.drain(limit);
+    stdout_capture.drain(stdout_limit); stderr_capture.drain(limit);
     int startup_errno = 0;
     if (read(startup[0], &startup_errno, sizeof(startup_errno)) < 0)
         throw std::runtime_error("could not observe exec");

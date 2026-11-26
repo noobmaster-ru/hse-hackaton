@@ -65,7 +65,7 @@ def _attach(container, timeout, maximum):
                 proc.kill()
 
 
-def _parse_frame(frame, phase, output_cap, executable_cap):
+def _parse_frame(frame, phase, output_cap, executable_cap, stdout_cap=None):
     header, separator, body = frame.partition(b"\n")
     if len(header) > 4096 or not separator:
         raise MonitorError("Missing monitor result frame")
@@ -73,7 +73,7 @@ def _parse_frame(frame, phase, output_cap, executable_cap):
     if metadata["phase"] != phase:
         raise MonitorError("Unexpected monitor phase")
     lengths = [metadata[key] for key in ("stdout_bytes", "stderr_bytes", "binary_bytes")]
-    maxima = [output_cap, output_cap, executable_cap if phase == "compile" else 0]
+    maxima = [stdout_cap if stdout_cap is not None else output_cap, output_cap, executable_cap if phase == "compile" else 0]
     if any(type(n) is not int or not 0 <= n <= m for n, m in zip(lengths, maxima)):
         raise MonitorError("Invalid monitor stream lengths")
     if sum(lengths) != len(body):
@@ -170,6 +170,9 @@ class Sandbox:
         memory = math.ceil(limits["memory_mib"]["value"] * _MIB)
         cap = limits["output_bytes_per_stream"]["value"]
         binary_cap = limits["executable_bytes"]["value"]
+        stdout_cap = self.settings.get("generated_input_bytes", _MIB) if phase == "materialize" else cap
+        if phase == "materialize":
+            limits["generated_input_bytes"] = _limit(stdout_cap)
         metadata = {"phase": phase, "container": container, "image": self.image, "limits": limits}
         try:
             image_id = self.validator_runtime_id()
@@ -186,7 +189,7 @@ class Sandbox:
             "--ulimit", "nofile=128:128", "--ulimit", f"fsize={binary_cap}:{binary_cap}",
             "--tmpfs", f"/tmp:rw,nosuid,nodev,noexec,size={memory},mode=1777",
             "--mount", f"type=bind,src={job},dst=/job,readonly,bind-recursive=disabled",
-            image_id, phase, str(seconds), str(cap), str(binary_cap),
+            image_id, phase, str(seconds), str(cap), str(binary_cap), str(stdout_cap),
         ]
         started = False
         try:
@@ -195,7 +198,7 @@ class Sandbox:
                 raise MonitorError(created.stderr.decode(errors="replace")[:2048])
             # No retry after this transition, even if the client loses the response.
             started = True
-            frame, diagnostics = _attach(container, seconds + self.control_timeout, 2 * cap + binary_cap + 4096)
+            frame, diagnostics = _attach(container, seconds + self.control_timeout, stdout_cap + cap + (binary_cap if phase == "compile" else 0) + 4096)
             state_result = _cli(["inspect", "--format", "{{json .State}}", container], self.control_timeout)
             if state_result.returncode:
                 raise MonitorError("Docker state inspection failed")
@@ -210,7 +213,7 @@ class Sandbox:
             if not frame:
                 message = diagnostics.decode(errors="replace")[:2048] or "Docker monitor returned no frame"
                 raise MonitorError(message)
-            observed, out, err, binary = _parse_frame(frame, phase, cap, binary_cap)
+            observed, out, err, binary = _parse_frame(frame, phase, cap, binary_cap, stdout_cap)
             metadata.update(observed)
             if state["Status"] != "exited" or state["ExitCode"] != 0:
                 raise MonitorError("Docker monitor did not exit normally")
@@ -245,6 +248,42 @@ class Sandbox:
         if observed["signal"] == signal.SIGXFSZ:
             return "file_bytes"
         return None
+
+    def diagnostic_build(self, source, profile, workdir):
+        if profile not in ("gcc_warnings", "gcc_analyzer"):
+            raise ValueError("Unknown diagnostic profile")
+        with _job_directory(profile) as job:
+            _write(job, "main.cpp", source.encode())
+            obs, out, err, _ = self._phase(profile, job, self._limits("compile"))
+        result = {"status": "ok", "observation": obs, "artifacts": {}}
+        self._streams(result, workdir, profile, out, err)
+        if "failure" in obs:
+            result["status"] = "infrastructure_error"
+        elif self._breach(obs):
+            result.update(status="diagnostic_limit", breached_limit=self._breach(obs))
+        elif obs["exit_status"] != 0:
+            result["status"] = "compile_error"
+        return result
+
+    def materialize(self, code, workdir):
+        (workdir / "generator.py").write_bytes(code.encode())
+        with _job_directory("materialize") as job:
+            _write(job, "generator.py", code.encode())
+            observed, out, err, _ = self._phase("materialize", job, self._limits("validator"))
+        result = {"status": "ok", "observation": observed, "artifacts": {}}
+        self._streams(result, workdir, "generator", out, err)
+        if "failure" in observed:
+            result["status"] = "infrastructure_error"
+        elif self._breach(observed):
+            result["status"] = self._breach(observed)
+        elif observed["exit_status"] != 0:
+            result["status"] = "script_error"
+        else:
+            try:
+                out.decode("utf-8")
+            except UnicodeDecodeError:
+                result["status"] = "invalid_utf8"
+        return result, out if result["status"] == "ok" else None
 
     def check_validator_syntax(self, code):
         with _job_directory("validator_syntax") as job:

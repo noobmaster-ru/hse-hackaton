@@ -69,6 +69,23 @@ class TestTrace(unittest.TestCase):
         self.assertEqual(rows[-2]["output"]["priority"], 1)
         self.assertEqual(rows[-1]["output"], result)
 
+    def test_large_event_reconstructs_sanitized_envelope(self):
+        import base64
+        from v2.trace import wire
+        trace = Trace("f" * 32, self.path, self.config)
+        payload = ("строка\\" + chr(10) + "🌳") * 8000 + "example-provider-secret"
+        trace.event("judge.judge", {"request": payload}, {"selected_candidate_id": "c0003"}, kind="generation")
+        with patch("v2.trace.BATCH_BYTES", 12000):
+            _, *parts = trace._events("semantic_unknown")
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(wire({"batch": [p]})) <= 12000 for p in parts))
+        self.assertEqual([p["body"]["metadata"]["part"] for p in parts], list(range(1, len(parts)+1)))
+        original = json.loads(b"".join(base64.b64decode(p["body"]["output"]) for p in parts))
+        self.assertEqual(original["body"]["input"]["request"], payload.replace("example-provider-secret", "[redacted]"))
+        for p in parts:
+            self.assertEqual(p["body"]["metadata"]["original_id"], original["body"]["id"])
+            self.assertEqual(p["body"]["traceId"], trace.run_id)
+
     def test_disabled(self):
         self.config["tracing"]["enabled"] = False
         trace = Trace("c" * 32, self.path, self.config)

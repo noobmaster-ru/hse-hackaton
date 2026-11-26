@@ -1,22 +1,20 @@
 """Trusted orchestration. Only the input gate can dispatch a submission."""
 
+from copy import deepcopy
 import base64
 import hashlib
 import math
+import shutil
 from pathlib import Path
 import time
 import uuid
 
+from .generation import (PROFILES, STRATEGIES, STREAMS, candidate_card, generation_config,
+                         selected_diagnostics)
 from .roles import Agents, ProviderError, ResponseError, VALIDATOR_VERSION
 from .sandbox import Sandbox
 from .trace import Trace
 from .validators import StageFailure, accepted_validator, save_json
-
-
-def select(candidates):
-    if len(candidates) > 1:
-        raise ValueError("Generator exceeded the single candidate slot")
-    return min(candidates, key=lambda item: item["priority"], default=None)
 
 
 def stream_artifact(path):
@@ -30,16 +28,21 @@ def stream_artifact(path):
 
 
 def check_config(config):
+    config = deepcopy(config)
+    config["generation"] = generation_config(config.get("generation", {
+        "strategies": {"logic": True, "boundary": True}, "max_rounds": 3, "max_unique_inputs": 12}))
+    if isinstance(config.get("sandbox"), dict):
+        config["sandbox"].setdefault("generated_input_bytes", 1024 * 1024)
     groups = {"modules": {"input_validation", "output_validation", "submission", "validator_cache"},
               "model_settings": {"temperature", "max_tokens", "timeout_seconds"},
               "repairs": {"input", "validator"},
               "sandbox": {"image", "docker_timeout_seconds", "time_seconds", "memory_mib", "compile_seconds", "compile_memory_mib",
-                          "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "executable_bytes"},
+                          "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "generated_input_bytes", "executable_bytes"},
               "tracing": {"enabled", "base_url", "timeout_seconds"}}
     required = {"agent_mode": "multi_agent", "provider": "openrouter",
                 "api_type": "openai_chat_completions", "tool_calling": False,
                 "model": "qwen/qwen3.6-27b"}
-    if set(config) != {*required, *groups, "prompt_version"}:
+    if set(config) != {*required, *groups, "generation", "prompt_version"}:
         raise ValueError("Expected the top-level fields in profile.json")
     for group, fields in groups.items():
         if not isinstance(config[group], dict) or set(config[group]) != fields:
@@ -55,11 +58,11 @@ def check_config(config):
         if type(value) is not int or not 0 <= value <= 8:
             raise ValueError(f"Invalid repair budget: {name}")
     for name in ("docker_timeout_seconds", "time_seconds", "memory_mib", "compile_seconds", "compile_memory_mib",
-                 "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "executable_bytes"):
+                 "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "generated_input_bytes", "executable_bytes"):
         value = config["sandbox"][name]
         if type(value) not in (int, float) or not 0 < value <= 2**40:
             raise ValueError(f"Invalid sandbox limit: {name}")
-    for key in ("output_bytes", "pids", "executable_bytes"):
+    for key in ("output_bytes", "generated_input_bytes", "pids", "executable_bytes"):
         if type(config["sandbox"][key]) is not int:
             raise ValueError(f"Expected an integer for {key}")
     settings, tracing = config["model_settings"], config["tracing"]
@@ -75,6 +78,8 @@ def check_config(config):
     for string in (config["prompt_version"], config["sandbox"]["image"]):
         if not isinstance(string, str) or not string.strip():
             raise ValueError("Prompt version and sandbox image must be nonempty strings")
+
+    return config
 
 
 class Run:
@@ -97,6 +102,13 @@ class Run:
                        "submission_jobs": 0, "execution_count": 0, "local_failure": False,
                        "stages": {}, "artifacts": {"log": "events.jsonl", "report": "report.json"},
                        "inputs": {}}
+        self.seen = {}
+        self.diagnostics = []
+        self.call_number = 0
+        self.draft_number = 0
+        self.report.update(eligible_candidate_ids=[], selected_candidate_id=None, selected_status=None, judge_calls=0,
+                           diagnostic_builds=0, python_jobs=0, materializations=[], rounds=[], strategies={},
+                           unique_inputs=0, completed_executions=0)
         for name, value, filename in (("statement", statement, "statement.txt"), ("submission", source, "submission.cpp")):
             data = value.encode("utf-8")
             (self.path / filename).write_bytes(data)
@@ -111,6 +123,7 @@ class Run:
         self.checkpoint()
 
     def checkpoint(self):
+        self.report["model_calls"] = self.agents.call_count
         save_json(self.path / "report.json", self.report)
 
     def stage(self, name, status, **details):
@@ -135,94 +148,270 @@ class Run:
             self.stage(name, "accepted", artifact=filename)
             self.checkpoint()
 
-    def candidate(self):
-        previous = rule = None
-        for iteration in range(self.config["repairs"]["input"] + 1):
-            self.stage("generation", "started", iteration=iteration)
+    def diagnostic_evidence(self):
+        directory = self.path / "diagnostics"
+        directory.mkdir()
+        raw = {}
+        profiles = {}
+        self.report["diagnostics"] = {"profiles": profiles}
+        for profile in PROFILES:
             started = time.time()
-            draft = self.agents.generate(self.statement, self.source, previous, rule, iteration)
-            self.stage("generation", "completed", iteration=iteration)
-            slot = [] if draft["stdin"] is None else [{**draft, "priority": 1}]
-            selected = select(slot)
-            self.trace.event("generator.proposal", {"iteration": iteration, "previous_rule": rule},
-                             {"count": len(slot), **draft}, started=started)
-            self.stage("selection", "completed", count=len(slot))
-            self.trace.event("judge.selection", {"iteration": iteration, "priorities": [d["priority"] for d in slot]},
-                             {"selected_priority": 1 if selected else None})
-            if selected is None:
-                self.report.update(priority=None, hypothesis=None)
-                return None, "no_candidate"
-            self.report.update(priority=selected["priority"], hypothesis=selected["hypothesis"])
-            data = selected["stdin"].encode("utf-8")
-            filename = f"draft-{iteration}.stdin"
-            (self.path / filename).write_bytes(data)
-            record = {"iteration": iteration, "path": filename, "priority": 1, "hypothesis": selected["hypothesis"]}
-            self.report["drafts"].append(record)
-            if "input" not in self.validators:
-                record["validation"] = {"status": "skipped", "reason": "disabled"}
-                self.report["validation"]["input"] = record["validation"]
-                if self.config["modules"]["submission"]:
-                    self.stage("submission", "skipped", reason="required input check disabled")
-                return data, "unexecuted"
-            self.stage("input_check", "started")
-            started = time.time()
-            result = self.sandbox.validate_input(self.validators["input"]["code"], data)
-            record["validation"] = result
-            self.report["validation"]["input"] = result
-            self.stage("input_check", result["status"], iteration=iteration)
-            self.trace.event("input.check", {"draft": filename, "stdin": selected["stdin"]}, result, started=started)
+            self.report["diagnostic_builds"] += 1
             self.checkpoint()
-            if result["status"] == "accept":
-                return data, None
-            if result["status"] != "reject":
-                return None, "infrastructure_error" if result["status"] == "infrastructure_error" else "validator_failure"
-            previous, rule = selected["stdin"], result["rule"]
-        return None, "input_rejected"
+            result = self.sandbox.diagnostic_build(self.source, profile, directory)
+            profiles[profile] = result
+            streams = {k: stream_artifact(directory / v) for k, v in result["artifacts"].items()}
+            self.trace.event("gcc.build", {"strategy": "compiler_guided", "profile": profile},
+                             {**result, "streams": streams}, started=started)
+            if result["status"] == "infrastructure_error":
+                raise StageFailure("infrastructure_error", f"{profile} unavailable")
+            if result["status"] == "ok":
+                raw[profile] = (directory / result["artifacts"][profile + ".stderr"]).read_bytes()
+        self.diagnostics = selected_diagnostics(raw)
+        self.report["diagnostics"]["selected"] = self.diagnostics
+        if not self.diagnostics:
+            reason = next((p["status"] for p in profiles.values() if p["status"] != "ok"),
+                          "no_applicable_diagnostics")
+            self.report["strategies"]["compiler_guided"].update(status="skipped", reason=reason)
+        self.trace.event("gcc.selection", {"profiles": list(profiles)}, self.report["diagnostics"])
 
-    def process(self):
-        self.prepare()
-        data, status = self.candidate()
-        if data is None:
-            return status
-        (self.path / "candidate.stdin").write_bytes(data)
-        self.report["artifacts"]["candidate"] = "candidate.stdin"
-        if status or not self.config["modules"]["submission"]:
-            return "unexecuted"
+    def observe(self, record, data, directory):
+        def event(name, inputs, outputs, started):
+            self.trace.event(name, {"candidate_id": record["candidate_id"], **inputs}, outputs, started=started)
+
+        if "input" not in self.validators:
+            record.update(status="unexecuted", validation={"status": "skipped", "reason": "disabled"},
+                          submission={"status": "skipped", "reason": "required input check disabled"})
+            return
+        started = time.time()
+        observed = self.sandbox.validate_input(self.validators["input"]["code"], data)
+        record["validation"] = observed
+        self.stage("input_check", observed["status"])
+        event("input.check", {"stdin": data, "sha256": record["sha256"]}, observed, started)
+        if observed["status"] == "reject":
+            record["status"] = "input_rejected"
+            record["submission"]["reason"] = "input rejected"
+            return
+        if observed["status"] != "accept":
+            record["status"] = "infrastructure_error" if observed["status"] == "infrastructure_error" else "validator_failure"
+            raise StageFailure(record["status"], f"Input check failed for {record['candidate_id']}")
+        if not self.config["modules"]["submission"]:
+            record.update(status="unexecuted", submission={"status": "skipped", "reason": "disabled"})
+            return
         spec = self.validators["input"]["spec"]
         limits = {key: spec[key] for key in ("time_seconds", "memory_mib", "time_clause", "memory_clause")}
-        self.stage("submission", "dispatching")
-        # Commit the pending state before crossing the one-shot boundary. A hard stop
-        # leaves an inspectable interruption; the CLI has no resume/replay path.
-        self.report.update(status="interrupted", execution_count=None, submission_jobs=1)
+        job = self.report["submission_jobs"] + 1
+        self.stage("submission", "dispatching", candidate_id=record["candidate_id"])
+        record.update(status="interrupted", submission_jobs=1, execution_count=None, submission={"status": "dispatching"})
+        self.report.update(status="interrupted", execution_count=None, submission_jobs=job)
+        save_json(directory / "result.json", record)
         self.checkpoint()
         started = time.time()
-        self.trace.event("sandbox.dispatch", {"stdin": "candidate.stdin", "source": "submission.cpp",
-                                              "statement_limits": limits}, {"job": 1})
-        result = self.sandbox.submit(self.source, data, limits, self.path)
-        self.report.update(sandbox=result, execution_count=result["execution_count"])
+        event("sandbox.dispatch", {"stdin": record["path"], "sha256": record["sha256"], "statement_limits": limits},
+              {"job": job}, started)
+        result = self.sandbox.submit(self.source, data, limits, directory)
+        count = result["execution_count"]
+        if count is not None:
+            self.report["completed_executions"] += count
+        self.report.update(status="collecting", execution_count=None if count is None else self.report["completed_executions"])
+        record.update(sandbox=result, status=result["status"], execution_count=count, submission={"status": result["status"]})
         self.stage("submission", result["status"])
         streams = {}
-        for file in ("compiler.stdout", "compiler.stderr", "program.stdout", "program.stderr"):
-            if (self.path / file).is_file():
-                self.report["artifacts"][file] = file
-                streams[file] = stream_artifact(self.path / file)
-        self.trace.event("sandbox.result", {"job": 1}, {**result, "streams": streams}, started=started)
+        for name in STREAMS:
+            if (directory / name).is_file():
+                record["artifacts"][name] = (directory / name).relative_to(self.path).as_posix()
+                streams[name] = stream_artifact(directory / name)
+        event("sandbox.result", {"job": job}, {**result, "streams": streams}, started)
         self.checkpoint()
+        if result["status"] in ("interrupted", "infrastructure_error"):
+            raise StageFailure(result["status"], f"Submission job {job}: {result['status']}")
         if result["status"] != "normal":
-            return result["status"]
+            record["output_check"]["reason"] = result["status"]
+            return
         if "output" not in self.validators:
-            self.report["validation"]["output"] = {"status": "skipped", "reason": "disabled"}
-            return "semantic_unknown"
-        self.stage("output_check", "started")
-        output = (self.path / "program.stdout").read_bytes()
+            record.update(status="semantic_unknown", output_check={"status": "skipped", "reason": "disabled"})
+            return
         started = time.time()
-        observed = self.sandbox.validate(self.validators["output"]["code"], data, output)
-        self.report["validation"]["output"] = observed
-        self.stage("output_check", observed["status"])
-        self.trace.event("output.check", {"actual_stdout": "program.stdout", "candidate": "candidate.stdin",
-                                         "stdout_sha256": hashlib.sha256(output).hexdigest()}, observed, started=started)
-        return {"accept": "semantic_unknown", "reject": "structural_failure", "crash": "validator_failure",
-                "infrastructure_error": "infrastructure_error"}[observed["status"]]
+        output = (directory / "program.stdout").read_bytes()
+        result = self.sandbox.validate(self.validators["output"]["code"], data, output)
+        record["output_check"] = result
+        self.stage("output_check", result["status"])
+        event("output.check", {"stdout": output, "input_sha256": record["sha256"]}, result, started)
+        record["status"] = {"accept": "semantic_unknown", "reject": "structural_failure",
+                            "infrastructure_error": "infrastructure_error", "crash": "validator_failure"}[result["status"]]
+        if record["status"] in ("infrastructure_error", "validator_failure"):
+            raise StageFailure(record["status"], f"Output check failed for {record['candidate_id']}")
+
+    def register(self, proposal, context):
+        self.draft_number += 1
+        origin = {**context, "draft_id": f"p{self.draft_number:04}", "hypothesis": proposal["hypothesis"]}
+        if "diagnostic_id" in proposal:
+            origin["diagnostic_id"] = proposal["diagnostic_id"]
+        if "generator_code" in proposal:
+            directory = self.path / "generation" / origin["draft_id"]
+            directory.mkdir(parents=True)
+            started = time.time()
+            self.report["python_jobs"] += 1
+            self.checkpoint()
+            result, data = self.sandbox.materialize(proposal["generator_code"], directory)
+            origin.update(target=proposal["target"], generator=(directory / "generator.py").relative_to(self.path).as_posix())
+            result_path = directory / "result.json"
+            save_json(result_path, result)
+            self.report["materializations"].append({**origin, "status": result["status"],
+                                                   "result_path": result_path.relative_to(self.path).as_posix()})
+            streams = {k: stream_artifact(directory / v) for k, v in result["artifacts"].items()}
+            self.trace.event("stress.materialize", {**origin, "code": proposal["generator_code"]},
+                             {**result, "streams": streams}, started=started)
+            if result["status"] == "infrastructure_error":
+                raise StageFailure("infrastructure_error", "Stress materialization unavailable")
+            if data is None:
+                return None
+        else:
+            data = proposal["stdin"].encode()
+        origin.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        if data in self.seen:
+            self.trace.event("candidate.duplicate", origin, {"first_candidate_id": self.seen[data]})
+            return None
+        cid = f"c{len(self.seen) + 1:04}"
+        self.seen[data] = cid
+        self.report["unique_inputs"] = len(self.seen)
+        directory = self.path / "attempts" / cid
+        directory.mkdir(parents=True)
+        (directory / "stdin").write_bytes(data)
+        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/stdin",
+                  "result_path": f"attempts/{cid}/result.json", "execution_count": 0, "submission_jobs": 0,
+                  "submission": {"status": "skipped", "reason": "not dispatched"},
+                  "output_check": {"status": "skipped", "reason": "submission did not run"}, "artifacts": {}}
+        self.report["drafts"].append(record)
+        self.trace.event("candidate.register", origin, {"candidate_id": cid, "path": record["path"]})
+        try:
+            self.observe(record, data, directory)
+        finally:
+            save_json(directory / "result.json", record)
+            self.checkpoint()
+        return record
+
+    def proposals(self, strategy, number, snapshot, quota, parent=None):
+        self.call_number += 1
+        context = {"round": number, "strategy": strategy, "call_id": f"g{self.call_number:04}"}
+        evidence = {"Completed attempts before this round": snapshot}
+        ids = None
+        if strategy == "compiler_guided":
+            diagnostics = self.diagnostics if parent is None else [
+                d for d in self.diagnostics if d["diagnostic_id"] == parent["diagnostic_id"]]
+            evidence["Applicable GCC diagnostics"] = diagnostics
+            ids = [d["diagnostic_id"] for d in diagnostics]
+        if strategy == "stress":
+            evidence["Maximum stdout bytes"] = self.config["sandbox"]["generated_input_bytes"]
+        if parent:
+            context["parent_id"] = parent["draft_id"]
+            evidence["Rejected input rule"] = parent["validation"]["rule"]
+            key = "Rejected generator code" if strategy == "stress" else "Rejected stdin"
+            evidence[key] = (self.path / parent.get("generator", parent["path"])).read_bytes().decode()
+            evidence["Original hypothesis"] = parent["hypothesis"]
+        self.report["strategies"][strategy]["calls"] += 1
+        drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
+                                    evidence, quota, ids)
+        self.trace.event("generator.proposal", {**context, "quota": quota},
+                         {"count": len(drafts), "status": "proposed" if drafts else "abstained"})
+        return [record for draft in drafts if (record := self.register(draft, context)) is not None]
+
+    def collect(self, active):
+        cfg = self.config["generation"]
+        cursor = 0
+        for number in range(1, cfg["max_rounds"] + 1):
+            remaining = cfg["max_unique_inputs"] - len(self.seen)
+            rounds_left = cfg["max_rounds"] - number + 1
+            quota = (remaining + rounds_left - 1) // rounds_left
+            ceiling = len(self.seen) + quota
+            snapshot = []
+            for d in self.report["drafts"]:
+                data = (self.path / d["path"]).read_bytes()
+                snapshot.append({k: d[k] for k in ("candidate_id", "strategy", "hypothesis", "status")} |
+                                {"input_property": {"bytes": len(data), "prefix": data[:96].decode(errors="replace"),
+                                                    "target": d.get("target"), "diagnostic_id": d.get("diagnostic_id")},
+                                 "rule": d["validation"].get("rule") or d["output_check"].get("rule")})
+            order = active[cursor:] + active[:cursor]
+            info = {"round": number, "quota": quota, "remaining_before": remaining, "calls": []}
+            self.report["rounds"].append(info)
+            self.trace.event("round.start", info, {"order": order, "snapshot": snapshot})
+            rejects = []
+            for index, strategy in enumerate(order):
+                free = ceiling - len(self.seen)
+                if not free:
+                    break
+                capacity = max(1, free - len(order[index + 1:]))
+                slots = min(3, capacity) if strategy == "boundary" else 1
+                info["calls"].append(strategy)
+                originals = self.proposals(strategy, number, snapshot, slots)
+                rejects.extend(d for d in originals if d["status"] == "input_rejected")
+            if quota < len(active):
+                cursor = (cursor + len(info["calls"])) % len(active)
+            for original in rejects:
+                parent = original
+                for _ in range(self.config["repairs"]["input"]):
+                    if len(self.seen) >= ceiling:
+                        break
+                    repaired = self.proposals(parent["strategy"], number, snapshot, 1, parent)
+                    if not repaired or repaired[0]["status"] != "input_rejected":
+                        break
+                    parent = repaired[0]
+            info["remaining_after"] = cfg["max_unique_inputs"] - len(self.seen)
+            self.trace.event("round.end", {"round": number}, info)
+            self.checkpoint()
+            if not info["remaining_after"]:
+                return "unique_input_budget"
+        return "max_rounds"
+
+    def process(self):
+        flags = self.config["generation"]["strategies"]
+        self.report["strategies"] = {k: {"status": "enabled", "calls": 0} if v else
+                                     {"status": "skipped", "reason": "disabled", "calls": 0} for k, v in flags.items()}
+        self.trace.event("strategies.configured", flags, self.report["strategies"])
+        if not any(flags.values()):
+            self.report["stop_reason"] = "all_strategies_disabled"
+            self.stage("generation", "skipped", reason="all_strategies_disabled")
+            self.stage("selection", "skipped", reason="empty pool")
+            return "no_candidate"
+        self.prepare()
+        if flags["compiler_guided"]:
+            self.diagnostic_evidence()
+        active = [k for k, s in self.report["strategies"].items() if s["status"] == "enabled"]
+        self.stage("generation", "started")
+        self.report["stop_reason"] = self.collect(active) if active else self.report["strategies"]["compiler_guided"]["reason"]
+        self.stage("generation", "completed", reason=self.report["stop_reason"])
+        pool = {d["candidate_id"]: d for d in self.report["drafts"] if d["status"] != "input_rejected"}
+        self.report["eligible_candidate_ids"] = list(pool)
+        if not pool:
+            self.stage("selection", "skipped", reason="empty pool")
+            return "input_rejected" if self.seen else "no_candidate"
+        self.stage("selection", "started")
+        cards = [candidate_card(self.path, d) for d in pool.values()]
+        self.report["judge_calls"] = 1
+        self.checkpoint()
+        selected = self.agents.select(self.statement, self.source, cards)
+        if selected not in pool:
+            raise ResponseError("Judge selected an unknown candidate")
+        record = pool[selected]
+        self.trace.event("judge.selection", {"eligible_candidate_ids": list(pool)}, {"selected_candidate_id": selected})
+        self.stage("selection", "completed", selected_candidate_id=selected)
+        self.report.update(selected_candidate_id=selected, selected_status=record["status"], priority=1,
+                           hypothesis=record["hypothesis"], sandbox=record.get("sandbox"),
+                           validation={"input": record["validation"], "output": record["output_check"]})
+        for stage, observation in (("input_check", record["validation"]), ("submission", record["submission"]),
+                                   ("output_check", record["output_check"])):
+            self.stage(stage, observation["status"], candidate_id=selected,
+                       **{k: observation[k] for k in ("reason", "rule") if k in observation})
+        for name, path in record["artifacts"].items():
+            shutil.copyfile(self.path / path, self.path / name)
+            self.report["artifacts"][name] = name
+        pending = self.path / "candidate.stdin.tmp"
+        shutil.copyfile(self.path / record["path"], pending)
+        pending.replace(self.path / "candidate.stdin")
+        self.report["artifacts"]["candidate"] = "candidate.stdin"
+        self.trace.event("candidate.export", {"candidate_id": selected, "from": record["path"]},
+                         {"path": "candidate.stdin", "sha256": record["sha256"], "bytes": record["bytes"]})
+        return record["status"]
 
     def finish(self):
         try:
@@ -239,6 +428,7 @@ class Run:
             else:
                 status = "infrastructure_error"
             detail = str(error) if isinstance(error, (ProviderError, ResponseError, StageFailure)) else type(error).__name__
+            self.report["stop_reason"] = status
             self.report["error"] = {"type": type(error).__name__, "detail": detail}
             for stage, info in self.report["stages"].items():
                 if info["status"] in ("started", "dispatching"):
@@ -247,7 +437,8 @@ class Run:
                            local_failure=status in ("runtime_error", "contest_limit", "structural_failure"))
         self.trace.event("run.disposition", {"stages": self.report["stages"], "artifacts": self.report["artifacts"]},
                          {"status": status, "local_failure": self.report["local_failure"],
-                          "execution_count": self.report["execution_count"]})
+                          **{key: self.report[key] for key in ("execution_count", "submission_jobs", "python_jobs",
+                              "diagnostic_builds", "unique_inputs", "selected_candidate_id", "stop_reason")}})
         self.checkpoint()
         self.report["trace"] = self.trace.finish(status)
         self.checkpoint()
@@ -255,5 +446,5 @@ class Run:
 
 
 def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace):
-    check_config(config)
+    config = check_config(config)
     return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory).finish()

@@ -23,3 +23,17 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 Sign in as `owner@hackathon-v2.local` with the `UI_PASSWORD` from the protected server credentials file. The authenticated trace API also supports project-key access. Each run appends sanitized events immediately to `events.jsonl`. At completion the client sends size-bounded batches and verifies acknowledgments for every event. A delivery error records the cause in the report and journal. Langfuse’s worker indexes acknowledged events asynchronously.
 
 The deployment uses Langfuse 3.150.0 and its versioned public ingestion contract. [Headless project initialization](https://langfuse.com/self-hosting/administration/headless-initialization) · [Versioned ingestion schema](https://github.com/langfuse/langfuse/blob/v3.150.0/fern/apis/server/definition/ingestion.yml)
+
+## Follow a selected attempt
+
+Rebuild the sandbox before deploying a pipeline that uses the new phases.
+
+```sh
+cd /root/hackathon_v2
+docker build -t hackathon-v2-sandbox:1 sandbox
+V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
+```
+
+Open the private URL in `report.json` through the workstation forward above. The trace ID is the run ID. Start at `candidate.export` to get the selected candidate ID and byte hash. Find its `candidate.register` observation under the generating call or Stress materialization. Use the shared `call_id` to read the exact model messages, response schema, raw reply and local parse. Repairs include the rejected draft's ID. Under the candidate, inspect `input.check`, `sandbox.dispatch`, `sandbox.result` and, for normal output, `output.check`. The `judge.judge` generation contains the actual candidate cards and selected ID. The following `judge.selection` records every eligible ID. For Compiler-guided use the diagnostic ID to find the contributing profiles in `gcc.selection` and their original streams in `gcc.build`.
+
+For local inspection use `.state/runs/<run_id>/events.jsonl` in file order. Round events give the snapshot, quota, calls and remaining budget. Large ingestion records carry an original observation ID, a one-based part number and a total. In part order, base64-decode each output, concatenate the bytes, then parse the resulting UTF-8 JSON envelope. The journal keeps the entire sanitized event. Check `report.trace.status` and `acknowledged_events` for delivery. A delivery failure records unconfirmed observation IDs and leaves the journal on disk.

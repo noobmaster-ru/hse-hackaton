@@ -133,9 +133,9 @@ class RoleTests(unittest.TestCase):
                 parse(json.dumps(dict(INPUT_REVIEW, fixtures=fixtures)), "review_input", STATEMENT)
 
     def test_hypothesis_single_line_with_unicode_character_limit(self):
-        obj = {"stdin": "1\n", "hypothesis": "字" * 400}
+        obj = {"stdin": "1\n", "hypothesis": "The count changes at " + "≥" * 379}
         self.assertEqual(parse(json.dumps(obj), "generate", STATEMENT), obj)
-        for hypothesis in ("字" * 401, "First thought.\nLater thought."):
+        for hypothesis in (obj["hypothesis"] + "≥", "字" * 400, "First thought.\nLater thought."):
             with self.assertRaises(ResponseError):
                 parse(json.dumps(dict(obj, hypothesis=hypothesis)), "generate", STATEMENT)
         self.assertEqual(parse(json.dumps(obj) + "\nEND_RESPONSE", "generate", STATEMENT), obj)

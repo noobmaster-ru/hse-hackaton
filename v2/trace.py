@@ -43,6 +43,33 @@ def sanitize(data, secrets):
     return data
 
 
+BATCH_BYTES = 2_800_000
+
+
+def wire(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def fragments(event):
+    raw = wire(event)
+    if len(raw) + 16 <= BATCH_BYTES:
+        yield event
+        return
+    body = event["body"]
+    step = (BATCH_BYTES - 2048) * 3 // 4
+    total = (len(raw) + step - 1) // step
+    for index in range(total):
+        part = raw[index * step:(index + 1) * step]
+        part_id = hashlib.sha256(f"{body['id']}/{index}".encode()).hexdigest()[:16] if index else body["id"]
+        parent = body["id"] if index else body.get("parentObservationId")
+        yield envelope("span-create", {
+            "id": part_id, "traceId": body["traceId"], **({"parentObservationId": parent} if parent else {}),
+            "name": f"{body['name']}.part.{index + 1}", "startTime": body["startTime"],
+            "endTime": body["endTime"], "metadata": {"original_id": body["id"],
+                "part": index + 1, "parts": total, "encoding": "base64-json-utf8"},
+            "output": base64.b64encode(part).decode("ascii")}, event["timestamp"])
+
+
 def envelope(kind, body, timestamp):
     return {"id": str(uuid.uuid4()), "type": kind, "timestamp": timestamp, "body": body}
 
@@ -57,7 +84,9 @@ class Trace:
             "OPENROUTER_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"
         ) if (value := os.environ.get(name)))
         self.config = sanitize(config, self.secrets)
-        self._append({"name": "run.start", "input": self.config, "timestamp": utc(self.started)})
+        self.confirmed = set()
+        self.links = {}
+        self._append({"name": "run.open", "input": self.config, "timestamp": utc(self.started)})
 
     def _append(self, event):
         with self.path.open("a", encoding="utf-8", newline="\n") as stream:
@@ -65,8 +94,26 @@ class Trace:
 
     def event(self, name, inputs, outputs, *, started=None, kind="span", usage=None):
         ended = time.time()
+        event_id = uuid.uuid4().hex[:16]
+        context = inputs if isinstance(inputs, dict) else {}
+        result = outputs if isinstance(outputs, dict) else {}
+        parent = None
+        for key in ("candidate_id", "draft_id", "call_id", "parent_id", "round"):
+            field = "draft_id" if key == "parent_id" else key
+            parent = self.links.get((field, context.get(key)))
+            if parent:
+                break
+        if name == "round.start":
+            self.links["round", context["round"]] = event_id
+        elif kind == "generation" and "call_id" in context:
+            self.links["call_id", context["call_id"]] = event_id
+        elif name == "stress.materialize":
+            self.links["draft_id", context["draft_id"]] = event_id
+        elif name == "candidate.register":
+            self.links["candidate_id", result["candidate_id"]] = event_id
+            self.links["draft_id", context["draft_id"]] = event_id
         self._append(sanitize({
-            "id": uuid.uuid4().hex[:16], "name": name, "kind": kind,
+            "id": event_id, "parent_observation_id": parent, "name": name, "kind": kind,
             "start": utc(ended if started is None else started), "end": utc(ended),
             "input": inputs, "output": outputs, "usage": usage,
         }, self.secrets))
@@ -89,8 +136,10 @@ class Trace:
                     "id": row["id"], "traceId": self.run_id, "name": row["name"],
                     "startTime": row["start"], "endTime": row["end"],
                     "input": inputs, "output": row["output"],
-                    "metadata": {k: context[k] for k in ("role", "iteration", "prompt_version") if k in context},
+                    "metadata": {k: context[k] for k in ("role", "iteration", "prompt_version", "round", "strategy", "call_id", "candidate_id", "parent_id") if k in context},
                 }
+                if row.get("parent_observation_id"):
+                    body["parentObservationId"] = row["parent_observation_id"]
                 is_generation = row["kind"] == "generation"
                 if is_generation:
                     body["model"] = context.get("model", self.config.get("model"))
@@ -98,7 +147,7 @@ class Trace:
                         fields = {"prompt_tokens": "input", "completion_tokens": "output", "total_tokens": "total"}
                         body["usageDetails"] = {fields[k]: v for k, v in row["usage"].items()
                                                 if k in fields and type(v) is int}
-                yield envelope("generation-create" if is_generation else "span-create", body, row["end"])
+                yield from fragments(envelope("generation-create" if is_generation else "span-create", body, row["end"]))
 
     def _deliver(self, status):
         base = self.settings["base_url"].rstrip("/")
@@ -116,7 +165,7 @@ class Trace:
         sent = 0
 
         def send(batch):
-            payload = json.dumps({"batch": batch}, ensure_ascii=False, separators=(",", ":")).encode()
+            payload = wire({"batch": batch})
             conn.request("POST", "/api/public/ingestion", payload, headers)
             response = conn.getresponse()
             raw = response.read(1024 * 1024)
@@ -124,19 +173,18 @@ class Trace:
                 raise ValueError(f"Langfuse ingestion returned HTTP {response.status}")
             reply = json.loads(raw)
             success = {item["id"] for item in reply["successes"] if 200 <= item["status"] < 300}
+            self.confirmed.update(event["body"]["id"] for event in batch if event["id"] in success)
             if reply["errors"] or success != {item["id"] for item in batch}:
                 raise ValueError("Langfuse did not acknowledge every event")
 
         try:
-            batch, size = [], 0
+            batch, size = [], len(wire({"batch": []}))
             for event in self._events(status):
-                n = len(json.dumps(event, ensure_ascii=False).encode("utf-8")) + 1
-                if n > 2_800_000:
-                    raise ValueError("event exceeds ingestion limit; full event retained locally")
-                if batch and size + n > 2_800_000:
+                n = len(wire(event)) + 1
+                if batch and size + n > BATCH_BYTES:
                     send(batch)
                     sent += len(batch)
-                    batch, size = [], 0
+                    batch, size = [], len(wire({"batch": []}))
                 batch.append(event)
                 size += n
             if batch:
@@ -155,6 +203,10 @@ class Trace:
                 result = self._deliver(status)
             except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError) as exc:
                 result = {"status": "error", "url": None,
-                          "error": sanitize(str(exc), self.secrets), "type": type(exc).__name__}
+                          "error": sanitize(str(exc), self.secrets), "type": type(exc).__name__,
+                          "acknowledged_events": len(self.confirmed),
+                          "unconfirmed_ids": [e["body"]["id"] for e in self._events(status)
+                                              if e["body"]["id"] not in self.confirmed],
+                          "delivery_incomplete": True}
         self._append({"name": "trace.delivery", "timestamp": utc(time.time()), "output": result})
         return result

@@ -31,11 +31,22 @@
     "validator_memory_mib": 128,
     "pids": 32,
     "output_bytes": 65536,
-    "executable_bytes": 16777216
+    "executable_bytes": 16777216,
+    "generated_input_bytes": 1048576
   },
   "tracing": {
     "enabled": true,
     "base_url": "http://127.0.0.1:3137",
     "timeout_seconds": 10
+  },
+  "generation": {
+    "strategies": {
+      "logic": true,
+      "boundary": true,
+      "compiler_guided": true,
+      "stress": true
+    },
+    "max_rounds": 3,
+    "max_unique_inputs": 12
   }
 }

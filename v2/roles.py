@@ -25,9 +25,11 @@ compute an expected answer, reproduce a reference solver, or impose unmentioned 
 The problem statement is the sole source of requirements. Check the code and label fixtures
 using the statement. Only evaluate format and explicit input constraints. Never infer correct
 output values from the input or decide whether a proposed solution is correct.""",
+    "judge": """Select one supplied candidate ID based on the statement, code, and actual observations.
+You have no tools. A compiler error applies to the source across all inputs. A diagnostic does
+not establish branch coverage or an incorrect answer. Leave semantic correctness open.""",
     "generator": """You propose one concrete input for a submitted algorithm in a programming
-problem. Use only the supplied statement, the submitted algorithm and, during an input repair,
-the rejected draft and its input rule. Write the hypothesis in English for both the initial
+problem. Use the supplied problem data and observations. Explore a different algorithmic assumption or side of a boundary from earlier rounds. Write the hypothesis in English for both the initial
 candidate and any replacement. A hypothesis is a suspicion about the algorithm.
 Use ordinary legal algorithmic cases that exercise logic, boundaries or complexity. Work only
 on the algorithm and problem data. You have no execution tool or oracle.""",
@@ -75,6 +77,22 @@ streams in one slot with one expectation and a supporting clause. Resolve those 
 introducing new fixtures. Each set of streams must have a single expectation in this reply.
 Use accepted=true with empty findings when code passes review. Otherwise use accepted=false
 and list only concrete defects for the builder.""",
+    "judge": """Given the problem statement, the submitted C++ program, and the candidate records,
+select the supplied input most likely to expose an error in the submission. Weigh each
+hypothesis against the statement, code and observations for that input. A structurally valid
+output leaves correctness open. Return only selected_candidate_id copied from the supplied list.""",
+    "boundary": """Propose up to the supplied quota of distinct complete legal inputs.
+Explore equality, repeats, minimum size, branch transitions or transitions between cases.
+Give each its own short English algorithmic hypothesis. Abstain with an empty candidates array.""",
+    "compiler_guided": """Choose one supplied diagnostic of defined value or branch behavior.
+Propose a small legal input and a one-line English hypothesis about a mathematical error
+associated with it. Copy its diagnostic_id. You may abstain with all fields null.""",
+    "stress": """Return one deterministic Python 3 generator_code that prints one full legal
+input within the supplied byte budget. Explore a structured family, such as long equal runs
+or total size across cases. Give one short English hypothesis and target answer or time_complexity.
+Use top-level arithmetic, strings, lists, loops, comprehensions, print, and simple builtins.
+Optional randomness uses import random and random.Random(integer_seed). No other imports,
+functions, files, input, network, environment, time or subprocesses. Abstain with all fields null.""",
     "generate": """Identify one assumption in the submission that the statement does not
 guarantee. Decide on one small legal input before writing the response. If undecided, return
 {{"stdin":null,"hypothesis":null}}. Otherwise return {{"stdin":"...","hypothesis":"..."}}.
@@ -126,6 +144,12 @@ RESPONSE_SCHEMAS = {
     "build": object_schema({"code": _STRING}),
     "review": review_schema({**_FIXTURE_PROPERTIES, "stdout": _STRING}),
     "review_input": review_schema(_FIXTURE_PROPERTIES),
+    "judge": object_schema({"selected_candidate_id": _STRING}),
+    "boundary": object_schema({"candidates": {"type": "array", "maxItems": 3, "items":
+                                             object_schema({"stdin": _STRING, "hypothesis": _STRING})}}),
+    "compiler_guided": object_schema(dict.fromkeys(("stdin", "hypothesis", "diagnostic_id"), _NULLABLE_STRING)),
+    "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING,
+                             "target": {"type": ["string", "null"], "enum": ["answer", "time_complexity", None]}}),
     "generate": object_schema({"stdin": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING}),
 }
 
@@ -214,11 +238,13 @@ class Agents:
         self.transport = OpenRouter(config["model_settings"]) if transport is None else transport
         self.parser = parser
         self.histories = {}
+        self.call_count = 0
 
-    def _call(self, role, operation, kind, statement, iteration, artifacts, *, repair=False):
+    def _call(self, role, operation, kind, statement, iteration, artifacts, *, repair=False, context=None, allowed_ids=None, quota=None):
         if kind is not None and kind not in ("input", "output"):
             raise ValueError("Unknown validator kind")
-        key = (role, kind)
+        context = context or {}
+        key = (role, kind, context.get("strategy"))
         initial = [{"role": "system", "content": SYSTEM[role] + "\n" + COMMON}]
         # Builds carry the specification and previous module explicitly.
         history = initial if operation == "build" else self.histories.setdefault(key, initial)
@@ -251,6 +277,8 @@ class Agents:
                     instruction += "\n" + INPUT_REVIEW
             if operation in ("build", "review"):
                 instruction += "\n" + INTEGER_GRAMMAR
+        if context.get("parent_id"):
+            instruction += "\nRepair only the supplied rejected draft to satisfy its exact rule. Preserve the diagnostic binding when present."
         if operation == "build":
             instruction += ("\nThis example shows the response format. Implement the checks from the specification.\n"
                             + json.dumps({"code": f"def {entrypoint}:\n    return None\n"})
@@ -269,12 +297,20 @@ class Agents:
                    "reasoning": {"enabled": False}, "provider": {"require_parameters": True},
                    "response_format": {"type": "json_schema", "json_schema": {
                        "name": contract, "strict": True, "schema": RESPONSE_SCHEMAS[contract]}}}
+        if allowed_ids is not None:
+            props = dict(RESPONSE_SCHEMAS[contract]["properties"])
+            field = "selected_candidate_id" if contract == "judge" else "diagnostic_id"
+            props[field] = {"type": "string" if contract == "judge" else ["string", "null"],
+                            "enum": allowed_ids if contract == "judge" else [*allowed_ids, None]}
+            request["response_format"]["json_schema"]["schema"] = object_schema(props)
         started = time.time()
         inputs = {"role": role, "operation": operation, "validator_kind": kind, "iteration": iteration,
                   "prompt_version": self.config["prompt_version"], "prompt_sha256": VALIDATOR_VERSION,
-                  "model": request["model"], "request": request}
+                  "model": request["model"], "request": request, **context,
+                  "request_bytes": len(json.dumps(request, ensure_ascii=False).encode())}
         output, usage = {}, None
         try:
+            self.call_count += 1
             reply = self.transport.complete(request)
             usage = reply.usage
             output.update(response=reply.text, provider_id=reply.request_id, finish_reason=reply.finish_reason)
@@ -289,6 +325,11 @@ class Agents:
             else:
                 _, source = response_object(reply.text)
                 value = self.parser(source, contract, statement)
+            if allowed_ids is not None and value[field] is not None and value[field] not in allowed_ids:
+                raise ResponseError(f"Unknown {field}")
+            if contract == "boundary" and len(value["candidates"]) > quota:
+                raise ResponseError("Boundary exceeded the supplied quota")
+            output["parsed"] = value
             history.extend([user, {"role": "assistant", "content": source}])
             output["status"] = "ok"
             return value
@@ -334,3 +375,18 @@ class Agents:
         artifacts = {"Submitted C++ source": source, "Previous stdin": draft, "Rejected input rule": rule}
         return self._call("generator", "generate", None, statement, iteration, artifacts,
                           repair=rule is not None)
+
+    def propose(self, operation, statement, source, context, evidence, quota, allowed_ids=None):
+        artifacts = {"Submitted C++ source": source, **evidence, "Candidate quota": quota}
+        result = self._call("generator", operation, None, statement, context["round"], artifacts,
+                            repair=operation == "generate" and bool(context.get("parent_id")),
+                            context=context, allowed_ids=allowed_ids, quota=quota)
+        if operation == "boundary":
+            return result["candidates"]
+        return [] if result["hypothesis"] is None else [result]
+
+    def select(self, statement, source, cards):
+        ids = [card["candidate_id"] for card in cards]
+        return self._call("judge", "judge", None, statement, 0,
+                          {"Submitted C++ source": source, "Candidate records": cards},
+                          allowed_ids=ids)["selected_candidate_id"]

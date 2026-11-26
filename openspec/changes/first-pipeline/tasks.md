@@ -28,3 +28,15 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 
 - [x] Verify that an exact label correction replaces the earlier label, a same-round conflict requires resolution, and a pending conflict exhausts the existing budget.
 - [x] Run all 63 tests on the work server with Docker enabled.
+
+## Multiple candidates and a separate judge
+
+- [x] Test all 16 strategy maps, legacy profile defaults and invalid settings. Verify actual generator calls, preprocessing jobs, absence of all work when disabled, and cross-profile validator cache hits.
+- [x] Test three rounds, per-strategy reservations, round rotation, Boundary quotas, exact-byte deduplication, bounded author repairs and isolated strategy histories.
+- [x] Test GCC warning deduplication and allowlisting, ID validation and repair binding. Run both profiles in real Docker on clean, duplicate-condition and invalid source.
+- [x] Test generated inputs at the byte cap and one byte over, syntax and input failures, invalid UTF-8 handling, seeded generation, deadlines, duplicates and exact large-input export.
+- [x] Test one dispatch per accepted input, an interruption at the second dispatch, optional stages, empty and singleton pools, invalid judge replies and provider failure.
+- [x] Test the three-candidate middle selection through CLI and collector, with original hypothesis, stdout and per-attempt execution count.
+- [x] Reconstruct a fragmented sanitized model exchange. Verify an ingestion failure retains local evidence.
+- [x] Rebuild the work-server sandbox. All 75 tests passed with `V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v` on 2026-11-26. Generation and judge regression tests use model doubles. The Docker cases exercise actual subprocesses, limits and bytes.
+- [x] Run the final profile on `acceptance/distance-on-a-line` with Qwen and private Langfuse. Run `716f86d406fb450bb501156321ae8d13` completed 3 rounds, 11 unique inputs, 11 submission jobs and 11 executions. Two diagnostic builds found no applicable warnings. Three Python jobs and one judge call completed. The judge selected Boundary attempt `c0005` from all 11 IDs. Status `semantic_unknown`. Langfuse acknowledged 116 ingestion events. Its authenticated trace API returned the same 115 observation IDs as the local journal and the selected attempt's parent generation. [Selected input and observed output](../../../acceptance/README.md)

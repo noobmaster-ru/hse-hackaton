@@ -1,0 +1,18 @@
+Distance on a Line
+
+Time limit: 2 seconds
+Memory limit: 256 megabytes
+
+Two points have integer coordinates x and y on a number line. Find the distance between them.
+
+Input
+The input consists of two space-separated integers x and y on one line. Each coordinate is between -100 and 100, inclusive.
+
+Output
+Print one integer: the distance between the two points.
+
+Example input
+2 7
+
+Example output
+5

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from v2.pipeline import run, select
+from v2.pipeline import run
 from v2.provider import Reply
 from v2.roles import Agents
 from v2.validators import SINGLE_INTEGER
@@ -57,6 +57,9 @@ class ScriptedTransport:
                 if kind == "output":
                     fixtures[category]["stdout"] = data
             value = {"accepted": True, "findings": [], "fixtures": fixtures}
+        elif request["response_format"]["json_schema"]["name"] == "judge":
+            value = {"selected_candidate_id": request["response_format"]["json_schema"]["schema"]
+                     ["properties"]["selected_candidate_id"]["enum"][0]}
         else:
             draft = next(self.drafts)
             value = {"stdin": draft, "hypothesis": HYPOTHESIS if draft is not None else None}
@@ -109,13 +112,14 @@ class SandboxDouble:
             (directory / "program.stdout").write_bytes(self.output)
             (directory / "program.stderr").write_bytes(b"")
         return {"status": self.disposition,
-                "execution_count": None if self.disposition == "interrupted" else self.launches}
+                "execution_count": None if self.disposition == "interrupted" else int(self.disposition in ("normal", "runtime_error", "local_limit", "contest_limit"))}
 
 
 def exercise(state, drafts=(GOOD,), disposition="normal", output=b"7\n", source=SOURCE,
              broken_validator=False, never_repair=False, switches=None):
     config = json.loads((ROOT / "profile.json").read_bytes())
     config["tracing"]["enabled"] = False
+    config["generation"] = {"strategies": {"logic": True, "boundary": False}, "max_rounds": 1, "max_unique_inputs": 2}
     config["modules"].update(switches or {})
     transport = ScriptedTransport(drafts, broken_validator, never_repair)
     sandbox = SandboxDouble(disposition, output)
@@ -141,7 +145,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual((len(box.jobs), box.launches), (1, 1))
         self.assertGreater(len(box.validation_calls), box.launches)
         for messages in model.calls:
-            if "You propose one concrete input" in messages[0]["content"]:
+            if not any(role in messages[0]["content"] for role in ("You build", "You review")):
                 continue
             text = "\n".join(m["content"] for m in messages)
             for excluded in (SOURCE, HYPOTHESIS, GOOD, "837291"):
@@ -150,7 +154,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_reject_and_empty(self):
         for drafts, status in [(["-1", "INVALID"], "input_rejected"), ([None], "no_candidate"),
-                               (["-1", None], "no_candidate")]:
+                               (["-1", None], "input_rejected")]:
             with self.subTest(status=status):
                 r, path, _, box = exercise(self.state, drafts)
                 self.assertEqual(r["status"], status)
@@ -162,7 +166,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([d["validation"]["status"] for d in r["drafts"]], ["reject", "accept"])
         self.assertEqual(box.jobs, [(SOURCE, GOOD.encode())])
         self.assertEqual(box.launches, 1)
-        self.assertEqual((path / "draft-0.stdin").read_bytes(), b"-1")
+        self.assertEqual((path / r["drafts"][0]["path"]).read_bytes(), b"-1")
         self.assertIn(STATEMENT, model.calls[-1][-1]["content"])
         self.assertEqual((path / "candidate.stdin").read_bytes(), GOOD.encode())
 
@@ -190,7 +194,7 @@ class PipelineTests(unittest.TestCase):
         line = subprocess.check_output([sys.executable, "-c", script, self.state], cwd=ROOT)
         second, model_calls, submitted_source = json.loads(line)
         self.assertNotEqual(first["run_id"], second["run_id"])
-        self.assertEqual(model_calls, 1)
+        self.assertEqual(model_calls, 2)
         self.assertEqual(submitted_source, "second source")
         self.assertEqual(second["execution_count"], 1)
         self.assertTrue(all(v["cache"]["status"] == "hit" for v in second["validators"].values()))
@@ -259,10 +263,6 @@ class PipelineTests(unittest.TestCase):
         r, _, _, _ = exercise(self.state, switches={"output_validation": False}, output=b"bad")
         self.assertEqual(r["status"], "semantic_unknown")
         self.assertEqual(r["validation"]["output"]["status"], "skipped")
-
-    def test_capacity(self):
-        with self.assertRaises(ValueError):
-            select([{"priority": 1}, {"priority": 1}])
 
     def test_compiled_integer_recipe_checks_only_decimal_syntax(self):
         # Only this fixed application constant is evaluated by the test process.

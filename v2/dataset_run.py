@@ -17,13 +17,20 @@ def _read_artifact(directory, filename):
         return None
 
 
+def _selected(report):
+    matches = [d for d in report["drafts"] if d["candidate_id"] == report["selected_candidate_id"]]
+    if len(matches) != 1:
+        raise ValueError("Exported candidate lacks a unique selected attempt")
+    return matches[0]
+
+
 def _final_hypothesis(report, directory, candidate):
     drafts = report["drafts"]
-    if not drafts:
+    if not drafts and "selected_candidate_id" not in report:
         return None
-    final = drafts[-1]
+    final = _selected(report) if "selected_candidate_id" in report else drafts[-1]
     recorded = _read_artifact(directory, final.get("path"))
-    if recorded is None:
+    if recorded is None and "selected_candidate_id" not in report:
         return None
     if recorded != candidate or final["validation"]["status"] not in {"accept", "skipped"}:
         raise ValueError(f"Run {report['run_id']} exported a candidate inconsistent with its final draft")
@@ -32,6 +39,8 @@ def _final_hypothesis(report, directory, candidate):
 
 def _stdout(directory, result):
     # An unsuccessful exec can still leave an empty monitor pipe on disk.
+    if "selected_candidate_id" in result:
+        result = _selected(result)
     if result["execution_count"] == 0:
         return None
     return _read_artifact(directory, result.get("artifacts", {}).get("program.stdout"))

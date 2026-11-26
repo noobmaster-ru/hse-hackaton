@@ -93,6 +93,32 @@ class DockerSandboxTests(unittest.TestCase):
         self.assertIsNone(second["execution_count"])
         self.assertEqual((self.run_dir / "program.stdout").read_bytes(), b"  7\r\n\x00")
 
+    def test_diagnostic_profiles_on_real_gcc(self):
+        from v2.generation import PROFILES, selected_diagnostics
+        for source, expected in [("int f(int n){if(n==2)return 1;else if(n==2)return 2;return 3;}", 1),
+                                 ("int f(int n){return n;}", 0), ("int f(}", None)]:
+            raw = {}
+            for profile in PROFILES:
+                result = self.runner.diagnostic_build(source, profile, self.run_dir)
+                self.assertEqual(result["status"], "compile_error" if expected is None else "ok", result)
+                raw[profile] = (self.run_dir / result["artifacts"][profile + ".stderr"]).read_bytes()
+            self.assertEqual(len(selected_diagnostics(raw)), expected or 0)
+            if expected:
+                self.assertEqual(selected_diagnostics(raw)[0]["profiles"], list(PROFILES))
+
+    def test_generator_seed_deadline_and_invalid_stream(self):
+        self.runner.settings["validator_seconds"] = 0.3
+        seeded = "import random\nrandom.seed(19)\nprint(random.randint(0, 1000000))\n"
+        observations = [self.runner.materialize(seeded, self.run_dir) for _ in range(2)]
+        self.assertEqual([r["status"] for r, _ in observations], ["ok", "ok"])
+        self.assertEqual(observations[0][1], observations[1][1])
+        timeout, data = self.runner.materialize("while True: pass", self.run_dir)
+        self.assertEqual((timeout["status"], data), ("time_seconds", None))
+        obs = observations[0][0]["observation"]
+        with patch.object(self.runner, "_phase", return_value=(obs, bytes([255]), b"", b"")):
+            failed, data = self.runner.materialize("print(1)", self.run_dir)
+        self.assertEqual((failed["status"], data), ("invalid_utf8", None))
+
     def test_compile_failure(self):
         result = self.submit("int main({}")
         self.assertEqual((result["status"], result["execution_count"]), ("compile_error", 0), result)
