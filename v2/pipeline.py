@@ -96,7 +96,8 @@ def check_config(config):
 
 
 class Run:
-    def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory):
+    def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
+                 *, validator_factory=accepted_validator):
         self.state = Path(state).resolve()
         run_id = uuid.uuid4().hex
         self.path = self.state / "runs" / run_id
@@ -108,6 +109,7 @@ class Run:
         self.agents = agent_factory(config, self.trace)
         self.sandbox = sandbox_factory(config)
         self.validators = {}
+        self.validator_factory = validator_factory
         self.report = {"run_id": run_id, "status": "started", "configuration": config,
                        "prompt_schema_sha256": VALIDATOR_VERSION,
                        "created_at": time.time(), "priority": None, "hypothesis": None,
@@ -152,8 +154,8 @@ class Run:
                 self.stage("output_check", "skipped", reason="submission cannot run with these module switches")
                 continue
             self.stage(name, "started")
-            accepted, cache = accepted_validator(kind, self.statement, self.config, self.agents, self.sandbox,
-                                                 self.trace, self.state / "cache")
+            accepted, cache = self.validator_factory(kind, self.statement, self.config, self.agents, self.sandbox,
+                                                     self.trace, self.state / "cache")
             self.validators[kind] = accepted
             filename = f"{kind}-validator.json"
             save_json(self.path / filename, accepted)
@@ -458,6 +460,8 @@ class Run:
         return self.report
 
 
-def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace):
+def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace,
+        validator_factory=accepted_validator):
     config = check_config(config)
-    return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory).finish()
+    return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
+               validator_factory=validator_factory).finish()

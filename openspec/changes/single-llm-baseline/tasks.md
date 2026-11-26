@@ -1,0 +1,4 @@
+- [x] Implement isolated inference, artifact persistence and the single-pair CLI.
+- [x] Add a batch evaluator, byte-preserving observations and replayable metrics.
+- [x] Verify one-call failure behavior, inference isolation, ordered independent evaluation, stream semantics and scoring with test doubles.
+- [x] Run all 50 pairs after the full benchmark, compare actual requests and candidate bytes, and verify the Docker-enabled suite on Linux.

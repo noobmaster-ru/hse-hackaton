@@ -28,3 +28,9 @@ The collector SHALL emit exactly five fields per entry in manifest order and pre
 
 - **WHEN** the selected attempt differs from the last draft
 - **THEN** resolve the selected ID, verify its exact stdin against candidate.stdin, and read its original hypothesis, stdout artifact and own execution count. Retain all five fields and the distinction between missing, empty and binary streams. Legacy reports without selected_candidate_id use the final draft and top-level execution information.
+
+#### Scenario: Full TrickyBugs50 experiment with validator review disabled
+
+- **WHEN** the benchmark runs all 50 source pairs with the validator reviewer disabled
+- **THEN** build fresh validators using the statements' official examples and deterministic checks, use the configured generation strategies and judge, and collect the selected input and both observed streams in manifest order.
+- **AND** record the source and dataset hashes, effective configuration, pinned sandbox image and the pipeline run ID for each pair.

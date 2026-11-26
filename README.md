@@ -44,6 +44,43 @@ JSON strings preserve whitespace, including CRLF and missing final newlines. A s
 
 See the [dataset collector specification](openspec/changes/collect-dataset/specs/dataset-collector/spec.md) for the observation contract and edge cases.
 
+### Full TrickyBugs50 experiment with validator review disabled
+
+From the experiment checkout on the work server, load the trusted process credentials and choose a new output directory. Build the sandbox image from that checkout before starting.
+
+```sh
+export OPENROUTER_API_KEY
+OPENROUTER_API_KEY=$(cat /etc/codehacker/openrouter.key)
+. ./deploy/load-tracing-env.sh
+image=hackathon-v2-sandbox:1
+docker build -t "$image" sandbox
+series=/root/hackathon_experiments/trickybugs50-full-$(date -u +%Y%m%dT%H%M%SZ)
+python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybugs50 \
+  --output "$series" --image "$image" --workers 4
+```
+
+The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All four generation strategies and the selection judge follow the regular pipeline. The collector runs the reference on the selected input. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
+
+### Single-LLM baseline
+
+One fresh Logic Generator call receives the problem statement and submitted C++. It returns one candidate and a short hypothesis, or abstains. A provider error or malformed answer ends the pair immediately. The generator uses the same model, settings, generator instructions and response schema as the full pipeline. The one-shot request contains no round quota or previous observations. Each pair starts a fresh history. Model traces and exact candidate bytes are available under the separate state directory.
+
+Run from the experiment checkout on the Linux work server. The launcher loads the same protected provider and tracing credentials as the full run.
+
+```sh
+sh run_baseline.sh acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
+batch=/root/hackathon_experiments/single-llm-$(date -u +%Y%m%dT%H%M%SZ)
+image_id=$(docker image inspect --format '{{.Id}}' hackathon-v2-sandbox:1)
+sh run_baseline.sh --collect /root/hackathon_v2/datasets/trickybugs50/manifest.json \
+  "$batch/run/observations.jsonl" --config profile.json --image "$image_id" \
+  --state "$batch/run/state" --workers 4
+python3 -m v2.baseline.metrics "$batch/run"
+```
+
+The batch commits each inference report and `candidate.stdin` before starting the two independent sandbox jobs. Both programs receive the same bytes with the local profile's limits. The five-field JSONL follows manifest order. The run directory contains `batch.json` with the effective profile and source hashes, `cases/NNNN/` with outcome reports and streams, and `summary.json` with counts, tokens, timings and comparisons. Private generation events live under `state/runs/<id>/events.jsonl`. Single-pair runs default to `.state-baseline/`. Use a fresh output directory for each batch.
+
+Token differences across two complete, successful executions are screening evidence. For a reviewed score, supply an array of adjudications containing `index`, `run_id`, `stdin_sha256`, `verdict` and `evidence` via `python3 -m v2.baseline.metrics "$batch/run" --adjudications reviews.json`. A confirmed case requires evidence that the input is legal and the submitted result violates the statement. The paired TrickyBugs50 run found 3 confirmed wrong answers in 50 pairs with one call per pair, and 1 in 50 with the full no-review pipeline. [Results and per-case evidence](reports/trickybugs50-single-llm-20261126T1651Z-GswP73/REPORT.md) The denominator includes every manifest entry. An interrupted comparison or a local time or memory limit alone cannot establish a contest failure.
+
 ## Runtime setup
 
 The deployment uses Python 3.11+, Docker Engine on Linux with cgroup v2, and the Docker Compose plugin. On the designated server:
