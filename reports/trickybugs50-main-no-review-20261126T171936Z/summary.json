@@ -1,0 +1,159 @@
+{
+  "base_commit": "7ac138bbe977f386ec42781a0855556bdb24ff8b",
+  "profile_sha256": "8e70f77a9d98e43e3bc36f19c01a00d5eb3dfa385384fc5cd033eaf95c257780",
+  "fixture_source": "official_statement_samples",
+  "official_sample_pairs": 161,
+  "complete": true,
+  "pairs": 50,
+  "dataset_files_checked": 150,
+  "observation_sha256": "6709553ef9a76266bb6ef5e8d523aa17030618ff852dd9a68ae4b636a8fb6414",
+  "manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "workers": 4,
+  "model": "qwen/qwen3.6-27b",
+  "review_enabled": false,
+  "started_utc": "2026-11-26T17:22:24.209345+00:00",
+  "finished_utc": "2026-11-26T17:31:03.760072+00:00",
+  "status": {
+    "malformed_response": 44,
+    "semantic_unknown": 6
+  },
+  "comparisons": {
+    "no_export": 44,
+    "identical_bytes": 3,
+    "whitespace_only": 3
+  },
+  "llm_usage": {
+    "prompt_tokens": 782619,
+    "completion_tokens": 131129,
+    "total_tokens": 913748
+  },
+  "calls_with_total_tokens": 348,
+  "role_calls": {
+    "builder.extract": 100,
+    "builder.build": 67,
+    "generator.generate": 73,
+    "generator.boundary": 66,
+    "generator.stress": 36,
+    "judge.judge": 6
+  },
+  "role_errors": {
+    "generator.boundary: malformed_response": 31,
+    "generator.generate: malformed_response": 7,
+    "generator.stress: malformed_response": 6
+  },
+  "terminal_errors": {
+    "hypothesis must be a single line of at most 400 characters": 35,
+    "hypothesis exceeded the byte limit": 5,
+    "Model response incomplete (finish_reason='length')": 3,
+    "Expected exactly the fields stdin, hypothesis": 1
+  },
+  "monitor_phases": {
+    "validator_syntax": 102,
+    "validator_input": 313,
+    "validator": 304,
+    "gcc_warnings": 50,
+    "gcc_analyzer": 50,
+    "compile": 150,
+    "execute": 150,
+    "materialize": 30
+  },
+  "monitor_flags": {
+    "stdout_truncated": 2,
+    "oom_kill": 2,
+    "docker_oom_or_state_error": 2
+  },
+  "monitor_flags_by_phase": {
+    "execute.stdout_truncated": 1,
+    "materialize.stdout_truncated": 1,
+    "execute.oom_kill": 2
+  },
+  "monitor_docker_states": {
+    "exited/0": 1149
+  },
+  "wall_measurements": 1149,
+  "max_child_wall_seconds": 3.85221,
+  "failed_boundary_with_input_key": 1,
+  "validator_checks": {
+    "input.cache.miss": 50,
+    "input.construction.builder_python": 50,
+    "input.syntax.ok": 50,
+    "input.official_fixtures": 50,
+    "input.fixture.official_sample.pass": 161,
+    "output.cache.miss": 50,
+    "output.construction.builder_python": 17,
+    "output.syntax.ok": 51,
+    "output.official_fixtures": 51,
+    "output.fixture.official_sample.pass": 161,
+    "output.construction.compile_builder_recipe": 35,
+    "output.syntax.syntax_error": 1,
+    "output.fixture.official_sample.fail": 3
+  },
+  "accepted_by_attempt": {
+    "input": {
+      "1": 50
+    },
+    "output": {
+      "1": 48,
+      "2": 2
+    }
+  },
+  "accepted_validators": {
+    "input": 50,
+    "output": 50
+  },
+  "executions_in_pairs_without_export": 81,
+  "pairs_with_executions_but_no_export": 35,
+  "local_events": 2711,
+  "trace_delivery": {
+    "delivered": 50
+  },
+  "drafts_by_status": {
+    "semantic_unknown": 140,
+    "input_rejected": 8,
+    "local_limit": 3,
+    "runtime_error": 1
+  },
+  "strategy_calls": {
+    "logic": 73,
+    "boundary": 66,
+    "compiler_guided": 0,
+    "stress": 36
+  },
+  "skipped_strategies": {
+    "compiler_guided.no_applicable_diagnostics": 50
+  },
+  "counters": {
+    "model_calls": 348,
+    "python_jobs": 30,
+    "submission_jobs": 144,
+    "unique_inputs": 152,
+    "completed_executions": 144,
+    "diagnostic_builds": 100,
+    "judge_calls": 6
+  },
+  "selected_strategies": {
+    "logic": 4,
+    "boundary": 2
+  },
+  "stop_reasons": {
+    "malformed_response": 44,
+    "unique_input_budget": 3,
+    "max_rounds": 3
+  },
+  "reference_status": {
+    "normal": 6
+  },
+  "submission_status": {
+    "normal": 6
+  },
+  "pair_elapsed_seconds": {
+    "min": 12.437,
+    "median": 29.191000000000003,
+    "mean": 38.97778,
+    "max": 93.841
+  },
+  "adjudications": {},
+  "unreviewed_different_tokens": 0,
+  "confirmed_hacks": 0,
+  "wall_seconds": 519.550727
+}

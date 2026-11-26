@@ -1,0 +1,63 @@
+{
+  "main_commit": "7ac138bbe977f386ec42781a0855556bdb24ff8b",
+  "image_files": {
+    "/tmp/monitor": "0fea0df20f862f5cdc030de1957bbf31ecc302f0af4677a44767828ca5c13869",
+    "/usr/local/bin/monitor": "0fea0df20f862f5cdc030de1957bbf31ecc302f0af4677a44767828ca5c13869",
+    "/usr/local/lib/v2_validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+    "/usr/local/lib/v2_materialize.py": "99184a2c4690ca6184471ce838246a611de871d656a7872485aad79a8e524a35"
+  },
+  "time": "2026-11-26T17:20:51.341081+00:00",
+  "pairs": 50,
+  "files_checked": 150,
+  "samples": 161,
+  "dataset": {
+    "manifest.json": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+    "provenance.json": "a92d8e1465f0a9ffbfe26fa5ade93934890024e48eb358a0fc61a75836b190d4"
+  },
+  "pinned_image": "sha256:30340af464e543f75375107ff3f4813b779880f2fac8e73ac8d098cd72dca7fa",
+  "free_disk_bytes": 90213269504,
+  "model": "qwen/qwen3.6-27b",
+  "key_budget": {
+    "usage": 6.760609075,
+    "limit": 50,
+    "limit_remaining": 43.239390925
+  },
+  "tracing_health": {
+    "status": "OK",
+    "version": "3.150.0"
+  },
+  "workers": 4,
+  "pristine_sources": {
+    "profile.json": "8e70f77a9d98e43e3bc36f19c01a00d5eb3dfa385384fc5cd033eaf95c257780",
+    "run.sh": "3451363d51f0b4eefef7a0dfc65b59ec92e5531042e909b6a3d14d0d85784f1e",
+    "sandbox/Dockerfile": "1073326962e6375f18b192c7a8f04cd81a82c531044f7c769eca9e86783b7806",
+    "sandbox/validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+    "sandbox/monitor.cpp": "43a016c449c24a226c5b601c698bdbe471d81afc4f5965579282d8632c6d7c7e",
+    "sandbox/materialize.py": "99184a2c4690ca6184471ce838246a611de871d656a7872485aad79a8e524a35",
+    "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+    "v2/sandbox.py": "8d76933e9967cc1773afb38ce54591060ac30bb771ffe982a17ec6df705b153c",
+    "v2/validators.py": "d56cbec89b9b62e3479ff5ca975d03ee4f30507cb8bbfacfe7b57ee4bedf22e8",
+    "v2/roles.py": "2dcc038f17de3037e8e926a0d302e4f8baf5f51e67a2894a5d3e9e8472100a32",
+    "v2/pipeline.py": "3baf1d71deaf27791f87ad1fcc107e355fa333aa7c344d20dd51bfa05f7db96a",
+    "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+    "v2/provider.py": "3bcc1aad02f51ae2990e0cfd5da8740fa31cd5d5a5c5ae9f3f14053dd32f1578",
+    "v2/trace.py": "05ab097bdfe365821d4ad156be0b97ffb9d35ae410431fb6486a154f5ced023c",
+    "v2/generation.py": "c926fb46e91fac8dac9812d800f1245621b7af1eaab5eb9d39440760e9c09f0b",
+    "v2/dataset_run.py": "86e758b2542f65d20021cbc7ae25ff4f715aed25011ef4e6762417c7cc9f6e23",
+    "v2/contracts.py": "b38897f4f21260251dc85714fc1b75936054fab6c16bcf7eb7d75797ffe5c9df",
+    "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+    "v2/collector.py": "d2cbd8c57e7de62664e941d840093f18b79bd36a477efeb6a3847a0bbe179277",
+    "deploy/README.md": "98bc4412102bb3a7dc35d6eff5d03cf97dfaac9c3d092b2484bf6ded9d8b2c7b",
+    "deploy/compose.yaml": "bad1eea72bb18eb40cbe4812064b9c3cc86e2f24f41983af07db259a425d563d",
+    "deploy/load-tracing-env.sh": "fadebc46bc8b37fa16b6c229d462c7984c67de5450263c85c4a7623177fb238c",
+    "deploy/init-tracing.py": "739acf5ff76954ab4f75021bc3cd0e82048a2320293fb901df40c5eeba612a8d",
+    "tests/test_collector_cli.py": "18e85306aeb1f258270b3a2f1754ef890b6984e2aa30bbd4400c707d421c8759",
+    "tests/test_generation.py": "9bb8265ec67825bfa0c1e11209d4d18a1a4c591cbcadc20cc40f8f2866815b61",
+    "tests/test_trace.py": "0f0b4b6b41f909a1db5e443d649496af688a4f1c7ba7439083abb6e62628af7b",
+    "tests/test_dataset_run.py": "6604ef15c5fa0ec6406b9b9aa0b5b2f1bd6821c0b29b898f2b11344139db51e6",
+    "tests/test_roles.py": "45eb3b43cf9ef1d018e1c95a820e237d65e91eb6dd7e95ad40313fe88a112f5f",
+    "tests/test_dataset_io.py": "9ffce479778e7a2b389f1d3149f7524ca616df58e4aa6c3391f35e3a976eaca5",
+    "tests/test_pipeline.py": "8a958d148b4a0ead73ccb82437fb524e11e9ea3c2f9eeaab784c99c3583a0f72",
+    "tests/test_sandbox.py": "6869aed94b97e8257b09871debe91ce233252dbd0bc7c6e265dd42b41233e261"
+  }
+}

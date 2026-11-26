@@ -1,0 +1,9 @@
+{
+  "commit": "7ac138bbe977f386ec42781a0855556bdb24ff8b",
+  "tracked_files": 69,
+  "all_tracked_bytes_and_executable_bits_match": true,
+  "only_extra": "experiments/full_eval.py",
+  "runner_sha256": "75e68fbfce26f05abc6291d8e9bdd55a0618c849e06f4201f11d90d739b48467",
+  "pristine_tree_index_sha256": "dee0bf3b854a155076bcb324f1aacbcfb0b1acb97b49edb09d652456d633ea0f",
+  "clean_cache_before_start": true
+}

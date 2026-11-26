@@ -1,0 +1,84 @@
+{
+  "rows": 50,
+  "identical_sources": 150,
+  "counts": {
+    "initial_logic": {
+      "identical": 50,
+      "different_reply_bytes": 43,
+      "same_reply_bytes": 7
+    },
+    "prior_full": {
+      "issued": 11,
+      "appeared_in_current_drafts": 4,
+      "selected_again": 1
+    },
+    "baseline": {
+      "issued": 43,
+      "appeared_in_current_drafts": 30,
+      "selected_again": 1
+    }
+  },
+  "previously_confirmed_inputs": [
+    {
+      "previous_method": "baseline",
+      "task": "abc154_a",
+      "row": 1,
+      "stdin_sha256": "a571aa96d971d0ee96d6c72a5126cd5fdfb4905d6124c698b04f6a582d368f6f",
+      "matches": [
+        {
+          "candidate_id": "c0001",
+          "strategy": "logic",
+          "sha256": "a571aa96d971d0ee96d6c72a5126cd5fdfb4905d6124c698b04f6a582d368f6f",
+          "status": "semantic_unknown"
+        }
+      ],
+      "selected_again": false,
+      "current_run": "b73f364bdfc44e71b4003c908ec8dbd9",
+      "current_comparison": "no_export"
+    },
+    {
+      "previous_method": "prior_full",
+      "task": "abc154_a",
+      "row": 1,
+      "stdin_sha256": "a87d3e8bb70ebcf65d5e47144b559d7f9d631102c4ed864c89bf426daf7c3edd",
+      "matches": [],
+      "selected_again": false,
+      "current_run": "b73f364bdfc44e71b4003c908ec8dbd9",
+      "current_comparison": "no_export"
+    },
+    {
+      "previous_method": "baseline",
+      "task": "abc145_f",
+      "row": 34,
+      "stdin_sha256": "71a1aca02edf33e0e95a6719f9a07707ef52821d96df44bcc50b5abe64d2ea8b",
+      "matches": [
+        {
+          "candidate_id": "c0001",
+          "strategy": "logic",
+          "sha256": "71a1aca02edf33e0e95a6719f9a07707ef52821d96df44bcc50b5abe64d2ea8b",
+          "status": "semantic_unknown"
+        }
+      ],
+      "selected_again": false,
+      "current_run": "20fb403910a848a690655ded96ec0f94",
+      "current_comparison": "no_export"
+    },
+    {
+      "previous_method": "baseline",
+      "task": "arc084_d",
+      "row": 47,
+      "stdin_sha256": "c99443dc1b18d490b0c9c7f621f511b46ddedf3b58b1db3045ac02056e0ef276",
+      "matches": [
+        {
+          "candidate_id": "c0001",
+          "strategy": "logic",
+          "sha256": "c99443dc1b18d490b0c9c7f621f511b46ddedf3b58b1db3045ac02056e0ef276",
+          "status": "semantic_unknown"
+        }
+      ],
+      "selected_again": false,
+      "current_run": "45dc6caac9b7414b99eb3c1cb5a379bf",
+      "current_comparison": "whitespace_only"
+    }
+  ]
+}

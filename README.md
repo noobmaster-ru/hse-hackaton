@@ -56,6 +56,8 @@ python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybug
   --output "$series/run" --image "$image_id" --workers 4
 ```
 
+The run on 26 November exported six inputs, all with matching answer tokens, and traced zero LLM reviewer calls. [Report and per-task evidence](reports/trickybugs50-main-no-review-20261126T171936Z/REPORT.md)
+
 Use a new output directory to start with an empty validator cache. The normal generation strategies and selection judge run under the checked-in profile. The collector sends the selected bytes to a separate sandbox for the reference program. Use `observations.jsonl` for the ordered five-field export, `pairs/<task>/result.json` to find the corresponding run, and `state/runs/<run_id>/events.jsonl` to audit model calls.
 
 ## Runtime setup

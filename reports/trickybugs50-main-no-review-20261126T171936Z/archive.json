@@ -1,0 +1,13 @@
+{
+  "file": "artifacts.tar.gz",
+  "sha256": "bd8ed892b47ffdbf25b0353610c20842c4557d46fd45a884f4f1abbc977547e4",
+  "bytes": 2167902,
+  "verified_locally": {
+    "ordered_observations": 50,
+    "run_reports": 50,
+    "event_logs": 50,
+    "reference_reports": 6,
+    "dataset_files": 150,
+    "tracked_source_files": 69
+  }
+}
