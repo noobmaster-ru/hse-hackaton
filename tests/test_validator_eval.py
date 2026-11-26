@@ -59,5 +59,10 @@ class ValidatorEvaluationTests(unittest.TestCase):
         self.assertEqual([stats[k] for k in ("calls", "response_retries", "retry_recoveries", "code_repairs")],
                          [4, 1, 1, 1])
         self.assertEqual(stats["usage"]["total_tokens"], 12)
+        self.assertEqual(stats["review_calls"], 2)
+        with self.assertRaises(ValueError):
+            trace_metrics(logs, review_enabled=False)
+        builder_only = trace_metrics([logs[0], logs[-1]], review_enabled=False)
+        self.assertEqual((builder_only["calls"], builder_only["review_calls"]), (2, 0))
         with self.assertRaises(ValueError):
             trace_metrics(logs + [call("judge.judge", 0, "ok")])

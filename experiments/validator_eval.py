@@ -99,9 +99,11 @@ def selected_roles(tasks, names=None, kinds=None, failed_from=None):
     return roles
 
 
-def trace_metrics(events):
+def trace_metrics(events, *, review_enabled=True):
     calls = [e for e in events if e.get("kind") == "generation"]
-    allowed = {"builder.extract", "builder.build", "evaluator.review"}
+    allowed = {"builder.extract", "builder.build"}
+    if review_enabled:
+        allowed.add("evaluator.review")
     if any(e["name"] not in allowed for e in calls):
         raise ValueError("Unexpected model operation in validator-only run")
     groups, usage = {}, Counter()
@@ -117,6 +119,7 @@ def trace_metrics(events):
         raise ValueError("Unexpected search or submission stage in validator-only run")
     return {
         "calls": len(calls), "by_operation": dict(Counter(e["name"] for e in calls)),
+        "review_calls": sum(e["name"] == "evaluator.review" for e in calls),
         "usage": dict(usage), "calls_without_usage": sum(not e.get("usage") for e in calls),
         "response_retries": sum(len(g)-1 for g in groups.values()),
         "operations_retried": sum(len(g)>1 for g in groups.values()),
@@ -130,18 +133,19 @@ def trace_metrics(events):
     }
 
 
-def generate(role, tasks, config, root):
+def generate(role, tasks, config, root, *, review_enabled=True):
     task, kind = role
     statement, samples = tasks[task]
     directory = root / "results" / task / kind
     directory.mkdir(parents=True)
     trace = Trace(uuid.uuid4().hex, directory, config)
     started = time.monotonic()
-    record = {"task": task, "kind": kind, "statement_sha256": sha(statement.encode()),
+    record = {"task": task, "kind": kind, "review_enabled": review_enabled, "statement_sha256": sha(statement.encode()),
               "trace_id": trace.run_id, "accepted_attempt": None, "started_utc": utc()}
     try:
         artifact, cache = accepted_validator(kind, statement, config, Agents(config, trace), Sandbox(config),
-                                             trace, directory / "cache", official_samples=samples)
+                                             trace, directory / "cache", official_samples=samples,
+                                             review_enabled=review_enabled)
         if cache["status"] not in {"built", "skipped"}:
             raise ValueError("Unexpected cache reuse in a cold experiment")
         path = directory / "accepted-validator.json"
@@ -159,11 +163,12 @@ def generate(role, tasks, config, root):
             status = "infrastructure_error"
         record.update(status=status, error=str(error))
     elapsed = time.monotonic() - started
-    trace.event("experiment.validator.end", {"kind": kind}, {"status": record["status"]})
+    trace.event("experiment.validator.end", {"kind": kind, "review_enabled": review_enabled},
+                {"status": record["status"]})
     delivery = trace.finish(record["status"])["status"]
     events = lines(trace.path)
     record.update(delivery=delivery, elapsed_seconds=round(elapsed, 3),
-                  trace_sha256=sha(trace.path.read_bytes()), **trace_metrics(events))
+                  trace_sha256=sha(trace.path.read_bytes()), **trace_metrics(events, review_enabled=review_enabled))
     if record["status"] == "validator_failure":
         last = next((e for e in reversed(events) if e["name"] in {"validator.evaluation", "validator.syntax"}), {})
         detail = last.get("output", {})
@@ -185,6 +190,8 @@ def main():
     parser.add_argument("--failed-from", type=Path, help="Historical roles.jsonl for a smoke run")
     parser.add_argument("--code-repairs", type=int)
     parser.add_argument("--response-retries", type=int)
+    parser.add_argument("--no-review", action="store_false", dest="review_enabled",
+                        help="Build validators with syntax and deterministic checks only; skip the LLM reviewer")
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     if args.workers < 1:
@@ -207,12 +214,13 @@ def main():
         "started_utc": utc(), "selected_roles": roles, "dataset_roles": 2 * len(tasks),
         "profile_sha256": sha(args.profile.read_bytes()), "config": config, "workers": args.workers,
         "sources": {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in sources if p.is_file()},
-        "validator_version": VALIDATOR_VERSION, "dataset": {
+        "review_enabled": args.review_enabled, "validator_version": VALIDATOR_VERSION, "dataset": {
             n: sha((args.dataset / n).read_bytes()) for n in ("manifest.json", "provenance.json")},
     }
     save_json(args.output / "metadata.json", metadata)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        results = list(pool.map(lambda r: generate(r, tasks, config, args.output), roles))
+        results = list(pool.map(lambda r: generate(r, tasks, config, args.output,
+                                                  review_enabled=args.review_enabled), roles))
     save_json(args.output / "completion.json", {"finished_utc": utc(), "selected": len(roles),
               "dataset_roles": 2 * len(tasks), "results": results})
 

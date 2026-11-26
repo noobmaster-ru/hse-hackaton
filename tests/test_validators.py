@@ -124,9 +124,39 @@ class ValidatorGateTests(unittest.TestCase):
         self.agents.review.return_value = {"findings": []}
         self.trace = Mock()
 
-    def build(self, kind="input", statement=NUMERIC, samples=()):
+    def build(self, kind="input", statement=NUMERIC, samples=(), **options):
         return accepted_validator(kind, statement, self.profile, self.agents, self.box,
-                                  self.trace, self.cache, official_samples=samples)
+                                  self.trace, self.cache, official_samples=samples, **options)
+
+    def test_builder_only_repairs_failed_checks_and_separates_cache(self):
+        samples = [(b"1 2", b"public")]
+        self.agents.build.side_effect = [{"code": "def validate_input(stdin): return 'reject'"},
+                                         {"code": TWO}, {"code": TWO}]
+        artifact, first = self.build(samples=samples, review_enabled=False)
+        self.assertFalse(artifact["checks"]["review_enabled"])
+        self.assertEqual(artifact["iteration"], 1)
+        self.assertEqual(self.agents.build.call_args.args[4]["mismatches"][0]["observed"], "reject")
+        self.agents.review.assert_not_called()
+        steps = [call.args[2] for call in self.trace.event.call_args_list
+                 if call.args[0] == "validator.evaluation"]
+        self.assertEqual([step["accepted"] for step in steps], [False, True])
+        self.assertTrue(all("findings" not in step for step in steps))
+        _, hit = self.build(samples=samples, review_enabled=False)
+        self.assertEqual((first["status"], hit["status"]), ("built", "hit"))
+        checked, second = self.build(samples=samples)
+        self.assertTrue(checked["checks"]["review_enabled"])
+        self.assertNotEqual(first["lookup_key"], second["lookup_key"])
+        self.assertEqual(second["status"], "built")
+        self.agents.review.assert_called_once()
+
+    def test_builder_only_exhausted_checks_fail_and_do_not_publish(self):
+        self.agents.build.return_value = {"code": "def validate_input(stdin): return 'reject'"}
+        with self.assertRaises(StageFailure) as cause:
+            self.build(samples=[(b"1 2", b"public")], review_enabled=False)
+        self.assertEqual(cause.exception.status, "validator_failure")
+        self.assertEqual(self.agents.build.call_count, 2)
+        self.agents.review.assert_not_called()
+        self.assertFalse(list(self.cache.glob("*.json")))
 
     def test_numeric_guard_preserves_grammar_shape_and_raw_bytes(self):
         role, _ = self.build(samples=[(b"+1 002\n", b"text")])

@@ -36,8 +36,14 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 - **THEN** return the concrete findings to the builder using the code repair budget. An empty array after successful gates permits atomic cache publication with the actual checks and specification.
 
 #### Scenario: Independent response budget
+
 - **WHEN** a validator extract, build or review reply is malformed or length-limited
 - **THEN** repeat that operation on the same artifacts within its response budget. Trace the failed and subsequent requests separately and retain only the successful turn in history. Exhaustion yields `malformed_response`. Generator and judge calls keep their existing single-call contracts.
+
+#### Scenario: Optional reviewer ablation in the validator-only experiment
+
+- **WHEN** the experiment explicitly disables the validator reviewer
+- **THEN** let the builder repair compilation or deterministic check failures within the configured budgets and accept a module only after its checks pass. Record the mode and verify zero reviewer model calls. Keep its cache identity separate from reviewed modules.
 
 #### Scenario: Numeric and text representations
 - **WHEN** the statement establishes an integer-only tokenized input

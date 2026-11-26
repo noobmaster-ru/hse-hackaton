@@ -112,7 +112,7 @@ def remove_trailing_brace(code, error):
     return None
 
 
-def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source):
+def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source, *, review_enabled=True):
     spec = agents.extract(kind, statement)
     source, feedback = None, None
     numeric = kind == "input" and checks.integer_input_policy(statement)
@@ -160,7 +160,7 @@ def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_s
                               for _, stdout in samples):
                 spec = {**spec, "form": "custom"}
                 feedback["form_correction"] = "An official output is not a single decimal integer."
-        else:
+        elif review_enabled:
             review = agents.review(kind, statement, spec, code, iteration)
             feedback = {"findings": review["findings"]}
             if scalar and review["findings"]:
@@ -168,6 +168,9 @@ def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_s
                 if clause is not None:
                     spec = {**spec, "form": "custom"}
                     feedback["form_correction"] = {"source": "statement_output", "clause": clause}
+        else:
+            feedback = {}
+        summary["review_enabled"] = review_enabled
         accepted = not mismatches and not feedback.get("findings")
         trace.event("validator.evaluation", {"kind": kind, "iteration": iteration},
                     {"accepted": accepted, "checks": summary, **feedback}, started=started)
@@ -188,7 +191,8 @@ def implementation_id():
                    for path in files if path.is_file()])
 
 
-def accepted_validator(kind, statement, config, agents, sandbox, trace, directory, *, official_samples=()):
+def accepted_validator(kind, statement, config, agents, sandbox, trace, directory, *, official_samples=(),
+                       review_enabled=True):
     """official_samples may contain only published, statement-derived (stdin, stdout) byte pairs."""
     samples = tuple(official_samples)
     sample_source = "structured_statement"
@@ -207,7 +211,8 @@ def accepted_validator(kind, statement, config, agents, sandbox, trace, director
                 "runtime_image_id": runtime_id,
                 "prompts_schemas": VALIDATOR_VERSION, "implementation": implementation_id(),
                 "validator_repairs": budget, "response_repairs": config["repairs"]["validator_response"],
-                "validator_review": config["validator_review"], "checks_policy": checks.CHECKS_VERSION,
+                "validator_review": config["validator_review"], "review_enabled": review_enabled,
+                "checks_policy": checks.CHECKS_VERSION,
                 "official_samples": {"source": sample_source, "sha256": sample_hashes},
                 "sandbox": {k: config["sandbox"][k] for k in ("image", "docker_timeout_seconds", "validator_seconds",
                             "validator_memory_mib", "pids", "output_bytes", "executable_bytes")},
@@ -215,7 +220,8 @@ def accepted_validator(kind, statement, config, agents, sandbox, trace, director
                                           "model", "prompt_version", "model_settings")}}
     key = digest(identity)
     def build():
-        return construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source)
+        return construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source,
+                         review_enabled=review_enabled)
     if not config["modules"]["validator_cache"]:
         trace.event("validator.cache", {"kind": kind, "lookup_key": key}, {"status": "skipped"})
         return build(), {"status": "skipped", "lookup_key": key}

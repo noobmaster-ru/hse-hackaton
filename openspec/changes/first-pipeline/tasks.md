@@ -43,6 +43,8 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 
 ## Validator construction and independent verification
 
+- [x] Test that the builder-only experiment repairs and rejects failed deterministic checks, verifies zero reviewer calls, and isolates artifacts from the reviewed cache.
+
 - [x] Separate validator response retries from code revisions. Verify truncation, duplicate keys, strict findings, disabled retries, token usage and retained role history.
 - [x] Compile the current module, execute applicable deterministic checks, then review the same code. Verify that execution mismatches block acceptance and obsolete cache keys miss.
 - [x] Exercise numeric, Unicode and line-sensitive formats, including the full original bytes beyond 64 KiB.
