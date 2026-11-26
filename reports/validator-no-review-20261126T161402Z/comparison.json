@@ -1,0 +1,316 @@
+{
+  "operations": {
+    "reviewed": {
+      "builder.extract": 100,
+      "builder.build": 179,
+      "evaluator.review": 224
+    },
+    "builder_only": {
+      "builder.extract": 100,
+      "builder.build": 77
+    }
+  },
+  "latency": {
+    "reviewed": {
+      "input": {
+        "count": 50,
+        "mean_seconds": 36.575,
+        "median_seconds": 29.611
+      },
+      "output": {
+        "count": 50,
+        "mean_seconds": 20.954,
+        "median_seconds": 15.437
+      },
+      "pair": {
+        "count": 50,
+        "mean_seconds": 43.265,
+        "median_seconds": 38.16
+      },
+      "start_skew": {
+        "count": 50,
+        "mean_seconds": 2.458,
+        "median_seconds": 1.541
+      },
+      "all_roles": {
+        "count": 100,
+        "mean_seconds": 28.765,
+        "median_seconds": 20.511
+      }
+    },
+    "builder_only": {
+      "input": {
+        "count": 50,
+        "mean_seconds": 9.86,
+        "median_seconds": 8.688
+      },
+      "output": {
+        "count": 50,
+        "mean_seconds": 8.393,
+        "median_seconds": 7.628
+      },
+      "pair": {
+        "count": 50,
+        "mean_seconds": 11.37,
+        "median_seconds": 10.22
+      },
+      "start_skew": {
+        "count": 50,
+        "mean_seconds": 0.841,
+        "median_seconds": 0.593
+      },
+      "all_roles": {
+        "count": 100,
+        "mean_seconds": 9.126,
+        "median_seconds": 8.247
+      }
+    }
+  },
+  "tasks": {
+    "input": {
+      "retained": 37,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc129_d",
+        "abc154_e",
+        "abc156_c",
+        "abc164_b",
+        "abc172_c",
+        "abc172_f",
+        "agc014_c",
+        "agc025_b",
+        "agc033_a",
+        "agc038_d",
+        "arc084_d",
+        "arc100_d"
+      ],
+      "before": 37,
+      "after": 50
+    },
+    "output": {
+      "retained": 47,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc123_d",
+        "abc160_d"
+      ],
+      "before": 47,
+      "after": 50
+    },
+    "input_controls": {
+      "retained": 37,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc129_d",
+        "abc154_e",
+        "abc156_c",
+        "abc164_b",
+        "abc172_c",
+        "abc172_f",
+        "agc014_c",
+        "agc025_b",
+        "agc033_a",
+        "agc038_d",
+        "arc084_d",
+        "arc100_d"
+      ],
+      "before": 37,
+      "after": 50
+    },
+    "output_controls": {
+      "retained": 45,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc160_d"
+      ],
+      "before": 45,
+      "after": 47
+    },
+    "pairs": {
+      "retained": 35,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc123_d",
+        "abc129_d",
+        "abc154_e",
+        "abc156_c",
+        "abc160_d",
+        "abc164_b",
+        "abc172_c",
+        "abc172_f",
+        "agc014_c",
+        "agc025_b",
+        "agc033_a",
+        "agc038_d",
+        "arc084_d",
+        "arc100_d"
+      ],
+      "before": 35,
+      "after": 50
+    },
+    "pairs_with_controls": {
+      "retained": 33,
+      "lost": [],
+      "gained": [
+        "abc119_d",
+        "abc129_d",
+        "abc154_e",
+        "abc156_c",
+        "abc160_d",
+        "abc164_b",
+        "abc172_c",
+        "abc172_f",
+        "agc014_c",
+        "agc025_b",
+        "agc033_a",
+        "agc038_d",
+        "arc084_d",
+        "arc100_d"
+      ],
+      "before": 33,
+      "after": 47
+    }
+  },
+  "panels": {
+    "input_archive": {
+      "before_all": {
+        "accept": 37
+      },
+      "after_all": {
+        "accept": 50
+      },
+      "before_only": {},
+      "after_only": {
+        "accept": 13
+      },
+      "matched": {
+        "accept/accept": 37
+      }
+    },
+    "input_negative": {
+      "before_all": {
+        "reject": 4
+      },
+      "after_all": {
+        "reject": 10
+      },
+      "before_only": {},
+      "after_only": {
+        "reject": 6
+      },
+      "matched": {
+        "reject/reject": 4
+      }
+    },
+    "input_official": {
+      "before_all": {
+        "accept": 119
+      },
+      "after_all": {
+        "accept": 161
+      },
+      "before_only": {},
+      "after_only": {
+        "accept": 42
+      },
+      "matched": {
+        "accept/accept": 119
+      }
+    },
+    "nbsp": {
+      "before_all": {
+        "reject": 33
+      },
+      "after_all": {
+        "reject": 44,
+        "accept": 1
+      },
+      "before_only": {},
+      "after_only": {
+        "reject": 12
+      },
+      "matched": {
+        "reject/reject": 32,
+        "reject/accept": 1
+      }
+    },
+    "output_archive": {
+      "before_all": {
+        "accept": 47
+      },
+      "after_all": {
+        "accept": 50
+      },
+      "before_only": {},
+      "after_only": {
+        "accept": 3
+      },
+      "matched": {
+        "accept/accept": 47
+      }
+    },
+    "output_format_accept": {
+      "before_all": {
+        "accept": 95
+      },
+      "after_all": {
+        "accept": 101
+      },
+      "before_only": {},
+      "after_only": {
+        "accept": 6
+      },
+      "matched": {
+        "accept/accept": 95
+      }
+    },
+    "output_format_reject": {
+      "before_all": {
+        "reject": 284,
+        "accept": 2
+      },
+      "after_all": {
+        "reject": 307,
+        "accept": 3
+      },
+      "before_only": {},
+      "after_only": {
+        "reject": 23,
+        "accept": 1
+      },
+      "matched": {
+        "reject/reject": 284,
+        "accept/accept": 2
+      }
+    },
+    "output_official": {
+      "before_all": {
+        "accept": 152
+      },
+      "after_all": {
+        "accept": 161
+      },
+      "before_only": {},
+      "after_only": {
+        "accept": 9
+      },
+      "matched": {
+        "accept/accept": 152
+      }
+    }
+  },
+  "changed_matched_checks": [
+    {
+      "task": "abc154_a",
+      "case": "nbsp",
+      "panel": "nbsp",
+      "before": "reject",
+      "after": "accept"
+    }
+  ]
+}

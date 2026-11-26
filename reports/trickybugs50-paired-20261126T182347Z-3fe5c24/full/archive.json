@@ -1,0 +1,12 @@
+{
+  "leg": "full",
+  "file": "artifacts.tar.gz",
+  "bytes": 17897476,
+  "sha256": "7765f7eb448dfa8bb4e43caa0501dd909ad9569c8c63f33dc013f83576490b3f",
+  "ordered_observations": 50,
+  "verified_event_logs": 50,
+  "verified_reports": 50,
+  "verified_dataset_files": 150,
+  "verified_git_snapshot_files": 161,
+  "verified_compact_files": 10
+}

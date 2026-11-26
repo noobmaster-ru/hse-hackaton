@@ -1,0 +1,491 @@
+{
+  "started_utc": "2026-11-26T15:30:58.432967+00:00",
+  "selected_roles": [
+    [
+      "abc154_a",
+      "input"
+    ],
+    [
+      "abc154_a",
+      "output"
+    ],
+    [
+      "abc164_b",
+      "input"
+    ],
+    [
+      "abc164_b",
+      "output"
+    ],
+    [
+      "abc100_a",
+      "input"
+    ],
+    [
+      "abc100_a",
+      "output"
+    ],
+    [
+      "abc156_c",
+      "input"
+    ],
+    [
+      "abc156_c",
+      "output"
+    ],
+    [
+      "abc112_b",
+      "input"
+    ],
+    [
+      "abc112_b",
+      "output"
+    ],
+    [
+      "abc157_b",
+      "input"
+    ],
+    [
+      "abc157_b",
+      "output"
+    ],
+    [
+      "abc123_b",
+      "input"
+    ],
+    [
+      "abc123_b",
+      "output"
+    ],
+    [
+      "agc014_a",
+      "input"
+    ],
+    [
+      "agc014_a",
+      "output"
+    ],
+    [
+      "arc082_a",
+      "input"
+    ],
+    [
+      "arc082_a",
+      "output"
+    ],
+    [
+      "abc159_d",
+      "input"
+    ],
+    [
+      "abc159_d",
+      "output"
+    ],
+    [
+      "agc004_a",
+      "input"
+    ],
+    [
+      "agc004_a",
+      "output"
+    ],
+    [
+      "abc133_c",
+      "input"
+    ],
+    [
+      "abc133_c",
+      "output"
+    ],
+    [
+      "agc034_a",
+      "input"
+    ],
+    [
+      "agc034_a",
+      "output"
+    ],
+    [
+      "abc129_c",
+      "input"
+    ],
+    [
+      "abc129_c",
+      "output"
+    ],
+    [
+      "abc160_d",
+      "input"
+    ],
+    [
+      "abc160_d",
+      "output"
+    ],
+    [
+      "abc172_c",
+      "input"
+    ],
+    [
+      "abc172_c",
+      "output"
+    ],
+    [
+      "abc153_e",
+      "input"
+    ],
+    [
+      "abc153_e",
+      "output"
+    ],
+    [
+      "abc129_d",
+      "input"
+    ],
+    [
+      "abc129_d",
+      "output"
+    ],
+    [
+      "agc033_a",
+      "input"
+    ],
+    [
+      "agc033_a",
+      "output"
+    ],
+    [
+      "abc147_d",
+      "input"
+    ],
+    [
+      "abc147_d",
+      "output"
+    ],
+    [
+      "abc154_e",
+      "input"
+    ],
+    [
+      "abc154_e",
+      "output"
+    ],
+    [
+      "abc119_d",
+      "input"
+    ],
+    [
+      "abc119_d",
+      "output"
+    ],
+    [
+      "arc090_b",
+      "input"
+    ],
+    [
+      "arc090_b",
+      "output"
+    ],
+    [
+      "abc123_d",
+      "input"
+    ],
+    [
+      "abc123_d",
+      "output"
+    ],
+    [
+      "abc122_d",
+      "input"
+    ],
+    [
+      "abc122_d",
+      "output"
+    ],
+    [
+      "arc076_b",
+      "input"
+    ],
+    [
+      "arc076_b",
+      "output"
+    ],
+    [
+      "arc061_b",
+      "input"
+    ],
+    [
+      "arc061_b",
+      "output"
+    ],
+    [
+      "agc025_b",
+      "input"
+    ],
+    [
+      "agc025_b",
+      "output"
+    ],
+    [
+      "agc014_c",
+      "input"
+    ],
+    [
+      "agc014_c",
+      "output"
+    ],
+    [
+      "agc004_b",
+      "input"
+    ],
+    [
+      "agc004_b",
+      "output"
+    ],
+    [
+      "abc127_e",
+      "input"
+    ],
+    [
+      "abc127_e",
+      "output"
+    ],
+    [
+      "arc075_c",
+      "input"
+    ],
+    [
+      "arc075_c",
+      "output"
+    ],
+    [
+      "abc158_f",
+      "input"
+    ],
+    [
+      "abc158_f",
+      "output"
+    ],
+    [
+      "abc145_f",
+      "input"
+    ],
+    [
+      "abc145_f",
+      "output"
+    ],
+    [
+      "abc172_f",
+      "input"
+    ],
+    [
+      "abc172_f",
+      "output"
+    ],
+    [
+      "abc136_f",
+      "input"
+    ],
+    [
+      "abc136_f",
+      "output"
+    ],
+    [
+      "abc138_f",
+      "input"
+    ],
+    [
+      "abc138_f",
+      "output"
+    ],
+    [
+      "arc102_c",
+      "input"
+    ],
+    [
+      "arc102_c",
+      "output"
+    ],
+    [
+      "agc023_c",
+      "input"
+    ],
+    [
+      "agc023_c",
+      "output"
+    ],
+    [
+      "agc027_b",
+      "input"
+    ],
+    [
+      "agc027_b",
+      "output"
+    ],
+    [
+      "agc038_d",
+      "input"
+    ],
+    [
+      "agc038_d",
+      "output"
+    ],
+    [
+      "agc012_d",
+      "input"
+    ],
+    [
+      "agc012_d",
+      "output"
+    ],
+    [
+      "agc045_b",
+      "input"
+    ],
+    [
+      "agc045_b",
+      "output"
+    ],
+    [
+      "agc005_d",
+      "input"
+    ],
+    [
+      "agc005_d",
+      "output"
+    ],
+    [
+      "arc088_d",
+      "input"
+    ],
+    [
+      "arc088_d",
+      "output"
+    ],
+    [
+      "arc069_d",
+      "input"
+    ],
+    [
+      "arc069_d",
+      "output"
+    ],
+    [
+      "arc084_d",
+      "input"
+    ],
+    [
+      "arc084_d",
+      "output"
+    ],
+    [
+      "arc100_d",
+      "input"
+    ],
+    [
+      "arc100_d",
+      "output"
+    ],
+    [
+      "agc046_f",
+      "input"
+    ],
+    [
+      "agc046_f",
+      "output"
+    ],
+    [
+      "agc021_e",
+      "input"
+    ],
+    [
+      "agc021_e",
+      "output"
+    ]
+  ],
+  "dataset_roles": 100,
+  "profile_sha256": "53bb8ee5f38a26ba1ebdfa58223811bbb07fdcb3692ffc3b9d5dd73d7e695785",
+  "config": {
+    "agent_mode": "multi_agent",
+    "provider": "openrouter",
+    "api_type": "openai_chat_completions",
+    "tool_calling": false,
+    "model": "qwen/qwen3.6-27b",
+    "prompt_version": "v1",
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 8192,
+      "timeout_seconds": 150
+    },
+    "modules": {
+      "input_validation": true,
+      "output_validation": true,
+      "submission": true,
+      "validator_cache": true
+    },
+    "repairs": {
+      "validator": 2,
+      "input": 1,
+      "validator_response": 2
+    },
+    "validator_review": {
+      "max_tokens": 8192,
+      "retry_max_tokens": 16384
+    },
+    "sandbox": {
+      "image": "sha256:30340af464e543f75375107ff3f4813b779880f2fac8e73ac8d098cd72dca7fa",
+      "docker_timeout_seconds": 60,
+      "compile_seconds": 30,
+      "compile_memory_mib": 768,
+      "time_seconds": 5,
+      "memory_mib": 256,
+      "validator_seconds": 3,
+      "validator_memory_mib": 128,
+      "pids": 32,
+      "output_bytes": 65536,
+      "executable_bytes": 16777216,
+      "generated_input_bytes": 1048576
+    },
+    "tracing": {
+      "enabled": true,
+      "base_url": "http://127.0.0.1:3137",
+      "timeout_seconds": 10
+    },
+    "generation": {
+      "strategies": {
+        "logic": true,
+        "boundary": true,
+        "compiler_guided": true,
+        "stress": true
+      },
+      "max_rounds": 3,
+      "max_unique_inputs": 12
+    }
+  },
+  "workers": 10,
+  "sources": {
+    "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+    "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+    "v2/collector.py": "7a4a29b0fdfb9e42bc52ff26df9065329080b257e9a6aa054da6d04b4b3adc36",
+    "v2/contracts.py": "dbdd08d6d0e693db749a14c090288fab5e59d5ad75c18a1cc63145e8eb63beed",
+    "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+    "v2/dataset_run.py": "86e758b2542f65d20021cbc7ae25ff4f715aed25011ef4e6762417c7cc9f6e23",
+    "v2/generation.py": "c926fb46e91fac8dac9812d800f1245621b7af1eaab5eb9d39440760e9c09f0b",
+    "v2/pipeline.py": "cb5b5ab58fdbeb7049d5ebb76a0a3afca23576765cc7a3313bd47baf3e9957fb",
+    "v2/provider.py": "3bcc1aad02f51ae2990e0cfd5da8740fa31cd5d5a5c5ae9f3f14053dd32f1578",
+    "v2/roles.py": "37cd86c557c4adc5be68c67a66fea8c42cda4a6f80c8906d43c3c9c5f8e9ab20",
+    "v2/sandbox.py": "8d76933e9967cc1773afb38ce54591060ac30bb771ffe982a17ec6df705b153c",
+    "v2/trace.py": "05ab097bdfe365821d4ad156be0b97ffb9d35ae410431fb6486a154f5ced023c",
+    "v2/validator_checks.py": "b5113631d8257296e01d52b191fb8125c8b0e7b9b370121a0a2b7f83b1581f8e",
+    "v2/validators.py": "8dcddfaaec7a3da47d813e35f26b512274bc67c5b4048a11dd4e03e3c939b6ae",
+    "sandbox/Dockerfile": "1073326962e6375f18b192c7a8f04cd81a82c531044f7c769eca9e86783b7806",
+    "sandbox/materialize.py": "99184a2c4690ca6184471ce838246a611de871d656a7872485aad79a8e524a35",
+    "sandbox/monitor.cpp": "43a016c449c24a226c5b601c698bdbe471d81afc4f5965579282d8632c6d7c7e",
+    "sandbox/validate.py": "e02a7a10f6951a438a3605a6d0ca265eb0250d23a268ec86612f18b287db199e",
+    "experiments/validator_eval.py": "440d390eedc6cab8508369b392571abe47f5d3e832547cb9fea2b07bbfebd26b"
+  },
+  "validator_version": "e465c25371918c15a3b8e14a3b63774af6863557acc5e90504bd5679cc0396ac",
+  "dataset": {
+    "manifest.json": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+    "provenance.json": "a92d8e1465f0a9ffbfe26fa5ade93934890024e48eb358a0fc61a75836b190d4"
+  }
+}

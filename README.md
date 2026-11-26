@@ -13,7 +13,7 @@ The paired experiment on `fix/validator-builder-stability@3fe5c24` found 9 confi
 ```sh
 ssh root@work-server.example
 cd /root/hackathon_v2
-sh run.sh acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
+sh run.sh reports/acceptance/1423B/statement.txt reports/acceptance/1423B/submission.cpp
 ```
 
 From Windows, use `wsl -- ssh root@work-server.example`. Replace the two arguments with the paths to your own UTF-8 files. The command prints one JSON object with the run ID, status, report, log, candidate path and trace URL or delivery error. A null candidate means there is no answer file. Each invocation starts a fresh run. The CLI returns 0 for completed dispositions (including a compile error) and 2 for an operational failure.
@@ -70,7 +70,7 @@ One fresh Logic Generator call receives the problem statement and submitted C++.
 Run from the experiment checkout on the Linux work server. The launcher loads the same protected provider and tracing credentials as the full run.
 
 ```sh
-sh run_baseline.sh acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
+sh run_baseline.sh reports/acceptance/1423B/statement.txt reports/acceptance/1423B/submission.cpp
 batch=/root/hackathon_experiments/single-llm-$(date -u +%Y%m%dT%H%M%SZ)
 image_id=$(docker image inspect --format '{{.Id}}' hackathon-v2-sandbox:2)
 sh run_baseline.sh --collect /root/hackathon_v2/datasets/trickybugs50/manifest.json \
@@ -188,7 +188,7 @@ for name in base['generation']['strategies']:
             for key in base['generation']['strategies']}}}
         Path(f'profile-{mode}-{name}.json').write_text(json.dumps(profile, indent=2) + '\n')
 PY
-sh run.sh --config profile-without-stress.json --state .state acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
+sh run.sh --config profile-without-stress.json --state .state reports/acceptance/1423B/statement.txt reports/acceptance/1423B/submission.cpp
 ```
 
 | Strategy | Individual profile | Profile with the other three enabled |
@@ -229,4 +229,4 @@ cd /root/hackathon_v2
 V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 
-The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in [acceptance/1423B](acceptance/1423B/). See [first-pipeline in OpenSpec](openspec/changes/first-pipeline/) for the external scoring boundary, artifact interfaces and future offline calibration design.
+The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in [reports/acceptance/1423B](reports/acceptance/1423B/). See [first-pipeline in OpenSpec](openspec/changes/first-pipeline/) for the external scoring boundary, artifact interfaces and future offline calibration design.

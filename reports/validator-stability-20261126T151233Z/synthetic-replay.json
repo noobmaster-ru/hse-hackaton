@@ -1,0 +1,128 @@
+[
+  {
+    "case": "old_fields_and_fixture_labels",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "missing_field",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "duplicate_key",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "too_many",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "too_many_utf8_bytes",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "length_complete_json",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "length_incomplete_json",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "two_objects",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "wrong_type",
+    "response_budget": 0,
+    "status": "malformed_response",
+    "physical_calls": 1,
+    "recoveries": 0
+  },
+  {
+    "case": "old_fields_and_fixture_labels",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "missing_field",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "duplicate_key",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "too_many",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "too_many_utf8_bytes",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "length_complete_json",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "length_incomplete_json",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "two_objects",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  },
+  {
+    "case": "wrong_type",
+    "response_budget": 2,
+    "status": "ok",
+    "physical_calls": 2,
+    "recoveries": 1
+  }
+]
