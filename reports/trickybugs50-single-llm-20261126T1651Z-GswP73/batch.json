@@ -1,0 +1,90 @@
+{
+  "started_at": "2026-11-26T16:59:00.122290+00:00",
+  "expected_pairs": 50,
+  "workers": 4,
+  "status": "complete",
+  "observations": "observations.jsonl",
+  "config": {
+    "agent_mode": "multi_agent",
+    "provider": "openrouter",
+    "api_type": "openai_chat_completions",
+    "tool_calling": false,
+    "model": "qwen/qwen3.6-27b",
+    "prompt_version": "v1",
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 8192,
+      "timeout_seconds": 150
+    },
+    "modules": {
+      "input_validation": true,
+      "output_validation": true,
+      "submission": true,
+      "validator_cache": true
+    },
+    "repairs": {
+      "validator": 3,
+      "input": 1,
+      "validator_response": 2
+    },
+    "validator_review": {
+      "max_tokens": 8192,
+      "retry_max_tokens": 16384
+    },
+    "sandbox": {
+      "image": "sha256:30340af464e543f75375107ff3f4813b779880f2fac8e73ac8d098cd72dca7fa",
+      "docker_timeout_seconds": 60,
+      "compile_seconds": 30,
+      "compile_memory_mib": 768,
+      "time_seconds": 5,
+      "memory_mib": 256,
+      "validator_seconds": 3,
+      "validator_memory_mib": 128,
+      "pids": 32,
+      "output_bytes": 65536,
+      "executable_bytes": 16777216,
+      "generated_input_bytes": 1048576
+    },
+    "tracing": {
+      "enabled": true,
+      "base_url": "http://127.0.0.1:3137",
+      "timeout_seconds": 10
+    },
+    "generation": {
+      "strategies": {
+        "logic": true,
+        "boundary": true,
+        "compiler_guided": true,
+        "stress": true
+      },
+      "max_rounds": 3,
+      "max_unique_inputs": 12
+    }
+  },
+  "state": "state",
+  "manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "sources": {
+    "v2/__init__.py": "06a3cf38316821dec9a31a3ac418db6070db2989f4fc22c9eccc19350db771c2",
+    "v2/__main__.py": "43a1fb91afb6172305e6ad076ca8e8e2b2410c654ce68ecf52341ec57ad9df66",
+    "v2/baseline/__init__.py": "23bc47a7b27386b7f17b50baa4ddb7a9263a12199471155a82e4ec62960dea95",
+    "v2/baseline/__main__.py": "e9ce96c52151e19dd4c3afde68617667cec59a8b079e141db6065bc2b8a4298b",
+    "v2/baseline/collector.py": "bd39a2df8df02d2ad6b65a428304682b644c8d604c535c338696325362aadebc",
+    "v2/baseline/inference.py": "e77bc6bfec6e4b2a2313b3f27d7e05b3e736a9c814707f72952ae9befcdc343c",
+    "v2/baseline/metrics.py": "b8cb4cc264cf52ac188f2a4aaac7c8e38bc79b945295cdd0363f2139066b629c",
+    "v2/collector.py": "7a4a29b0fdfb9e42bc52ff26df9065329080b257e9a6aa054da6d04b4b3adc36",
+    "v2/contracts.py": "dbdd08d6d0e693db749a14c090288fab5e59d5ad75c18a1cc63145e8eb63beed",
+    "v2/dataset_io.py": "03c0532ee7561ea3be8b2da8bbd1a7a85e06714041eb727afc7f66d2cc4efad6",
+    "v2/dataset_run.py": "86e758b2542f65d20021cbc7ae25ff4f715aed25011ef4e6762417c7cc9f6e23",
+    "v2/generation.py": "c926fb46e91fac8dac9812d800f1245621b7af1eaab5eb9d39440760e9c09f0b",
+    "v2/pipeline.py": "3723ba56abccd39b37cb3942b562197676dc393716bf96090c8fd212c13d7720",
+    "v2/provider.py": "3bcc1aad02f51ae2990e0cfd5da8740fa31cd5d5a5c5ae9f3f14053dd32f1578",
+    "v2/roles.py": "37cd86c557c4adc5be68c67a66fea8c42cda4a6f80c8906d43c3c9c5f8e9ab20",
+    "v2/sandbox.py": "8d76933e9967cc1773afb38ce54591060ac30bb771ffe982a17ec6df705b153c",
+    "v2/trace.py": "05ab097bdfe365821d4ad156be0b97ffb9d35ae410431fb6486a154f5ced023c",
+    "v2/validator_checks.py": "b5113631d8257296e01d52b191fb8125c8b0e7b9b370121a0a2b7f83b1581f8e",
+    "v2/validators.py": "d729747d7747c5a90247c46016cb587664ac998fabcea1cf727bf4048db3b28a"
+  },
+  "finished_at": "2026-11-26T17:00:16.376095+00:00",
+  "wall_seconds": 76.25385660602478,
+  "observations_sha256": "637dafb1370bbc657dc7076f2771fbd075539484cd375145c160809c86e02787"
+}

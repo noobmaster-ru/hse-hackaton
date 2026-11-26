@@ -1,0 +1,463 @@
+{
+  "task": "arc100_d",
+  "full_run_id": "4e69546b15484d71943ac810c890e5ce",
+  "full_candidate_id": "c0001",
+  "baseline_run_id": "f1c321b92c2546d7b583880a08309738",
+  "input_sha256": "cfe73cce2f9a7638fc220935c2e2061ce7f651f73751737b58036d19570d4f75",
+  "input": "3 2 2\n1 1",
+  "source_sha256": {
+    "statement": "4c6d6ebe0e743bd118f2c2854bc0bbc5727b3e5802bff60cf725b14d8dc82460",
+    "reference": "4ea925f6626179320a57082d50b87aa65ea805d1fdd989a20665008ed232a5e8",
+    "submission": "d4e5c0725b915ba04bd5826d440dc96afb4ce979823d5267807f850b1fc4f173"
+  },
+  "original": {
+    "full": {
+      "status": "local_limit",
+      "memory_mib": {
+        "value": 256,
+        "source": "local_profile",
+        "clause": null
+      },
+      "elapsed_seconds": 0.18991,
+      "oom_kill": true
+    },
+    "baseline": {
+      "status": "local_limit",
+      "memory_mib": {
+        "value": 256,
+        "source": "local_profile",
+        "clause": null
+      },
+      "elapsed_seconds": 0.173638,
+      "oom_kill": true
+    }
+  },
+  "image": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+  "limits": {
+    "time_seconds": 2,
+    "time_clause": "Time Limit: 2 sec",
+    "memory_mib": 1024,
+    "memory_clause": "Memory Limit: 1024 MiB"
+  },
+  "started_utc": "2026-11-26T18:55:05.047713+00:00",
+  "script_sha256": "0688c8c093d37cf25666dec7185f3939dab86c80088f47c43c2e262e99014db2",
+  "programs": {
+    "reference": {
+      "report": {
+        "status": "normal",
+        "execution_count": 1,
+        "artifacts": {
+          "compiler.output": "compiler.output",
+          "compiler.stderr": "compiler.stderr",
+          "program.output": "program.output",
+          "program.stderr": "program.stderr"
+        },
+        "compile": {
+          "phase": "compile",
+          "container": "hackathon-v2-190a5938ae934c5694d96d393aa7245a",
+          "image": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "limits": {
+            "time_seconds": {
+              "value": 30,
+              "source": "local_profile",
+              "clause": null
+            },
+            "memory_mib": {
+              "value": 768,
+              "source": "local_profile",
+              "clause": null
+            },
+            "time_metric": "wall time of monitored child",
+            "memory_metric": "Docker cgroup v2, swap disabled, includes monitor",
+            "pids": {
+              "value": 32,
+              "source": "local_profile",
+              "clause": null
+            },
+            "output_bytes_per_stream": {
+              "value": 65536,
+              "source": "local_profile",
+              "clause": null
+            },
+            "file_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "executable_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "tmpfs_bytes": {
+              "value": 805306368,
+              "source": "effective_memory_limit",
+              "clause": null
+            },
+            "cpus": {
+              "value": 1,
+              "source": "runner",
+              "clause": null
+            },
+            "open_files": {
+              "value": 128,
+              "source": "runner",
+              "clause": null
+            },
+            "core_file_bytes": {
+              "value": 0,
+              "source": "runner",
+              "clause": null
+            },
+            "docker_timeout_seconds": {
+              "value": 60,
+              "source": "local_profile",
+              "clause": null
+            }
+          },
+          "image_id": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "docker_state": {
+            "Status": "exited",
+            "ExitCode": 0,
+            "OOMKilled": false,
+            "Error": "",
+            "StartedAt": "2026-11-26T18:55:05.489240216Z",
+            "FinishedAt": "2026-11-26T18:55:08.259449201Z"
+          },
+          "exit_status": 0,
+          "signal": null,
+          "exec_errno": 0,
+          "elapsed_seconds": 2.61368,
+          "peak_rss_kib": 208872,
+          "output_bytes": 0,
+          "stderr_bytes": 0,
+          "binary_bytes": 21032,
+          "wall_timeout": false,
+          "output_truncated": false,
+          "stderr_truncated": false,
+          "oversized_binary": false,
+          "oom_kill": false,
+          "pids_exhausted": false
+        },
+        "execute": {
+          "phase": "execute",
+          "container": "hackathon-v2-5f57ddd843a84b7bb76d12c2c97851e7",
+          "image": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "limits": {
+            "time_seconds": {
+              "value": 2,
+              "source": "statement",
+              "clause": "Time Limit: 2 sec"
+            },
+            "memory_mib": {
+              "value": 1024,
+              "source": "statement",
+              "clause": "Memory Limit: 1024 MiB"
+            },
+            "time_metric": "wall time of monitored child",
+            "memory_metric": "Docker cgroup v2, swap disabled, includes monitor",
+            "pids": {
+              "value": 32,
+              "source": "local_profile",
+              "clause": null
+            },
+            "output_bytes_per_stream": {
+              "value": 65536,
+              "source": "local_profile",
+              "clause": null
+            },
+            "file_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "executable_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "tmpfs_bytes": {
+              "value": 1073741824,
+              "source": "effective_memory_limit",
+              "clause": null
+            },
+            "cpus": {
+              "value": 1,
+              "source": "runner",
+              "clause": null
+            },
+            "open_files": {
+              "value": 128,
+              "source": "runner",
+              "clause": null
+            },
+            "core_file_bytes": {
+              "value": 0,
+              "source": "runner",
+              "clause": null
+            },
+            "docker_timeout_seconds": {
+              "value": 60,
+              "source": "local_profile",
+              "clause": null
+            }
+          },
+          "image_id": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "docker_state": {
+            "Status": "exited",
+            "ExitCode": 0,
+            "OOMKilled": false,
+            "Error": "",
+            "StartedAt": "2026-11-26T18:55:08.644863582Z",
+            "FinishedAt": "2026-11-26T18:55:08.80569476Z"
+          },
+          "exit_status": 0,
+          "signal": null,
+          "exec_errno": 0,
+          "elapsed_seconds": 0.031177,
+          "peak_rss_kib": 3680,
+          "output_bytes": 1,
+          "stderr_bytes": 0,
+          "binary_bytes": 0,
+          "wall_timeout": false,
+          "output_truncated": false,
+          "stderr_truncated": false,
+          "oversized_binary": false,
+          "oom_kill": false,
+          "pids_exhausted": false
+        }
+      },
+      "streams": {
+        "compiler.output": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "compiler.stderr": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "program.output": {
+          "base64": "Mg==",
+          "bytes": 1,
+          "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        },
+        "program.stderr": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "submission": {
+      "report": {
+        "status": "normal",
+        "execution_count": 1,
+        "artifacts": {
+          "compiler.output": "compiler.output",
+          "compiler.stderr": "compiler.stderr",
+          "program.output": "program.output",
+          "program.stderr": "program.stderr"
+        },
+        "compile": {
+          "phase": "compile",
+          "container": "hackathon-v2-9d97c9e5a3514cd7b0d43055353768c4",
+          "image": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "limits": {
+            "time_seconds": {
+              "value": 30,
+              "source": "local_profile",
+              "clause": null
+            },
+            "memory_mib": {
+              "value": 768,
+              "source": "local_profile",
+              "clause": null
+            },
+            "time_metric": "wall time of monitored child",
+            "memory_metric": "Docker cgroup v2, swap disabled, includes monitor",
+            "pids": {
+              "value": 32,
+              "source": "local_profile",
+              "clause": null
+            },
+            "output_bytes_per_stream": {
+              "value": 65536,
+              "source": "local_profile",
+              "clause": null
+            },
+            "file_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "executable_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "tmpfs_bytes": {
+              "value": 805306368,
+              "source": "effective_memory_limit",
+              "clause": null
+            },
+            "cpus": {
+              "value": 1,
+              "source": "runner",
+              "clause": null
+            },
+            "open_files": {
+              "value": 128,
+              "source": "runner",
+              "clause": null
+            },
+            "core_file_bytes": {
+              "value": 0,
+              "source": "runner",
+              "clause": null
+            },
+            "docker_timeout_seconds": {
+              "value": 60,
+              "source": "local_profile",
+              "clause": null
+            }
+          },
+          "image_id": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "docker_state": {
+            "Status": "exited",
+            "ExitCode": 0,
+            "OOMKilled": false,
+            "Error": "",
+            "StartedAt": "2026-11-26T18:55:09.199012722Z",
+            "FinishedAt": "2026-11-26T18:55:10.970075848Z"
+          },
+          "exit_status": 0,
+          "signal": null,
+          "exec_errno": 0,
+          "elapsed_seconds": 1.52806,
+          "peak_rss_kib": 127952,
+          "output_bytes": 0,
+          "stderr_bytes": 0,
+          "binary_bytes": 22416,
+          "wall_timeout": false,
+          "output_truncated": false,
+          "stderr_truncated": false,
+          "oversized_binary": false,
+          "oom_kill": false,
+          "pids_exhausted": false
+        },
+        "execute": {
+          "phase": "execute",
+          "container": "hackathon-v2-97474adcca0645d3b03accf30ba43d82",
+          "image": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "limits": {
+            "time_seconds": {
+              "value": 2,
+              "source": "statement",
+              "clause": "Time Limit: 2 sec"
+            },
+            "memory_mib": {
+              "value": 1024,
+              "source": "statement",
+              "clause": "Memory Limit: 1024 MiB"
+            },
+            "time_metric": "wall time of monitored child",
+            "memory_metric": "Docker cgroup v2, swap disabled, includes monitor",
+            "pids": {
+              "value": 32,
+              "source": "local_profile",
+              "clause": null
+            },
+            "output_bytes_per_stream": {
+              "value": 65536,
+              "source": "local_profile",
+              "clause": null
+            },
+            "file_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "executable_bytes": {
+              "value": 16777216,
+              "source": "local_profile",
+              "clause": null
+            },
+            "tmpfs_bytes": {
+              "value": 1073741824,
+              "source": "effective_memory_limit",
+              "clause": null
+            },
+            "cpus": {
+              "value": 1,
+              "source": "runner",
+              "clause": null
+            },
+            "open_files": {
+              "value": 128,
+              "source": "runner",
+              "clause": null
+            },
+            "core_file_bytes": {
+              "value": 0,
+              "source": "runner",
+              "clause": null
+            },
+            "docker_timeout_seconds": {
+              "value": 60,
+              "source": "local_profile",
+              "clause": null
+            }
+          },
+          "image_id": "sha256:de9ad3a7052b5b2e9a04363cfe004dc2f9e10e2a95235918649746d23ecd2d7b",
+          "docker_state": {
+            "Status": "exited",
+            "ExitCode": 0,
+            "OOMKilled": false,
+            "Error": "",
+            "StartedAt": "2026-11-26T18:55:11.597610485Z",
+            "FinishedAt": "2026-11-26T18:55:12.054401901Z"
+          },
+          "exit_status": 0,
+          "signal": null,
+          "exec_errno": 0,
+          "elapsed_seconds": 0.302328,
+          "peak_rss_kib": 331684,
+          "output_bytes": 2,
+          "stderr_bytes": 0,
+          "binary_bytes": 0,
+          "wall_timeout": false,
+          "output_truncated": false,
+          "stderr_truncated": false,
+          "oversized_binary": false,
+          "oom_kill": false,
+          "pids_exhausted": false
+        }
+      },
+      "streams": {
+        "compiler.output": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "compiler.stderr": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "program.output": {
+          "base64": "Mgo=",
+          "bytes": 2,
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+        },
+        "program.stderr": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "finished_utc": "2026-11-26T18:55:12.237177+00:00"
+}
