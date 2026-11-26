@@ -22,7 +22,7 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 
 - [x] Rebuild the work-server sandbox and verify that input fixtures and live checks use the same one-argument entry point.
 - [x] Replay the saved reviews for the 25 stdout-dependent TrickyBugs50 validators against the new input schema. Verify that the old `abc164_b` module cannot run as an input validator.
-- [ ] Rebuild and check the same 25 input validators against their official and archived inputs with live Qwen. Attempt `validator-contract-fixes-20261125T214240Z` stopped before model calls because the configured OpenRouter key file was missing.
+- [x] Rebuild the 25 historically stdout-dependent input validators with live Qwen and evaluate available artifacts on official and archived inputs. On `fa361e6`, 22 of the 25 passed and three jobs stopped during construction. [Paired evidence](https://github.com/noobmaster-ru/hse-hackaton/blob/b98071412a9f35cf7f050af9acabced2b9664320/reports/trickybugs50-validator-evaluation-fa361e6/quality.json)
 
 ## Historical fixture label corrections (superseded by findings-only review)
 
@@ -48,3 +48,5 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Exercise numeric, Unicode and line-sensitive formats, including the full original bytes beyond 64 KiB.
 - [x] Compare a malformed review followed by recovery with a first-time success under identical generator and judge responses, across all four strategies and through export.
 - [x] Run the validator-only entry point against the 11 historical failures and an independent scorer. Record the smoke separately from both full budget settings.
+- [x] Run the complete 100-test Linux suite with Docker and confirm the source manifest. [Test protocol](../../../reports/validator-stability-20261126T151233Z/docker-suite.json)
+- [x] Evaluate both code repair budgets on all 50 tasks with independent held-out controls. Both roles passed the positives for 35/50 tasks with three repairs and 32/50 with two. [Paired results and limits](../../../reports/validator-stability-20261126T151233Z/REPORT.md)

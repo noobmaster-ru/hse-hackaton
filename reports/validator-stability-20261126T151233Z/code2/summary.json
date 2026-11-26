@@ -1,0 +1,210 @@
+{
+  "selected_roles": 100,
+  "per_kind": {
+    "input": {
+      "status": {
+        "validator_failure": 15,
+        "accepted": 34,
+        "malformed_response": 1
+      },
+      "accepted_by_attempt": {
+        "1": 10,
+        "3": 6,
+        "2": 18
+      },
+      "delivery": {
+        "delivered": 50
+      },
+      "usage": {
+        "prompt_tokens": 678813,
+        "completion_tokens": 191779,
+        "total_tokens": 870592
+      },
+      "calls": 283,
+      "calls_without_usage": 0,
+      "response_retries": 17,
+      "operations_retried": 14,
+      "retry_recoveries": 13,
+      "code_repairs": 60,
+      "automatic_syntax_repairs": 0,
+      "sandbox_executions": 448,
+      "elapsed_seconds": 1863.544,
+      "terminal_malformed_operations": {
+        "evaluator.review": 1
+      }
+    },
+    "output": {
+      "status": {
+        "validator_failure": 4,
+        "accepted": 46
+      },
+      "accepted_by_attempt": {
+        "1": 24,
+        "2": 20,
+        "3": 2
+      },
+      "delivery": {
+        "delivered": 50
+      },
+      "usage": {
+        "prompt_tokens": 302732,
+        "completion_tokens": 46442,
+        "total_tokens": 349174
+      },
+      "calls": 178,
+      "calls_without_usage": 0,
+      "response_retries": 2,
+      "operations_retried": 2,
+      "retry_recoveries": 2,
+      "code_repairs": 32,
+      "automatic_syntax_repairs": 2,
+      "sandbox_executions": 738,
+      "elapsed_seconds": 921.4,
+      "terminal_malformed_operations": {}
+    }
+  },
+  "external": {
+    "input": {
+      "official": {
+        "accept": 111
+      },
+      "clean_archive": {
+        "accept": 34
+      },
+      "positive_roles": 34,
+      "external_executions": 184,
+      "previous_pass_now_fail": [
+        "abc129_d",
+        "abc147_d",
+        "abc154_a",
+        "abc157_b",
+        "abc159_d",
+        "abc164_b",
+        "abc172_c",
+        "agc014_c",
+        "agc025_b",
+        "agc033_a",
+        "arc076_b",
+        "arc100_d"
+      ],
+      "previous_fail_now_pass": [
+        "abc129_c",
+        "abc138_f",
+        "agc012_d",
+        "agc027_b",
+        "arc061_b",
+        "arc088_d"
+      ]
+    },
+    "output": {
+      "official": {
+        "accept": 148
+      },
+      "clean_archive": {
+        "accept": 46
+      },
+      "positive_roles": 46,
+      "external_executions": 520,
+      "previous_pass_now_fail": [
+        "abc112_b",
+        "abc154_a",
+        "abc159_d",
+        "abc160_d"
+      ],
+      "previous_fail_now_pass": [
+        "abc157_b"
+      ]
+    }
+  },
+  "output_controls": {
+    "accept/accept": 92,
+    "reject/reject": 277,
+    "reject/accept": 2
+  },
+  "paired_output_controls": {
+    "accept/accept/accept": 90,
+    "reject/reject/reject": 272,
+    "reject/reject/accept": 1,
+    "reject/accept/accept": 1
+  },
+  "control_mismatches": [
+    [
+      "abc119_d",
+      "format/integer_lines_merged",
+      "reject",
+      "accept"
+    ],
+    [
+      "arc088_d",
+      "format/space_pair_on_separate_lines",
+      "reject",
+      "accept"
+    ]
+  ],
+  "input_negative": {
+    "reject": 7
+  },
+  "input_negative_mismatches": [],
+  "nbsp_on_accepted_original": {
+    "reject": 31
+  },
+  "paired_nbsp": {
+    "accept/no_passing_control": 6,
+    "reject/reject": 21,
+    "reject/no_passing_control": 6,
+    "accept/reject": 4
+  },
+  "paired_nbsp_by_guard": {
+    "no_artifact": {
+      "accept/no_passing_control": 6,
+      "reject/no_passing_control": 6
+    },
+    "other_accepted": {
+      "reject/reject": 11,
+      "accept/reject": 2
+    },
+    "guarded": {
+      "reject/reject": 10,
+      "accept/reject": 2
+    }
+  },
+  "tasks_with_both": [
+    "abc100_a",
+    "abc119_d",
+    "abc122_d",
+    "abc123_d",
+    "abc127_e",
+    "abc129_c",
+    "abc133_c",
+    "abc136_f",
+    "abc138_f",
+    "abc145_f",
+    "abc153_e",
+    "abc156_c",
+    "abc158_f",
+    "abc172_f",
+    "agc004_a",
+    "agc004_b",
+    "agc005_d",
+    "agc012_d",
+    "agc014_a",
+    "agc021_e",
+    "agc023_c",
+    "agc027_b",
+    "agc038_d",
+    "agc045_b",
+    "agc046_f",
+    "arc061_b",
+    "arc069_d",
+    "arc075_c",
+    "arc082_a",
+    "arc088_d",
+    "arc090_b",
+    "arc102_c"
+  ],
+  "started_utc": "2026-11-26T15:30:58.432967+00:00",
+  "finished_utc": "2026-11-26T15:37:01.505692+00:00",
+  "build_wall_seconds": 363.072725,
+  "input_negative_panel_sha256": "8ef38900acaac9446eb7d7a4b7c2ab860d24e5763fef1c41c2194176223d93fc",
+  "scoring_source_sha256": "19c8de6b298136db1ee4c310689d858271aa5e5c5d57a0561eaa30f20e761095"
+}

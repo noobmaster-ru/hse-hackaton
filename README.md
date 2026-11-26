@@ -4,6 +4,8 @@ Explore multiple legal inputs for one programming problem and C++ submission, th
 
 The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. See the [baseline results and recommendations](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md) and the [pipeline verification checklist](openspec/changes/first-pipeline/tasks.md) for completed and pending checks.
 
+The validator-only TrickyBugs50 experiment builds each input and output validator independently, records every model response attempt, and scores the accepted modules on held-out archive data and format controls. [Results](reports/validator-stability-20261126T151233Z/REPORT.md) · [Reproduction commands](reports/validator-stability-20261126T151233Z/REPRODUCE.md)
+
 ## Run one pair on the work server
 
 ```sh
