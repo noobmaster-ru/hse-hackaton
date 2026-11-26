@@ -66,8 +66,9 @@ static void launch(const std::string& phase) {
         execl("/usr/bin/g++", "g++", "-std=gnu++17", "-O2", "-pipe", "-DONLINE_JUDGE",
               "/job/main.cpp", "-o", "/tmp/program", nullptr);
     } else if (phase == "gcc_warnings" || phase == "gcc_analyzer") {
-        const char* profile = phase == "gcc_analyzer" ? "-fanalyzer" : "-Wall";
-        execl("/usr/bin/g++", "g++", "-std=gnu++17", "-DONLINE_JUDGE", "-O0", profile,
+        const bool analyzer = phase == "gcc_analyzer";
+        execl("/usr/bin/g++", "g++", "-std=gnu++17", "-DONLINE_JUDGE", analyzer ? "-O0" : "-O2",
+              analyzer ? "-fanalyzer" : "-Warray-bounds",
               "-Wall", "-Wextra", "-Wduplicated-cond", "-Wbool-compare", "-fdiagnostics-format=json",
               "-c", "/job/main.cpp", "-o", "/dev/null", nullptr);
     } else if (phase == "materialize") {

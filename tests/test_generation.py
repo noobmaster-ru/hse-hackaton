@@ -95,6 +95,40 @@ def config(names, rounds=3, budget=12):
 
 
 class GenerationTests(unittest.TestCase):
+    def test_six_reported_warning_classes_survive_source_review(self):
+        flags = {"-Wuninitialized", "-Wmaybe-uninitialized", "-Warray-bounds",
+                 "-Wreturn-type", "-Woverflow", "-Wsign-compare"}
+        box = Box()
+        box.warnings = [warning(flag) for flag in sorted(flags)]
+        result = self.execute(config(["compiler_guided"], rounds=1), box=box)
+        findings = result["diagnostics"]["source_findings"]
+        self.assertEqual({item["flag"] for item in findings}, flags)
+        for item in findings:
+            self.assertEqual(item["profiles"], ["gcc_warnings", "gcc_analyzer"])
+            self.assertEqual(item["locations"], warning()["locations"])
+            self.assertEqual(item["notes"], warning()["children"])
+        selected, = result["diagnostics"]["selected"]
+        self.assertEqual(selected["flag"], "-Wsign-compare")
+        self.assertEqual(result["drafts"][0]["diagnostic_id"], selected["diagnostic_id"])
+        request, = [r for op, r in self.model.requests if op == "compiler_guided"]
+        prompt = request["messages"][-1]["content"]
+        self.assertIn(selected["flag"], prompt)
+        for source_only in flags - {selected["flag"]}:
+            self.assertNotIn(source_only, prompt)
+
+    def test_failed_first_feedback_leaves_observations_and_pool(self):
+        def unavailable(_):
+            raise ProviderError("offline")
+        for reply in (unavailable, lambda _: {"comment": "Could equality affect c9999?"},
+                      lambda _: {"comment": "c0001 ran. Question: For"}):
+            model = Model({"round_feedback": reply})
+            report = self.execute(config(["logic"], 2, 2), model)
+            self.assertEqual([r["feedback"]["status"] for r in report["rounds"]], ["unavailable"] * 2)
+            self.assertEqual((report["feedback_calls"], report["judge_calls"], report["execution_count"]), (2, 1, 2))
+            second = [r for op, r in model.requests if op == "generate"][1]
+            self.assertIn('"content": "02\\r\\n"', second["messages"][-1]["content"])
+            self.assertEqual(report["eligible_candidate_ids"], ["c0001", "c0002"])
+
     def test_bad_boundary_reply_preserves_earlier_input_and_later_strategy(self):
         model = Model({
             "boundary": lambda _: {"candidates": [{"input": "2", "hypothesis": "x" * 401}]},
@@ -407,7 +441,7 @@ class GenerationTests(unittest.TestCase):
             run.validators["output"] = {"code": f"def validate(input, output):\n return None if output == b'{len(data)} {sum(data)}' else 'changed'"}
         # A byte count and a byte sum exercise the entire input inside the actual C++ container.
         source = '#include <cstdio>\nint main(){long n=0,s=0;int c;while((c=getchar())!=EOF){n++;s+=c;}printf("%ld %ld",n,s);}'
-        with patch.object(Run, "prepare", prepare), patch.object(real, "submit", wraps=real.submit) as calls:
+        with patch.object(Run, "prepare", prepare), patch.object(real, "execute_program", wraps=real.execute_program) as calls:
             result = self.execute(cfg, model, real, source)
         self.assertEqual(result["status"], "semantic_unknown", result.get("error", result["drafts"]))
         self.assertEqual(calls.call_args.args[1], data)

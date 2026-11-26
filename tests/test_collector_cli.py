@@ -1,6 +1,7 @@
 """Exercise the collector CLI with deterministic model replies and real Docker jobs."""
 
 import json
+import hashlib
 import os
 from pathlib import Path
 import tempfile
@@ -59,16 +60,21 @@ class CollectorCliTests(unittest.TestCase):
                              {"selected_candidate_id": "c0002"},
                              {"input": None, "hypothesis": None}])
             def complete(transport, request):
+                if request["response_format"]["json_schema"]["name"] == "round_feedback":
+                    return Reply(json.dumps({"comment": "c0002 ran. Which boundary changes the answer?"
+                                             if ACCEPTED.strip() in request["messages"][-1]["content"] else
+                                             "No records. Which boundary is legal?"}), {})
                 return Reply(json.dumps(next(scripted)), {})
 
             with patch.object(OpenRouter, "complete", autospec=True, side_effect=complete) as calls, \
-                 patch.object(Sandbox, "submit", autospec=True, side_effect=Sandbox.submit) as jobs:
+                 patch.object(Sandbox, "_execute", autospec=True, side_effect=Sandbox._execute) as jobs:
                 status = main([str(manifest), str(output), "--config", str(profile), "--state", str(root / "state")])
             self.assertEqual(status, 0)
-            launched = [(call.args[1], call.args[2]) for call in jobs.call_args_list]
-            self.assertEqual(launched, [(SUBMISSION, ACCEPTED.encode()), (REFERENCE, ACCEPTED.encode())])
+            launched = [(call.args[1].report["source_sha256"], call.args[2]) for call in jobs.call_args_list]
+            self.assertEqual(launched, [(hashlib.sha256(src.encode()).hexdigest(), ACCEPTED.encode())
+                                        for src in (SUBMISSION, REFERENCE)])
             self.assertNotEqual(jobs.call_args_list[0].args[4], jobs.call_args_list[1].args[4])
-            self.assertEqual(calls.call_count, 9)
+            self.assertEqual(calls.call_count, 11)
             for call in calls.call_args_list:
                 self.assertNotIn("Offline reference fixture", str(call.args[1]["messages"]))
 

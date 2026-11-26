@@ -18,7 +18,12 @@ The baseline SHALL create a fresh Logic Generator conversation and attempt one c
 
 The evaluator SHALL preserve manifest order and all pairs in five-field observations. It SHALL use a separate job for each source on the same saved input, retain per-program evidence, and separate raw differences, token differences and independently verified failures.
 
-#### Scenario: One program cannot execute
+#### Scenario: Resource limits for both programs
+
+- **WHEN** the baseline evaluates its saved input
+- **THEN** read explicit labeled limits without model inference. Apply the same limits to the separate submission and reference builds and their isolated executions. The inspected container memory uses the smaller of the supplied statement limit and configured ceiling, defaulting to the ceiling when absent.
+
+#### Scenario: A missing reference or failed job
 
 - **WHEN** a reference is missing or one job fails
 - **THEN** preserve available output from the other and record the unavailable comparison.

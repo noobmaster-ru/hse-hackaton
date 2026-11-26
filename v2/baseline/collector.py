@@ -12,6 +12,7 @@ import signal
 import time
 
 from v2.dataset_io import load_manifest, write_jsonl
+from v2.contracts import statement_limits
 from v2.pipeline import check_config
 from v2.sandbox import Sandbox, SandboxUnavailable
 from v2.validators import save_json
@@ -30,10 +31,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def evaluate(directory, source, candidate, config, sandbox_factory):
+def evaluate(directory, source, candidate, config, sandbox_factory, limits=None):
     directory.mkdir(mode=0o700)
     try:
-        result = sandbox_factory(config).submit(source, candidate, {}, directory)
+        result = sandbox_factory(config).submit(source, candidate, limits or {}, directory)
     except (SandboxUnavailable, OSError) as error:
         # A dispatch can fail after starting a process. Never repeat an uncertain job.
         result = {"status": "infrastructure_error", "execution_count": None,
@@ -77,14 +78,16 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
         started = time.monotonic()
         candidate = (run_dir / report["artifacts"]["candidate"]).read_bytes()
         row.update(candidate_input=candidate.decode("utf-8"), hypothesis=report["hypothesis"])
+        limits = statement_limits(entry.statement)
+        sandbox = sandbox_factory(config)
         case.update(candidate_sha256=digest(candidate), evaluation_status="evaluated")
-        row["submission_output"] = evaluate(directory / "submission", entry.submission, candidate,
-                                             config, sandbox_factory)
+        evaluate_role = partial(evaluate, candidate=candidate, config=config,
+                                sandbox_factory=lambda _: sandbox, limits=limits)
+        row["submission_output"] = evaluate_role(directory / "submission", entry.submission)
         if entry.reference is None:
             case["evaluation_status"] = "missing_reference"
         else:
-            row["reference_output"] = evaluate(directory / "reference", entry.reference, candidate,
-                                                config, sandbox_factory)
+            row["reference_output"] = evaluate_role(directory / "reference", entry.reference)
         case["evaluation_seconds"] = time.monotonic() - started
     write_jsonl(directory / "observation.jsonl", [row])
     save_json(directory / "case.json", case)

@@ -1,6 +1,8 @@
 """Isolated Docker execution. Only immutable job data crosses a container mount."""
 
 from contextlib import contextmanager
+from dataclasses import dataclass
+import hashlib
 import json
 import math
 import os
@@ -25,6 +27,13 @@ class MonitorError(Exception):
 
 class SandboxUnavailable(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class ProgramBuild:
+    directory: Path
+    report: dict
+    binary: bytes | None
 
 
 def _cli(args, timeout):
@@ -112,8 +121,10 @@ def _effective(key, fallback, supplied, clause):
     ):
         raise ValueError(f"Invalid statement {key}")
     if value is not None and value <= fallback:
-        return _limit(value, "statement", supplied.get(clause))
-    return _limit(fallback)
+        applied = _limit(value, "statement", supplied.get(clause))
+    else:
+        applied = _limit(fallback)
+    return dict(applied, statement=value, statement_clause=supplied.get(clause), configured_ceiling=fallback)
 
 
 class Sandbox:
@@ -199,10 +210,15 @@ class Sandbox:
             # No retry after this transition, even if the client loses the response.
             started = True
             frame, diagnostics = _attach(container, seconds + self.control_timeout, output_cap + cap + (binary_cap if phase == "compile" else 0) + 4096)
-            state_result = _cli(["inspect", "--format", "{{json .State}}", container], self.control_timeout)
+            state_result = _cli(["inspect", "--format", "{{json .State}} {{.HostConfig.Memory}}", container],
+                                self.control_timeout)
             if state_result.returncode:
                 raise MonitorError("Docker state inspection failed")
-            state = json.loads(state_result.stdout)
+            state_json, applied = state_result.stdout.rstrip().rsplit(b" ", 1)
+            state = json.loads(state_json)
+            metadata["docker_memory_bytes"] = int(applied)
+            if metadata["docker_memory_bytes"] != memory:
+                raise MonitorError("Docker memory setting differs from the effective limit")
             metadata["docker_state"] = {
                 key: state.get(key) for key in (
                     "Status", "ExitCode", "OOMKilled", "Error", "StartedAt", "FinishedAt"
@@ -333,30 +349,58 @@ class Sandbox:
             pass
         return result
 
-    def submit(self, source, input, limits, workdir):
-        workdir = Path(workdir)
-        # Fail closed when called twice for one workdir, even after parent process loss.
-        try:
-            with (workdir / "sandbox-dispatched").open("x") as marker:
-                marker.write("One submission job reserved.\n")
-                marker.flush()
-                os.fsync(marker.fileno())
-        except FileExistsError:
-            return {"status": "interrupted", "execution_count": None, "reason": "job already dispatched"}
-        result = {"status": "infrastructure_error", "execution_count": 0, "artifacts": {}}
+    def compile_program(self, source, workdir):
+        result = {"status": "infrastructure_error", "artifacts": {}, "build_id": uuid.uuid4().hex,
+                  "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "binary_sha256": None}
         with _job_directory("compile") as job:
             _write(job, "main.cpp", source.encode("utf-8"))
             compile_obs, out, err, binary = self._phase("compile", job, self._limits("compile"))
         result["compile"] = compile_obs
         self._streams(result, workdir, "compiler", out, err)
-        if "failure" in compile_obs:
-            return result
-        breach = self._breach(compile_obs)
-        if compile_obs["exit_status"] != 0 or breach:
-            result.update(status="compile_error", breached_limit=breach)
+        if "failure" not in compile_obs:
+            breach = self._breach(compile_obs)
+            if compile_obs["exit_status"] != 0 or breach:
+                result.update(status="compile_error", breached_limit=breach)
+            elif binary:
+                result.update(status="built", binary_sha256=hashlib.sha256(binary).hexdigest())
+        pending = workdir / "build.json.tmp"
+        pending.write_text(json.dumps(result), encoding="utf-8")
+        pending.replace(workdir / "build.json")
+        return ProgramBuild(workdir, result, binary if result["status"] == "built" else None)
+
+    @staticmethod
+    def _reserve(workdir):
+        try:
+            with (workdir / "sandbox-dispatched").open("x") as marker:
+                marker.write("One job reserved.\n")
+                marker.flush()
+                os.fsync(marker.fileno())
+        except FileExistsError:
+            return False
+        return True
+
+    def submit(self, source, input, limits, workdir):
+        """One-shot adapter for independent reference and baseline jobs."""
+        workdir = Path(workdir)
+        if not self._reserve(workdir):
+            return {"status": "interrupted", "execution_count": None, "ordinary_builds": 0,
+                    "reason": "job already dispatched"}
+        build = self.compile_program(source, workdir)
+        return dict(self._execute(build, input, limits, workdir), ordinary_builds=1)
+
+    def execute_program(self, build, input, limits, workdir):
+        if not self._reserve(workdir):
+            return {"status": "interrupted", "execution_count": None, "reason": "job already dispatched"}
+        return self._execute(build, input, limits, workdir)
+
+    def _execute(self, build, input, limits, workdir):
+        result = {**build.report, "execution_count": 0,
+                  "artifacts": {name: os.path.relpath(build.directory / path, workdir)
+                                for name, path in build.report["artifacts"].items()}}
+        if build.binary is None:
             return result
         with _job_directory("execute") as job:
-            _write(job, "program", binary, 0o555)
+            _write(job, "program", build.binary, 0o555)
             _write(job, "input", input)
             exec_obs, out, err, _ = self._phase("execute", job, self._limits("execute", limits))
         result["execute"] = exec_obs

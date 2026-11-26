@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .pipeline import run
+from .contracts import statement_limits
 from .sandbox import Sandbox, SandboxUnavailable
 from .validators import save_json
 
@@ -47,16 +48,19 @@ def _output(directory, result):
     return _read_artifact(directory, artifacts.get("program.output", artifacts.get("program.stdout")))
 
 
-def _reference_output(reference, candidate, report, directory, config, sandbox_factory):
-    limits = {}
+def _reference_output(reference, candidate, report, directory, config, sandbox_factory, statement):
+    spec = None
     input_validator = report["validators"].get("input")
     if input_validator:
         accepted = json.loads((directory / input_validator["artifact"]).read_bytes())
         spec = accepted["spec"]
-        limits = {k: spec.get(k) for k in ("time_seconds", "time_clause", "memory_mib", "memory_clause")}
+    limits = statement_limits(statement, spec)
 
     workdir = directory / "reference"
     workdir.mkdir(mode=0o700)
+    image = (report.get("sandbox") or {}).get("compile", {}).get("image_id")
+    if image:
+        config = {**config, "sandbox": {**config["sandbox"], "image": image}}
     try:
         result = sandbox_factory(config).submit(reference, candidate, limits, workdir)
     except (OSError, SandboxUnavailable) as error:
@@ -85,5 +89,5 @@ def collect_entry(statement, submission, reference, config, state, *, pipeline_r
     row["hypothesis"] = _final_hypothesis(report, directory, candidate)
     row["submission_output"] = _output(directory, report)
     if reference is not None:
-        row["reference_output"] = _reference_output(reference, candidate, report, directory, config, sandbox_factory)
+        row["reference_output"] = _reference_output(reference, candidate, report, directory, config, sandbox_factory, statement)
     return row

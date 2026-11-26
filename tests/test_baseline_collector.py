@@ -36,7 +36,7 @@ class BaselineCollectorTest(unittest.TestCase):
             config = json.loads((ROOT / "profile.json").read_bytes())
             config["tracing"]["enabled"] = False
             candidate = b"  0\r\n2 "
-            (root / "statement").write_text("A contest problem")
+            (root / "statement").write_text("A contest problem\nTime Limit: 2 sec / Memory Limit: 976 MiB")
             (root / "submission").write_text("incorrect answer")
             (root / "reference").write_text("private oracle text")
             manifest = root / "manifest.json"
@@ -60,7 +60,8 @@ class BaselineCollectorTest(unittest.TestCase):
 
                 def submit(self, source, data, limits, directory):
                     test.assertEqual(data, candidate)
-                    test.assertEqual(limits, {})
+                    test.assertEqual(limits, {"time_seconds": 2, "time_clause": "Time Limit: 2 sec",
+                                              "memory_mib": 976, "memory_clause": "Memory Limit: 976 MiB"})
                     test.assertNotIn(directory, dispatches)
                     records = [json.loads(p.read_bytes()) for p in (state / "runs").glob("*/report.json")]
                     test.assertEqual(len(records), int(directory.parent.name))

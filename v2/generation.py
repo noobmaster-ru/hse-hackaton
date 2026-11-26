@@ -6,7 +6,8 @@ import json
 STRATEGIES = {"logic": "generate", "boundary": "boundary",
               "compiler_guided": "compiler_guided", "stress": "stress"}
 PROFILES = ("gcc_warnings", "gcc_analyzer")
-ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare"}
+ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare", "-Wsign-compare",
+                    "-Wparentheses", "-Wmisleading-indentation"}
 STREAMS = ("compiler.output", "compiler.stderr", "program.output", "program.stderr")
 
 
@@ -24,7 +25,7 @@ def generation_config(value):
     return {**value, "strategies": {name: flags.get(name, False) for name in STRATEGIES}}
 
 
-def selected_diagnostics(raw_by_profile):
+def source_diagnostics(raw_by_profile):
     records = {}
     for profile, raw in raw_by_profile.items():
         record = None
@@ -34,28 +35,48 @@ def selected_diagnostics(raw_by_profile):
                     record["notes"].append(item)
                 continue
             record = None
-            if item.get("kind") != "warning" or item.get("option") not in ALLOWED_WARNINGS:
+            if item.get("kind") != "warning":
                 continue
             location = next(iter(item.get("locations", [])), {}).get("caret", {})
             if location.get("file") != "/job/main.cpp":
                 continue
-            key = (location.get("line"), location.get("column"), item["option"], item["message"])
+            key = (location.get("line"), location.get("column"), item.get("option", ""), item["message"])
             record = records.setdefault(key, {"line": key[0], "column": key[1], "flag": key[2],
-                                              "message": key[3], "notes": [], "profiles": []})
+                                              "message": key[3], "locations": [], "notes": [], "profiles": []})
+            for span in item["locations"]:
+                if span not in record["locations"]:
+                    record["locations"].append(span)
             if profile not in record["profiles"]:
                 record["profiles"].append(profile)
             for note in item.get("children", []):
                 if note.get("kind") == "note" and note not in record["notes"]:
                     record["notes"].append(note)
-    return [dict(records[key], diagnostic_id=f"d{i:02}") for i, key in enumerate(sorted(records), 1)]
+    findings = []
+    counts = {"d": 0, "r": 0}
+    for key, record in sorted(records.items()):
+        eligible = record["flag"] in ALLOWED_WARNINGS
+        prefix = "d" if eligible else "r"
+        counts[prefix] += 1
+        findings.append(dict(record, generation_eligible=eligible, diagnostic_id=f"{prefix}{counts[prefix]:02}"))
+    return findings
 
 
-def stream_view(path, truncated):
-    if not path.is_file():
+def selected_diagnostics(raw_by_profile):
+    return [item for item in source_diagnostics(raw_by_profile) if item["generation_eligible"]]
+
+
+def stream_view(path, truncated, preview_bytes=4096):
+    if path is None or not path.is_file():
         return {"state": "absent"}
-    data = path.read_bytes()
-    size = len(data)
-    parts = [data] if size <= 4096 else [data[:2048], data[-2048:]]
+    size = path.stat().st_size
+    with path.open("rb") as stream:
+        if size <= preview_bytes:
+            parts = [stream.read()]
+        else:
+            half = preview_bytes // 2
+            parts = [stream.read(half)]
+            stream.seek(half - preview_bytes, 2)
+            parts.append(stream.read())
     try:
         parts = [part.decode("utf-8") for part in parts]
         encoding = "utf-8"
@@ -65,7 +86,41 @@ def stream_view(path, truncated):
     return {"state": "truncated" if truncated else ("available" if size else "empty"),
             "captured_bytes": size, "encoding": encoding,
             **({"content": parts[0]} if len(parts) == 1 else
-               {"head": parts[0], "tail": parts[1], "omitted_bytes": size - 4096})}
+               {"head": parts[0], "tail": parts[1], "omitted_bytes": size - preview_bytes})}
+
+
+def round_record(root, attempt):
+    record = {key: attempt[key] for key in ("candidate_id", "strategy", "hypothesis", "status")}
+    record.update({k: attempt[k] for k in ("target", "diagnostic_id") if k in attempt})
+    sandbox = attempt.get("sandbox", {})
+    obs = sandbox.get("execute", {})
+    path = attempt["artifacts"].get("program.output")
+    elapsed = obs.get("elapsed_seconds")
+    reason = (attempt["validation"].get("rule") or attempt["output_check"].get("rule")
+              or sandbox.get("breached_limit") or attempt["submission"].get("reason")
+              or attempt["output_check"].get("reason"))
+    return dict(record, input=stream_view(root / attempt["path"], False, 160),
+                stdout=stream_view(root / path if path and attempt["execution_count"] != 0 else None,
+                                   obs.get("output_truncated", False), 256),
+                execution_status=attempt["submission"]["status"],
+                elapsed_ms=None if elapsed is None else round(elapsed * 1000, 3),
+                reason=reason[:256] if reason else None)
+
+
+def feedback_snapshot(records, comments, budget=32768):
+    """Keep the newest whole records and comments within the serialized UTF-8 budget."""
+    snapshot = {"records": [], "comments": [], "omitted_records": len(records), "omitted_comments": len(comments)}
+    used = len(json.dumps(snapshot).encode())
+    for key, items, cap in (("comments", comments, budget // 4), ("records", records, budget)):
+        for item in reversed(items):
+            cost = len(json.dumps(item, ensure_ascii=False).encode()) + 2
+            if used + cost > cap:
+                break
+            used += cost
+            snapshot[key].append(item)
+            snapshot["omitted_" + key] -= 1
+        snapshot[key].reverse()
+    return snapshot
 
 
 def candidate_card(root, attempt):
@@ -88,7 +143,8 @@ def candidate_card(root, attempt):
         group, suffix = name.split(".")
         phase = "compile" if group == "compiler" else "execute"
         obs = result.get(phase, {})
-        card["streams"][name] = stream_view((root / attempt["path"]).with_name(name),
+        path = attempt["artifacts"].get(name)
+        card["streams"][name] = stream_view(root / path if path else None,
                                             obs.get(suffix + "_truncated", False))
     card["observations"] = {key: result[key] for key in ("compile", "execute", "breached_limit") if key in result}
     return card

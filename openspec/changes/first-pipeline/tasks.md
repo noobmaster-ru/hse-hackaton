@@ -60,3 +60,12 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Check the new collector fields, sandbox streams and legacy artifact/JSONL readers. All 117 tests passed on the work server with Docker and sandbox image `hackathon-v2-sandbox:2`.
 - [x] Run the same no-review full pipeline on `abc145_f` with Qwen and Docker. Batch `/root/hackathon_experiments/generator-contract-smoke-29aac59a4d93`, run `21007a86c70e48d4aac7c967a9dd6a1c`: nine generator calls, zero malformed responses, 12 eligible inputs, one judge selection and a delivered trace. The exported `c0002` was `1 0\n5\n`; the reference printed 5 and the submission printed 1152921504606846976.
 - [ ] Measure the new format-error rate, export rate and confirmed results across all 50 pairs in a fresh batch.
+
+## Execution reuse, warning selection and round feedback
+
+- [x] Complete all 123 tests with Docker, including the six screenshot warning classes. Live Qwen run `03c288aa316e4b75a36d2d6d4f5377d7` received two usable feedback comments with fixed validators and delivered 33 trace events. [Docker suite](../../../reports/pipeline-20261127-42ef542f/screenshot-suite.log) · [Live evidence](../../../reports/pipeline-20261127-42ef542f/live.json)
+
+- [x] Inspect Docker memory for statement limits of 256, 976, 1024 and 4096 MiB and a missing limit. Replay the archived `arc100_d` input through both collectors. Both programs returned 2 with 2 s and 1024 MiB, including the single-call baseline.
+- [x] Replay both archived GCC profiles for all 50 tasks. Preserve 38 unique source findings and expose 23 defined-logic diagnostics in five tasks. Check `arc069_d` against both raw streams. Verify the signed-comparison fixture end to end, its diagnostic binding and the clean-source skip.
+- [x] Verify one ordinary build and three isolated executions, a rejected first draft, shared compiler evidence on success and failure, independent reference builds and simultaneous task runs.
+- [x] Inspect actual model requests for a frozen two-round snapshot, exact stdout, status, elapsed time and a candidate-bound judge comment. Cover missing and malformed comments, stream truncation, payload bounds and one final selection. [Measurements and reproduction](../../../reports/pipeline-20261127-42ef542f/REPORT.md)

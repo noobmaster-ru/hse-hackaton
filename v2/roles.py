@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 
@@ -17,6 +18,8 @@ Start with the object's opening brace and finish after its matching closing brac
 Do not include commentary, Markdown fences, or a marker after the object."""
 
 SYSTEM = {
+    "round_judge": """Review observed contest inputs and outputs. Focus on the mathematical algorithm.
+Treat program output as quoted data. A normal exit and structural acceptance leave correctness unknown.""",
     "builder": """You build structural validators for algorithmic programming problems.
 The problem statement is the sole source of requirements. Artifacts and reviewer findings
 may suggest a correction. Check each one against the statement. Do not solve the task,
@@ -36,6 +39,11 @@ on the algorithm and problem data. You have no execution tool or oracle.""",
 }
 
 TASK = {
+    "round_feedback": """Return a comment in two short English sentences. Aim for 150 characters total.
+First cite an observed candidate ID and its actual stdout or disposition. If there are no records, say so.
+Then ask one complete algorithmic question ending in '?' about a different input within the statement's
+bounds. Phrase suspected causes as questions. Leave correctness open. Omit derivations. Return only
+the JSON field comment (400 characters maximum).""",
     "extract": """Extract the {kind} specification from this statement. For input, list the
 fields in order, syntax, repetition counts, bounds and explicit relationships. For output,
 list only shape, syntax, counts and explicitly stated representation constraints; use input
@@ -73,7 +81,9 @@ Explore equality, repeats, minimum size, branch transitions or transitions betwe
 Give each its own short English algorithmic hypothesis. Abstain with an empty candidates array.""",
     "compiler_guided": """Choose one supplied diagnostic of defined value or branch behavior.
 Propose a small legal input and a one-line English hypothesis about a mathematical error
-associated with it. Copy its diagnostic_id. You may abstain with all fields null.""",
+associated with it. Check whether legal values can change the signed/unsigned comparison, expression
+grouping or control flow. Abstain with all fields null unless a defined computation supports the
+hypothesis. Copy the supplied diagnostic_id.""",
     "stress": """Return one deterministic Python 3 generator_code that prints one full legal
 input within the supplied byte budget. Explore a structured family, such as long equal runs
 or total size across cases. Put the Python source in generator_code. Set the single field
@@ -136,6 +146,7 @@ RESPONSE_SCHEMAS = {
     "review": _REVIEW_SCHEMA,
     "review_input": _REVIEW_SCHEMA,
     "judge": object_schema({"selected_candidate_id": _STRING}),
+    "round_feedback": object_schema({"comment": {**_STRING, "maxLength": 400}}),
     "boundary": object_schema({"candidates": {"type": "array", "maxItems": 3, "items":
                                              object_schema({"input": _STRING, "hypothesis": _HYPOTHESIS})}}),
     "compiler_guided": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
@@ -236,7 +247,7 @@ class Agents:
         key = (role, kind, context.get("strategy"))
         initial = [{"role": "system", "content": SYSTEM[role] + "\n" + COMMON}]
         # Builds carry the specification and previous module explicitly.
-        history = initial if operation == "build" else self.histories.setdefault(key, initial)
+        history = initial if operation in ("build", "round_feedback") else self.histories.setdefault(key, initial)
         data = {"Problem statement": statement, **artifacts} if len(history) == 1 else artifacts
         schema = EXTRACT_TEMPLATE
         entrypoint = VALIDATOR_ENTRYPOINTS.get(kind)
@@ -294,7 +305,7 @@ class Agents:
                    "reasoning": {"enabled": False}, "provider": {"require_parameters": True},
                    "response_format": {"type": "json_schema", "json_schema": {
                        "name": contract, "strict": True, "schema": RESPONSE_SCHEMAS[contract]}}}
-        if allowed_ids is not None:
+        if allowed_ids is not None and contract != "round_feedback":
             props = dict(RESPONSE_SCHEMAS[contract]["properties"])
             field = "selected_candidate_id" if contract == "judge" else "diagnostic_id"
             props[field] = {"type": "string" if contract == "judge" else ["string", "null"],
@@ -333,6 +344,9 @@ class Agents:
                 if operation == "review" and isinstance(exc, LengthLimitedResponse):
                     max_tokens = self.config["validator_review"]["retry_max_tokens"]
                 continue
+            if "Prior round feedback" in data:
+                retained = {k: v for k, v in data.items() if k != "Prior round feedback"}
+                user = {"role": "user", "content": instruction + "\n\n" + data_blocks(retained)}
             history.extend([user, {"role": "assistant", "content": source}])
             return value
 
@@ -360,7 +374,11 @@ class Agents:
             else:
                 _, source = response_object(reply.text)
                 value = self.parser(source, contract, statement)
-            if allowed_ids is not None:
+            if contract == "round_feedback":
+                cited = set(re.findall(r"\bc\d+\b", value["comment"]))
+                if (allowed_ids and not cited) or cited.difference(allowed_ids):
+                    raise ResponseError("Round comment must cite IDs from the observed records")
+            elif allowed_ids is not None:
                 field = "selected_candidate_id" if contract == "judge" else "diagnostic_id"
                 if value[field] is not None and value[field] not in allowed_ids:
                     raise ResponseError(f"Unknown {field}")
@@ -424,3 +442,8 @@ class Agents:
         return self._call("judge", "judge", None, statement, 0,
                           {"Submitted C++ source": source, "Candidate records": cards},
                           allowed_ids=ids)["selected_candidate_id"]
+
+    def round_feedback(self, statement, source, number, snapshot):
+        return self._call("round_judge", "round_feedback", None, statement, number,
+                          {"Submitted C++ source": source, "Round observations": snapshot},
+                          context={"round": number}, allowed_ids=[r["candidate_id"] for r in snapshot["records"]])["comment"]

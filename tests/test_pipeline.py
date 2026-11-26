@@ -12,6 +12,7 @@ from unittest.mock import patch
 from v2.pipeline import run
 from v2.provider import Reply
 from v2.roles import Agents
+from v2.sandbox import ProgramBuild
 from v2.validators import SINGLE_INTEGER
 
 
@@ -40,7 +41,7 @@ class ScriptedTransport:
                      "memory_mib": None, "memory_clause": None}
             if "Extract the output specification" in prompt:
                 value["form"] = "single_integer"
-        elif prompt.startswith("Write"):
+        elif request["response_format"]["json_schema"]["name"] == "build":
             kind = "input" if "for the input specification" in prompt else "output"
             self.builder_calls += 1
             broken = self.broken_validator and (self.builder_calls == 1 or self.never_repair)
@@ -48,6 +49,10 @@ class ScriptedTransport:
         elif prompt.startswith("Review"):
             self.review_calls += 1
             value = {"findings": []}
+        elif request["response_format"]["json_schema"]["name"] == "round_feedback":
+            ids = re.findall(r'"candidate_id": "(c\d+)"', prompt)
+            value = {"comment": f"{ids[0]} was observed. Does equality change the result?" if ids else
+                                "No observed inputs. Which equality case is legal?"}
         elif request["response_format"]["json_schema"]["name"] == "judge":
             value = {"selected_candidate_id": request["response_format"]["json_schema"]["schema"]
                      ["properties"]["selected_candidate_id"]["enum"][0]}
@@ -105,6 +110,12 @@ class SandboxDouble:
         return {"status": self.disposition,
                 "execution_count": None if self.disposition == "interrupted" else int(self.disposition in ("normal", "runtime_error", "local_limit", "contest_limit"))}
 
+    def compile_program(self, source, workdir):
+        return ProgramBuild(workdir, {}, source.encode())
+
+    def execute_program(self, build, input, limits, directory):
+        return self.submit(build.binary.decode(), input, limits, directory)
+
 
 def exercise(state, drafts=(GOOD,), disposition="normal", output=b"7\n", source=SOURCE,
              broken_validator=False, never_repair=False, switches=None, statement=STATEMENT, repairs=None):
@@ -152,6 +163,7 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(r["status"], status)
                 self.assertFalse((path / "candidate.input").exists())
                 self.assertEqual((len(box.jobs), box.launches), (0, 0))
+                self.assertEqual(r["ordinary_builds"], 0)
 
     def test_repair_before_dispatch(self):
         r, path, model, box = exercise(self.state, ("-1", GOOD))
@@ -186,7 +198,7 @@ class PipelineTests(unittest.TestCase):
         line = subprocess.check_output([sys.executable, "-c", script, self.state], cwd=ROOT)
         second, model_calls, submitted_source = json.loads(line)
         self.assertNotEqual(first["run_id"], second["run_id"])
-        self.assertEqual(model_calls, 2)
+        self.assertEqual(model_calls, 3)
         self.assertEqual(submitted_source, "second source")
         self.assertEqual(second["execution_count"], 1)
         self.assertTrue(all(v["cache"]["status"] == "hit" for v in second["validators"].values()))

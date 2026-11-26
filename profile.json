@@ -31,7 +31,7 @@
     "compile_seconds": 30,
     "compile_memory_mib": 768,
     "time_seconds": 5,
-    "memory_mib": 256,
+    "memory_mib": 2048,
     "validator_seconds": 3,
     "validator_memory_mib": 128,
     "pids": 32,

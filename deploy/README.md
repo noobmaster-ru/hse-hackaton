@@ -40,6 +40,12 @@ Open the private URL in `report.json` through the workstation forward above. The
 
 For local inspection use `.state/runs/<run_id>/events.jsonl` in file order. Round events give the snapshot, quota, calls and remaining budget. Large ingestion records carry an original observation ID, a one-based part number and a total. In part order, base64-decode each output, concatenate the bytes, then parse the resulting UTF-8 JSON envelope. The journal keeps the entire sanitized event. Check `report.trace.status` and `acknowledged_events` for delivery. A delivery failure records unconfirmed observation IDs and leaves the journal on disk.
 
+After syncing the monitor and Python modules, rebuild the image and run the suite below. The warnings build uses GCC at `-O2`. The analyzer build uses `-O0 -fanalyzer`. Inspect `diagnostics.source_findings` for all merged submission warnings and `diagnostics.selected` for IDs supplied to Compiler-guided.
+
+Follow `sandbox.build` to `builds/submission/build.json`. Each executed attempt records the same build ID and binary digest, its own container ID, and `execute.docker_memory_bytes` from Docker inspection. Compare that value with `execute.limits.memory_mib`, which records the statement value, configured ceiling, applied value and source. The independent reference job has its own `reference/build.json` and execution report.
+
+Inspect the `round_judge.round_feedback` generation and the following `round.feedback` event for each completed round. The next `round.start` and generator request contain the shared snapshot. The last round also records its comment. The report counts these calls in `feedback_calls` and final selections in `judge_calls`.
+
 ### Single-call experiment on the work server
 
 From the experiment checkout, use `sh run_baseline.sh` for one inference, or `sh run_baseline.sh --collect` for an ordered batch with offline execution. The launcher loads the existing OpenRouter and Langfuse credentials in the trusted process. The batch uses a fresh output directory, a separate inference state and the same pinned sandbox image for the submission and reference. The batch directory's `state/runs/<id>/events.jsonl` records each generator exchange. [Commands and artifact layout](../README.md#single-llm-baseline)

@@ -16,7 +16,12 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 - **WHEN** both programs emit output
 - **THEN** the reference field contains its own sandbox output and the submission field contains the original pipeline output, with at most one execution for that input. Selection never dispatches the winning input a second time.
 
-#### Scenario: Missing, empty and binary outputs
+#### Scenario: Independent reference build and limits
+
+- **WHEN** the collector prepares a reference
+- **THEN** compile the reference separately for the task and use the selected build's image when available. Apply each statement limit up to the configured ceiling, reading labeled limits from the statement when the validator did not supply them. Record the build identity, binary digest and inspected execution memory. The default execution ceiling for both roles is 2048 MiB.
+
+#### Scenario: Stream representation
 - **WHEN** a stream is missing, captured as zero bytes or contains invalid UTF-8
 - **THEN** serialize it as null, the empty string or a tagged base64 object, respectively.
 

@@ -100,12 +100,22 @@ A run SHALL prepare enabled validators once, then use the effective generation p
 #### Scenario: Optional preprocessing
 
 - **WHEN** Compiler-guided or Stress is enabled
-- **THEN** collect both GCC profiles once per source, preserve raw output and merge only allowed defined-behavior diagnostics with source locations, notes and stable IDs. Without an applicable warning, skip compiler-guided generation. Preserve source compile errors, diagnostic resource limits and infrastructure errors separately. A compiler-guided repair SHALL keep the diagnostic binding. Materialize each Stress script using the pinned sandbox with a distinct generated-input limit. Record generator code, image, streams and outcome. A failed script supplies no candidate. A Docker failure terminates the pipeline.
+- **THEN** collect both GCC profiles once per source, preserve raw output and merge source warnings with locations, notes, contributing profiles and stable IDs. Supply only defined branch/value warning classes to generators. Retain other source findings for review. Without an applicable warning, skip compiler-guided generation. Preserve source compile errors, diagnostic resource limits and infrastructure errors separately. A compiler-guided repair SHALL keep the diagnostic binding. Materialize each Stress script using the pinned sandbox with a distinct generated-input limit. Record generator code, image, streams and outcome. A failed script supplies no candidate. A Docker failure terminates the pipeline.
 
-#### Scenario: Selecting from observations
+#### Scenario: Feedback after each completed round
+
+- **WHEN** any generation round completes, including an empty or final round
+- **THEN** a separately traced judge operation SHALL receive the statement, source and bounded records from that round. Its short comment cites supplied IDs when available. Each next-round strategy and repair receives the same frozen prior records and successful comments. Start round one empty. Missing or malformed feedback leaves the observations and eligible pool available. Report omissions when the serialized feedback exceeds 32 KiB.
+
+#### Scenario: One ordinary build for several eligible attempts
+
+- **WHEN** the first input passes the required gate with execution enabled
+- **THEN** compile the submission once for this run, retain compiler evidence, and use the successful immutable binary in a fresh isolated container for each attempt. A failed build supplies its evidence to the final judge and starts zero program executions. Each execution records its build ID, binary digest and Docker-inspected memory. Count ordinary builds, diagnostic builds, executions, feedback calls and final selections separately.
+
+#### Scenario: Final candidate selection
 
 - **WHEN** the orchestrator evaluates the pool for selection
-- **THEN** the judge SHALL receive every eligible candidate, its original hypothesis, exact input or generated representation, input disposition, observed compiler/program streams and structural check. For Stress over 4096 bytes use exact generator code, SHA-256, length and the first and last 512 bytes. A validated judge ID selects a single attempt. A missing required gate keeps the candidate unexecuted. A rejected input is ineligible. A nonempty pool requires exactly one judge call, including a singleton. Invalid selection gives malformed_response. Empty pools distinguish no proposals from only rejected proposals.
+- **THEN** the judge SHALL receive every eligible candidate, its original hypothesis, exact input or generated representation, input disposition, observed compiler/program streams and structural check. For Stress over 4096 bytes use exact generator code, SHA-256, length and the first and last 512 bytes. A validated judge ID selects a single attempt. A missing required gate keeps the candidate unexecuted. A rejected input is ineligible. A nonempty pool requires exactly one final selection call, including a singleton. Invalid selection gives malformed_response. Empty pools distinguish no proposals from only rejected proposals.
 
 #### Scenario: Interrupted search or model failure
 

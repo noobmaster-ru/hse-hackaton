@@ -3,14 +3,16 @@
 from copy import deepcopy
 import base64
 import hashlib
+import json
 import math
 import shutil
 from pathlib import Path
 import time
 import uuid
 
-from .generation import (PROFILES, STRATEGIES, STREAMS, candidate_card, generation_config,
-                         selected_diagnostics)
+from .contracts import statement_limits
+from .generation import (PROFILES, STRATEGIES, STREAMS, candidate_card, feedback_snapshot,
+                         generation_config, round_record, source_diagnostics)
 from .roles import Agents, ProviderError, ResponseError, VALIDATOR_VERSION
 from .sandbox import Sandbox
 from .trace import Trace
@@ -35,6 +37,7 @@ def check_config(config):
         "strategies": {"logic": True, "boundary": True}, "max_rounds": 3, "max_unique_inputs": 12}))
     if isinstance(config.get("sandbox"), dict):
         config["sandbox"].setdefault("generated_input_bytes", 1024 * 1024)
+        config["sandbox"].setdefault("memory_mib", 2048)
     if isinstance(config.get("repairs"), dict):
         config["repairs"].setdefault("validator_response", 2)
     if "validator_review" not in config and isinstance(config.get("model_settings"), dict):
@@ -108,6 +111,7 @@ class Run:
         self.trace = trace_factory(run_id, self.path, config)
         self.agents = agent_factory(config, self.trace)
         self.sandbox = sandbox_factory(config)
+        self.submission_build = None
         self.validators = {}
         self.validator_factory = validator_factory
         self.report = {"run_id": run_id, "status": "started", "configuration": config,
@@ -122,7 +126,8 @@ class Run:
         self.call_number = 0
         self.draft_number = 0
         self.report.update(eligible_candidate_ids=[], selected_candidate_id=None, selected_status=None, judge_calls=0,
-                           diagnostic_builds=0, python_jobs=0, materializations=[], rounds=[], strategies={},
+                           ordinary_builds=0, diagnostic_builds=0, feedback_calls=0, python_jobs=0,
+                           materializations=[], rounds=[], strategies={},
                            unique_inputs=0, completed_executions=0)
         for name, value, filename in (("statement", statement, "statement.txt"), ("submission", source, "submission.cpp")):
             data = value.encode("utf-8")
@@ -180,9 +185,19 @@ class Run:
                              {**result, "streams": streams}, started=started)
             if result["status"] == "infrastructure_error":
                 raise StageFailure("infrastructure_error", f"{profile} unavailable")
-            if result["status"] == "ok":
-                raw[profile] = (directory / result["artifacts"][profile + ".stderr"]).read_bytes()
-        self.diagnostics = selected_diagnostics(raw)
+            filename = result["artifacts"].get(profile + ".stderr")
+            if filename:
+                data = (directory / filename).read_bytes()
+                try:
+                    json.loads(data)
+                except (ValueError, UnicodeError):
+                    result["diagnostic_parse"] = "incomplete_or_invalid_json"
+                else:
+                    raw[profile] = data
+        findings = source_diagnostics(raw)
+        self.diagnostics = [item for item in findings if item["generation_eligible"]
+                            and any(profiles[p]["status"] == "ok" for p in item["profiles"])]
+        self.report["diagnostics"]["source_findings"] = findings
         self.report["diagnostics"]["selected"] = self.diagnostics
         if not self.diagnostics:
             reason = next((p["status"] for p in profiles.values() if p["status"] != "ok"),
@@ -214,7 +229,7 @@ class Run:
             record.update(status="unexecuted", submission={"status": "skipped", "reason": "disabled"})
             return
         spec = self.validators["input"]["spec"]
-        limits = {key: spec[key] for key in ("time_seconds", "memory_mib", "time_clause", "memory_clause")}
+        limits = statement_limits(self.statement, spec)
         job = self.report["submission_jobs"] + 1
         self.stage("submission", "dispatching", candidate_id=record["candidate_id"])
         record.update(status="interrupted", submission_jobs=1, execution_count=None, submission={"status": "dispatching"})
@@ -224,7 +239,14 @@ class Run:
         started = time.time()
         event("sandbox.dispatch", {"input": record["path"], "sha256": record["sha256"], "statement_limits": limits},
               {"job": job}, started)
-        result = self.sandbox.submit(self.source, data, limits, directory)
+        if self.submission_build is None:
+            build_dir = self.path / "builds" / "submission"
+            build_dir.mkdir(parents=True)
+            self.report["ordinary_builds"] += 1
+            self.checkpoint()
+            self.submission_build = self.sandbox.compile_program(self.source, build_dir)
+            self.trace.event("sandbox.build", {"role": "submission"}, self.submission_build.report)
+        result = self.sandbox.execute_program(self.submission_build, data, limits, directory)
         count = result["execution_count"]
         if count is not None:
             self.report["completed_executions"] += count
@@ -233,9 +255,10 @@ class Run:
         self.stage("submission", result["status"])
         streams = {}
         for name in STREAMS:
-            if (directory / name).is_file():
-                record["artifacts"][name] = (directory / name).relative_to(self.path).as_posix()
-                streams[name] = stream_artifact(directory / name)
+            path = (directory / result.get("artifacts", {}).get(name, name)).resolve()
+            if path.is_file():
+                record["artifacts"][name] = path.relative_to(self.path).as_posix()
+                streams[name] = stream_artifact(path)
         event("sandbox.result", {"job": job}, {**result, "streams": streams}, started)
         self.checkpoint()
         if result["status"] in ("interrupted", "infrastructure_error"):
@@ -309,7 +332,7 @@ class Run:
     def proposals(self, strategy, number, snapshot, quota, parent=None):
         self.call_number += 1
         context = {"round": number, "strategy": strategy, "call_id": f"g{self.call_number:04}"}
-        evidence = {"Completed attempts before this round": snapshot}
+        evidence = {"Prior round feedback": snapshot}
         ids = None
         if strategy == "compiler_guided":
             diagnostics = self.diagnostics if parent is None else [
@@ -339,18 +362,14 @@ class Run:
     def collect(self, active):
         cfg = self.config["generation"]
         cursor = 0
+        records, comments = [], []
         for number in range(1, cfg["max_rounds"] + 1):
             remaining = cfg["max_unique_inputs"] - len(self.seen)
             rounds_left = cfg["max_rounds"] - number + 1
             quota = (remaining + rounds_left - 1) // rounds_left
             ceiling = len(self.seen) + quota
-            snapshot = []
-            for d in self.report["drafts"]:
-                data = (self.path / d["path"]).read_bytes()
-                snapshot.append({k: d[k] for k in ("candidate_id", "strategy", "hypothesis", "status")} |
-                                {"input_property": {"bytes": len(data), "prefix": data[:96].decode(errors="replace"),
-                                                    "target": d.get("target"), "diagnostic_id": d.get("diagnostic_id")},
-                                 "rule": d["validation"].get("rule") or d["output_check"].get("rule")})
+            snapshot = feedback_snapshot(records, comments)
+            first = len(self.report["drafts"])
             order = active[cursor:] + active[:cursor]
             info = {"round": number, "quota": quota, "remaining_before": remaining, "calls": []}
             self.report["rounds"].append(info)
@@ -377,6 +396,18 @@ class Run:
                         break
                     parent = repaired[0]
             info["remaining_after"] = cfg["max_unique_inputs"] - len(self.seen)
+            current = [round_record(self.path, d) for d in self.report["drafts"][first:]]
+            records.extend(current)
+            observations = feedback_snapshot(current, [])
+            self.report["feedback_calls"] += 1
+            self.checkpoint()
+            try:
+                comment = self.agents.round_feedback(self.statement, self.source, number, observations)
+                info["feedback"] = {"status": "ok", "comment": comment}
+                comments.append({"round": number, "comment": comment})
+            except (ProviderError, ResponseError) as exc:
+                info["feedback"] = {"status": "unavailable", "reason": str(exc)[:256]}
+            self.trace.event("round.feedback", {"round": number, "observations": observations}, info["feedback"])
             self.trace.event("round.end", {"round": number}, info)
             self.checkpoint()
             if not info["remaining_after"]:
@@ -415,8 +446,11 @@ class Run:
         record = pool[selected]
         self.trace.event("judge.selection", {"eligible_candidate_ids": list(pool)}, {"selected_candidate_id": selected})
         self.stage("selection", "completed", selected_candidate_id=selected)
+        selected_sandbox = record.get("sandbox")
+        if selected_sandbox is not None:
+            selected_sandbox = {**selected_sandbox, "artifacts": dict(record["artifacts"])}
         self.report.update(selected_candidate_id=selected, selected_status=record["status"], priority=1,
-                           hypothesis=record["hypothesis"], sandbox=record.get("sandbox"),
+                           hypothesis=record["hypothesis"], sandbox=selected_sandbox,
                            validation={"input": record["validation"], "output": record["output_check"]})
         for stage, observation in (("input_check", record["validation"]), ("submission", record["submission"]),
                                    ("output_check", record["output_check"])):
@@ -458,7 +492,8 @@ class Run:
         self.trace.event("run.disposition", {"stages": self.report["stages"], "artifacts": self.report["artifacts"]},
                          {"status": status, "local_failure": self.report["local_failure"],
                           **{key: self.report[key] for key in ("execution_count", "submission_jobs", "python_jobs",
-                              "diagnostic_builds", "unique_inputs", "selected_candidate_id", "stop_reason")}})
+                              "ordinary_builds", "diagnostic_builds", "feedback_calls", "judge_calls",
+                              "unique_inputs", "selected_candidate_id", "stop_reason")}})
         self.checkpoint()
         self.report["trace"] = self.trace.finish(status)
         self.checkpoint()

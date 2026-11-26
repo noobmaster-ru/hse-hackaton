@@ -60,6 +60,29 @@ _LIMIT_MARKERS = {
 _NUMBER = r"(?<![\w.,/+-])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?"
 
 
+def statement_limits(statement, spec=None):
+    """Read labeled contest limits without a model call. Keep verified model citations for other formats."""
+    limits = {}
+    for key, clause, units in (("time_seconds", "time_clause", _TIME_UNITS),
+                               ("memory_mib", "memory_clause", _MEMORY_UNITS)):
+        if spec and spec.get(key) is not None:
+            limits.update({key: spec[key], clause: spec[clause]})
+            continue
+        matches = []
+        for scale, names in units.items():
+            pattern = rf"{_LIMIT_MARKERS[key]}(?:\s+per\s+test)?\s*[:=]?\s*({_NUMBER})\s*(?:{names})(?!\w)"
+            for match in re.finditer(pattern, statement, re.I):
+                number = "".join(match[1].split())
+                if re.fullmatch(r"[1-9]\d*,\d{3}", number):
+                    continue
+                value = float(number.replace(",", ".")) * scale
+                if 0 < value <= 2**40:
+                    matches.append((value, match[0]))
+        if len({value for value, _ in matches}) == 1:
+            limits[key], limits[clause] = matches[0]
+    return limits
+
+
 def verify_quoted_limit(key, value, quote):
     units = _TIME_UNITS if key == "time_seconds" else _MEMORY_UNITS
     matches = []
@@ -171,6 +194,15 @@ def check_judge(obj, statement):
     string(obj["selected_candidate_id"], "selected_candidate_id")
 
 
+def check_feedback(obj, statement):
+    exact(obj, "comment")
+    string(obj["comment"], "comment", max_bytes=1600)
+    if len(obj["comment"]) > 400:
+        raise ResponseError("Round comment exceeds 400 characters")
+    if not obj["comment"].rstrip().endswith("?"):
+        raise ResponseError("Round comment must end with a complete question")
+
+
 def reject_constant(token):
     raise ResponseError(f"Invalid JSON constant: {token}")
 
@@ -243,7 +275,8 @@ def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
               "build": check_build, "review": check_review, "review_input": check_review,
               "generate": check_generate, "boundary": check_boundary,
-              "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge}
+              "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge,
+              "round_feedback": check_feedback}
     obj, source = response_object(text)
     checks[operation](obj, statement)
     return obj, source
