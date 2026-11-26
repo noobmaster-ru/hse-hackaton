@@ -52,3 +52,11 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Run the validator-only entry point against the 11 historical failures and an independent scorer. Record the smoke separately from both full budget settings.
 - [x] Run the complete 100-test Linux suite with Docker and confirm the source manifest. [Test protocol](../../../reports/validator-stability-20261126T151233Z/docker-suite.json)
 - [x] Evaluate both code repair budgets on all 50 tasks with independent held-out controls. Both roles passed the positives for 35/50 tasks with three repairs and 32/50 with two. [Paired results and limits](../../../reports/validator-stability-20261126T151233Z/REPORT.md)
+
+## Generator response handling and input/output names
+
+- [x] Check all four generator examples in outgoing requests against the local parser and the hypothesis length in the sent schema.
+- [x] Reproduce an overlong Boundary hypothesis after an accepted Logic candidate. The next enabled strategy runs, both IDs reach the judge, and the earlier input is exported byte-for-byte. Check malformed-only, rejected-only and invalid judge selection dispositions.
+- [x] Check the new collector fields, sandbox streams and legacy artifact/JSONL readers. All 117 tests passed on the work server with Docker and sandbox image `hackathon-v2-sandbox:2`.
+- [x] Run the same no-review full pipeline on `abc145_f` with Qwen and Docker. Batch `/root/hackathon_experiments/generator-contract-smoke-29aac59a4d93`, run `21007a86c70e48d4aac7c967a9dd6a1c`: nine generator calls, zero malformed responses, 12 eligible inputs, one judge selection and a delivered trace. The exported `c0002` was `1 0\n5\n`; the reference printed 5 and the submission printed 1152921504606846976.
+- [ ] Measure the new format-error rate, export rate and confirmed results across all 50 pairs in a fresh batch.

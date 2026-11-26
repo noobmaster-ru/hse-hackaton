@@ -14,23 +14,23 @@ def write(path, value):
 
 def batch(root, items):
     rows = []
-    for index, (status, stdin, ref, sub, execution) in enumerate(items, 1):
+    for index, (status, input, ref, sub, execution) in enumerate(items, 1):
         directory = root / "cases" / f"{index:04}"
         write(directory / "case.json", {
             "index": index, "run_id": f"r{index}", "inference_status": status,
             "llm_calls": int(status != "missing_input"),
             "usage": {"prompt_tokens": 2, "completion_tokens": 3, "total_tokens": 5} if index == 1 else None,
-            "generation_seconds": 2, "evaluation_seconds": int(stdin is not None),
-            "evaluation_status": "no_candidate" if stdin is None else "evaluated",
-            "candidate_sha256": hashlib.sha256(stdin.encode()).hexdigest() if stdin is not None else None,
+            "generation_seconds": 2, "evaluation_seconds": int(input is not None),
+            "evaluation_status": "no_candidate" if input is None else "evaluated",
+            "candidate_sha256": hashlib.sha256(input.encode()).hexdigest() if input is not None else None,
         })
         for role in ("submission", "reference"):
-            if stdin is None or execution.get(role) == "absent":
+            if input is None or execution.get(role) == "absent":
                 continue
             write(directory / role / "report.json", execution.get(role, {
                 "status": "normal", "execution_count": 1, "execute": {"exit_status": 0, "signal": 0},
             }))
-        rows.append({"candidate_stdin": stdin, "reference_stdout": ref, "submission_stdout": sub})
+        rows.append({"candidate_input": input, "reference_output": ref, "submission_output": sub})
     output = root / "observations.jsonl"
     output.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     write(root / "batch.json", {"expected_pairs": len(items), "wall_seconds": 15,
@@ -38,6 +38,19 @@ def batch(root, items):
 
 
 class BaselineMetricsTests(unittest.TestCase):
+    def test_archived_field_names_and_review_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            batch(root, [("candidate_generated", "2", "1", "0", {})])
+            raw = b'{"candidate_stdin":"2","reference_stdout":"1","submission_stdout":"0"}\n'
+            (root / "observations.jsonl").write_bytes(raw)
+            metadata = json.loads((root / "batch.json").read_bytes())
+            write(root / "batch.json", {**metadata, "observations_sha256": hashlib.sha256(raw).hexdigest()})
+            reviews = root / "reviews.json"
+            write(reviews, [{"index": 1, "run_id": "r1", "stdin_sha256": hashlib.sha256(b"2").hexdigest(),
+                             "verdict": "confirmed_hack", "evidence": "Both programs ran on the reviewed input."}])
+            self.assertEqual(write_summary(root, reviews)["confirmed_hacks"], 1)
+
     def test_all_manifest_rows_unknown_usage_and_execution_categories(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -72,13 +85,13 @@ class BaselineMetricsTests(unittest.TestCase):
             root = Path(tmp)
             batch(root, [("candidate_generated", "1\r\n", "1", "0", {}),
                          ("malformed_response", None, None, None, {})])
-            review = {"index": 1, "run_id": "r1", "stdin_sha256": hashlib.sha256(b"1\r\n").hexdigest(),
+            review = {"index": 1, "run_id": "r1", "input_sha256": hashlib.sha256(b"1\r\n").hexdigest(),
                       "verdict": "confirmed_hack", "evidence": "Independent checker accepted input and reference only."}
             path = root / "reviews.json"
             write(path, [review])
             reviewed = write_summary(root, path)
             self.assertEqual((reviewed["hsr"], reviewed["confirmed_fraction_of_candidates"]), (0.5, 1.0))
-            write(path, [{**review, "stdin_sha256": "other"}])
+            write(path, [{**review, "input_sha256": "other"}])
             with self.assertRaisesRegex(ValueError, "another candidate"):
                 write_summary(root, path)
             write(path, [review])
@@ -95,7 +108,7 @@ class BaselineMetricsTests(unittest.TestCase):
             record["usage"] = {"prompt_tokens": 0}
             write(sidecar, record)
             path = root / "reviews.json"
-            write(path, [{"index": 1, "run_id": "r1", "stdin_sha256": hashlib.sha256(b"x").hexdigest(),
+            write(path, [{"index": 1, "run_id": "r1", "input_sha256": hashlib.sha256(b"x").hexdigest(),
                           "verdict": "confirmed_hack", "evidence": "Checked against an independent specification."}])
             result = write_summary(root, path)
             self.assertEqual(result["reported_tokens"]["prompt_tokens"], 0)

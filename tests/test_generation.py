@@ -49,9 +49,9 @@ class Box(SandboxDouble):
         data = json.loads(code[len("print("):-len(", end='')")]).encode()
         return {"status": "ok", "artifacts": {}}, data
 
-    def submit(self, source, stdin, limits, directory):
-        self.output = stdin
-        return super().submit(source, stdin, limits, directory)
+    def submit(self, source, input, limits, directory):
+        self.output = input
+        return super().submit(source, input, limits, directory)
 
 
 class Model(ScriptedTransport):
@@ -71,15 +71,15 @@ class Model(ScriptedTransport):
             value = {"selected_candidate_id": ids[len(ids) // 2]}
         elif contract in STRATEGIES.values():
             self.n += 1
-            stdin = "0" * self.n + "2\r\n"
+            input = "0" * self.n + "2\r\n"
             hypothesis = f"Case {self.n} probes equality."
-            value = {"stdin": stdin, "hypothesis": hypothesis}
+            value = {"input": input, "hypothesis": hypothesis}
             if contract == "compiler_guided":
                 value["diagnostic_id"] = "d01"
             elif contract == "boundary":
                 value = {"candidates": [value]}
             elif contract == "stress":
-                value = {"generator_code": "print(" + json.dumps(stdin) + ", end='')",
+                value = {"generator_code": "print(" + json.dumps(input) + ", end='')",
                          "hypothesis": hypothesis, "target": "answer"}
         else:
             return super().complete(request)
@@ -95,6 +95,39 @@ def config(names, rounds=3, budget=12):
 
 
 class GenerationTests(unittest.TestCase):
+    def test_bad_boundary_reply_preserves_earlier_input_and_later_strategy(self):
+        model = Model({
+            "boundary": lambda _: {"candidates": [{"input": "2", "hypothesis": "x" * 401}]},
+            "judge": lambda _: {"selected_candidate_id": "c0001"},
+        })
+        report = self.execute(config(["logic", "boundary", "compiler_guided"], rounds=1), model)
+        self.assertEqual(report["eligible_candidate_ids"], ["c0001", "c0002"])
+        self.assertEqual([d["strategy"] for d in report["drafts"]], ["logic", "compiler_guided"])
+        self.assertEqual((report["status"], report["judge_calls"]), ("semantic_unknown", 1))
+        self.assertEqual((self.directory / "candidate.input").read_bytes(), self.box.jobs[0][1])
+        failure, = [e for e in self.events if e["name"] == "generator.proposal"
+                    and e["output"]["status"] == "malformed_response"]
+        self.assertEqual(failure["input"]["strategy"], "boundary")
+        self.assertIn("400 characters", failure["output"]["reason"])
+
+    def test_examples_in_sent_requests_match_the_local_parser(self):
+        self.execute(config(STRATEGIES, rounds=1))
+        for operation, request in self.model.requests:
+            if operation not in STRATEGIES.values():
+                continue
+            with self.subTest(operation=operation):
+                prompt = request["messages"][-1]["content"]
+                example = prompt.split("Replace the example values with your answer.\n")[1].splitlines()[0]
+                parsed = parse(example, operation, STATEMENT)
+                schema = request["response_format"]["json_schema"]["schema"]
+                self.assertEqual(set(parsed), set(schema["required"]))
+                if operation == "boundary":
+                    schema = schema["properties"]["candidates"]["items"]
+                    self.assertEqual(set(parsed["candidates"][0]), set(schema["required"]))
+                self.assertEqual(schema["properties"]["hypothesis"]["maxLength"], 400)
+                if operation == "compiler_guided":
+                    self.assertIn(parsed["diagnostic_id"], schema["properties"]["diagnostic_id"]["enum"])
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -127,8 +160,8 @@ class GenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.execute(item)
         for name, bad in [("stress", {"generator_code": "x"*16385, "hypothesis": "Test", "target": "answer"}),
-                          ("boundary", {"candidates": [{"stdin": None, "hypothesis": None}]}),
-                          ("generate", {"stdin": "", "hypothesis": "Two lines\n"})]:
+                          ("boundary", {"candidates": [{"input": None, "hypothesis": None}]}),
+                          ("generate", {"input": "", "hypothesis": "Two lines\n"})]:
             with self.assertRaises(ResponseError):
                 parse(json.dumps(bad), name, "")
 
@@ -152,7 +185,7 @@ class GenerationTests(unittest.TestCase):
                     self.assertEqual(self.box.syntax_checks, [])
                     self.assertEqual(self.box.validation_calls, [])
                     self.assertEqual(result["stop_reason"], "all_strategies_disabled")
-                    self.assertFalse((self.directory / "candidate.stdin").exists())
+                    self.assertFalse((self.directory / "candidate.input").exists())
                 elif warmed:
                     self.assertTrue(all(v["cache"]["status"] == "hit" for v in result["validators"].values()))
                 warmed |= bool(enabled)
@@ -191,12 +224,12 @@ class GenerationTests(unittest.TestCase):
             exchanges = [(name, req) for name, req in model.requests if name in search_contracts]
             self.assertEqual(Counter(name for name, _ in exchanges),
                              {**dict.fromkeys(STRATEGIES.values(), 2), "judge": 1})
-            self.assertEqual((self.directory / "candidate.stdin").read_bytes(),
+            self.assertEqual((self.directory / "candidate.input").read_bytes(),
                              (self.directory / report["drafts"][4]["path"]).read_bytes())
             result = {key: report[key] for key in ("rounds", "strategies", "drafts", "eligible_candidate_ids",
                                                    "selected_candidate_id", "inputs", "diagnostic_builds", "python_jobs")}
             result.update(roles=roles, search_requests=exchanges, dispatched=self.box.jobs,
-                          exported=(self.directory / "candidate.stdin").read_bytes())
+                          exported=(self.directory / "candidate.input").read_bytes())
             calls = [event for event in self.events if event.get("kind") == "generation"]
             tokens = sum(event["usage"]["total_tokens"] for event in calls)
             return result, report["model_calls"], tokens
@@ -213,11 +246,11 @@ class GenerationTests(unittest.TestCase):
 
     def test_middle_selected_through_cli_and_collector(self):
         values = ["2", " 2", "2\r\n"]
-        batch = {"candidates": [{"stdin": v, "hypothesis": f"Branch {i}."} for i, v in enumerate(values)]}
+        batch = {"candidates": [{"input": v, "hypothesis": f"Branch {i}."} for i, v in enumerate(values)]}
         def judge(request):
             message = request["messages"][-1]["content"]
             records = json.loads(message.split("Candidate records (", 1)[1].split("\n", 2)[2].rsplit("\n", 1)[0])
-            self.assertEqual([(c["stdin"], c["hypothesis"], c["streams"]["program.stdout"]["content"])
+            self.assertEqual([(c["input"], c["hypothesis"], c["streams"]["program.output"]["content"])
                               for c in records], [(v, f"Branch {i}.", v) for i, v in enumerate(values)])
             return {"selected_candidate_id": records[1]["candidate_id"]}
         cfg = config(["boundary"], 1, 3)
@@ -225,13 +258,13 @@ class GenerationTests(unittest.TestCase):
             (self.state / path).write_text(content)
         argv = ["v2", str(self.state/"statement"), str(self.state/"source"), "--config", str(self.state/"config"),
                 "--state", str(self.state)]
-        with patch.object(sys, "argv", argv), patch("sys.stdout", new_callable=io.StringIO) as stdout, \
+        with patch.object(sys, "argv", argv), patch("sys.stdout", new_callable=io.StringIO) as output, \
              patch.object(cli, "run", side_effect=lambda st, src, c, state:
                           self.execute(c, Model({"boundary": lambda _: batch, "judge": judge}))):
             self.assertEqual(cli.main(), 0)
-        self.assertEqual(Path(json.loads(stdout.getvalue())["candidate"]).read_bytes(), b" 2")
+        self.assertEqual(Path(json.loads(output.getvalue())["candidate"]).read_bytes(), b" 2")
         row = collect_entry(STATEMENT, SOURCE, None, cfg, self.state, pipeline_run=lambda *args: self.report)
-        self.assertEqual((row["candidate_stdin"], row["hypothesis"], row["submission_stdout"]), (" 2", "Branch 1.", b" 2"))
+        self.assertEqual((row["candidate_input"], row["hypothesis"], row["submission_output"]), (" 2", "Branch 1.", b" 2"))
         self.assertEqual((self.report["execution_count"], len(self.box.jobs)), (3, 3))
         winner = self.report["drafts"][1]
         self.assertEqual(next(e for e in self.events if e["name"] == "candidate.export")["input"]["candidate_id"],
@@ -240,21 +273,21 @@ class GenerationTests(unittest.TestCase):
                     and e.get("kind") == "generation")
         self.assertEqual(call["output"]["parsed"], batch)
         for captured, count, expected in ((b"", 1, b""), (None, 1, None), (b"stray", 0, None)):
-            path = self.directory / winner["artifacts"]["program.stdout"]
+            path = self.directory / winner["artifacts"]["program.output"]
             if captured is None:
                 path.unlink()
             else:
                 path.write_bytes(captured)
             winner["execution_count"] = count
             row = collect_entry(STATEMENT, SOURCE, None, cfg, self.state, pipeline_run=lambda *args: self.report)
-            self.assertEqual(row["submission_stdout"], expected)
+            self.assertEqual(row["submission_output"], expected)
 
     def test_round_rotation_and_rejections(self):
         cfg = config(STRATEGIES, rounds=3, budget=3)
         result = self.execute(cfg)
         self.assertEqual([r["calls"] for r in result["rounds"]], [["logic"], ["boundary"], ["compiler_guided"]])
         def invalid(_):
-            return {"stdin": "x", "hypothesis": "Probe."}
+            return {"input": "x", "hypothesis": "Probe."}
         cfg = config(["logic"], 1, 12)
         for repairs in (0, 3):
             cfg["repairs"]["input"] = repairs
@@ -272,11 +305,11 @@ class GenerationTests(unittest.TestCase):
         result = self.execute(config(["compiler_guided"]), box=box)
         self.assertEqual(result["stop_reason"], "no_applicable_diagnostics")
         self.assertFalse(any(n == "compiler_guided" for n, _ in self.model.requests))
-        for op, reply in [("compiler_guided", {"stdin": "", "hypothesis": "Probe.", "diagnostic_id": "d99"}),
+        for op, reply in [("compiler_guided", {"input": "", "hypothesis": "Probe.", "diagnostic_id": "d99"}),
                           ("judge", {"selected_candidate_id": "c9000"})]:
             result = self.execute(config(["compiler_guided"], 1), Model({op: lambda _: reply}))
-            self.assertEqual(result["status"], "malformed_response")
-            self.assertFalse((self.directory / "candidate.stdin").exists())
+            self.assertEqual(result["status"], "no_candidate" if op == "compiler_guided" else "malformed_response")
+            self.assertFalse((self.directory / "candidate.input").exists())
             self.assertTrue(any(e.get("output", {}).get("status") == "malformed_response" for e in self.events))
         def unavailable(_):
             raise ProviderError("offline")
@@ -293,7 +326,7 @@ class GenerationTests(unittest.TestCase):
                 self.assertIn('print("x", end=\'\')', prompt)
                 self.assertIn(STATEMENT, prompt)
             return {"generator_code": "print(" + json.dumps(value) + ", end='')", "hypothesis": "Probe.", "target": "answer"}
-        model = Model({"generate": lambda _: {"stdin": "2", "hypothesis": "Original."}, "stress": script})
+        model = Model({"generate": lambda _: {"input": "2", "hypothesis": "Original."}, "stress": script})
         result = self.execute(config(["logic", "stress"], 1, 3), model)
         self.assertEqual((result["unique_inputs"], result["python_jobs"], result["execution_count"]), (2, 2, 1))
         duplicate = next(e for e in self.events if e["name"] == "candidate.duplicate")
@@ -331,33 +364,33 @@ class GenerationTests(unittest.TestCase):
             requests.append(ids)
             if len(requests) == 2:
                 self.assertEqual(ids, ["d02", None])
-            return {"stdin": "x" if len(requests) == 1 else "2", "hypothesis": "Test equality.", "diagnostic_id": "d02"}
+            return {"input": "x" if len(requests) == 1 else "2", "hypothesis": "Test equality.", "diagnostic_id": "d02"}
         result = self.execute(config(["compiler_guided"], 1), Model({"compiler_guided": propose}), box)
         self.assertEqual(requests[0], ["d01", "d02", None])
         self.assertEqual(result["selected_candidate_id"], "c0002")
         self.assertEqual(len(self.box.jobs), 1)
-        invalid = Model({"boundary": lambda _: {"candidates": [{"stdin": str(i), "hypothesis": "Probe."}
+        invalid = Model({"boundary": lambda _: {"candidates": [{"input": str(i), "hypothesis": "Probe."}
                                                               for i in range(2)]}})
         result = self.execute(config(STRATEGIES), invalid)
-        self.assertEqual(result["status"], "malformed_response")
-        self.assertEqual(result["unique_inputs"], 1)
-        self.assertEqual(result["judge_calls"], 0)
+        self.assertEqual(result["status"], "semantic_unknown")
+        self.assertIn("c0001", result["eligible_candidate_ids"])
+        self.assertEqual(result["judge_calls"], 1)
 
     def test_interruption_on_second_dispatch(self):
         box = Box()
         submit = box.submit
-        def interrupt(source, stdin, limits, directory):
+        def interrupt(source, input, limits, directory):
             if box.jobs:
                 checkpoint = json.loads((directory.parents[1]/"report.json").read_bytes())
                 self.assertIsNone(checkpoint["execution_count"])
                 raise KeyboardInterrupt()
-            return submit(source, stdin, limits, directory)
+            return submit(source, input, limits, directory)
         box.submit = interrupt
         result = self.execute(config(["logic", "boundary"], 1), box=box)
         self.assertEqual(result["status"], "interrupted")
         self.assertEqual((result["submission_jobs"], result["completed_executions"], result["execution_count"]), (2, 1, None))
         self.assertEqual([d["execution_count"] for d in result["drafts"]], [1, None])
-        self.assertTrue((self.directory / result["drafts"][0]["artifacts"]["program.stdout"]).is_file())
+        self.assertTrue((self.directory / result["drafts"][0]["artifacts"]["program.output"]).is_file())
 
     @unittest.skipUnless(os.environ.get("V2_DOCKER_TESTS") == "1", "requires real sandbox")
     def test_exact_large_generated_bytes_end_to_end(self):
@@ -370,20 +403,20 @@ class GenerationTests(unittest.TestCase):
         digest = hashlib.sha256(data).hexdigest()
         def prepare(run):
             spec = dict.fromkeys(("time_seconds", "memory_mib", "time_clause", "memory_clause"))
-            run.validators["input"] = {"code": f"import hashlib\ndef validate_input(stdin):\n return None if hashlib.sha256(stdin).hexdigest() == '{digest}' else 'changed'", "spec": spec}
-            run.validators["output"] = {"code": f"def validate(stdin, stdout):\n return None if stdout == b'{len(data)} {sum(data)}' else 'changed'"}
+            run.validators["input"] = {"code": f"import hashlib\ndef validate_input(input):\n return None if hashlib.sha256(input).hexdigest() == '{digest}' else 'changed'", "spec": spec}
+            run.validators["output"] = {"code": f"def validate(input, output):\n return None if output == b'{len(data)} {sum(data)}' else 'changed'"}
         # A byte count and a byte sum exercise the entire input inside the actual C++ container.
         source = '#include <cstdio>\nint main(){long n=0,s=0;int c;while((c=getchar())!=EOF){n++;s+=c;}printf("%ld %ld",n,s);}'
         with patch.object(Run, "prepare", prepare), patch.object(real, "submit", wraps=real.submit) as calls:
             result = self.execute(cfg, model, real, source)
         self.assertEqual(result["status"], "semantic_unknown", result.get("error", result["drafts"]))
         self.assertEqual(calls.call_args.args[1], data)
-        self.assertEqual((self.directory/"candidate.stdin").read_bytes(), data)
+        self.assertEqual((self.directory/"candidate.input").read_bytes(), data)
         d = result["drafts"][0]
         self.assertEqual((d["bytes"], d["sha256"]), (len(data), digest))
-        self.assertEqual((self.directory / d["generator"]).with_name("generator.stdout").read_bytes(), data)
+        self.assertEqual((self.directory / d["generator"]).with_name("generator.output").read_bytes(), data)
         row = collect_entry(STATEMENT, source, None, cfg, self.state, pipeline_run=lambda *args: result)
-        self.assertEqual(row["candidate_stdin"].encode(), data)
+        self.assertEqual(row["candidate_input"].encode(), data)
         req = next(r for op, r in model.requests if op == "judge")
         prompt = req["messages"][-1]["content"]
         self.assertIn(digest, prompt)

@@ -14,20 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BaselineCollectorTest(unittest.TestCase):
-    def test_missing_declared_stdout_stays_unavailable(self):
+    def test_missing_declared_output_stays_unavailable(self):
         class LostStream:
             def __init__(self, config):
                 pass
 
             def submit(self, source, candidate, limits, directory):
                 return {"status": "normal", "execution_count": 1,
-                        "artifacts": {"program.stdout": "vanished"}}
+                        "artifacts": {"program.output": "vanished"}}
 
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp) / "submission"
             self.assertIsNone(evaluate(directory, "code", b"", {}, LostStream))
             report = json.loads((directory / "report.json").read_bytes())
-            self.assertEqual(report["stdout_read_error"], "FileNotFoundError")
+            self.assertEqual(report["output_read_error"], "FileNotFoundError")
 
     def test_order_artifacts_and_independent_dispatch(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -43,8 +43,8 @@ class BaselineCollectorTest(unittest.TestCase):
             common = {"statement": "statement", "submission": "submission", "reference": "reference"}
             manifest.write_text(json.dumps([common, {**common, "reference": None}, common,
                                             {**common, "submission": "missing"}, common, common]))
-            payload = {"stdin": candidate.decode(), "hypothesis": "The two terms are reversed."}
-            replies = iter([payload, payload, {"stdin": None, "hypothesis": None}, payload, payload])
+            payload = {"input": candidate.decode(), "hypothesis": "The two terms are reversed."}
+            replies = iter([payload, payload, {"input": None, "hypothesis": None}, payload, payload])
             calls, dispatches = [], []
             test = self
 
@@ -71,10 +71,10 @@ class BaselineCollectorTest(unittest.TestCase):
                     if directory.parent.name == "0006" and directory.name == "reference":
                         return {"status": "compile_error", "execution_count": 0, "artifacts": {}}
                     data = b"\xff" if source == "private oracle text" else b""
-                    (directory / "program.stdout").write_bytes(data)
+                    (directory / "program.output").write_bytes(data)
                     return {"status": "normal", "execution_count": 1,
-                            "execute": {"exit_status": 0, "stdout_truncated": False},
-                            "artifacts": {"program.stdout": "program.stdout"}}
+                            "execute": {"exit_status": 0, "output_truncated": False},
+                            "artifacts": {"program.output": "program.output"}}
 
             output = experiment / "observations.jsonl"
             collect(manifest, output, config, state, workers=1,
@@ -83,18 +83,18 @@ class BaselineCollectorTest(unittest.TestCase):
             self.assertEqual(len(calls), 5)
             self.assertEqual(len(rows), 6)
             self.assertEqual(len(set(dispatches)), 7)
-            self.assertEqual(rows[0]["submission_stdout"], "")
-            self.assertEqual(rows[0]["candidate_stdin"].encode(), candidate)
-            self.assertEqual(rows[0]["reference_stdout"], {"encoding": "base64", "data": "/w=="})
-            self.assertEqual(rows[1]["submission_stdout"], "")
-            self.assertIsNone(rows[1]["reference_stdout"])
+            self.assertEqual(rows[0]["submission_output"], "")
+            self.assertEqual(rows[0]["candidate_input"].encode(), candidate)
+            self.assertEqual(rows[0]["reference_output"], {"encoding": "base64", "data": "/w=="})
+            self.assertEqual(rows[1]["submission_output"], "")
+            self.assertIsNone(rows[1]["reference_output"])
             for index in (2, 3):
-                self.assertIsNone(rows[index]["candidate_stdin"])
-                self.assertIsNone(rows[index]["submission_stdout"])
-            self.assertIsNone(rows[4]["submission_stdout"])
-            self.assertEqual(rows[4]["reference_stdout"], rows[0]["reference_stdout"])
-            self.assertIsNone(rows[5]["reference_stdout"])
-            self.assertEqual(rows[5]["submission_stdout"], "")
+                self.assertIsNone(rows[index]["candidate_input"])
+                self.assertIsNone(rows[index]["submission_output"])
+            self.assertIsNone(rows[4]["submission_output"])
+            self.assertEqual(rows[4]["reference_output"], rows[0]["reference_output"])
+            self.assertIsNone(rows[5]["reference_output"])
+            self.assertEqual(rows[5]["submission_output"], "")
             self.assertEqual(len(rows[0]), 5)
             self.assertTrue((experiment / "summary.json").is_file())
             with self.assertRaises(FileExistsError):

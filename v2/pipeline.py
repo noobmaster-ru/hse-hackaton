@@ -202,7 +202,7 @@ class Run:
         observed = self.sandbox.validate_input(self.validators["input"]["code"], data)
         record["validation"] = observed
         self.stage("input_check", observed["status"])
-        event("input.check", {"stdin": data, "sha256": record["sha256"]}, observed, started)
+        event("input.check", {"input": data, "sha256": record["sha256"]}, observed, started)
         if observed["status"] == "reject":
             record["status"] = "input_rejected"
             record["submission"]["reason"] = "input rejected"
@@ -222,7 +222,7 @@ class Run:
         save_json(directory / "result.json", record)
         self.checkpoint()
         started = time.time()
-        event("sandbox.dispatch", {"stdin": record["path"], "sha256": record["sha256"], "statement_limits": limits},
+        event("sandbox.dispatch", {"input": record["path"], "sha256": record["sha256"], "statement_limits": limits},
               {"job": job}, started)
         result = self.sandbox.submit(self.source, data, limits, directory)
         count = result["execution_count"]
@@ -247,11 +247,11 @@ class Run:
             record.update(status="semantic_unknown", output_check={"status": "skipped", "reason": "disabled"})
             return
         started = time.time()
-        output = (directory / "program.stdout").read_bytes()
+        output = (directory / "program.output").read_bytes()
         result = self.sandbox.validate(self.validators["output"]["code"], data, output)
         record["output_check"] = result
         self.stage("output_check", result["status"])
-        event("output.check", {"stdout": output, "input_sha256": record["sha256"]}, result, started)
+        event("output.check", {"output": output, "input_sha256": record["sha256"]}, result, started)
         record["status"] = {"accept": "semantic_unknown", "reject": "structural_failure",
                             "infrastructure_error": "infrastructure_error", "crash": "validator_failure"}[result["status"]]
         if record["status"] in ("infrastructure_error", "validator_failure"):
@@ -282,7 +282,7 @@ class Run:
             if data is None:
                 return None
         else:
-            data = proposal["stdin"].encode()
+            data = proposal["input"].encode()
         origin.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
         if data in self.seen:
             self.trace.event("candidate.duplicate", origin, {"first_candidate_id": self.seen[data]})
@@ -292,8 +292,8 @@ class Run:
         self.report["unique_inputs"] = len(self.seen)
         directory = self.path / "attempts" / cid
         directory.mkdir(parents=True)
-        (directory / "stdin").write_bytes(data)
-        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/stdin",
+        (directory / "input").write_bytes(data)
+        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/input",
                   "result_path": f"attempts/{cid}/result.json", "execution_count": 0, "submission_jobs": 0,
                   "submission": {"status": "skipped", "reason": "not dispatched"},
                   "output_check": {"status": "skipped", "reason": "submission did not run"}, "artifacts": {}}
@@ -317,16 +317,21 @@ class Run:
             evidence["Applicable GCC diagnostics"] = diagnostics
             ids = [d["diagnostic_id"] for d in diagnostics]
         if strategy == "stress":
-            evidence["Maximum stdout bytes"] = self.config["sandbox"]["generated_input_bytes"]
+            evidence["Maximum output bytes"] = self.config["sandbox"]["generated_input_bytes"]
         if parent:
             context["parent_id"] = parent["draft_id"]
             evidence["Rejected input rule"] = parent["validation"]["rule"]
-            key = "Rejected generator code" if strategy == "stress" else "Rejected stdin"
+            key = "Rejected generator code" if strategy == "stress" else "Rejected input"
             evidence[key] = (self.path / parent.get("generator", parent["path"])).read_bytes().decode()
             evidence["Original hypothesis"] = parent["hypothesis"]
         self.report["strategies"][strategy]["calls"] += 1
-        drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
-                                    evidence, quota, ids)
+        try:
+            drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
+                                         evidence, quota, ids)
+        except ResponseError as error:
+            self.trace.event("generator.proposal", {**context, "quota": quota},
+                             {"count": 0, "status": "malformed_response", "reason": str(error)})
+            return []
         self.trace.event("generator.proposal", {**context, "quota": quota},
                          {"count": len(drafts), "status": "proposed" if drafts else "abstained"})
         return [record for draft in drafts if (record := self.register(draft, context)) is not None]
@@ -420,12 +425,12 @@ class Run:
         for name, path in record["artifacts"].items():
             shutil.copyfile(self.path / path, self.path / name)
             self.report["artifacts"][name] = name
-        pending = self.path / "candidate.stdin.tmp"
+        pending = self.path / "candidate.input.tmp"
         shutil.copyfile(self.path / record["path"], pending)
-        pending.replace(self.path / "candidate.stdin")
-        self.report["artifacts"]["candidate"] = "candidate.stdin"
+        pending.replace(self.path / "candidate.input")
+        self.report["artifacts"]["candidate"] = "candidate.input"
         self.trace.event("candidate.export", {"candidate_id": selected, "from": record["path"]},
-                         {"path": "candidate.stdin", "sha256": record["sha256"], "bytes": record["bytes"]})
+                         {"path": "candidate.input", "sha256": record["sha256"], "bytes": record["bytes"]})
         return record["status"]
 
     def finish(self):

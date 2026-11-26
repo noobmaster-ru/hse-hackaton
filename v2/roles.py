@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-from .contracts import MAX_REVIEW_FINDINGS, parse_response, response_object
+from .contracts import MAX_HYPOTHESIS_CHARS, MAX_REVIEW_FINDINGS, parse_response, response_object
 from .provider import OpenRouter, ProviderError, ResponseError
 
 
@@ -76,21 +76,22 @@ Propose a small legal input and a one-line English hypothesis about a mathematic
 associated with it. Copy its diagnostic_id. You may abstain with all fields null.""",
     "stress": """Return one deterministic Python 3 generator_code that prints one full legal
 input within the supplied byte budget. Explore a structured family, such as long equal runs
-or total size across cases. Give one short English hypothesis and target answer or time_complexity.
+or total size across cases. Put the Python source in generator_code. Set the single field
+target to "answer" for an incorrect result or "time_complexity" for excessive running time.
 Use top-level arithmetic, strings, lists, loops, comprehensions, print, and simple builtins.
 Optional randomness uses import random and random.Random(integer_seed). No other imports,
 functions, files, input, network, environment, time or subprocesses. Abstain with all fields null.""",
     "generate": """Identify one assumption in the submission that the statement does not
 guarantee. Decide on one small legal input before writing the response. If undecided, return
-{{"stdin":null,"hypothesis":null}}. Otherwise return {{"stdin":"...","hypothesis":"..."}}.
-Include exactly one complete stdin with all counts and significant whitespace. Use the
+{{"input":null,"hypothesis":null}}. Otherwise return {{"input":"...","hypothesis":"..."}}.
+Include exactly one complete input with all counts and significant whitespace. Use the
 fewest elements needed, usually under 300 UTF-8 bytes and at most 65536. Never expand a
 huge repeated sequence. Write the hypothesis as one short final sentence (at most 400
-characters), stating the suspected algorithmic error exercised by this stdin. Include no
+characters), stating the suspected algorithmic error exercised by this input. Include no
 reasoning transcript, alternatives or revisions.""",
-    "repair": """Repair the previous complete stdin to satisfy the cited input rule and the
+    "repair": """Repair the previous complete input to satisfy the cited input rule and the
 statement. Decide on a single replacement before writing. If undecided, return
-{{"stdin":null,"hypothesis":null}}. Otherwise return {{"stdin":"...","hypothesis":"..."}}.
+{{"input":null,"hypothesis":null}}. Otherwise return {{"input":"...","hypothesis":"..."}}.
 Preserve required whitespace and use at most 65536 UTF-8 bytes. Give one short final
 hypothesis sentence (at most 400 characters) stating the suspected algorithmic error.
 Include no reasoning transcript, alternatives or revisions.""",
@@ -100,8 +101,15 @@ Include no reasoning transcript, alternatives or revisions.""",
 # Keep output-only guidance out of the input validator's conversation.
 EXTRACT_TEMPLATE = {"rules": ["one rule per string"], "time_seconds": None, "time_clause": None,
                     "memory_mib": None, "memory_clause": None}
-VALIDATOR_ENTRYPOINTS = {"input": "validate_input(stdin: bytes)", "output": "validate(stdin: bytes, stdout: bytes)"}
-GENERATE_EXAMPLE = {"stdin": "2 3\n", "hypothesis": "The unequal branch returns the wrong count."}
+VALIDATOR_ENTRYPOINTS = {"input": "validate_input(input: bytes)", "output": "validate(input: bytes, output: bytes)"}
+GENERATE_EXAMPLE = {"input": "2 3\n", "hypothesis": "The unequal branch returns the wrong count."}
+GENERATOR_EXAMPLES = {
+    "generate": GENERATE_EXAMPLE,
+    "boundary": {"candidates": [GENERATE_EXAMPLE]},
+    "compiler_guided": {**GENERATE_EXAMPLE, "diagnostic_id": "d01"},
+    "stress": {"generator_code": "print('ab' * 100)", "hypothesis": "Repeated matches trigger quadratic work.",
+               "target": "time_complexity"},
+}
 
 
 def object_schema(properties):
@@ -111,6 +119,8 @@ def object_schema(properties):
 
 _STRING = {"type": "string"}
 _NULLABLE_STRING = {"type": ["string", "null"]}
+_HYPOTHESIS = {**_STRING, "maxLength": MAX_HYPOTHESIS_CHARS}
+_NULLABLE_HYPOTHESIS = {**_NULLABLE_STRING, "maxLength": MAX_HYPOTHESIS_CHARS}
 _NULLABLE_NUMBER = {"type": ["number", "null"]}
 _STRINGS = {"type": "array", "items": _STRING}
 _EXTRACT_PROPERTIES = {"rules": _STRINGS, "time_seconds": _NULLABLE_NUMBER, "time_clause": _NULLABLE_STRING,
@@ -127,11 +137,12 @@ RESPONSE_SCHEMAS = {
     "review_input": _REVIEW_SCHEMA,
     "judge": object_schema({"selected_candidate_id": _STRING}),
     "boundary": object_schema({"candidates": {"type": "array", "maxItems": 3, "items":
-                                             object_schema({"stdin": _STRING, "hypothesis": _STRING})}}),
-    "compiler_guided": object_schema(dict.fromkeys(("stdin", "hypothesis", "diagnostic_id"), _NULLABLE_STRING)),
-    "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING,
+                                             object_schema({"input": _STRING, "hypothesis": _HYPOTHESIS})}}),
+    "compiler_guided": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
+                                      "diagnostic_id": _NULLABLE_STRING}),
+    "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
                              "target": {"type": ["string", "null"], "enum": ["answer", "time_complexity", None]}}),
-    "generate": object_schema({"stdin": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING}),
+    "generate": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS}),
 }
 
 
@@ -155,7 +166,7 @@ structurally valid but mathematically wrong answer must pass. Cite a statement r
 before imposing a particular separator or numeric representation."""
 
 
-INPUT_SCOPE = """Determine input validity using only stdin and the statement's input requirements.
+INPUT_SCOPE = """Determine input validity using only input and the statement's input requirements.
 Include constraints on input values even if they appear outside the Input section.
 Leave output requirements out of the input rules and implementation."""
 
@@ -167,7 +178,7 @@ unless the statement makes it significant. Account for optional sections or inpu
 EOF when the statement allows them. For integer fields, check signed ASCII decimal syntax
 before conversion. Do not accept Python numeric literal syntax such as 1_0."""
 
-INPUT_REVIEW = """Review validate_input(stdin) against the explicit input requirements.
+INPUT_REVIEW = """Review validate_input(input) against the explicit input requirements.
 Inspect EOF handling explicitly. Accepting a prefix of a finite layout while ignoring
 additional fields is a concrete defect. Check fields, repetitions, dependencies, bounds,
 integer syntax and applicable whitespace using only the input stream."""
@@ -243,7 +254,7 @@ class Agents:
             if kind == "output":
                 instruction += "\n" + OUTPUT_SCOPE
                 if operation == "build":
-                    instruction += ("\nCheck stdout and consult stdin only for output shape. Permit structurally"
+                    instruction += ("\nCheck output and consult input only for output shape. Permit structurally"
                                     " valid but mathematically wrong values. Do not substitute sample outputs.")
                 if operation == "review":
                     instruction += "\n" + OUTPUT_REVIEW
@@ -261,8 +272,16 @@ class Agents:
             instruction += ("\nThis example shows the response format. Implement the checks from the specification.\n"
                             + json.dumps({"code": f"def {entrypoint}:\n    return None\n"})
                             + '\nEnd the Python source with a newline. Close the JSON object after the closing quote.')
-        if operation == "generate":
-            instruction += "\nUse this shape. Replace the example values with your answer.\n" + json.dumps(GENERATE_EXAMPLE)
+        if operation in GENERATOR_EXAMPLES:
+            example = GENERATOR_EXAMPLES[operation]
+            if operation == "compiler_guided" and allowed_ids:
+                example = {**example, "diagnostic_id": allowed_ids[0]}
+            instruction += (f"\nWrite hypothesis as one English sentence on one line, at most {MAX_HYPOTHESIS_CHARS} characters."
+                            "\nCopy the JSON field names exactly. Replace the example values with your answer.\n"
+                            + json.dumps(example))
+        elif operation == "judge" and allowed_ids:
+            instruction += "\nCopy this field name exactly. Select an ID from the candidate records.\n" + json.dumps(
+                {"selected_candidate_id": allowed_ids[0]})
         prompt = instruction + "\n\n" + data_blocks(data)
         settings = self.config["model_settings"]
         contract = operation
@@ -386,8 +405,8 @@ class Agents:
                           {"Extracted specification": spec, "Validator source": code})
 
     def generate(self, statement, source, previous, rule, iteration):
-        draft = previous.get("stdin") if isinstance(previous, dict) else previous
-        artifacts = {"Submitted C++ source": source, "Previous stdin": draft, "Rejected input rule": rule}
+        draft = previous.get("input") if isinstance(previous, dict) else previous
+        artifacts = {"Submitted C++ source": source, "Previous input": draft, "Rejected input rule": rule}
         return self._call("generator", "generate", None, statement, iteration, artifacts,
                           repair=rule is not None)
 

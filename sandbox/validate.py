@@ -20,11 +20,11 @@ if sys.argv[1:] == ["--syntax-only"]:
 else:
     namespace = {"__name__": "generated_validator"}
     exec(load_code(), namespace)
-    stdin = Path("/job/stdin").read_bytes()
+    input = Path("/job/input").read_bytes()
     if sys.argv[1:] == ["--input"]:
-        result = namespace["validate_input"](stdin)
+        result = namespace["validate_input"](input)
     else:
-        result = namespace["validate"](stdin, Path("/job/stdout").read_bytes())
+        result = namespace["validate"](input, Path("/job/output").read_bytes())
     if result is not None and (not isinstance(result, str) or not result.strip()):
         raise TypeError("Validator must return None or a nonempty violated rule")
     print(json.dumps({"rule": result}, ensure_ascii=True))

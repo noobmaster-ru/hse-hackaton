@@ -53,7 +53,7 @@ class ScriptedTransport:
                      ["properties"]["selected_candidate_id"]["enum"][0]}
         else:
             draft = next(self.drafts)
-            value = {"stdin": draft, "hypothesis": HYPOTHESIS if draft is not None else None}
+            value = {"input": draft, "hypothesis": HYPOTHESIS if draft is not None else None}
         return Reply(json.dumps(value), {"total_tokens": 1})
 
 
@@ -77,30 +77,30 @@ class SandboxDouble:
                     "column": exc.offset, "source": (exc.text or "").rstrip("\r\n")}}
         return {"status": "ok"}
 
-    def validate_input(self, code, stdin):
-        return self._validate(code, stdin, None)
+    def validate_input(self, code, input):
+        return self._validate(code, input, None)
 
-    def validate(self, code, stdin, stdout):
-        return self._validate(code, stdin, stdout)
+    def validate(self, code, input, output):
+        return self._validate(code, input, output)
 
-    def _validate(self, code, stdin, stdout):
-        self.validation_calls.append((code, stdin, stdout))
+    def _validate(self, code, input, output):
+        self.validation_calls.append((code, input, output))
         if code == "broken":
             accepted = False
         elif code == SINGLE_INTEGER:
-            accepted = re.fullmatch(rb"[+-]?[0-9]+", stdout.strip()) is not None
+            accepted = re.fullmatch(rb"[+-]?[0-9]+", output.strip()) is not None
         else:
-            tokens = (stdin if code.strip() == "input" else stdout).split()
+            tokens = (input if code.strip() == "input" else output).split()
             accepted = len(tokens) == 1 and tokens[0].isdigit()
             if accepted and code.strip() == "input":
                 accepted = 0 <= int(tokens[0]) <= 9
         return {"status": "accept" if accepted else "reject", "rule": None if accepted else STATEMENT}
 
-    def submit(self, source, stdin, limits, directory):
-        self.jobs.append((source, stdin))
+    def submit(self, source, input, limits, directory):
+        self.jobs.append((source, input))
         if self.disposition in ("normal", "runtime_error", "local_limit", "contest_limit"):
             self.launches += 1
-            (directory / "program.stdout").write_bytes(self.output)
+            (directory / "program.output").write_bytes(self.output)
             (directory / "program.stderr").write_bytes(b"")
         return {"status": self.disposition,
                 "execution_count": None if self.disposition == "interrupted" else int(self.disposition in ("normal", "runtime_error", "local_limit", "contest_limit"))}
@@ -132,8 +132,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(r["status"], "semantic_unknown")
         self.assertFalse(r["local_failure"])
         self.assertEqual(r["priority"], 1)
-        self.assertEqual((directory / "candidate.stdin").read_bytes(), GOOD.encode())
-        self.assertEqual((directory / "program.stdout").read_bytes(), b"837291\r\n")
+        self.assertEqual((directory / "candidate.input").read_bytes(), GOOD.encode())
+        self.assertEqual((directory / "program.output").read_bytes(), b"837291\r\n")
         self.assertEqual((len(box.jobs), box.launches), (1, 1))
         self.assertGreater(len(box.validation_calls), box.launches)
         for messages in model.calls:
@@ -150,7 +150,7 @@ class PipelineTests(unittest.TestCase):
             with self.subTest(status=status):
                 r, path, _, box = exercise(self.state, drafts)
                 self.assertEqual(r["status"], status)
-                self.assertFalse((path / "candidate.stdin").exists())
+                self.assertFalse((path / "candidate.input").exists())
                 self.assertEqual((len(box.jobs), box.launches), (0, 0))
 
     def test_repair_before_dispatch(self):
@@ -160,9 +160,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(box.launches, 1)
         self.assertEqual((path / r["drafts"][0]["path"]).read_bytes(), b"-1")
         self.assertIn(STATEMENT, model.calls[-1][-1]["content"])
-        self.assertEqual((path / "candidate.stdin").read_bytes(), GOOD.encode())
+        self.assertEqual((path / "candidate.input").read_bytes(), GOOD.encode())
 
-    def test_invalid_stdout_and_failure_phases(self):
+    def test_invalid_output_and_failure_phases(self):
         for outcome, verdict, launches, evidence in [
             ("normal", "structural_failure", 1, True), ("compile_error", "compile_error", 0, False),
             ("local_limit", "local_limit", 1, False), ("contest_limit", "contest_limit", 1, True),
@@ -203,7 +203,7 @@ class PipelineTests(unittest.TestCase):
         accepted = json.loads((directory/"input-validator.json").read_bytes())
         self.assertEqual(accepted["iteration"], 1)
         self.assertEqual(accepted["checks"]["official_count"], 1)
-        self.assertNotIn("stdout", accepted["fixtures"][0])
+        self.assertNotIn("output", accepted["fixtures"][0])
         self.assertEqual(model.review_calls, 2)  # The invalid module was never sent for review.
         r, _, failing_model, box = exercise(self.state, broken_validator=True, never_repair=True,
                                             statement=statement, switches={"validator_cache": False})
@@ -284,17 +284,17 @@ class PipelineTests(unittest.TestCase):
         controls = [case for case in output["fixtures"] if case["category"] == "single_integer_grammar"]
         self.assertTrue(controls)
         for stream, expected in (("0\n", True), ("-2\n", True), ("1 2\n", False), ("1_0\n", False)):
-            case = next(case for case in controls if case["stdout"] == stream)
+            case = next(case for case in controls if case["output"] == stream)
             self.assertIs(case["expected"], expected)
             self.assertEqual(case["observed"], "accept" if expected else "reject")
             self.assertIn((SINGLE_INTEGER, b"", stream.encode()), box.validation_calls)
 
     def test_validator_crash_on_candidate_is_not_a_rejection(self):
         original = SandboxDouble.validate_input
-        def crashing(sandbox, code, stdin):
-            if stdin == GOOD.encode():
+        def crashing(sandbox, code, input):
+            if input == GOOD.encode():
                 return {"status": "crash", "rule": None, "diagnostics": "synthetic crash"}
-            return original(sandbox, code, stdin)
+            return original(sandbox, code, input)
         with patch.object(SandboxDouble, "validate_input", crashing):
             r, _, _, box = exercise(self.state)
         self.assertEqual(r["status"], "validator_failure")

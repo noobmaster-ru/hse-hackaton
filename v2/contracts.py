@@ -120,17 +120,20 @@ def check_review(obj, statement):
 
 
 def check_generate(obj, statement):
-    exact(obj, "stdin", "hypothesis")
-    if obj["stdin"] is None and obj["hypothesis"] is None:
+    exact(obj, "input", "hypothesis")
+    if obj["input"] is None and obj["hypothesis"] is None:
         return
-    string(obj["stdin"], "stdin", empty=True)
+    string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
 
 
+MAX_HYPOTHESIS_CHARS = 400
+
+
 def check_hypothesis(hypothesis):
-    string(hypothesis, "hypothesis", max_bytes=1600)
-    if len(hypothesis) > 400 or any(c in hypothesis for c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029") or not re.search("[A-Za-z]", hypothesis):
-        raise ResponseError("hypothesis must be a single line of at most 400 characters")
+    string(hypothesis, "hypothesis", max_bytes=4 * MAX_HYPOTHESIS_CHARS)
+    if len(hypothesis) > MAX_HYPOTHESIS_CHARS or any(c in hypothesis for c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029") or not re.search("[A-Za-z]", hypothesis):
+        raise ResponseError(f"hypothesis must be a single line of at most {MAX_HYPOTHESIS_CHARS} characters")
 
 
 def check_boundary(obj, statement):
@@ -140,15 +143,15 @@ def check_boundary(obj, statement):
         raise ResponseError("Expected up to three candidates")
     for candidate in batch:
         check_generate(candidate, statement)
-        if candidate["stdin"] is None:
+        if candidate["input"] is None:
             raise ResponseError("Boundary abstains with an empty array")
 
 
 def check_compiler(obj, statement):
-    exact(obj, "stdin", "hypothesis", "diagnostic_id")
+    exact(obj, "input", "hypothesis", "diagnostic_id")
     if all(value is None for value in obj.values()):
         return
-    string(obj["stdin"], "stdin", empty=True)
+    string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
     string(obj["diagnostic_id"], "diagnostic_id")
 

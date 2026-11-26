@@ -38,9 +38,9 @@ class BaselineInferenceTests(unittest.TestCase):
         return report, directory, calls
 
     def test_first_logic_prompt_exact_bytes_and_usage(self):
-        for stdin in (" \r\n\t02 3", "0 0\r\n", "", "  "):
-            with self.subTest(stdin=stdin):
-                draft = {"stdin": stdin, "hypothesis": "Equal values might be counted once."}
+        for input in (" \r\n\t02 3", "0 0\r\n", "", "  "):
+            with self.subTest(input=input):
+                draft = {"input": input, "hypothesis": "Equal values might be counted once."}
                 reply = Reply(json.dumps(draft) + "\nEND_RESPONSE", {"prompt_tokens": 9}, "reply-id")
                 transport = RecordingTransport(reply)
                 report, directory, calls = self.observe(transport)
@@ -58,17 +58,17 @@ class BaselineInferenceTests(unittest.TestCase):
                 self.assertEqual(report["usage"], {"prompt_tokens": 9})
                 self.assertEqual(report["status"], "candidate_generated")
                 self.assertEqual(report["hypothesis"], draft["hypothesis"])
-                self.assertEqual((directory / "candidate.stdin").read_bytes(), stdin.encode())
+                self.assertEqual((directory / "candidate.input").read_bytes(), input.encode())
                 self.assertEqual((directory / "statement.txt").read_bytes(), STATEMENT.encode())
                 self.assertEqual((directory / "submission.cpp").read_bytes(), SOURCE.encode())
                 self.assertEqual({p.name for p in directory.iterdir()},
-                                 {"report.json", "events.jsonl", "statement.txt", "submission.cpp", "candidate.stdin"})
+                                 {"report.json", "events.jsonl", "statement.txt", "submission.cpp", "candidate.input"})
 
     def test_abstention_provider_error_malformed_and_truncated_are_terminal(self):
         for value, status, usage in (
-            (Reply('{"stdin":null,"hypothesis":null}', {}), "no_candidate", None),
+            (Reply('{"input":null,"hypothesis":null}', {}), "no_candidate", None),
             (Reply("not JSON", {"completion_tokens": 8}), "malformed_response", {"completion_tokens": 8}),
-            (Reply('{"stdin":', {}, finish_reason="length"), "malformed_response", None),
+            (Reply('{"input":', {}, finish_reason="length"), "malformed_response", None),
             (ProviderError("TLS connection unavailable"), "provider_error", None),
             (OSError("disk"), "infrastructure_error", None),
         ):
@@ -80,13 +80,13 @@ class BaselineInferenceTests(unittest.TestCase):
                 self.assertEqual(report["llm_calls"], 1)
                 self.assertEqual(report["usage"], usage)
                 self.assertIsNone(report["hypothesis"])
-                self.assertFalse((directory / "candidate.stdin").exists())
+                self.assertFalse((directory / "candidate.input").exists())
                 if isinstance(value, Reply):
                     self.assertEqual(calls[0]["output"]["response"], value.text)
                     self.assertEqual(calls[0]["output"]["finish_reason"], value.finish_reason)
 
     def test_pairs_are_independent_and_missing_inputs_cost_zero_calls(self):
-        draft = {"stdin": "10 18", "hypothesis": "Equal branches."}
+        draft = {"input": "10 18", "hypothesis": "Equal branches."}
         transport = RecordingTransport(draft, draft)
         first, first_dir, _ = self.observe(transport)
         second, second_dir, _ = self.observe(transport, "SECOND STATEMENT", "SECOND SOURCE")
@@ -118,7 +118,7 @@ class BaselineInferenceTests(unittest.TestCase):
         directory, = (self.state / "runs").iterdir()
         report = json.loads((directory / "report.json").read_bytes())
         self.assertEqual((report["status"], report["llm_calls"]), ("interrupted", 1))
-        self.assertFalse((directory / "candidate.stdin").exists())
+        self.assertFalse((directory / "candidate.input").exists())
 
     def test_cli_missing_input_in_fresh_interpreter(self):
         profile = self.state.parent / "profile.json"

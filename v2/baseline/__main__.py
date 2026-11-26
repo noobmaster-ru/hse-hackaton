@@ -41,7 +41,7 @@ def main(argv=None):
     print(json.dumps({"run_id": report["run_id"], "status": report["status"],
                       "llm_calls": report["llm_calls"], "report": str(directory / "report.json"),
                       "log": str(directory / "events.jsonl"),
-                      "candidate": str(directory / "candidate.stdin") if "candidate" in report["artifacts"] else None}))
+                      "candidate": str(directory / "candidate.input") if "candidate" in report["artifacts"] else None}))
     return 0 if report["status"] in {"candidate_generated", "no_candidate"} else 2
 
 

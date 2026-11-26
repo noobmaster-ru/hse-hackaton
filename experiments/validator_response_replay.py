@@ -38,7 +38,7 @@ def exercise():
                 agents = Agents(config, trace, Transport())
                 try:
                     res = agents.review("input", "Read a token.", {"rules": []},
-                                        "def validate_input(stdin): return None\n", 0)
+                                        "def validate_input(input): return None\n", 0)
                     assert res == {"findings": []}
                     outcome = "ok"
                 except ResponseError:

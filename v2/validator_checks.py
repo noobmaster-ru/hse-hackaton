@@ -62,8 +62,8 @@ _INTEGER_BYTES = re.compile(INTEGER_PATTERN.encode("ascii"))
 
 
 def integer_sample_conflict(samples):
-    for number, (stdin, _) in enumerate(samples, 1):
-        if any(not _INTEGER_BYTES.fullmatch(token) for token in stdin.split()):
+    for number, (input, _) in enumerate(samples, 1):
+        if any(not _INTEGER_BYTES.fullmatch(token) for token in input.split()):
             return number
     return None
 
@@ -99,11 +99,11 @@ import re as _v2_lexical_re
 _v2_integer = _v2_lexical_re.compile(rb"{INTEGER_PATTERN}")
 _v2_validate_fields = validate_input
 
-def validate_input(stdin: bytes):
-    for token in stdin.split():
+def validate_input(input: bytes):
+    for token in input.split():
         if _v2_integer.fullmatch(token) is None:
             return "Expected ASCII decimal integers separated by C-locale whitespace."
-    return _v2_validate_fields(stdin)
+    return _v2_validate_fields(input)
 '''
 
 
@@ -135,15 +135,15 @@ def fenced_samples(statement):
 
 
 def execution_cases(kind, samples, scalar):
-    for number, (stdin, stdout) in enumerate(samples, 1):
-        yield "official_sample", number, stdin, stdout if kind == "output" else None, True
+    for number, (input, output) in enumerate(samples, 1):
+        yield "official_sample", number, input, output if kind == "output" else None, True
     if scalar:
-        stdin = samples[0][0] if samples else b""
+        input = samples[0][0] if samples else b""
         controls = ((b"0\n", True), (b"-2\n", True), (b"\t+007\r\n", True),
                     (b"", False), (b"1 2\n", False), (b"1_0\n", False),
                     ("\u00a01\n".encode(), False), ("\u0661\n".encode(), False))
-        for number, (stdout, expected) in enumerate(controls, 1):
-            yield "single_integer_grammar", number, stdin, stdout, expected
+        for number, (output, expected) in enumerate(controls, 1):
+            yield "single_integer_grammar", number, input, output, expected
     elif not samples:
         # Input must handle malformed data without crashing. For output the caller
         # probes the callable's ABI separately rather than assuming empty input is legal.
@@ -158,6 +158,6 @@ OUTPUT_ABI_PROBE = '''
 from inspect import signature as _v2_signature
 _v2_signature(validate).bind(b"", b"")
 
-def validate(stdin, stdout):
+def validate(input, output):
     return None
 '''

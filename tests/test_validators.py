@@ -29,16 +29,16 @@ Output
 Print a word.
 """
 # Deliberately permissive Unicode parsing; the trusted wrapper supplies lexical checks.
-TWO = """def validate_input(stdin):
+TWO = """def validate_input(input):
     try:
-        a, b = map(int, stdin.decode().split())
+        a, b = map(int, input.decode().split())
     except ValueError:
         return 'Expected two numbers'
     return None if a <= b else 'Expected ordered numbers'
 """
-OUTPUT = """def validate(stdin, stdout):
-    n, = map(int, stdin.split())
-    return None if len(stdout.split()) == n else "Expected n fields"
+OUTPUT = """def validate(input, output):
+    n, = map(int, input.split())
+    return None if len(output.split()) == n else "Expected n fields"
 """
 
 
@@ -65,11 +65,11 @@ class TrustedCases:
             return {"status": "crash", "diagnostics": str(exc)}
         return {"status": "accept" if rule is None else "reject", "rule": rule}
 
-    def validate_input(self, code, stdin):
-        return self._call(code, "validate_input", stdin)
+    def validate_input(self, code, input):
+        return self._call(code, "validate_input", input)
 
-    def validate(self, code, stdin, stdout):
-        return self._call(code, "validate", stdin, stdout)
+    def validate(self, code, input, output):
+        return self._call(code, "validate", input, output)
 
 
 class ValidatorProfileTests(unittest.TestCase):
@@ -130,7 +130,7 @@ class ValidatorGateTests(unittest.TestCase):
 
     def test_builder_only_repairs_failed_checks_and_separates_cache(self):
         samples = [(b"1 2", b"public")]
-        self.agents.build.side_effect = [{"code": "def validate_input(stdin): return 'reject'"},
+        self.agents.build.side_effect = [{"code": "def validate_input(input): return 'reject'"},
                                          {"code": TWO}, {"code": TWO}]
         artifact, first = self.build(samples=samples, review_enabled=False)
         self.assertFalse(artifact["checks"]["review_enabled"])
@@ -150,7 +150,7 @@ class ValidatorGateTests(unittest.TestCase):
         self.agents.review.assert_called_once()
 
     def test_builder_only_exhausted_checks_fail_and_do_not_publish(self):
-        self.agents.build.return_value = {"code": "def validate_input(stdin): return 'reject'"}
+        self.agents.build.return_value = {"code": "def validate_input(input): return 'reject'"}
         with self.assertRaises(StageFailure) as cause:
             self.build(samples=[(b"1 2", b"public")], review_enabled=False)
         self.assertEqual(cause.exception.status, "validator_failure")
@@ -162,19 +162,19 @@ class ValidatorGateTests(unittest.TestCase):
         role, _ = self.build(samples=[(b"+1 002\n", b"text")])
         self.assertTrue(role["checks"]["integer_input_guard"])
         self.assertEqual(role["checks"]["official_count"], 1)
-        self.assertNotIn("stdout", role["fixtures"][0])
+        self.assertNotIn("output", role["fixtures"][0])
         for sep in (b" ", b"\t", b"\n", b"\r\n", b"\v", b"\f"):
             self.assertEqual(self.box.validate_input(role["code"], b" +1" + sep + b"002 \r\n")["status"], "accept")
         for bad in ("1\u00a02", "1\u202f2", "1\u20032", "١ 2", "1_0 12", "1 2 3", "2", "3 1"):
             self.assertEqual(self.box.validate_input(role["code"], bad.encode())["status"], "reject", repr(bad))
-        # Put the determining field after the submission stdout cap.
+        # Put the determining field after the submission output cap.
         data = b"7" + b" " * (1024 * 1024 - 2) + b"6"
         self.assertEqual(self.box.validate_input(role["code"], data)["status"], "reject")
         self.assertEqual(self.box.validate_input(role["code"], data[:-1] + b"8")["status"], "accept")
 
     def test_mixed_unicode_and_significant_lines(self):
         raw = "a\u00a0 b\r\n\t𝟛\r\n".encode()
-        self.agents.build.return_value = {"code": f"def validate_input(stdin):\n return None if stdin == {raw!r} else 'byte mismatch'"}
+        self.agents.build.return_value = {"code": f"def validate_input(input):\n return None if input == {raw!r} else 'byte mismatch'"}
         for text in ("Input\nAn arbitrary UTF-8 string on two lines.\nOutput\nText",
                      NUMERIC.replace("L R", "L,R"), NUMERIC.replace("L R", "L plus R"),
                      NUMERIC.replace("L R", "L : R"), NUMERIC.replace("L R", "L\u00a0R"),
@@ -199,7 +199,7 @@ class ValidatorGateTests(unittest.TestCase):
         self.assertEqual([f["category"] for f in built["fixtures"]], ["input_abi"])
 
     def test_failed_required_sample_reaches_builder_before_review(self):
-        self.agents.build.side_effect = [{"code": "def validate_input(stdin): return 'Reject all'"}, {"code": TWO}]
+        self.agents.build.side_effect = [{"code": "def validate_input(input): return 'Reject all'"}, {"code": TWO}]
         result, _ = self.build(samples=[(b"1 2\n", b"private output")])
         self.assertEqual(result["iteration"], 1)
         feedback = self.agents.build.call_args_list[1].args[4]
@@ -211,7 +211,7 @@ class ValidatorGateTests(unittest.TestCase):
     def test_crash_triggers_repair_even_when_rejection_would_be_expected(self):
         self.agents.extract.return_value = {"rules": [], "form": "single_integer"}
         self.agents.review.side_effect = [{"findings": ["Inspect zero."]}, {"findings": []}]
-        self.agents.build.return_value = {"code": "def validate(stdin, stdout):\n return None if int(stdout) >= -100 else 'x'"}
+        self.agents.build.return_value = {"code": "def validate(input, output):\n return None if int(output) >= -100 else 'x'"}
         with self.assertRaises(StageFailure) as error:
             self.build("output")
         self.assertEqual(error.exception.status, "validator_failure")
@@ -255,9 +255,9 @@ class ValidatorGateTests(unittest.TestCase):
         self.agents.review.assert_not_called()
         self.assertFalse(list(self.cache.glob("*.json")))
 
-    def test_custom_output_with_no_sample_checks_abi_without_guessing_valid_stdin(self):
+    def test_custom_output_with_no_sample_checks_abi_without_guessing_valid_input(self):
         self.agents.extract.return_value = {"rules": [], "form": "custom"}
-        self.agents.build.side_effect = [{"code": "def validate(stdin): return None"}, {"code": OUTPUT}]
+        self.agents.build.side_effect = [{"code": "def validate(input): return None"}, {"code": OUTPUT}]
         role, _ = self.build("output")
         self.assertEqual(role["iteration"], 1)
         self.assertEqual(role["checks"]["official_samples"], "not_available")
@@ -278,8 +278,8 @@ class ValidatorGateTests(unittest.TestCase):
         self.agents.review.side_effect = [{"findings": ["A pair of decimal integers is also legal."]},
                                           {"findings": []}]
         self.agents.build.return_value = {"code": """import re
-def validate(stdin, stdout):
-    tokens = stdout.split()
+def validate(input, output):
+    tokens = output.split()
     if tokens == [b"-1"] or len(tokens) == 2 and all(re.fullmatch(rb"[+-]?[0-9]+", t) for t in tokens):
         return None
     return "Expected two integers or -1"
@@ -299,7 +299,7 @@ def validate(stdin, stdout):
         role, _ = self.build("output", statement="Input\nPrint two integers.\nOutput\nPrint one integer.")
         self.assertEqual(role["spec"]["form"], "single_integer")
         self.assertNotIn("form_correction", self.agents.build.call_args.args[4])
-        self.assertTrue(any(f["stdout"] == "-2\n" and f["expected"] for f in role["fixtures"]))
+        self.assertTrue(any(f["output"] == "-2\n" and f["expected"] for f in role["fixtures"]))
 
     def test_explicit_numeric_representation_and_contradictory_sample_preserve_legal_bytes(self):
         for instruction in ("A single U+202F separates the fields.", "Use Arabic-Indic digits.",
@@ -307,16 +307,16 @@ def validate(stdin, stdout):
             with self.subTest(instruction=instruction):
                 self.assertFalse(checks.integer_input_policy(NUMERIC.replace("Constraints", instruction + "\nConstraints")))
         sin, sout = b"1\xff2", b"answer\xfe"
-        self.agents.build.return_value = {"code": f"def validate_input(stdin): return None if stdin == {sin!r} else 'raw bytes'"}
+        self.agents.build.return_value = {"code": f"def validate_input(input): return None if input == {sin!r} else 'raw bytes'"}
         role, _ = self.build(samples=[(sin, sout)])
         self.assertFalse(role["checks"]["integer_input_guard"])
         self.assertEqual(role["checks"]["integer_policy_conflict_sample"], 1)
-        self.assertEqual(role["fixtures"][0]["stdin"], {"encoding": "base64", "data": "Mf8y"})
-        self.assertNotIn("stdout", role["fixtures"][0])
+        self.assertEqual(role["fixtures"][0]["input"], {"encoding": "base64", "data": "Mf8y"})
+        self.assertNotIn("output", role["fixtures"][0])
         self.agents.extract.return_value = {"form": "custom", "rules": []}
-        self.agents.build.return_value = {"code": f"def validate(stdin, stdout): return None if stdout == {sout!r} else 'mismatch'"}
+        self.agents.build.return_value = {"code": f"def validate(input, output): return None if output == {sout!r} else 'mismatch'"}
         output, _ = self.build("output", samples=[(sin, sout)])
-        self.assertEqual(output["fixtures"][0]["stdout"], {"encoding": "base64", "data": "YW5zd2Vy/g=="})
+        self.assertEqual(output["fixtures"][0]["output"], {"encoding": "base64", "data": "YW5zd2Vy/g=="})
 
     def test_cache_uses_only_effective_validator_settings_and_public_samples(self):
         samples = [(b"1 2", b"word")]

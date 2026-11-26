@@ -89,13 +89,13 @@ static int run(int argc, char** argv) {
     const double seconds = std::stod(argv[2]);
     const size_t limit = std::stoul(argv[3]);
     const size_t binary_limit = std::stoul(argv[4]);
-    const size_t stdout_limit = std::stoul(argv[5]);
+    const size_t output_limit = std::stoul(argv[5]);
     if (prctl(PR_SET_DUMPABLE, 0) != 0) throw std::runtime_error("could not protect monitor");
     const char* memory_path = "/sys/fs/cgroup/memory.events";
     const char* process_path = "/sys/fs/cgroup/pids.events";
     auto oom_before = counter(memory_path, "oom_kill");
     auto pids_before = counter(process_path, "max");
-    int input = open(phase == "execute" ? "/job/stdin" : "/dev/null", O_RDONLY | O_CLOEXEC);
+    int input = open(phase == "execute" ? "/job/input" : "/dev/null", O_RDONLY | O_CLOEXEC);
     int out[2], err[2], startup[2];
     if (input < 0 || pipe2(out, O_CLOEXEC) || pipe2(err, O_CLOEXEC) || pipe2(startup, O_CLOEXEC))
         throw std::runtime_error("could not prepare input or output");
@@ -113,29 +113,29 @@ static int run(int argc, char** argv) {
     close(input); close(out[1]); close(err[1]); close(startup[1]);
     if (fcntl(out[0], F_SETFL, O_NONBLOCK) < 0 || fcntl(err[0], F_SETFL, O_NONBLOCK) < 0)
         throw std::runtime_error("could not monitor output");
-    Capture stdout_capture{out[0], "", false}, stderr_capture{err[0], "", false};
+    Capture output_capture{out[0], "", false}, stderr_capture{err[0], "", false};
     int status = 0;
     struct rusage usage{};
     bool timeout = false;
     double elapsed = 0;
     for (;;) {
-        struct pollfd fds[] = {{stdout_capture.fd, POLLIN, 0}, {stderr_capture.fd, POLLIN, 0}};
+        struct pollfd fds[] = {{output_capture.fd, POLLIN, 0}, {stderr_capture.fd, POLLIN, 0}};
         if (poll(fds, 2, 2) < 0 && errno != EINTR) throw std::runtime_error("poll failed");
-        stdout_capture.drain(stdout_limit);
+        output_capture.drain(output_limit);
         stderr_capture.drain(limit);
         auto waited = wait4(child, &status, WNOHANG, &usage);
         elapsed = std::chrono::duration<double>(Clock::now() - start).count();
         if (waited == child) break;
         if (waited < 0 && errno != EINTR) throw std::runtime_error("wait failed");
         if (elapsed >= seconds) timeout = true;
-        if (timeout || stdout_capture.overflow || stderr_capture.overflow) {
+        if (timeout || output_capture.overflow || stderr_capture.overflow) {
             kill(child, SIGKILL);
             kill(-child, SIGKILL);
         }
     }
     // Detach surviving descendants. The container namespace ends with PID 1.
     kill(-child, SIGKILL);
-    stdout_capture.drain(stdout_limit); stderr_capture.drain(limit);
+    output_capture.drain(output_limit); stderr_capture.drain(limit);
     int startup_errno = 0;
     if (read(startup[0], &startup_errno, sizeof(startup_errno)) < 0)
         throw std::runtime_error("could not observe exec");
@@ -144,7 +144,7 @@ static int run(int argc, char** argv) {
     int signal_number = WIFSIGNALED(status) ? WTERMSIG(status) : 0;
     std::string binary;
     bool oversized_binary = false;
-    if (phase == "compile" && exit_code == 0 && !stdout_capture.overflow && !stderr_capture.overflow) {
+    if (phase == "compile" && exit_code == 0 && !output_capture.overflow && !stderr_capture.overflow) {
         std::ifstream program("/tmp/program", std::ios::binary | std::ios::ate);
         if (!program || program.tellg() < 1) throw std::runtime_error("missing build artifact");
         auto size = static_cast<size_t>(program.tellg());
@@ -158,14 +158,14 @@ static int run(int argc, char** argv) {
     std::cout << "{\"phase\":\"" << phase << "\",\"exit_status\":" << exit_code
               << ",\"signal\":" << signal_number << ",\"exec_errno\":" << startup_errno
               << ",\"elapsed_seconds\":" << elapsed << ",\"peak_rss_kib\":" << usage.ru_maxrss
-              << ",\"stdout_bytes\":" << stdout_capture.data.size()
+              << ",\"output_bytes\":" << output_capture.data.size()
               << ",\"stderr_bytes\":" << stderr_capture.data.size()
               << ",\"binary_bytes\":" << binary.size() << std::boolalpha
-              << ",\"wall_timeout\":" << timeout << ",\"stdout_truncated\":" << stdout_capture.overflow
+              << ",\"wall_timeout\":" << timeout << ",\"output_truncated\":" << output_capture.overflow
               << ",\"stderr_truncated\":" << stderr_capture.overflow << ",\"oversized_binary\":" << oversized_binary
               << ",\"oom_kill\":" << (counter(memory_path, "oom_kill") > oom_before)
               << ",\"pids_exhausted\":" << (counter(process_path, "max") > pids_before) << "}\n"
-              << stdout_capture.data << stderr_capture.data << binary;
+              << output_capture.data << stderr_capture.data << binary;
     return 0;
 }
 

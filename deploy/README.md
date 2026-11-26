@@ -1,6 +1,6 @@
 # Self-hosted traces
 
-Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record stdin and its label. Output fixture events also record stdout.
+Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record input and its label. Output fixture events also record output.
 
 Each `validator.fixture` event identifies the deterministic case, its source, the expected verdict and the sandbox observation. `validator.evaluation` records the checks and any findings or mismatches. On model generations, `code_revision` is zero-based and `response_attempt` starts at one for each operation. `retry_reason` on the next request links it to the previous failure. Sum usage across physical generations to include unsuccessful replies.
 
@@ -26,11 +26,13 @@ The deployment uses Langfuse 3.150.0 and its versioned public ingestion contract
 
 ## Follow a selected attempt
 
+Deploy the Python modules and rebuilt sandbox image together. The monitor and client exchange `output_bytes` and `output_truncated`, and the job uses files named `input` and `output`. For a skipped generator call, find the `generator.proposal` event with status `malformed_response`; its reason, strategy, round and call ID identify the failed reply. The final `judge.selection` event lists the eligible candidates.
+
 Rebuild the sandbox before deploying a pipeline that uses the new phases.
 
 ```sh
 cd /root/hackathon_v2
-docker build -t hackathon-v2-sandbox:1 sandbox
+docker build -t hackathon-v2-sandbox:2 sandbox
 V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 

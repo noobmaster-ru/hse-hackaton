@@ -88,8 +88,8 @@ def evaluate(record, tasks, clean, fixed, panels, input_panel, old, sandbox, dir
         edited = fixed[task][0].replace(b" ", "\u00a0".encode(), 1)
         targets.append(("nbsp", None, (edited, b""), prior_nbsp))
     if kind == "input" and task in input_panel:
-        for name, stdin in input_panel[task]["reject"].items():
-            targets.append((f"input_negative/{name}", "reject", (stdin.encode(), b""), None))
+        for name, input in input_panel[task]["reject"].items():
+            targets.append((f"input_negative/{name}", "reject", (input.encode(), b""), None))
     if kind == "output":
         first_input = official[0][0]
         for name, case in panels[task].items():
@@ -100,17 +100,17 @@ def evaluate(record, tasks, clean, fixed, panels, input_panel, old, sandbox, dir
     memo = {}
     observed_dir = directory / "external-evidence" / task / kind
     observed_dir.mkdir(parents=True, exist_ok=True)
-    for name, expected, (stdin, stdout), previous in targets:
-        arguments = (sha(stdin), sha(stdout) if kind == "output" else None)
+    for name, expected, (input_data, output_data), previous in targets:
+        arguments = (sha(input_data), sha(output_data) if kind == "output" else None)
         if arguments not in memo:
-            obs = (sandbox.validate_input(code, stdin) if kind == "input"
-                   else sandbox.validate(code, stdin, stdout))
+            obs = (sandbox.validate_input(code, input_data) if kind == "input"
+                   else sandbox.validate(code, input_data, output_data))
             file = observed_dir / f"observation-{len(memo)+1}.json"
             save_json(file, obs)
             memo[arguments] = {"observed": obs["status"], "observation": str(file.relative_to(directory)),
                                "evidence_sha256": sha(file.read_bytes())}
         output["checks"].append({"case": name, "expected": expected, "previous": previous,
-                                 "stdin_sha256": arguments[0], "stdout_sha256": arguments[1],
+                                 "input_sha256": arguments[0], "output_sha256": arguments[1],
                                  **memo[arguments]})
     output["sandbox_executions"] = len(memo)
     output["positive"] = all(c["observed"] == "accept" for c in output["checks"]

@@ -26,7 +26,7 @@
     "retry_max_tokens": 16384
   },
   "sandbox": {
-    "image": "hackathon-v2-sandbox:1",
+    "image": "hackathon-v2-sandbox:2",
     "docker_timeout_seconds": 60,
     "compile_seconds": 30,
     "compile_memory_mib": 768,

@@ -23,8 +23,8 @@ ACCEPTED = " \t07\r\n"
 REASON = 'The fixed "0" misses the nonzero input.  '
 SPEC = {"rules": ["One decimal integer."], "time_seconds": None, "memory_mib": None,
         "time_clause": None, "memory_clause": None}
-INPUT_VALIDATOR = """def validate_input(stdin):
-    token = stdin.strip()
+INPUT_VALIDATOR = """def validate_input(input):
+    token = input.strip()
     return None if token.isdigit() and 0 <= int(token) <= 9 else "Expected an integer from 0 to 9."
 """
 
@@ -54,10 +54,10 @@ class CollectorCliTests(unittest.TestCase):
 
             scripted = iter([SPEC, {"code": INPUT_VALIDATOR}, {"findings": []},
                              dict(SPEC, form="single_integer"), {"findings": []},
-                             {"stdin": "-1", "hypothesis": "The rejected input exercises a sign assumption."},
-                             {"stdin": ACCEPTED, "hypothesis": REASON},
+                             {"input": "-1", "hypothesis": "The rejected input exercises a sign assumption."},
+                             {"input": ACCEPTED, "hypothesis": REASON},
                              {"selected_candidate_id": "c0002"},
-                             {"stdin": None, "hypothesis": None}])
+                             {"input": None, "hypothesis": None}])
             def complete(transport, request):
                 return Reply(json.dumps(next(scripted)), {})
 
@@ -75,8 +75,8 @@ class CollectorCliTests(unittest.TestCase):
             lines = output.read_bytes().splitlines()
             self.assertEqual(len(lines), 2)
             self.assertEqual([json.loads(line) for line in lines], [
-                {"statement": STATEMENT, "candidate_stdin": ACCEPTED, "hypothesis": REASON,
-                 "reference_stdout": ACCEPTED, "submission_stdout": "0\n"},
-                {"statement": STATEMENT, "candidate_stdin": None, "hypothesis": None,
-                 "reference_stdout": None, "submission_stdout": None},
+                {"statement": STATEMENT, "candidate_input": ACCEPTED, "hypothesis": REASON,
+                 "reference_output": ACCEPTED, "submission_output": "0\n"},
+                {"statement": STATEMENT, "candidate_input": None, "hypothesis": None,
+                 "reference_output": None, "submission_output": None},
             ])

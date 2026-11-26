@@ -20,9 +20,9 @@ from v2.roles import Agents
 class FullEvaluationTests(unittest.TestCase):
     def test_official_samples_and_builder_only_flow_through_selection_and_reference(self):
         model, submission_box = Model(), Box()
-        def submit_reference(source, stdin, limits, directory):
-            (directory / "program.stdout").write_bytes(b"reference output\n")
-            return {"status": "normal", "execution_count": 1, "artifacts": {"program.stdout": "program.stdout"}}
+        def submit_reference(source, input, limits, directory):
+            (directory / "program.output").write_bytes(b"reference output\n")
+            return {"status": "normal", "execution_count": 1, "artifacts": {"program.output": "program.output"}}
 
         reference_box = Mock()
         reference_box.submit.side_effect = submit_reference
@@ -47,12 +47,12 @@ class FullEvaluationTests(unittest.TestCase):
             self.assertEqual(report["judge_calls"], 1)
             self.assertNotEqual(report["selected_candidate_id"], report["drafts"][-1]["candidate_id"])
             self.assertEqual(len(submission_box.jobs), 4)
-            selected = (directory / "candidate.stdin").read_bytes()
+            selected = (directory / "candidate.input").read_bytes()
             reference_box.submit.assert_called_once()
             self.assertEqual(reference_box.submit.call_args.args[:2], (entry.reference, selected))
-            self.assertEqual(row["reference_stdout"], b"reference output\n")
-            self.assertEqual(row["submission_stdout"], selected)
+            self.assertEqual(row["reference_output"], b"reference output\n")
+            self.assertEqual(row["submission_output"], selected)
             stored = json.loads((out / "pairs/fixture/observation.jsonl").read_bytes())
-            self.assertEqual(stored["candidate_stdin"].encode(), selected)
+            self.assertEqual(stored["candidate_input"].encode(), selected)
             self.assertEqual(set(stored), set(row))
             self.assertNotIn(entry.reference, repr(model.requests))

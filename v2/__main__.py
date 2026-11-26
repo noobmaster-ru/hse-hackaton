@@ -34,7 +34,7 @@ def main():
     directory = args.state.resolve() / "runs" / report["run_id"]
     print(json.dumps({"run_id": report["run_id"], "status": report["status"],
                       "report": str(directory / "report.json"), "log": str(directory / "events.jsonl"),
-                      "candidate": str(directory / "candidate.stdin") if "candidate" in report["artifacts"] else None,
+                      "candidate": str(directory / "candidate.input") if "candidate" in report["artifacts"] else None,
                       "trace": report["trace"]}, ensure_ascii=False))
     return 2 if report["status"] in {"provider_error", "malformed_response", "validator_failure",
                                     "infrastructure_error", "interrupted"} else 0

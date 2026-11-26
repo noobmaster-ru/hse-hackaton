@@ -7,7 +7,7 @@ STRATEGIES = {"logic": "generate", "boundary": "boundary",
               "compiler_guided": "compiler_guided", "stress": "stress"}
 PROFILES = ("gcc_warnings", "gcc_analyzer")
 ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare"}
-STREAMS = ("compiler.stdout", "compiler.stderr", "program.stdout", "program.stderr")
+STREAMS = ("compiler.output", "compiler.stderr", "program.output", "program.stderr")
 
 
 def generation_config(value):
@@ -76,11 +76,11 @@ def candidate_card(root, attempt):
         if key in attempt:
             card[key] = attempt[key]
     if attempt["strategy"] == "stress" and len(data) > 4096:
-        card.update(stdin_representation="generated", generator_code=(root / attempt["generator"]).read_bytes().decode(),
+        card.update(input_representation="generated", generator_code=(root / attempt["generator"]).read_bytes().decode(),
                     excerpt_encoding="base64", head=base64.b64encode(data[:512]).decode(),
                     tail=base64.b64encode(data[-512:]).decode(), omitted_bytes=len(data) - 1024)
     else:
-        card.update(stdin_representation="exact", stdin=data.decode())
+        card.update(input_representation="exact", input=data.decode())
     result = attempt.get("sandbox", {})
     card["execution_count"] = attempt["execution_count"]
     card["streams"] = {}

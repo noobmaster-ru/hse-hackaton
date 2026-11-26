@@ -33,7 +33,7 @@ class SandboxIdentityTests(unittest.TestCase):
 class DockerSandboxTests(unittest.TestCase):
     def setUp(self):
         self.profile = {"sandbox": {
-            "image": "hackathon-v2-sandbox:1", "compile_seconds": 30,
+            "image": "hackathon-v2-sandbox:2", "compile_seconds": 30,
             "compile_memory_mib": 768, "time_seconds": 2, "memory_mib": 128,
             "validator_seconds": 3, "validator_memory_mib": 64,
             "docker_timeout_seconds": 60,
@@ -44,11 +44,11 @@ class DockerSandboxTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.run_dir = Path(self.temp.name)
 
-    def submit(self, code, stdin=b"", limits=None):
-        return self.runner.submit(code, stdin, limits or {}, self.run_dir)
+    def submit(self, code, input=b"", limits=None):
+        return self.runner.submit(code, input, limits or {}, self.run_dir)
 
     def test_validator_distinguishes_accept_reject_and_crash(self):
-        code = "def validate(stdin, stdout):\n return None if stdout == stdin else 'mismatch'\n"
+        code = "def validate(input, output):\n return None if output == input else 'mismatch'\n"
         with patch.object(self.runner, "_phase", wraps=self.runner._phase) as phases:
             self.assertEqual(self.runner.validate(code, b"a\n", b"a\n")["status"], "accept")
             refused = self.runner.validate(code, b"a", b"a\n")
@@ -56,22 +56,22 @@ class DockerSandboxTests(unittest.TestCase):
             self.assertEqual(self.runner.validate("raise ValueError()", b"", b"")["status"], "crash")
         self.assertEqual([call.args[0] for call in phases.call_args_list], ["validator"] * 3)
 
-    def test_input_validator_gets_one_argument_and_no_stdout_fixture(self):
+    def test_input_validator_gets_one_argument_and_no_output_fixture(self):
         code = ("from pathlib import Path\n"
-                "def validate_input(stdin):\n"
-                "    if Path('/job/stdout').exists():\n"
-                "        raise RuntimeError('unexpected stdout fixture')\n"
-                "    return None if stdin == b'a\\r\\n' else 'mismatch'\n")
+                "def validate_input(input):\n"
+                "    if Path('/job/output').exists():\n"
+                "        raise RuntimeError('unexpected output fixture')\n"
+                "    return None if input == b'a\\r\\n' else 'mismatch'\n")
         accepted = self.runner.validate_input(code, b"a\r\n")
         refused = self.runner.validate_input(code, b"a")
-        old_abi = self.runner.validate_input("def validate(stdin, stdout): return None\n", b"a")
+        old_abi = self.runner.validate_input("def validate(input, output): return None\n", b"a")
         self.assertEqual((accepted["status"], accepted["observation"]["phase"]), ("accept", "validator_input"))
         self.assertEqual((refused["status"], refused["rule"]), ("reject", "mismatch"))
         self.assertEqual(old_abi["status"], "crash")
 
     def test_ascii_numeric_input_in_the_real_validator_runtime(self):
-        fields = ("def validate_input(stdin):\n"
-                  "    fields = stdin.decode().split()\n"
+        fields = ("def validate_input(input):\n"
+                  "    fields = input.decode().split()\n"
                   "    return None if len(fields) == 2 and all(int(x) >= 0 for x in fields) else 'two numbers'\n")
         code = fields + INTEGER_INPUT_GUARD
         cases = [(b"0" + sep + b"+12 \r\n", "accept")
@@ -82,7 +82,7 @@ class DockerSandboxTests(unittest.TestCase):
             with self.subTest(data=data):
                 self.assertEqual(self.runner.validate_input(code, data)["status"], expected)
         payload = "  text\u00a0文字\r\n\tend  ".encode()
-        line_sensitive = f"def validate_input(stdin): return None if stdin == {payload!r} else 'layout'"
+        line_sensitive = f"def validate_input(input): return None if input == {payload!r} else 'layout'"
         self.assertEqual(self.runner.validate_input(line_sensitive, payload)["status"], "accept")
         self.assertEqual(self.runner.validate_input(line_sensitive, payload.strip())["status"], "reject")
 
@@ -104,12 +104,12 @@ class DockerSandboxTests(unittest.TestCase):
         self.assertEqual(result["execution_count"], 1)
         self.assertEqual(result["compile"]["image_id"], self.runner.validator_runtime_id())
         self.assertEqual(result["execute"]["image_id"], result["compile"]["image_id"])
-        self.assertEqual((self.run_dir / "program.stdout").read_bytes(), b"  7\r\n\x00")
+        self.assertEqual((self.run_dir / "program.output").read_bytes(), b"  7\r\n\x00")
         self.assertEqual((self.run_dir / "program.stderr").read_bytes(), b"debug")
         self.assertEqual((self.run_dir / "compiler.stderr").read_bytes(), b"")
         self.assertEqual(second["status"], "interrupted")
         self.assertIsNone(second["execution_count"])
-        self.assertEqual((self.run_dir / "program.stdout").read_bytes(), b"  7\r\n\x00")
+        self.assertEqual((self.run_dir / "program.output").read_bytes(), b"  7\r\n\x00")
 
     def test_diagnostic_profiles_on_real_gcc(self):
         from v2.generation import PROFILES, selected_diagnostics
@@ -141,7 +141,7 @@ class DockerSandboxTests(unittest.TestCase):
         result = self.submit("int main({}")
         self.assertEqual((result["status"], result["execution_count"]), ("compile_error", 0), result)
         self.assertIn(b"error:", (self.run_dir / "compiler.stderr").read_bytes())
-        self.assertFalse((self.run_dir / "program.stdout").exists())
+        self.assertFalse((self.run_dir / "program.output").exists())
 
     def test_exit_status_is_not_a_signal(self):
         result = self.submit("int main(){ return 137; }")
@@ -182,7 +182,7 @@ class DockerSandboxTests(unittest.TestCase):
         self.assertEqual(result["status"], "local_limit", result)
         self.assertEqual(result["breached_limit"], "output_bytes_per_stream")
         self.assertEqual(result["execute"]["limits"]["time_seconds"]["value"], 2)
-        self.assertEqual((new_dir / "program.stdout").stat().st_size, 2048)
+        self.assertEqual((new_dir / "program.output").stat().st_size, 2048)
 
     def test_runtime_user_and_secret_boundary(self):
         code = (
@@ -193,7 +193,7 @@ class DockerSandboxTests(unittest.TestCase):
         )
         result = self.submit(code)
         self.assertEqual(result["status"], "normal", result)
-        self.assertEqual((self.run_dir / "program.stdout").read_bytes(), b"65534 65534 1 -1 -1")
+        self.assertEqual((self.run_dir / "program.output").read_bytes(), b"65534 65534 1 -1 -1")
 
 
 if __name__ == "__main__":

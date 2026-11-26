@@ -16,7 +16,7 @@ The baseline SHALL create a fresh Logic Generator conversation and attempt one c
 
 ### Requirement: Independent archived evidence for each comparison
 
-The evaluator SHALL preserve manifest order and all pairs in five-field observations. It SHALL use a separate job for each source on the same saved stdin, retain per-program evidence, and separate raw differences, token differences and independently verified failures.
+The evaluator SHALL preserve manifest order and all pairs in five-field observations. It SHALL use a separate job for each source on the same saved input, retain per-program evidence, and separate raw differences, token differences and independently verified failures.
 
 #### Scenario: One program cannot execute
 

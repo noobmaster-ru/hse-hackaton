@@ -3,9 +3,9 @@
 ### Requirement: One bounded and attributable proposal
 The system SHALL isolate builder, evaluator, strategy and judge histories using qwen/qwen3.6-27b and explicit application-owned dispatch. It SHALL snapshot configuration, enforce bounded repairs and keep secret-free local evidence even when tracing fails.
 
-#### Scenario: A legal proposal produces well-formed stdout
-- **WHEN** the submission exits normally and its stdout passes the structural validator
-- **THEN** retain exact stdin and stdout for that attempt. If selected, export its bytes and semantic_unknown without replay.
+#### Scenario: A legal proposal produces well-formed output
+- **WHEN** the submission exits normally and its output passes the structural validator
+- **THEN** retain exact input and output for that attempt. If selected, export its bytes and semantic_unknown without replay.
 
 #### Scenario: Input remains invalid or is absent
 - **WHEN** input repairs are exhausted or the generator returns no candidate
@@ -16,7 +16,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 - **THEN** log both drafts, execute once and export only the accepted draft.
 
 #### Scenario: Structural rejection
-- **WHEN** normal stdout violates an explicit format rule
+- **WHEN** normal output violates an explicit format rule
 - **THEN** retain the raw stream, rule and structural_failure.
 
 #### Scenario: Sandbox failures
@@ -29,7 +29,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 
 #### Scenario: Independent execution before review
 - **WHEN** a candidate module compiles
-- **THEN** run applicable published samples and deterministic format or interface controls. Input jobs receive only stdin. Output jobs receive both streams. Record sample provenance or `not_available`. An execution mismatch or validator crash requests a code revision, while a sandbox infrastructure failure stops the run with its own status.
+- **THEN** run applicable published samples and deterministic format or interface controls. Input jobs receive only input. Output jobs receive both streams. Record sample provenance or `not_available`. An execution mismatch or validator crash requests a code revision, while a sandbox infrastructure failure stops the run with its own status.
 
 #### Scenario: Reviewer finds a defect
 - **WHEN** the reviewer returns a valid object containing a nonempty findings array
@@ -62,7 +62,11 @@ The system SHALL request a strict JSON Schema for each operation and independent
 
 #### Scenario: A model response cannot supply a valid object
 - **WHEN** a reply contains multiple objects, is truncated, or violates the operation's JSON contract
-- **THEN** record the failed physical attempt and stop when the operation has no eligible response retries left.
+- **THEN** record the failed physical attempt. A malformed full-pipeline generator proposal or input repair ends that call, records the reason, and continues collection with its existing candidates and budgets. A provider failure, an exhausted validator response budget or an invalid judge selection retains its terminal disposition.
+
+#### Scenario: A malformed proposal follows an eligible candidate
+- **WHEN** a subsequent generator returns invalid fields, an overlong hypothesis or an incomplete response
+- **THEN** trace the strategy, round, call ID and reason, allocate no candidate slot to the failed call, continue subsequent strategies, and pass all eligible IDs to the judge. Each generator prompt SHALL show a complete example with exact field names. Direct proposals carry `input`; non-null hypotheses are a single English line of at most 400 characters.
 
 ### Requirement: Validator syntax before review
 The system SHALL compile each newly constructed validator using the fixture sandbox's Python interpreter before sending it for review or running fixtures. Syntax checking SHALL leave the module unexecuted.

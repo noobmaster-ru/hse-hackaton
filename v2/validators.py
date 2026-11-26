@@ -19,8 +19,8 @@ from . import validator_checks as checks
 # implementation examines syntax only, without converting the token to a value.
 SINGLE_INTEGER = f'''import re
 
-def validate(stdin: bytes, stdout: bytes):
-    token = stdout.strip()
+def validate(input: bytes, output: bytes):
+    token = output.strip()
     if re.fullmatch(rb"{checks.INTEGER_PATTERN}", token) is None:
         return "Output must contain exactly one decimal integer."
     return None
@@ -61,17 +61,17 @@ def recorded_stream(data):
 
 def run_checks(kind, iteration, code, samples, sample_source, scalar, sandbox, trace):
     fixtures, mismatches = [], []
-    for category, number, stdin, stdout, expected in checks.execution_cases(kind, samples, scalar):
+    for category, number, input, output, expected in checks.execution_cases(kind, samples, scalar):
         fixture = {"category": category, "number": number, "expected": expected,
                    "source": sample_source if category == "official_sample" else checks.CHECKS_VERSION,
-                   "stdin": recorded_stream(stdin)}
+                   "input": recorded_stream(input)}
         started = time.time()
-        if stdout is None:
-            result = sandbox.validate_input(code, stdin)
+        if output is None:
+            result = sandbox.validate_input(code, input)
         else:
-            fixture["stdout"] = recorded_stream(stdout)
+            fixture["output"] = recorded_stream(output)
             probe = code + checks.OUTPUT_ABI_PROBE if category == "output_abi" else code
-            result = sandbox.validate(probe, stdin, stdout)
+            result = sandbox.validate(probe, input, output)
         status = result["status"]
         agrees = status in ("accept", "reject") if expected is None else status == (
             "accept" if expected else "reject")
@@ -83,8 +83,8 @@ def run_checks(kind, iteration, code, samples, sample_source, scalar, sandbox, t
         if not agrees:
             # Full evidence lives in the trace. Limit the repair prompt to the current failures.
             mismatches.append({"category": category, "number": number, "expected": expected,
-                               "observed": status, "stdin_excerpt": stdin[:256].decode("utf-8", errors="backslashreplace"),
-                               **({"stdout_excerpt": stdout[:256].decode("utf-8", errors="backslashreplace")} if stdout is not None else {}),
+                               "observed": status, "input_excerpt": input[:256].decode("utf-8", errors="backslashreplace"),
+                               **({"output_excerpt": output[:256].decode("utf-8", errors="backslashreplace")} if output is not None else {}),
                                "rule": (result.get("rule") or result.get("diagnostics") or "")[:512]})
     return fixtures, mismatches
 
@@ -156,8 +156,8 @@ def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_s
         if mismatches:
             feedback = {"mismatches": mismatches}
             # An official answer outside the scalar grammar disproves the extracted form.
-            if scalar and any(re.fullmatch(checks.INTEGER_PATTERN.encode(), stdout.strip()) is None
-                              for _, stdout in samples):
+            if scalar and any(re.fullmatch(checks.INTEGER_PATTERN.encode(), output.strip()) is None
+                              for _, output in samples):
                 spec = {**spec, "form": "custom"}
                 feedback["form_correction"] = "An official output is not a single decimal integer."
         elif review_enabled:
@@ -193,14 +193,14 @@ def implementation_id():
 
 def accepted_validator(kind, statement, config, agents, sandbox, trace, directory, *, official_samples=(),
                        review_enabled=True):
-    """official_samples may contain only published, statement-derived (stdin, stdout) byte pairs."""
+    """official_samples may contain only published, statement-derived (input, output) byte pairs."""
     samples = tuple(official_samples)
     sample_source = "structured_statement"
     if not samples:
         samples = checks.fenced_samples(statement)
         sample_source = "fenced_statement" if samples else None
     sample_hashes = [[hashlib.sha256(stream).hexdigest() for stream in
-                      ((stdin,) if kind == "input" else (stdin, stdout))] for stdin, stdout in samples]
+                      ((input,) if kind == "input" else (input, output))] for input, output in samples]
     budget = config["repairs"]["validator"]
     try:
         runtime_id = sandbox.validator_runtime_id()

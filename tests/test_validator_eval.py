@@ -32,7 +32,7 @@ class ValidatorEvaluationTests(unittest.TestCase):
         config["tracing"]["enabled"] = False
         agents = Mock(spec_set=Agents)
         agents.extract.return_value = {"rules": []}
-        agents.build.return_value = {"code": "def validate_input(stdin): return None\n"}
+        agents.build.return_value = {"code": "def validate_input(input): return None\n"}
         agents.review.return_value = {"findings": []}
         box = Mock(spec_set=Sandbox)
         box.validator_runtime_id.return_value = "test-runtime"

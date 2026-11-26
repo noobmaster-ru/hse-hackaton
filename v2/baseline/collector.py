@@ -38,16 +38,16 @@ def evaluate(directory, source, candidate, config, sandbox_factory):
         # A dispatch can fail after starting a process. Never repeat an uncertain job.
         result = {"status": "infrastructure_error", "execution_count": None,
                   "error_type": type(error).__name__, "artifacts": {}}
-        for name in ("compiler.stdout", "compiler.stderr", "program.stdout", "program.stderr"):
+        for name in ("compiler.output", "compiler.stderr", "program.output", "program.stderr"):
             if (directory / name).is_file():
                 result["artifacts"][name] = name
     data = None
-    stdout = result.get("artifacts", {}).get("program.stdout")
-    if stdout is not None and result.get("execution_count") != 0:
+    output = result.get("artifacts", {}).get("program.output")
+    if output is not None and result.get("execution_count") != 0:
         try:
-            data = (directory / stdout).read_bytes()
+            data = (directory / output).read_bytes()
         except OSError as error:
-            result["stdout_read_error"] = type(error).__name__
+            result["output_read_error"] = type(error).__name__
     save_json(directory / "report.json", result)
     return data
 
@@ -56,8 +56,8 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
     index, task, entry = job
     directory = cases / f"{index:04d}"
     directory.mkdir(mode=0o700)
-    row = {"statement": entry.statement, "candidate_stdin": None, "hypothesis": None,
-           "reference_stdout": None, "submission_stdout": None}
+    row = {"statement": entry.statement, "candidate_input": None, "hypothesis": None,
+           "reference_output": None, "submission_output": None}
 
     # The reference and all evaluator state stay on this side of the boundary.
     report = inference(entry.statement, entry.submission, config, state)
@@ -76,14 +76,14 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
     if report["status"] == "candidate_generated":
         started = time.monotonic()
         candidate = (run_dir / report["artifacts"]["candidate"]).read_bytes()
-        row.update(candidate_stdin=candidate.decode("utf-8"), hypothesis=report["hypothesis"])
+        row.update(candidate_input=candidate.decode("utf-8"), hypothesis=report["hypothesis"])
         case.update(candidate_sha256=digest(candidate), evaluation_status="evaluated")
-        row["submission_stdout"] = evaluate(directory / "submission", entry.submission, candidate,
+        row["submission_output"] = evaluate(directory / "submission", entry.submission, candidate,
                                              config, sandbox_factory)
         if entry.reference is None:
             case["evaluation_status"] = "missing_reference"
         else:
-            row["reference_stdout"] = evaluate(directory / "reference", entry.reference, candidate,
+            row["reference_output"] = evaluate(directory / "reference", entry.reference, candidate,
                                                 config, sandbox_factory)
         case["evaluation_seconds"] = time.monotonic() - started
     write_jsonl(directory / "observation.jsonl", [row])

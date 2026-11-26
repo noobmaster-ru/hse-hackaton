@@ -1,4 +1,4 @@
-The inference entrypoint constructs a fresh Logic Generator and trace from a statement and submitted source. The persisted report records the provider outcome, observed usage, model call count and request prompt digest. The generator contract preserves stdin exactly after JSON decoding.
+The inference entrypoint constructs a fresh Logic Generator and trace from a statement and submitted source. The persisted report records the provider outcome, observed usage, model call count and request prompt digest. The generator contract preserves input exactly after JSON decoding.
 
 The batch evaluator reads the committed input and invokes two fresh Sandbox jobs with identical local limits. Run artifacts and output streams remain available even when the other program fails. Independent tasks may run concurrently. Final JSONL publication follows manifest order.
 

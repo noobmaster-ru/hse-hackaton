@@ -34,7 +34,7 @@ def execution_status(report):
         obs = report.get("execute") or {}
         if (report.get("execution_count") != 1 or obs.get("exit_status") != 0
                 or obs.get("signal") or obs.get("wall_timeout") or obs.get("oom_kill")
-                or obs.get("stdout_truncated") or obs.get("stderr_truncated") or obs.get("failure")):
+                or obs.get("output_truncated", obs.get("stdout_truncated")) or obs.get("stderr_truncated") or obs.get("failure")):
             return "incomplete_execution"
     if status in ("local_limit", "contest_limit"):
         return status + "." + str(report.get("breached_limit") or "unspecified")
@@ -85,6 +85,10 @@ def write_summary(batch_dir, adjudications=None):
         for index, line in enumerate(stream, 1):
             observation_digest.update(line)
             obs = json.loads(line)
+            if "candidate_input" not in obs:
+                # Published batches retain their original field names and byte digest.
+                obs.update(candidate_input=obs["candidate_stdin"], reference_output=obs["reference_stdout"],
+                           submission_output=obs["submission_stdout"])
             case_dir = directory / "cases" / f"{index:04d}"
             case = read_json(case_dir / "case.json")
             if case["index"] != index:
@@ -106,7 +110,7 @@ def write_summary(batch_dir, adjudications=None):
                 else:
                     reported[field] += usage[field]
 
-            candidate = obs["candidate_stdin"]
+            candidate = obs["candidate_input"]
             if (candidate is not None) != (status == "candidate_generated"):
                 raise ValueError(f"Candidate and inference status disagree at row {index}")
             if candidate is None:
@@ -122,13 +126,13 @@ def write_summary(batch_dir, adjudications=None):
                 disposition = execution_status(read_json(filename) if filename.exists() else None)
                 execution[role] = disposition
                 statuses[role][disposition] += 1
-            reference = decode_stream(obs["reference_stdout"])
-            submission = decode_stream(obs["submission_stdout"])
+            reference = decode_stream(obs["reference_output"])
+            submission = decode_stream(obs["submission_output"])
             compared = compare_output(reference, submission, execution["reference"], execution["submission"])
             comparisons[compared] += 1
             review = reviews.pop(index, None)
             if review is not None:
-                if review["run_id"] != case["run_id"] or review["stdin_sha256"] != candidate_hash:
+                if review["run_id"] != case["run_id"] or review.get("input_sha256", review.get("stdin_sha256")) != candidate_hash:
                     raise ValueError(f"Adjudication belongs to another candidate at row {index}")
                 if review["verdict"] == "confirmed_hack" and (
                     execution["reference"] != "normal" or reference is None
@@ -172,7 +176,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("batch_directory", type=Path)
     parser.add_argument("--adjudications", type=Path,
-                        help="Reviewed JSON rows with index, run_id, stdin_sha256, verdict and evidence")
+                        help="Reviewed JSON rows with index, run_id, input_sha256, verdict and evidence")
     args = parser.parse_args()
     summary = write_summary(args.batch_directory, args.adjudications)
     print(f"{summary['candidates']}/{summary['expected_pairs']} candidates, "

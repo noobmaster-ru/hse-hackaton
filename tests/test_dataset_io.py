@@ -65,23 +65,23 @@ class DatasetIOTests(unittest.TestCase):
 
     def test_exact_keys_lines_whitespace_empty_missing_binary(self):
         statement = " \r\nстрока\n\t"
-        first = dict(statement=statement, candidate_stdin="\r\n  ", hypothesis=" Keep \t",
-                     reference_stdout="\ufeff\0ответ\r\n".encode(), submission_stdout=b"\xff\x00\x80")
-        second = dict(statement="", candidate_stdin="", hypothesis="Empty input",
-                      reference_stdout=None, submission_stdout=b"")
+        first = dict(statement=statement, candidate_input="\r\n  ", hypothesis=" Keep \t",
+                     reference_output="\ufeff\0ответ\r\n".encode(), submission_output=b"\xff\x00\x80")
+        second = dict(statement="", candidate_input="", hypothesis="Empty input",
+                      reference_output=None, submission_output=b"")
         write_jsonl(self.output, iter((first, second)))
         lines = self.output.read_bytes().split(b"\n")
         self.assertEqual(len(lines), 3)
         self.assertEqual(lines[-1], b"")
         a, b = map(json.loads, lines[:2])
         self.assertEqual(list(a), list(first))
-        self.assertEqual(a, {**first, "reference_stdout": "\ufeff\0ответ\r\n",
-                             "submission_stdout": {"encoding": "base64", "data": "/wCA"}})
-        self.assertEqual(b, {**second, "submission_stdout": ""})
+        self.assertEqual(a, {**first, "reference_output": "\ufeff\0ответ\r\n",
+                             "submission_output": {"encoding": "base64", "data": "/wCA"}})
+        self.assertEqual(b, {**second, "submission_output": ""})
 
     def test_failed_publication_keeps_prior_output(self):
-        row = dict(statement=None, candidate_stdin=None, hypothesis=None,
-                   reference_stdout=None, submission_stdout=None)
+        row = dict(statement=None, candidate_input=None, hypothesis=None,
+                   reference_output=None, submission_output=None)
         self.output.write_bytes(b"previous\n")
 
         def bad_rows():

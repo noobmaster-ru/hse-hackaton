@@ -38,7 +38,7 @@ The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifes
 ]
 ```
 
-The JSONL contains one row per entry, in order, with `statement`, `candidate_stdin`, `hypothesis`, `reference_stdout` and `submission_stdout`. The submission runs through the usual pipeline. The collector takes its recorded stdout and runs the reference in a separate sandbox on the exact final stdin. The row uses the selected attempt's original English hypothesis and its own captured stdout and execution count. Reports predating candidate IDs retain their final-draft interpretation. Reference diagnostics stay in the run's `reference/` directory.
+The JSONL contains one row per entry, in order, with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The submission runs through the usual pipeline. The collector takes its recorded output and runs the reference in a separate sandbox on the exact final input. The row uses the selected attempt's original English hypothesis and its own captured output and execution count. Reports predating candidate IDs retain their final-draft interpretation. Reference diagnostics stay in the run's `reference/` directory.
 
 JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config` and `--state` options also work in collection mode.
 
@@ -52,7 +52,7 @@ From the experiment checkout on the work server, load the trusted process creden
 export OPENROUTER_API_KEY
 OPENROUTER_API_KEY=$(cat /etc/codehacker/openrouter.key)
 . ./deploy/load-tracing-env.sh
-image=hackathon-v2-sandbox:1
+image=hackathon-v2-sandbox:2
 docker build -t "$image" sandbox
 series=/root/hackathon_experiments/trickybugs50-full-$(date -u +%Y%m%dT%H%M%SZ)
 python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybugs50 \
@@ -70,16 +70,16 @@ Run from the experiment checkout on the Linux work server. The launcher loads th
 ```sh
 sh run_baseline.sh acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
 batch=/root/hackathon_experiments/single-llm-$(date -u +%Y%m%dT%H%M%SZ)
-image_id=$(docker image inspect --format '{{.Id}}' hackathon-v2-sandbox:1)
+image_id=$(docker image inspect --format '{{.Id}}' hackathon-v2-sandbox:2)
 sh run_baseline.sh --collect /root/hackathon_v2/datasets/trickybugs50/manifest.json \
   "$batch/run/observations.jsonl" --config profile.json --image "$image_id" \
   --state "$batch/run/state" --workers 4
 python3 -m v2.baseline.metrics "$batch/run"
 ```
 
-The batch commits each inference report and `candidate.stdin` before starting the two independent sandbox jobs. Both programs receive the same bytes with the local profile's limits. The five-field JSONL follows manifest order. The run directory contains `batch.json` with the effective profile and source hashes, `cases/NNNN/` with outcome reports and streams, and `summary.json` with counts, tokens, timings and comparisons. Private generation events live under `state/runs/<id>/events.jsonl`. Single-pair runs default to `.state-baseline/`. Use a fresh output directory for each batch.
+The batch commits each inference report and `candidate.input` before starting the two independent sandbox jobs. Both programs receive the same bytes with the local profile's limits. The five-field JSONL follows manifest order. The run directory contains `batch.json` with the effective profile and source hashes, `cases/NNNN/` with outcome reports and streams, and `summary.json` with counts, tokens, timings and comparisons. Private generation events live under `state/runs/<id>/events.jsonl`. Single-pair runs default to `.state-baseline/`. Use a fresh output directory for each batch.
 
-Token differences across two complete, successful executions are screening evidence. For a reviewed score, supply an array of adjudications containing `index`, `run_id`, `stdin_sha256`, `verdict` and `evidence` via `python3 -m v2.baseline.metrics "$batch/run" --adjudications reviews.json`. A confirmed case requires evidence that the input is legal and the submitted result violates the statement. The paired TrickyBugs50 run found 3 confirmed wrong answers in 50 pairs with one call per pair, and 1 in 50 with the full no-review pipeline. [Results and per-case evidence](reports/trickybugs50-single-llm-20261126T1651Z-GswP73/REPORT.md) The denominator includes every manifest entry. An interrupted comparison or a local time or memory limit alone cannot establish a contest failure.
+Token differences across two complete, successful executions are screening evidence. For a reviewed score, supply an array of adjudications containing `index`, `run_id`, `input_sha256`, `verdict` and `evidence` via `python3 -m v2.baseline.metrics "$batch/run" --adjudications reviews.json`. A confirmed case requires evidence that the input is legal and the submitted result violates the statement. The paired TrickyBugs50 run found 3 confirmed wrong answers in 50 pairs with one call per pair, and 1 in 50 with the full no-review pipeline. [Results and per-case evidence](reports/trickybugs50-single-llm-20261126T1651Z-GswP73/REPORT.md) The denominator includes every manifest entry. An interrupted comparison or a local time or memory limit alone cannot establish a contest failure.
 
 ## Runtime setup
 
@@ -87,7 +87,7 @@ The deployment uses Python 3.11+, Docker Engine on Linux with cgroup v2, and the
 
 ```sh
 cd /root/hackathon_v2
-docker build -t hackathon-v2-sandbox:1 sandbox
+docker build -t hackathon-v2-sandbox:2 sandbox
 python3 deploy/init-tracing.py
 docker compose --env-file /etc/hackathon-v2/langfuse.env -f deploy/compose.yaml up -d
 ```
@@ -109,7 +109,7 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 The builder extracts a structural specification from the statement and constructs a Python module. For a single unrestricted integer output it can use the built-in decimal grammar. Each version follows the same sequence.
 
 1. Compile the module in the validator sandbox. A standalone unmatched `}` on the final nonblank line can be removed and rechecked immediately. Other syntax errors go to the builder with the compiler diagnostic.
-2. Run independent checks. Input checks call `validate_input(stdin)` on the original bytes. Output checks call `validate(stdin, stdout)`. Use published sample pairs supplied by a trusted caller, or complete numbered and fenced sample pairs in the statement. Record missing samples as `not_available`. The scalar output grammar has fixed positive and negative controls, including negative integers. With no samples a custom validator receives an interface probe. A failed check goes to the builder before review.
+2. Run independent checks. Input checks call `validate_input(input)` on the original bytes. Output checks call `validate(input, output)`. Use published sample pairs supplied by a trusted caller, or complete numbered and fenced sample pairs in the statement. Record missing samples as `not_available`. The scalar output grammar has fixed positive and negative controls, including negative integers. With no samples a custom validator receives an interface probe. A failed check goes to the builder before review.
 3. Ask the reviewer for exactly `{"findings":[]}` or an array of up to eight concrete defects under the same key (4,096 UTF-8 bytes per finding). A finding sends the current module back to the builder. A malformed or length-limited reply repeats only the corresponding extract, build or review operation with concise diagnostic feedback. Only successful exchanges enter role history.
 4. Publish the artifact when all available checks pass and findings are empty. It includes the specification, executable code, zero-based iteration, check provenance and results. Archived judge data and the separately labeled controls are reserved for offline evaluation. Finite checks measure coverage on the cases actually exercised.
 
@@ -130,17 +130,17 @@ The worst case for a freshly built validator is `(1 + 2 × (1 + validator)) × (
 | Compiler | GNU C++17, -O2, 30 s, 768 MiB |
 | Submission | 1 CPU, 5 s wall time and 256 MiB local ceilings. Smaller statement limits apply. |
 | Validator | 3 s, 128 MiB per call |
-| Process and output caps | 32 processes per container, 65,536 bytes per stream. Stress generator stdout has a separate 1 MiB cap. |
+| Process and output caps | 32 processes per container, 65,536 bytes per stream. Stress generator output has a separate 1 MiB cap. |
 | Executable and file size cap | 16 MiB |
 | Tracing | One private Langfuse trace per run and a local events.jsonl |
 
-The sandbox reserves one job per accepted input in its own attempt directory before compilation. Compilation and execution use separate containers pinned to the same image ID. Only the compiled binary and the exact accepted stdin enter its execution container. Docker control calls have a 60-second timeout independent of the statement's execution deadline. The report records limit sources and subprocess timing. Local wall time and cgroup memory include the overhead documented by the runner. A bounded stream records truncation when a cap trips. A disabled input check prevents execution. Disabling output checks leaves a normal execution semantically inconclusive. Cache and remote tracing can also be switched off.
+The sandbox reserves one job per accepted input in its own attempt directory before compilation. Compilation and execution use separate containers pinned to the same image ID. Only the compiled binary and the exact accepted input enter its execution container. Docker control calls have a 60-second timeout independent of the statement's execution deadline. The report records limit sources and subprocess timing. Local wall time and cgroup memory include the overhead documented by the runner. A bounded stream records truncation when a cap trips. A disabled input check prevents execution. Disabling output checks leaves a normal execution semantically inconclusive. Cache and remote tracing can also be switched off.
 
 | Status | Evidence |
 | --- | --- |
 | `semantic_unknown` | Normal exit with accepted structural output, or with output checking explicitly skipped |
-| `structural_failure` | Actual stdout was rejected by the accepted output validator |
-| `runtime_error` / `contest_limit` | Observed process failure / enforced statement limit on accepted stdin |
+| `structural_failure` | Actual output was rejected by the accepted output validator |
+| `runtime_error` / `contest_limit` | Observed process failure / enforced statement limit on accepted input |
 | `local_limit` | A local cap tripped |
 | `no_candidate` / `input_rejected` | Empty pool with no proposed bytes / only rejected inputs |
 | `unexecuted` | Proposal available with the required input gate or submission stage disabled |
@@ -150,6 +150,12 @@ The sandbox reserves one job per accepted input in its own attempt directory bef
 | `infrastructure_error` / `interrupted` | Infrastructure failure / incomplete or uncertain observation |
 
 ## Generation profile
+
+Every generator prompt includes a JSON example for its own response shape. Text candidates use `input`; `hypothesis` is one English sentence on one line, up to 400 characters. The schema and local parser enforce the length limit. Stress returns `generator_code`, `hypothesis` and `target` (`answer` or `time_complexity`). Compiler-guided copies a supplied `diagnostic_id`.
+
+In the full pipeline a malformed generator proposal or repair records its reason in `generator.proposal` and uses no candidate slot. Collection continues within the round and input budgets. The judge receives all eligible candidates, including those collected before the failure. An empty pool yields `no_candidate` or `input_rejected` if all registered inputs were rejected.
+
+New runs write `candidate.input`, `program.output` and JSONL fields `candidate_input`, `submission_output`, `reference_output`. The collector reads the artifact paths in older reports, and baseline metrics also read legacy JSONL. The changed prompt/schema fingerprint invalidates earlier validator cache entries.
 
 The shipped profile contains this section.
 
@@ -161,7 +167,7 @@ The shipped profile contains this section.
 }
 ```
 
-Logic proposes one small input and a hypothesis. Boundary proposes up to three complete inputs with separate hypotheses. Compiler-guided runs the `gcc_warnings` and `gcc_analyzer` builds once, then proposes small inputs only for `-Wduplicated-cond` or `-Wbool-compare` diagnostics in the submission. Raw GCC output stays in `diagnostics/`. Stress returns a deterministic Python data generator and an `answer` or `time_complexity` target. Its isolated materialization phase enforces `sandbox.generated_input_bytes` (default 1048576) on stdout. Logic, Boundary and Compiler-guided accept up to 65536 UTF-8 bytes per proposed stdin.
+Logic proposes one small input and a hypothesis. Boundary proposes up to three complete inputs with separate hypotheses. Compiler-guided runs the `gcc_warnings` and `gcc_analyzer` builds once, then proposes small inputs only for `-Wduplicated-cond` or `-Wbool-compare` diagnostics in the submission. Raw GCC output stays in `diagnostics/`. Stress returns a deterministic Python data generator and an `answer` or `time_complexity` target. Its isolated materialization phase enforces `sandbox.generated_input_bytes` (default 1048576) on output. Logic, Boundary and Compiler-guided accept up to 65536 UTF-8 bytes per proposed input.
 
 Each round shares a snapshot of completed earlier attempts. Its quota is the remaining unique-input budget divided by remaining rounds, rounded up. Each available strategy gets one reserved slot. Extra Boundary variants and repairs use spare capacity. When capacity is scarce the starting strategy rotates. An abstention, failed generator or duplicate consumes no unique slot. Rejected inputs and distinct repairs do consume slots. Exact byte equality includes line endings and trailing whitespace. Search continues after successful jobs and observed failures until a budget ends. A profile without `generation` enables Logic and Boundary with the same budgets. A two-switch strategy map keeps those two switches and disables the other strategies.
 
@@ -208,7 +214,7 @@ print(r['status'], r['selected_candidate_id'], r['submission_jobs'], r['executio
 for d in r['drafts']:
     if d['candidate_id'] == r['selected_candidate_id']:
         print(d['result_path'], d['call_id'], d['hypothesis'], d['sha256'])
-        assert Path('candidate.stdin').read_bytes() == Path(d['path']).read_bytes()
+        assert Path('candidate.input').read_bytes() == Path(d['path']).read_bytes()
 PY
 ```
 

@@ -49,9 +49,9 @@ def infer(statement, submission, config, state, *, transport=None):
             finally:
                 report["generation_seconds"] = time.monotonic() - start
             report["status"] = "no_candidate"
-            if draft["stdin"] is not None:
-                (directory / "candidate.stdin").write_bytes(draft["stdin"].encode("utf-8"))
-                artifacts["candidate"] = "candidate.stdin"
+            if draft["input"] is not None:
+                (directory / "candidate.input").write_bytes(draft["input"].encode("utf-8"))
+                artifacts["candidate"] = "candidate.input"
                 report.update(status="candidate_generated", hypothesis=draft["hypothesis"])
     except (ProviderError, ResponseError) as error:
         report["status"] = "provider_error" if isinstance(error, ProviderError) else "malformed_response"
