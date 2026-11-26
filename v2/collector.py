@@ -25,8 +25,7 @@ def main(argv=None):
             raise ValueError("Output must be a JSONL file path")
         if args.output.exists() and args.output.samefile(args.config):
             raise ValueError("Output would replace the runtime configuration")
-        config = json.loads(args.config.read_bytes())
-        check_config(config)
+        config = check_config(json.loads(args.config.read_bytes()))
         entries = load_manifest(args.manifest, args.output)
         rows = (collect_entry(entry.statement, entry.submission, entry.reference, config, args.state)
                 for entry in entries)

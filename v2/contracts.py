@@ -111,60 +111,29 @@ def check_build(obj, statement):
     string(obj["code"], "code", max_bytes=131072)
 
 
-def clause_index(statement):
-    """Map nonblank physical line numbers to exact original text, including edge whitespace."""
-    lines = re.split(r"\r\n|\r|\n", statement)
-    return {number: line for number, line in enumerate(lines, 1) if line.strip()}
+MAX_REVIEW_FINDINGS = 8
 
 
-def check_review(obj, statement, *, input_only=False):
-    exact(obj, "accepted", "findings", "fixtures")
-    if type(obj["accepted"]) is not bool:
-        raise ResponseError("accepted must be a boolean")
-    strings(obj["findings"], "findings", 0, 32)
-    if obj["accepted"] == bool(obj["findings"]):
-        raise ResponseError("List concrete findings on rejection and use an empty list on acceptance")
-
-    fixtures = obj["fixtures"]
-    categories = ("normal", "boundary", "malformed")
-    exact(fixtures, *categories)
-    clauses = clause_index(statement)
-    normalized = []
-    streams = ("stdin",) if input_only else ("stdin", "stdout")
-    for category in categories:
-        fixture = fixtures[category]
-        exact(fixture, *streams, "expected", "clause_id")
-        for field in streams:
-            string(fixture[field], field, empty=True, max_bytes=16384)
-        expected = fixture["expected"]
-        if type(expected) is not bool:
-            raise ResponseError("expected must be a boolean")
-        if category == "normal" and not expected or category == "malformed" and expected:
-            raise ResponseError("Normal must be valid and malformed must be invalid")
-        clause_id = fixture["clause_id"]
-        if type(clause_id) is not int or clause_id not in clauses:
-            raise ResponseError("clause_id must identify an indexed statement line")
-        normalized.append({"category": category, **{field: fixture[field] for field in streams}, "expected": expected,
-                           "clause": clauses[clause_id]})
-    obj["fixtures"] = normalized
-
-
-def check_input_review(obj, statement):
-    check_review(obj, statement, input_only=True)
+def check_review(obj, statement):
+    exact(obj, "findings")
+    strings(obj["findings"], "findings", 0, MAX_REVIEW_FINDINGS)
 
 
 def check_generate(obj, statement):
-    exact(obj, "stdin", "hypothesis")
-    if obj["stdin"] is None and obj["hypothesis"] is None:
+    exact(obj, "input", "hypothesis")
+    if obj["input"] is None and obj["hypothesis"] is None:
         return
-    string(obj["stdin"], "stdin", empty=True)
+    string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
 
 
+MAX_HYPOTHESIS_CHARS = 400
+
+
 def check_hypothesis(hypothesis):
-    string(hypothesis, "hypothesis", max_bytes=1600)
-    if len(hypothesis) > 400 or any(c in hypothesis for c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029") or not re.search("[A-Za-z]", hypothesis):
-        raise ResponseError("hypothesis must be a single line of at most 400 characters")
+    string(hypothesis, "hypothesis", max_bytes=4 * MAX_HYPOTHESIS_CHARS)
+    if len(hypothesis) > MAX_HYPOTHESIS_CHARS or any(c in hypothesis for c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029") or not re.search("[A-Za-z]", hypothesis):
+        raise ResponseError(f"hypothesis must be a single line of at most {MAX_HYPOTHESIS_CHARS} characters")
 
 
 def check_boundary(obj, statement):
@@ -174,15 +143,15 @@ def check_boundary(obj, statement):
         raise ResponseError("Expected up to three candidates")
     for candidate in batch:
         check_generate(candidate, statement)
-        if candidate["stdin"] is None:
+        if candidate["input"] is None:
             raise ResponseError("Boundary abstains with an empty array")
 
 
 def check_compiler(obj, statement):
-    exact(obj, "stdin", "hypothesis", "diagnostic_id")
+    exact(obj, "input", "hypothesis", "diagnostic_id")
     if all(value is None for value in obj.values()):
         return
-    string(obj["stdin"], "stdin", empty=True)
+    string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
     string(obj["diagnostic_id"], "diagnostic_id")
 
@@ -272,7 +241,7 @@ def response_object(text):
 
 def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
-              "build": check_build, "review": check_review, "review_input": check_input_review,
+              "build": check_build, "review": check_review, "review_input": check_review,
               "generate": check_generate, "boundary": check_boundary,
               "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge}
     obj, source = response_object(text)

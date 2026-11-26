@@ -65,15 +65,15 @@ def _attach(container, timeout, maximum):
                 proc.kill()
 
 
-def _parse_frame(frame, phase, output_cap, executable_cap, stdout_cap=None):
+def _parse_frame(frame, phase, stream_cap, executable_cap, output_cap=None):
     header, separator, body = frame.partition(b"\n")
     if len(header) > 4096 or not separator:
         raise MonitorError("Missing monitor result frame")
     metadata = json.loads(header)
     if metadata["phase"] != phase:
         raise MonitorError("Unexpected monitor phase")
-    lengths = [metadata[key] for key in ("stdout_bytes", "stderr_bytes", "binary_bytes")]
-    maxima = [stdout_cap if stdout_cap is not None else output_cap, output_cap, executable_cap if phase == "compile" else 0]
+    lengths = [metadata[key] for key in ("output_bytes", "stderr_bytes", "binary_bytes")]
+    maxima = [output_cap if output_cap is not None else stream_cap, stream_cap, executable_cap if phase == "compile" else 0]
     if any(type(n) is not int or not 0 <= n <= m for n, m in zip(lengths, maxima)):
         raise MonitorError("Invalid monitor stream lengths")
     if sum(lengths) != len(body):
@@ -170,9 +170,9 @@ class Sandbox:
         memory = math.ceil(limits["memory_mib"]["value"] * _MIB)
         cap = limits["output_bytes_per_stream"]["value"]
         binary_cap = limits["executable_bytes"]["value"]
-        stdout_cap = self.settings.get("generated_input_bytes", _MIB) if phase == "materialize" else cap
+        output_cap = self.settings.get("generated_input_bytes", _MIB) if phase == "materialize" else cap
         if phase == "materialize":
-            limits["generated_input_bytes"] = _limit(stdout_cap)
+            limits["generated_input_bytes"] = _limit(output_cap)
         metadata = {"phase": phase, "container": container, "image": self.image, "limits": limits}
         try:
             image_id = self.validator_runtime_id()
@@ -189,7 +189,7 @@ class Sandbox:
             "--ulimit", "nofile=128:128", "--ulimit", f"fsize={binary_cap}:{binary_cap}",
             "--tmpfs", f"/tmp:rw,nosuid,nodev,noexec,size={memory},mode=1777",
             "--mount", f"type=bind,src={job},dst=/job,readonly,bind-recursive=disabled",
-            image_id, phase, str(seconds), str(cap), str(binary_cap), str(stdout_cap),
+            image_id, phase, str(seconds), str(cap), str(binary_cap), str(output_cap),
         ]
         started = False
         try:
@@ -198,7 +198,7 @@ class Sandbox:
                 raise MonitorError(created.stderr.decode(errors="replace")[:2048])
             # No retry after this transition, even if the client loses the response.
             started = True
-            frame, diagnostics = _attach(container, seconds + self.control_timeout, stdout_cap + cap + (binary_cap if phase == "compile" else 0) + 4096)
+            frame, diagnostics = _attach(container, seconds + self.control_timeout, output_cap + cap + (binary_cap if phase == "compile" else 0) + 4096)
             state_result = _cli(["inspect", "--format", "{{json .State}}", container], self.control_timeout)
             if state_result.returncode:
                 raise MonitorError("Docker state inspection failed")
@@ -213,7 +213,7 @@ class Sandbox:
             if not frame:
                 message = diagnostics.decode(errors="replace")[:2048] or "Docker monitor returned no frame"
                 raise MonitorError(message)
-            observed, out, err, binary = _parse_frame(frame, phase, cap, binary_cap, stdout_cap)
+            observed, out, err, binary = _parse_frame(frame, phase, cap, binary_cap, output_cap)
             metadata.update(observed)
             if state["Status"] != "exited" or state["ExitCode"] != 0:
                 raise MonitorError("Docker monitor did not exit normally")
@@ -239,7 +239,7 @@ class Sandbox:
             return "time_seconds"
         if observed["oom_kill"]:
             return "memory_mib"
-        if observed["stdout_truncated"] or observed["stderr_truncated"]:
+        if observed["output_truncated"] or observed["stderr_truncated"]:
             return "output_bytes_per_stream"
         if observed["pids_exhausted"]:
             return "pids"
@@ -300,19 +300,19 @@ class Sandbox:
             return result
         return dict(result, status="ok" if error is None else "syntax_error", error=error)
 
-    def validate(self, code, stdin, stdout):
-        return self._validate(code, stdin, stdout)
+    def validate(self, code, input, output):
+        return self._validate(code, input, output)
 
-    def validate_input(self, code, stdin):
-        return self._validate(code, stdin, None)
+    def validate_input(self, code, input):
+        return self._validate(code, input, None)
 
-    def _validate(self, code, stdin, stdout):
-        phase = "validator_input" if stdout is None else "validator"
+    def _validate(self, code, input, output):
+        phase = "validator_input" if output is None else "validator"
         with _job_directory(phase) as job:
             _write(job, "validator.py", code.encode("utf-8"))
-            _write(job, "stdin", stdin)
-            if stdout is not None:
-                _write(job, "stdout", stdout)
+            _write(job, "input", input)
+            if output is not None:
+                _write(job, "output", output)
             observed, answer, diagnostics, _ = self._phase(phase, job, self._limits("validator"))
         result = {"status": "crash", "rule": None, "observation": observed}
         if "failure" in observed:
@@ -333,7 +333,7 @@ class Sandbox:
             pass
         return result
 
-    def submit(self, source, stdin, limits, workdir):
+    def submit(self, source, input, limits, workdir):
         workdir = Path(workdir)
         # Fail closed when called twice for one workdir, even after parent process loss.
         try:
@@ -357,7 +357,7 @@ class Sandbox:
             return result
         with _job_directory("execute") as job:
             _write(job, "program", binary, 0o555)
-            _write(job, "stdin", stdin)
+            _write(job, "input", input)
             exec_obs, out, err, _ = self._phase("execute", job, self._limits("execute", limits))
         result["execute"] = exec_obs
         self._streams(result, workdir, "program", out, err)
@@ -377,7 +377,7 @@ class Sandbox:
 
     @staticmethod
     def _streams(result, workdir, phase, out, err):
-        for suffix, data in (("stdout", out), ("stderr", err)):
+        for suffix, data in (("output", out), ("stderr", err)):
             if data is not None:
                 name = f"{phase}.{suffix}"
                 (workdir / name).write_bytes(data)

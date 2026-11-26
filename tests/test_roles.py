@@ -10,21 +10,16 @@ from v2.roles import Agents, VALIDATOR_VERSION
 
 
 CONFIG = {"model": "qwen/qwen3.6-27b", "model_settings": {
-    "temperature": 0.0, "max_tokens": 8192, "timeout_seconds": 150}, "prompt_version": "v1"}
+    "temperature": 0.0, "max_tokens": 8192, "timeout_seconds": 150}, "prompt_version": "v1",
+          "repairs": {"validator_response": 2}, "validator_review": {"max_tokens": 512, "retry_max_tokens": 1024}}
 RULE = "Print one integer."
 STATEMENT = "===DATA===\r\n  Read one integer.\r\n" + RULE
 SPEC = {"rules": [RULE], "time_seconds": None, "time_clause": None,
         "memory_mib": None, "memory_clause": None}
 OUTPUT_SPEC = dict(SPEC, form="single_integer")
-CODE = {"code": "def validate(stdin, stdout):\n    return None\n"}
-INPUT_CODE = {"code": "def validate_input(stdin):\n    return None\n"}
-REVIEW = {"accepted": True, "findings": [], "fixtures": {
-    "normal": {"stdin": "2\n", "stdout": "7\n", "expected": True, "clause_id": 3},
-    "boundary": {"stdin": "0\n", "stdout": "0", "expected": True, "clause_id": 3},
-    "malformed": {"stdin": "1\n", "stdout": "x", "expected": False, "clause_id": 3}}}
-INPUT_REVIEW = {**REVIEW, "fixtures": {
-    name: {key: value for key, value in fixture.items() if key != "stdout"}
-    for name, fixture in REVIEW["fixtures"].items()}}
+CODE = {"code": "def validate(input, output):\n    return None\n"}
+INPUT_CODE = {"code": "def validate_input(input):\n    return None\n"}
+REVIEW = {"findings": []}
 
 
 class RecordingTransport:
@@ -35,6 +30,8 @@ class RecordingTransport:
     def complete(self, request):
         self.requests.append(request)
         value = self.values.pop(0)
+        if isinstance(value, Reply):
+            return value
         if isinstance(value, BaseException):
             raise value
         text = json.dumps(value) if not isinstance(value, str) else value
@@ -44,7 +41,7 @@ class RecordingTransport:
 class RoleTests(unittest.TestCase):
     def test_separate_histories_and_exact_bytes(self):
         source = "// RESTRICTED_SOURCE\r\n// ===DATA===\r\n"
-        draft = {"stdin": " CANDIDATE_DATA\r\n", "hypothesis": "GENERATOR_HYPOTHESIS"}
+        draft = {"input": " CANDIDATE_DATA\r\n", "hypothesis": "GENERATOR_HYPOTHESIS"}
         transport = RecordingTransport(draft, OUTPUT_SPEC, CODE, REVIEW, draft)
         trace = Mock()
         agents = Agents(CONFIG, trace, transport)
@@ -76,7 +73,7 @@ class RoleTests(unittest.TestCase):
         self.assertIn(source, generator_initial)
         self.assertIn(STATEMENT, generator_initial)
         repair = transport.requests[-1]["messages"][-1]["content"]
-        self.assertIn(draft["stdin"], repair)
+        self.assertIn(draft["input"], repair)
         self.assertIn("Only numbers.", repair)
         self.assertEqual(len(transport.requests[0]["messages"]), 2)
         self.assertEqual(len(transport.requests[3]["messages"]), 2)
@@ -101,11 +98,11 @@ class RoleTests(unittest.TestCase):
         self.assertNotIn("Never derive an output range", prompts[3])
         self.assertIn("[+-]?[0-9]+", prompts[1])
         self.assertIn(r'return None\n"}', prompts[1])
-        self.assertIn("use -2 or 0", prompts[2])
+        self.assertIn("mathematically wrong answer must pass", prompts[2])
         self.assertIn("1_0", prompts[2])
 
     def test_input_scope_covers_lexical_syntax_and_surplus_data(self):
-        transport = RecordingTransport(SPEC, INPUT_CODE, INPUT_REVIEW)
+        transport = RecordingTransport(SPEC, INPUT_CODE, REVIEW)
         agents = Agents(CONFIG, Mock(), transport)
         agents.extract("input", STATEMENT)
         agents.build("input", STATEMENT, SPEC, None, [], 0)
@@ -117,23 +114,21 @@ class RoleTests(unittest.TestCase):
             self.assertIn("signed ASCII decimal syntax", prompt)
         self.assertIn("Inspect EOF handling explicitly", prompts[2])
         self.assertIn("[+-]?[0-9]+", prompts[1])
-        self.assertIn("validate_input(stdin: bytes)", prompts[1])
-        self.assertNotIn("stdout", prompts[1])
-        self.assertNotIn('"stdout"', prompts[2])
+        self.assertIn("validate_input(input: bytes)", prompts[1])
+        self.assertNotIn("output: bytes", prompts[1])
+        self.assertNotIn('"output"', prompts[1])
+        self.assertNotIn('"output"', prompts[2])
         schema = transport.requests[-1]["response_format"]["json_schema"]
         self.assertEqual(schema["name"], "review_input")
-        for fixture in schema["schema"]["properties"]["fixtures"]["properties"].values():
-            self.assertEqual(set(fixture["required"]), {"stdin", "expected", "clause_id"})
-            self.assertFalse(fixture["additionalProperties"])
-        self.assertTrue(all("stdout" not in fixture for fixture in result["fixtures"]))
-        for stdout in ("", "Yes\n"):
-            fixtures = dict(INPUT_REVIEW["fixtures"])
-            fixtures["normal"] = dict(fixtures["normal"], stdout=stdout)
-            with self.subTest(stdout=stdout), self.assertRaises(ResponseError):
-                parse(json.dumps(dict(INPUT_REVIEW, fixtures=fixtures)), "review_input", STATEMENT)
+        self.assertEqual(schema["schema"]["required"], ["findings"])
+        self.assertIs(schema["schema"]["additionalProperties"], False)
+        self.assertEqual(result, REVIEW)
+        for prompt in prompts[1:]:
+            self.assertIn("bytes.split()", prompt)
+            self.assertIn("legal Unicode field contents", prompt)
 
     def test_hypothesis_single_line_with_unicode_character_limit(self):
-        obj = {"stdin": "1\n", "hypothesis": "The count changes at " + "≥" * 379}
+        obj = {"input": "1\n", "hypothesis": "The count changes at " + "≥" * 379}
         self.assertEqual(parse(json.dumps(obj), "generate", STATEMENT), obj)
         for hypothesis in (obj["hypothesis"] + "≥", "字" * 400, "First thought.\nLater thought."):
             with self.assertRaises(ResponseError):
@@ -141,7 +136,7 @@ class RoleTests(unittest.TestCase):
         self.assertEqual(parse(json.dumps(obj) + "\nEND_RESPONSE", "generate", STATEMENT), obj)
 
     def test_extracts_only_one_complete_outer_object_and_keeps_raw_trace(self):
-        obj = {"stdin": ' {x} "\\ \r\n', "hypothesis": "The count differs."}
+        obj = {"input": ' {x} "\\ \r\n', "hypothesis": "The count differs."}
         source = json.dumps(obj)
         wrapped = f"Here is the result [draft].\n```json\n{source}\n```\nEND_RESPONSE"
         trace = Mock()
@@ -152,8 +147,8 @@ class RoleTests(unittest.TestCase):
         agents.generate(STATEMENT, "source", obj, "Try again.", 1)
         self.assertEqual(transport.requests[-1]["messages"][2]["content"], source)
         for invalid in (source + source, "[" + source + "]", source[:-1],
-                        source + '\n{"x":', '{"stdin":"a\nb","hypothesis":"x"}',
-                        'prefix {"stdin":"a","stdin":"b","hypothesis":"x"} END_RESPONSE'):
+                        source + '\n{"x":', '{"input":"a\nb","hypothesis":"x"}',
+                        'prefix {"input":"a","input":"b","hypothesis":"x"} END_RESPONSE'):
             with self.subTest(invalid=invalid), self.assertRaises(ResponseError):
                 parse(invalid, "generate", STATEMENT)
 
@@ -173,29 +168,24 @@ class RoleTests(unittest.TestCase):
             agents.extract("input", STATEMENT)
         self.assertEqual(trace.event.call_args.args[2]["status"], "interrupted")
 
-    def test_single_integer_review_explains_lexical_labels_and_isolates_feedback(self):
-        transport = RecordingTransport(REVIEW, SPEC, INPUT_REVIEW)
+    def test_single_integer_review_stays_structural_and_scoped_to_output(self):
+        transport = RecordingTransport(REVIEW, REVIEW)
         agents = Agents(CONFIG, Mock(), transport)
-        message = "The previous malformed fixture is a syntactically valid integer."
-        agents.review("output", STATEMENT, OUTPUT_SPEC, CODE["code"], 1, feedback=message)
-        agents.extract("input", STATEMENT)
+        agents.review("output", STATEMENT, OUTPUT_SPEC, CODE["code"], 1)
         agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0)
-        output_prompt = transport.requests[0]["messages"][-1]["content"]
-        self.assertIn("Malformed stdout MUST have a lexical or token-count error", output_prompt)
-        self.assertIn("two integer tokens", output_prompt)
-        self.assertIn("Cite the", output_prompt)
-        self.assertIn("Review feedback on prior fixture labels", output_prompt)
-        self.assertIn(message, output_prompt)
-        for request in transport.requests[1:]:
-            self.assertNotIn(message, json.dumps(request))
-            self.assertNotIn("single_integer form explicitly", json.dumps(request))
+        output_prompt, input_prompt = (r["messages"][-1]["content"] for r in transport.requests)
+        self.assertIn("-2 and 0 are both legal integer spellings", output_prompt)
+        self.assertIn("explicitly prescribes a different representation", output_prompt)
+        self.assertNotIn("legal integer spellings", input_prompt)
+        self.assertNotIn("clause_id", output_prompt)
+        self.assertNotIn('"fixtures"', output_prompt)
 
     def test_failure_types_never_retry(self):
         for result, error, status in [
             (ProviderError("HTTP 503"), ProviderError, "provider_error"),
             ("non JSON", ResponseError, "malformed_response"),
-            ('{"stdin":"x","stdin":"y","hypothesis":"x"}', ResponseError, "malformed_response"),
-            ({"stdin": None, "hypothesis": "guess"}, ResponseError, "malformed_response"),
+            ('{"input":"x","input":"y","hypothesis":"x"}', ResponseError, "malformed_response"),
+            ({"input": None, "hypothesis": "guess"}, ResponseError, "malformed_response"),
         ]:
             with self.subTest(status=status, result=result):
                 transport = RecordingTransport(result)
@@ -207,44 +197,127 @@ class RoleTests(unittest.TestCase):
 
     def test_schema_limits_and_clauses(self):
         self.assertEqual(parse(json.dumps(SPEC), "extract", STATEMENT), SPEC)
-        self.assertEqual(parse('{"stdin":"","hypothesis":"empty input"}', "generate", "")["stdin"], "")
-        self.assertEqual(parse('{"stdin":null,"hypothesis":null}', "generate", "")["stdin"], None)
+        self.assertEqual(parse('{"input":"","hypothesis":"empty input"}', "generate", "")["input"], "")
+        self.assertEqual(parse('{"input":null,"hypothesis":null}', "generate", "")["input"], None)
         bad = [(dict(SPEC, time_seconds=1), "extract"),
                (dict(SPEC, time_seconds=True, time_clause=RULE), "extract"),
                (dict(SPEC, time_seconds=2, time_clause="not in statement"), "extract"),
                (dict(REVIEW, accepted=True, findings=["contradiction"]), "review"),
                (dict(REVIEW, fixtures={}), "review"),
-               (dict(REVIEW, fixtures=list(REVIEW["fixtures"].values())), "review"),
-               ({"stdin":"x", "hypothesis": "x", "priority": 0}, "generate")]
+               ({"input":"x", "hypothesis": "x", "priority": 0}, "generate")]
         for value, operation in bad:
             with self.subTest(value=value), self.assertRaises(ResponseError):
                 parse(json.dumps(value), operation, STATEMENT)
 
-    def test_review_index_preserves_statement_and_exact_citations(self):
-        clause = "  Пусть $$$1 \\leq n \\leq 10^4$$$.  "
-        statement = "Задача.\r\n\r\n" + clause
-        trace = Mock()
-        transport = RecordingTransport(INPUT_REVIEW)
-        agents = Agents(CONFIG, trace, transport)
-        result = agents.review("input", statement, SPEC, INPUT_CODE["code"], 0)
-        messages = transport.requests[0]["messages"]
-        self.assertIn(statement, messages[1]["content"])
-        self.assertIn("1 | Задача.\n3 | " + clause, messages[1]["content"])
-        self.assertNotIn("2 | ", messages[1]["content"])
-        self.assertEqual([f["category"] for f in result["fixtures"]], ["normal","boundary","malformed"])
-        self.assertTrue(all(f["clause"] == clause and "clause_id" not in f for f in result["fixtures"]))
-        self.assertEqual(json.loads(trace.event.call_args.args[2]["response"]), INPUT_REVIEW)
+    def test_new_reviewer_contract_requires_only_concise_findings(self):
+        allowed = [[], ["Accepting a prefix allows extra input."], ["я" * 2048] * 8]
+        bad = [{}, {"findings": None}, {"findings": "wrong type"}, {"findings": [7]},
+               {"findings": [" "]}, {"findings": ["x"] * 9}, {"findings": ["я" * 2049]},
+               {"findings": [], "accepted": True}, {"findings": [], "fixtures": {}},
+               {"findings": [], "accepted": True, "fixtures": {}}]
+        for contract in ("review_input", "review"):
+            for findings in allowed:
+                expected = {"findings": findings}
+                self.assertEqual(parse(json.dumps(expected), contract, STATEMENT), expected)
+            for obj in bad:
+                with self.subTest(contract=contract, keys=tuple(obj)), self.assertRaises(ResponseError):
+                    parse(json.dumps(obj), contract, STATEMENT)
 
-    def test_invalid_review_categories_labels_and_ids(self):
-        statement = "header\n\n" + RULE
-        for category, updates in [("normal", {"expected": False}), ("malformed", {"expected": True}),
-                                  ("normal", {"clause_id": 2}), ("boundary", {"clause_id": 4}),
-                                  ("normal", {"clause_id": True}), ("normal", {"clause_id": "3"})]:
-            with self.subTest(category=category, updates=updates):
-                fixtures = dict(REVIEW["fixtures"])
-                fixtures[category] = dict(fixtures[category], **updates)
-                with self.assertRaises(ResponseError):
-                    parse(json.dumps(dict(REVIEW, fixtures=fixtures)), "review", statement)
+    def test_malformed_review_retries_same_source_and_keeps_only_successful_user_turn(self):
+        invalid_cases = [('{"findings":[],"findings":[]}', "Duplicate"),
+                         ('{"findings":[]} {"findings":[]}', "multiple"),
+                         ('{"findings":[', "Incomplete"),
+                         ('{"findings":false}', "array"),
+                         (json.dumps({"findings": ["x"] * 87}), "array"),
+                         (json.dumps({"findings": ["я" * 2050]}), "byte limit"),
+                         (json.dumps({"accepted": True, "findings": [], "fixtures": {}}), "exactly")]
+        wrapped = 'response: {"findings":[]}\nEND_RESPONSE'
+        for invalid, diagnostic in invalid_cases:
+            with self.subTest(diagnostic=diagnostic):
+                trace = Mock()
+                transport = RecordingTransport(invalid, wrapped)
+                agents = Agents(CONFIG, trace, transport)
+                result = agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 2)
+                self.assertEqual(result, REVIEW)
+                self.assertEqual(agents.call_count, 2)
+                first, retry = transport.requests
+                original = first["messages"][-1]["content"]
+                actual = retry["messages"][-1]["content"]
+                self.assertTrue(actual.startswith(original))
+                self.assertEqual(actual.count(INPUT_CODE["code"]), 1)
+                self.assertIn(diagnostic, actual[len(original):])
+                self.assertLess(len(actual) - len(original), 1000)
+                self.assertEqual(len(retry["messages"]), 2)
+                self.assertEqual(agents.histories["evaluator", "input", None],
+                                 [*retry["messages"], {"role": "assistant", "content": '{"findings":[]}'}])
+                failed, success = trace.event.call_args_list
+                self.assertEqual(failed.args[2]["response"], invalid)
+                self.assertEqual(success.args[2]["response"], wrapped)
+                for attempt, span in enumerate((failed, success), 1):
+                    self.assertEqual(span.args[1]["response_attempt"], attempt)
+                    self.assertEqual(span.args[1]["code_revision"], 2)
+                    self.assertEqual(span.kwargs["usage"], {"prompt_tokens": 3, "completion_tokens": 2})
+                self.assertIn(diagnostic, success.args[1]["retry_reason"])
+
+    def test_extract_and_build_retry_without_repeating_other_operations(self):
+        transport = RecordingTransport({}, SPEC, "broken", INPUT_CODE, REVIEW)
+        agents = Agents(CONFIG, Mock(), transport)
+        spec = agents.extract("input", STATEMENT)
+        module = agents.build("input", STATEMENT, spec, None, [], 0)
+        self.assertEqual(agents.review("input", STATEMENT, spec, module["code"], 0), REVIEW)
+        self.assertEqual([r["response_format"]["json_schema"]["name"] for r in transport.requests],
+                         ["extract", "extract", "build", "build", "review_input"])
+        self.assertEqual([r["max_tokens"] for r in transport.requests], [8192, 8192, 8192, 8192, 512])
+        self.assertEqual(agents.call_count, 5)
+
+    def test_review_length_requires_new_completion_and_only_raises_review_token_limit(self):
+        # A length-limited response can look like a complete, syntactically valid object.
+        early = Reply(json.dumps(REVIEW), {"completion_tokens": 512}, finish_reason="length")
+        trace = Mock()
+        transport = RecordingTransport(early, REVIEW, {"input": None, "hypothesis": None})
+        agents = Agents(CONFIG, trace, transport)
+        self.assertEqual(agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0), REVIEW)
+        agents.generate(STATEMENT, "source", None, None, 0)
+        self.assertEqual([r["max_tokens"] for r in transport.requests], [512, 1024, 8192])
+        self.assertIn("finish_reason='length'", transport.requests[1]["messages"][-1]["content"])
+        failed = trace.event.call_args_list[0]
+        self.assertEqual(failed.args[2]["status"], "malformed_response")
+        self.assertEqual(failed.kwargs["usage"], {"completion_tokens": 512})
+        self.assertEqual(CONFIG["model_settings"]["max_tokens"], 8192)
+
+    def test_exhaustion_disabled_retry_and_provider_errors(self):
+        for budget in (0, 2):
+            transport = RecordingTransport(*(["bad"] * (budget + 1)))
+            trace = Mock()
+            agents = Agents(dict(CONFIG, repairs={"validator_response": budget}), trace, transport)
+            with self.assertRaisesRegex(ResponseError, f"input review malformed after {budget+1} response"):
+                agents.review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0)
+            self.assertEqual(agents.call_count, budget + 1)
+            self.assertEqual(len(agents.histories["evaluator", "input", None]), 1)
+            self.assertEqual(trace.event.call_count, budget + 1)
+        for failure in (ProviderError("HTTP 503"), Reply(None, {}, finish_reason="content_filter")):
+            transport = RecordingTransport(failure)
+            trace = Mock()
+            with self.assertRaises(ProviderError):
+                Agents(CONFIG, trace, transport).review("input", STATEMENT, SPEC, INPUT_CODE["code"], 0)
+            self.assertEqual(len(transport.requests), 1)
+            self.assertEqual(trace.event.call_args.args[2]["status"], "provider_error")
+
+    def test_invalid_responses_to_generators_and_judge_never_trigger_validator_retry(self):
+        for operation in ("generate", "boundary", "compiler_guided", "stress", "judge"):
+            transport = RecordingTransport("not json")
+            trace = Mock()
+            agents = Agents(CONFIG, trace, transport)
+            with self.subTest(operation=operation), self.assertRaises(ResponseError):
+                if operation == "judge":
+                    agents.select(STATEMENT, "source", [{"candidate_id": "c1"}])
+                else:
+                    context = {"round": 1, "strategy": operation, "parent_id": None}
+                    agents.propose(operation, STATEMENT, "source", context, {}, 1,
+                                   ["diag1"] if operation == "compiler_guided" else None)
+            self.assertEqual(agents.call_count, 1)
+            self.assertNotIn("response_attempt", trace.event.call_args.args[1])
+            self.assertEqual(trace.event.call_args.args[2]["status"], "malformed_response")
 
     def test_unambiguous_quoted_limit_must_match_units(self):
         cases = [
@@ -292,7 +365,7 @@ class RoleTests(unittest.TestCase):
             self.assertNotIn(b"127.0.0.1", wire)
 
     def test_truncated_completion_records_evidence_before_schema_check(self):
-        partial = '{"fixtures":[{"stdin":"  \\n'
+        partial = '{"findings":["  \\n'
         tokens = {"prompt_tokens": 121, "completion_tokens": 8192, "total_tokens": 8313}
         envelope = {"id": "gen-test", "choices": [{"finish_reason": "length",
                     "message": {"content": partial}}], "usage": tokens}
@@ -302,7 +375,7 @@ class RoleTests(unittest.TestCase):
             response.status = 200
             response.read.return_value = json.dumps(envelope).encode()
             trace, parser = Mock(), Mock()
-            agents = Agents(CONFIG, trace, parser=parser)
+            agents = Agents(dict(CONFIG, repairs={"validator_response": 0}), trace, parser=parser)
             with self.assertRaisesRegex(ResponseError, "finish_reason='length'"):
                 agents.review("input", STATEMENT, SPEC, CODE["code"], 0)
             parser.assert_not_called()

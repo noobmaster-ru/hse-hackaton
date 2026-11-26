@@ -47,14 +47,14 @@ class TestTrace(unittest.TestCase):
         records = self.server()
         trace = Trace("a" * 32, self.path, self.config)
         trace.event("generator", {"model": "qwen/qwen3.6-27b", "role": "generator",
-                                "iteration": 0}, {"stdin": " 7\n", "auth": "example-provider-secret"},
+                                "iteration": 0}, {"input": " 7\n", "auth": "example-provider-secret"},
                     kind="generation", usage={"prompt_tokens": 10})
         result = trace.finish("semantic_unknown")
         self.assertEqual(result["status"], "delivered")
         self.assertTrue(result["url"].endswith("/project/countertests/traces/" + trace.run_id))
         self.assertEqual([r["type"] for r in records], ["trace-create", "generation-create"])
         self.assertEqual(records[1]["body"]["usageDetails"], {"input": 10})
-        self.assertEqual(records[1]["body"]["output"]["stdin"], " 7\n")
+        self.assertEqual(records[1]["body"]["output"]["input"], " 7\n")
         self.assertNotIn("example-provider-secret", (self.path / "events.jsonl").read_text())
         self.assertNotIn("example-provider-secret", json.dumps(records))
 

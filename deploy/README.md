@@ -1,8 +1,8 @@
 # Self-hosted traces
 
-Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record stdin and its label. Output fixture events also record stdout.
+Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record input and its label. Output fixture events also record output.
 
-The `validator.fixture_relabel` event records the old fixture and its replacement. The `fixture_conflicts` field in `validator.evaluation` lists unresolved labels sent back to the evaluator.
+Each `validator.fixture` event identifies the deterministic case, its source, the expected verdict and the sandbox observation. `validator.evaluation` records the checks and any findings or mismatches. On model generations, `code_revision` is zero-based and `response_attempt` starts at one for each operation. `retry_reason` on the next request links it to the previous failure. Sum usage across physical generations to include unsuccessful replies.
 
 Run these commands as root on the work server from `/root/hackathon_v2`. Docker Engine and the Compose v2 plugin are required.
 
@@ -26,14 +26,20 @@ The deployment uses Langfuse 3.150.0 and its versioned public ingestion contract
 
 ## Follow a selected attempt
 
+Deploy the Python modules and rebuilt sandbox image together. The monitor and client exchange `output_bytes` and `output_truncated`, and the job uses files named `input` and `output`. For a skipped generator call, find the `generator.proposal` event with status `malformed_response`; its reason, strategy, round and call ID identify the failed reply. The final `judge.selection` event lists the eligible candidates.
+
 Rebuild the sandbox before deploying a pipeline that uses the new phases.
 
 ```sh
 cd /root/hackathon_v2
-docker build -t hackathon-v2-sandbox:1 sandbox
+docker build -t hackathon-v2-sandbox:2 sandbox
 V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 
 Open the private URL in `report.json` through the workstation forward above. The trace ID is the run ID. Start at `candidate.export` to get the selected candidate ID and byte hash. Find its `candidate.register` observation under the generating call or Stress materialization. Use the shared `call_id` to read the exact model messages, response schema, raw reply and local parse. Repairs include the rejected draft's ID. Under the candidate, inspect `input.check`, `sandbox.dispatch`, `sandbox.result` and, for normal output, `output.check`. The `judge.judge` generation contains the actual candidate cards and selected ID. The following `judge.selection` records every eligible ID. For Compiler-guided use the diagnostic ID to find the contributing profiles in `gcc.selection` and their original streams in `gcc.build`.
 
 For local inspection use `.state/runs/<run_id>/events.jsonl` in file order. Round events give the snapshot, quota, calls and remaining budget. Large ingestion records carry an original observation ID, a one-based part number and a total. In part order, base64-decode each output, concatenate the bytes, then parse the resulting UTF-8 JSON envelope. The journal keeps the entire sanitized event. Check `report.trace.status` and `acknowledged_events` for delivery. A delivery failure records unconfirmed observation IDs and leaves the journal on disk.
+
+### Single-call experiment on the work server
+
+From the experiment checkout, use `sh run_baseline.sh` for one inference, or `sh run_baseline.sh --collect` for an ordered batch with offline execution. The launcher loads the existing OpenRouter and Langfuse credentials in the trusted process. The batch uses a fresh output directory, a separate inference state and the same pinned sandbox image for the submission and reference. The batch directory's `state/runs/<id>/events.jsonl` records each generator exchange. [Commands and artifact layout](../README.md#single-llm-baseline)

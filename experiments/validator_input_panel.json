@@ -1,0 +1,27 @@
+{
+  "abc133_c": {
+    "source": "0 <= L < R <= 2 * 10^9, format L R",
+    "reject": {
+      "left_negative": "-1 1\n",
+      "bounds_equal": "1 1\n",
+      "right_too_large": "1 2000000001\n",
+      "missing_upper_bound": "1\n"
+    }
+  },
+  "abc164_b": {
+    "source": "1 <= A, B, C, D <= 100, format A B C D",
+    "reject": {
+      "zero_strength": "1 0 1 1\n",
+      "extra_health_field": "1 1 1 1 1\n",
+      "out_of_range": "1 1 101 1\n"
+    }
+  },
+  "abc156_c": {
+    "source": "1 <= N <= 100, 1 <= X_i <= 100, exactly N coordinates",
+    "reject": {
+      "missing_coordinate": "2\n1\n",
+      "extra_coordinate": "1\n1 2\n",
+      "coordinate_zero": "1\n0\n"
+    }
+  }
+}

@@ -1,6 +1,6 @@
-"""Build statement-only validators, exercise labeled fixtures and reuse accepted artifacts."""
+"""Build structural validators, run independent checks and reuse accepted artifacts."""
 
-from collections import defaultdict
+import base64
 import fcntl
 import hashlib
 import json
@@ -12,16 +12,16 @@ import time
 
 from .roles import VALIDATOR_VERSION
 from .sandbox import SandboxUnavailable
+from . import validator_checks as checks
 
 
 # The builder can specify this complete structural language by name. Its
 # implementation examines syntax only, without converting the token to a value.
-INTEGER_PATTERN = "[+-]?[0-9]+"
 SINGLE_INTEGER = f'''import re
 
-def validate(stdin: bytes, stdout: bytes):
-    token = stdout.strip()
-    if re.fullmatch(rb"{INTEGER_PATTERN}", token) is None:
+def validate(input: bytes, output: bytes):
+    token = output.strip()
+    if re.fullmatch(rb"{checks.INTEGER_PATTERN}", token) is None:
         return "Output must contain exactly one decimal integer."
     return None
 '''
@@ -52,45 +52,41 @@ def save_json(path, value):
     os.replace(file.name, path)
 
 
-def fixture_review(kind, iteration, code, fixtures, sandbox, trace):
-    observed = []
-    for fixture in fixtures:
+def recorded_stream(data):
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return {"encoding": "base64", "data": base64.b64encode(data).decode("ascii")}
+
+
+def run_checks(kind, iteration, code, samples, sample_source, scalar, sandbox, trace):
+    fixtures, mismatches = [], []
+    for category, number, input, output, expected in checks.execution_cases(kind, samples, scalar):
+        fixture = {"category": category, "number": number, "expected": expected,
+                   "source": sample_source if category == "official_sample" else checks.CHECKS_VERSION,
+                   "input": recorded_stream(input)}
         started = time.time()
-        stdin = fixture["stdin"].encode()
-        if kind == "input":
-            result = sandbox.validate_input(code, stdin)
+        if output is None:
+            result = sandbox.validate_input(code, input)
         else:
-            result = sandbox.validate(code, stdin, fixture["stdout"].encode())
+            fixture["output"] = recorded_stream(output)
+            probe = code + checks.OUTPUT_ABI_PROBE if category == "output_abi" else code
+            result = sandbox.validate(probe, input, output)
         status = result["status"]
-        agrees = status == ("accept" if fixture["expected"] else "reject")
-        evidence = {"fixture": fixture, "observed": result, "agrees": agrees}
+        agrees = status in ("accept", "reject") if expected is None else status == (
+            "accept" if expected else "reject")
         trace.event("validator.fixture", {"kind": kind, "iteration": iteration, "fixture": fixture},
                     {"observed": result, "agrees": agrees}, started=started)
         if status == "infrastructure_error":
-            raise StageFailure("infrastructure_error", result.get("rule") or "Fixture sandbox unavailable")
+            raise StageFailure("infrastructure_error", result.get("rule") or "Validator sandbox unavailable")
+        fixtures.append({**fixture, "observed": status})
         if not agrees:
-            observed.append(evidence)
-    return observed
-
-
-def retain_fixtures(kind, iteration, fixtures, retained, conflicts, trace):
-    proposed = defaultdict(list)
-    for fixture in fixtures:
-        key = (fixture["stdin"], fixture.get("stdout"))
-        proposed[key].append(fixture)
-
-    for key, labels in proposed.items():
-        if len({fixture["expected"] for fixture in labels}) > 1:
-            conflicts[key] = labels
-            retained.pop(key, None)
-            continue
-        fixture = labels[0]
-        previous = retained.get(key)
-        if previous is not None and previous["expected"] != fixture["expected"]:
-            trace.event("validator.fixture_relabel", {"kind": kind, "iteration": iteration, "previous": previous},
-                        {"replacement": fixture})
-        retained[key] = fixture
-        conflicts.pop(key, None)
+            # Full evidence lives in the trace. Limit the repair prompt to the current failures.
+            mismatches.append({"category": category, "number": number, "expected": expected,
+                               "observed": status, "input_excerpt": input[:256].decode("utf-8", errors="backslashreplace"),
+                               **({"output_excerpt": output[:256].decode("utf-8", errors="backslashreplace")} if output is not None else {}),
+                               "rule": (result.get("rule") or result.get("diagnostics") or "")[:512]})
+    return fixtures, mismatches
 
 
 def check_syntax(kind, iteration, code, sandbox, trace, *, automatic_repair=False):
@@ -116,67 +112,70 @@ def remove_trailing_brace(code, error):
     return None
 
 
-def construct(kind, statement, agents, sandbox, budget, trace):
+def construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source, *, review_enabled=True):
     spec = agents.extract(kind, statement)
-    retained, code, feedback = {}, None, None
-    conflicts = {}
-    reviewer_feedback = None
-    scalar = kind == "output" and spec.get("form") == "single_integer"
+    source, feedback = None, None
+    numeric = kind == "input" and checks.integer_input_policy(statement)
+    conflicting_input = checks.integer_sample_conflict(samples) if numeric else None
+    if conflicting_input is not None:
+        numeric = False
     for iteration in range(budget + 1):
+        scalar = kind == "output" and spec.get("form") == "single_integer"
         started = time.time()
-        if reviewer_feedback is None:
-            if iteration == 0 and scalar:
-                code = SINGLE_INTEGER
-                construction = "compile_builder_recipe"
-            else:
-                code = agents.build(kind, statement, spec, code, feedback, iteration)["code"]
-                construction = "builder_python"
-            trace.event("validator.construction", {"kind": kind, "iteration": iteration, "spec": spec},
-                        {"construction": construction, "code_sha256": hashlib.sha256(code.encode()).hexdigest(),
-                         "code": code}, started=started)
-            error = check_syntax(kind, iteration, code, sandbox, trace)
+        if iteration == 0 and scalar:
+            source = SINGLE_INTEGER
+            construction = "compile_builder_recipe"
+        else:
+            source = agents.build(kind, statement, spec, source, feedback, iteration)["code"]
+            construction = "builder_python"
+        suffix = checks.INTEGER_INPUT_GUARD if numeric else ""
+        code = source + suffix
+        trace.event("validator.construction", {"kind": kind, "iteration": iteration, "spec": spec},
+                    {"construction": construction, "code_sha256": hashlib.sha256(code.encode()).hexdigest(),
+                     "code": code, "integer_input_guard": numeric}, started=started)
+        error = check_syntax(kind, iteration, code, sandbox, trace)
+        if error is not None:
+            repaired = remove_trailing_brace(source, error)
+            if repaired is None:
+                feedback = {"syntax_error": error}
+                continue
+            source = repaired
+            code = source + suffix
+            error = check_syntax(kind, iteration, code, sandbox, trace, automatic_repair=True)
             if error is not None:
-                repaired = remove_trailing_brace(code, error)
-                if repaired is not None and check_syntax(kind, iteration, repaired, sandbox, trace,
-                                                         automatic_repair=True) is None:
-                    code = repaired
-                else:
-                    feedback = {"syntax_error": error}
-                    continue
+                feedback = {"syntax_error": error}
+                continue
+
         started = time.time()
-        review = agents.review(kind, statement, spec, code, iteration, reviewer_feedback)
-        label_errors = []
-        labeled = []
-        for item in review["fixtures"]:
-            if scalar:
-                token = item["stdout"].encode("utf-8").strip()
-                lexical_label = re.fullmatch(INTEGER_PATTERN.encode("ascii"), token) is not None
-                if item["expected"] != lexical_label:
-                    observation = sandbox.validate(code, item["stdin"].encode(), item["stdout"].encode())
-                    error = {"fixture": item, "structural_label": lexical_label, "observed": observation,
-                             "rule": "Exactly one optionally signed decimal integer"}
-                    trace.event("validator.fixture_label", {"kind": kind, "iteration": iteration}, error)
-                    if observation["status"] == "infrastructure_error":
-                        raise StageFailure("infrastructure_error", "Fixture sandbox unavailable")
-                    label_errors.append(error)
-                    continue
-            labeled.append(item)
-        retain_fixtures(kind, iteration, labeled, retained, conflicts, trace)
-        label_feedback = {}
-        if label_errors:
-            label_feedback["incorrect_fixture_labels"] = label_errors
-        if conflicts:
-            label_feedback["conflicting_fixture_labels"] = list(conflicts.values())
-        reviewer_feedback = label_feedback or None
-        mismatches = fixture_review(kind, iteration, code, retained.values(), sandbox, trace)
-        feedback = {"findings": review["findings"], "mismatches": mismatches}
-        accepted = review["accepted"] and not mismatches and reviewer_feedback is None
+        fixtures, mismatches = run_checks(kind, iteration, code, samples, sample_source, scalar, sandbox, trace)
+        summary = {"policy": checks.CHECKS_VERSION, "official_samples": "executed" if samples else "not_available",
+                   "sample_source": sample_source, "official_count": len(samples),
+                   "executed": len(fixtures), "failed": len(mismatches), "integer_input_guard": numeric}
+        if conflicting_input is not None:
+            summary["integer_policy_conflict_sample"] = conflicting_input
+        if mismatches:
+            feedback = {"mismatches": mismatches}
+            # An official answer outside the scalar grammar disproves the extracted form.
+            if scalar and any(re.fullmatch(checks.INTEGER_PATTERN.encode(), output.strip()) is None
+                              for _, output in samples):
+                spec = {**spec, "form": "custom"}
+                feedback["form_correction"] = "An official output is not a single decimal integer."
+        elif review_enabled:
+            review = agents.review(kind, statement, spec, code, iteration)
+            feedback = {"findings": review["findings"]}
+            if scalar and review["findings"]:
+                clause = checks.alternative_output_clause(statement)
+                if clause is not None:
+                    spec = {**spec, "form": "custom"}
+                    feedback["form_correction"] = {"source": "statement_output", "clause": clause}
+        else:
+            feedback = {}
+        summary["review_enabled"] = review_enabled
+        accepted = not mismatches and not feedback.get("findings")
         trace.event("validator.evaluation", {"kind": kind, "iteration": iteration},
-                    {"accepted": accepted, "retained": len(retained), "label_errors": label_errors,
-                     "fixture_conflicts": list(conflicts.values()),
-                     **feedback}, started=started)
+                    {"accepted": accepted, "checks": summary, **feedback}, started=started)
         if accepted:
-            return {"spec": spec, "code": code, "fixtures": list(retained.values()), "iteration": iteration}
+            return {"spec": spec, "code": code, "fixtures": fixtures, "checks": summary, "iteration": iteration}
     if feedback and "syntax_error" in feedback:
         error = feedback["syntax_error"]
         location = f":{error['line']}" if error["line"] is not None else ""
@@ -187,12 +186,21 @@ def construct(kind, statement, agents, sandbox, budget, trace):
 
 def implementation_id():
     root = Path(__file__).resolve().parent.parent
-    files = [Path(__file__), root / "v2" / "sandbox.py", *sorted((root / "sandbox").glob("*"))]
+    files = [Path(__file__), Path(checks.__file__), root / "v2" / "sandbox.py", *sorted((root / "sandbox").glob("*"))]
     return digest([(path.name, hashlib.sha256(path.read_bytes()).hexdigest())
                    for path in files if path.is_file()])
 
 
-def accepted_validator(kind, statement, config, agents, sandbox, trace, directory):
+def accepted_validator(kind, statement, config, agents, sandbox, trace, directory, *, official_samples=(),
+                       review_enabled=True):
+    """official_samples may contain only published, statement-derived (input, output) byte pairs."""
+    samples = tuple(official_samples)
+    sample_source = "structured_statement"
+    if not samples:
+        samples = checks.fenced_samples(statement)
+        sample_source = "fenced_statement" if samples else None
+    sample_hashes = [[hashlib.sha256(stream).hexdigest() for stream in
+                      ((input,) if kind == "input" else (input, output))] for input, output in samples]
     budget = config["repairs"]["validator"]
     try:
         runtime_id = sandbox.validator_runtime_id()
@@ -202,12 +210,18 @@ def accepted_validator(kind, statement, config, agents, sandbox, trace, director
     identity = {"kind": kind, "abi": abi, "statement": statement,
                 "runtime_image_id": runtime_id,
                 "prompts_schemas": VALIDATOR_VERSION, "implementation": implementation_id(),
-                "validator_repairs": budget,
+                "validator_repairs": budget, "response_repairs": config["repairs"]["validator_response"],
+                "validator_review": config["validator_review"], "review_enabled": review_enabled,
+                "checks_policy": checks.CHECKS_VERSION,
+                "official_samples": {"source": sample_source, "sha256": sample_hashes},
+                "sandbox": {k: config["sandbox"][k] for k in ("image", "docker_timeout_seconds", "validator_seconds",
+                            "validator_memory_mib", "pids", "output_bytes", "executable_bytes")},
                 **{k: config[k] for k in ("provider", "api_type", "tool_calling", "agent_mode",
-                                          "model", "prompt_version", "model_settings", "sandbox")}}
+                                          "model", "prompt_version", "model_settings")}}
     key = digest(identity)
     def build():
-        return construct(kind, statement, agents, sandbox, budget, trace)
+        return construct(kind, statement, agents, sandbox, budget, trace, samples, sample_source,
+                         review_enabled=review_enabled)
     if not config["modules"]["validator_cache"]:
         trace.event("validator.cache", {"kind": kind, "lookup_key": key}, {"status": "skipped"})
         return build(), {"status": "skipped", "lookup_key": key}

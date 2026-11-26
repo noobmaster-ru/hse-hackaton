@@ -17,11 +17,16 @@
     "validator_cache": true
   },
   "repairs": {
-    "validator": 2,
-    "input": 1
+    "validator": 3,
+    "input": 1,
+    "validator_response": 2
+  },
+  "validator_review": {
+    "max_tokens": 8192,
+    "retry_max_tokens": 16384
   },
   "sandbox": {
-    "image": "hackathon-v2-sandbox:1",
+    "image": "hackathon-v2-sandbox:2",
     "docker_timeout_seconds": 60,
     "compile_seconds": 30,
     "compile_memory_mib": 768,

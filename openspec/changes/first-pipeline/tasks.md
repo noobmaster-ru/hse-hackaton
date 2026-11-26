@@ -22,9 +22,9 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 
 - [x] Rebuild the work-server sandbox and verify that input fixtures and live checks use the same one-argument entry point.
 - [x] Replay the saved reviews for the 25 stdout-dependent TrickyBugs50 validators against the new input schema. Verify that the old `abc164_b` module cannot run as an input validator.
-- [ ] Rebuild and check the same 25 input validators against their official and archived inputs with live Qwen. Attempt `validator-contract-fixes-20261125T214240Z` stopped before model calls because the configured OpenRouter key file was missing.
+- [x] Rebuild the 25 historically stdout-dependent input validators with live Qwen and evaluate available artifacts on official and archived inputs. On `fa361e6`, 22 of the 25 passed and three jobs stopped during construction. [Paired evidence](https://github.com/noobmaster-ru/hse-hackaton/blob/b98071412a9f35cf7f050af9acabced2b9664320/reports/trickybugs50-validator-evaluation-fa361e6/quality.json)
 
-## Fixture label corrections
+## Historical fixture label corrections (superseded by findings-only review)
 
 - [x] Verify that an exact label correction replaces the earlier label, a same-round conflict requires resolution, and a pending conflict exhausts the existing budget.
 - [x] Run all 63 tests on the work server with Docker enabled.
@@ -40,3 +40,23 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Reconstruct a fragmented sanitized model exchange. Verify an ingestion failure retains local evidence.
 - [x] Rebuild the work-server sandbox. All 75 tests passed with `V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v` on 2026-11-26. Generation and judge regression tests use model doubles. The Docker cases exercise actual subprocesses, limits and bytes.
 - [x] Run the final profile on `acceptance/distance-on-a-line` with Qwen and private Langfuse. Run `716f86d406fb450bb501156321ae8d13` completed 3 rounds, 11 unique inputs, 11 submission jobs and 11 executions. Two diagnostic builds found no applicable warnings. Three Python jobs and one judge call completed. The judge selected Boundary attempt `c0005` from all 11 IDs. Status `semantic_unknown`. Langfuse acknowledged 116 ingestion events. Its authenticated trace API returned the same 115 observation IDs as the local journal and the selected attempt's parent generation. [Selected input and observed output](../../../acceptance/README.md)
+
+## Validator construction and independent verification
+
+- [x] Test that the builder-only experiment repairs and rejects failed deterministic checks, verifies zero reviewer calls, and isolates artifacts from the reviewed cache.
+
+- [x] Separate validator response retries from code revisions. Verify truncation, duplicate keys, strict findings, disabled retries, token usage and retained role history.
+- [x] Compile the current module, execute applicable deterministic checks, then review the same code. Verify that execution mismatches block acceptance and obsolete cache keys miss.
+- [x] Exercise numeric, Unicode and line-sensitive formats, including the full original bytes beyond 64 KiB.
+- [x] Compare a malformed review followed by recovery with a first-time success under identical generator and judge responses, across all four strategies and through export.
+- [x] Run the validator-only entry point against the 11 historical failures and an independent scorer. Record the smoke separately from both full budget settings.
+- [x] Run the complete 100-test Linux suite with Docker and confirm the source manifest. [Test protocol](../../../reports/validator-stability-20261126T151233Z/docker-suite.json)
+- [x] Evaluate both code repair budgets on all 50 tasks with independent held-out controls. Both roles passed the positives for 35/50 tasks with three repairs and 32/50 with two. [Paired results and limits](../../../reports/validator-stability-20261126T151233Z/REPORT.md)
+
+## Generator response handling and input/output names
+
+- [x] Check all four generator examples in outgoing requests against the local parser and the hypothesis length in the sent schema.
+- [x] Reproduce an overlong Boundary hypothesis after an accepted Logic candidate. The next enabled strategy runs, both IDs reach the judge, and the earlier input is exported byte-for-byte. Check malformed-only, rejected-only and invalid judge selection dispositions.
+- [x] Check the new collector fields, sandbox streams and legacy artifact/JSONL readers. All 117 tests passed on the work server with Docker and sandbox image `hackathon-v2-sandbox:2`.
+- [x] Run the same no-review full pipeline on `abc145_f` with Qwen and Docker. Batch `/root/hackathon_experiments/generator-contract-smoke-29aac59a4d93`, run `21007a86c70e48d4aac7c967a9dd6a1c`: nine generator calls, zero malformed responses, 12 eligible inputs, one judge selection and a delivered trace. The exported `c0002` was `1 0\n5\n`; the reference printed 5 and the submission printed 1152921504606846976.
+- [ ] Measure the new format-error rate, export rate and confirmed results across all 50 pairs in a fresh batch.

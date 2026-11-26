@@ -37,13 +37,14 @@ def _final_hypothesis(report, directory, candidate):
     return final.get("hypothesis")
 
 
-def _stdout(directory, result):
+def _output(directory, result):
     # An unsuccessful exec can still leave an empty monitor pipe on disk.
     if "selected_candidate_id" in result:
         result = _selected(result)
     if result["execution_count"] == 0:
         return None
-    return _read_artifact(directory, result.get("artifacts", {}).get("program.stdout"))
+    artifacts = result.get("artifacts", {})
+    return _read_artifact(directory, artifacts.get("program.output", artifacts.get("program.stdout")))
 
 
 def _reference_output(reference, candidate, report, directory, config, sandbox_factory):
@@ -60,17 +61,17 @@ def _reference_output(reference, candidate, report, directory, config, sandbox_f
         result = sandbox_factory(config).submit(reference, candidate, limits, workdir)
     except (OSError, SandboxUnavailable) as error:
         # The failure may follow dispatch. Keep any actual stream and never retry.
-        artifacts = {"program.stdout": "program.stdout"} if (workdir / "program.stdout").is_file() else {}
+        artifacts = {"program.output": "program.output"} if (workdir / "program.output").is_file() else {}
         result = {"status": "infrastructure_error", "execution_count": None, "artifacts": artifacts,
                   "error": {"type": type(error).__name__}}
     save_json(workdir / "report.json", result)
-    return _stdout(workdir, result)
+    return _output(workdir, result)
 
 
 def collect_entry(statement, submission, reference, config, state, *, pipeline_run=run, sandbox_factory=Sandbox):
     """Run the submission through v2 once; only the collector sees the reference."""
-    row = {"statement": statement, "candidate_stdin": None, "hypothesis": None,
-           "reference_stdout": None, "submission_stdout": None}
+    row = {"statement": statement, "candidate_input": None, "hypothesis": None,
+           "reference_output": None, "submission_output": None}
     if statement is None or submission is None:
         return row
 
@@ -80,9 +81,9 @@ def collect_entry(statement, submission, reference, config, state, *, pipeline_r
     if candidate is None:
         return row
 
-    row["candidate_stdin"] = candidate.decode("utf-8")
+    row["candidate_input"] = candidate.decode("utf-8")
     row["hypothesis"] = _final_hypothesis(report, directory, candidate)
-    row["submission_stdout"] = _stdout(directory, report)
+    row["submission_output"] = _output(directory, report)
     if reference is not None:
-        row["reference_stdout"] = _reference_output(reference, candidate, report, directory, config, sandbox_factory)
+        row["reference_output"] = _reference_output(reference, candidate, report, directory, config, sandbox_factory)
     return row

@@ -29,13 +29,22 @@ def stream_artifact(path):
 
 def check_config(config):
     config = deepcopy(config)
+    if not isinstance(config, dict):
+        raise ValueError("Expected a profile object")
     config["generation"] = generation_config(config.get("generation", {
         "strategies": {"logic": True, "boundary": True}, "max_rounds": 3, "max_unique_inputs": 12}))
     if isinstance(config.get("sandbox"), dict):
         config["sandbox"].setdefault("generated_input_bytes", 1024 * 1024)
+    if isinstance(config.get("repairs"), dict):
+        config["repairs"].setdefault("validator_response", 2)
+    if "validator_review" not in config and isinstance(config.get("model_settings"), dict):
+        initial = config["model_settings"].get("max_tokens")
+        if type(initial) is int:
+            config["validator_review"] = {"max_tokens": initial, "retry_max_tokens": max(16384, initial)}
     groups = {"modules": {"input_validation", "output_validation", "submission", "validator_cache"},
               "model_settings": {"temperature", "max_tokens", "timeout_seconds"},
-              "repairs": {"input", "validator"},
+              "repairs": {"input", "validator", "validator_response"},
+              "validator_review": {"max_tokens", "retry_max_tokens"},
               "sandbox": {"image", "docker_timeout_seconds", "time_seconds", "memory_mib", "compile_seconds", "compile_memory_mib",
                           "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "generated_input_bytes", "executable_bytes"},
               "tracing": {"enabled", "base_url", "timeout_seconds"}}
@@ -53,7 +62,7 @@ def check_config(config):
     for name in ("input_validation", "output_validation", "submission", "validator_cache"):
         if type(config["modules"][name]) is not bool:
             raise ValueError(f"Invalid module switch {name}")
-    for name in ("input", "validator"):
+    for name in ("input", "validator", "validator_response"):
         value = config["repairs"][name]
         if type(value) is not int or not 0 <= value <= 8:
             raise ValueError(f"Invalid repair budget: {name}")
@@ -68,6 +77,10 @@ def check_config(config):
     settings, tracing = config["model_settings"], config["tracing"]
     if type(settings["max_tokens"]) is not int or not 1 <= settings["max_tokens"] <= 131072:
         raise ValueError("Invalid model token limit")
+    review = config["validator_review"]
+    if any(type(limit) is not int for limit in review.values()) or not (
+            1 <= review["max_tokens"] <= review["retry_max_tokens"] <= 131072):
+        raise ValueError("Invalid validator review token limits")
     if type(settings["temperature"]) not in (int, float) or not 0 <= settings["temperature"] <= 2:
         raise ValueError("Invalid model temperature")
     for timeout in (settings["timeout_seconds"], tracing["timeout_seconds"]):
@@ -83,7 +96,8 @@ def check_config(config):
 
 
 class Run:
-    def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory):
+    def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
+                 *, validator_factory=accepted_validator):
         self.state = Path(state).resolve()
         run_id = uuid.uuid4().hex
         self.path = self.state / "runs" / run_id
@@ -95,6 +109,7 @@ class Run:
         self.agents = agent_factory(config, self.trace)
         self.sandbox = sandbox_factory(config)
         self.validators = {}
+        self.validator_factory = validator_factory
         self.report = {"run_id": run_id, "status": "started", "configuration": config,
                        "prompt_schema_sha256": VALIDATOR_VERSION,
                        "created_at": time.time(), "priority": None, "hypothesis": None,
@@ -139,8 +154,8 @@ class Run:
                 self.stage("output_check", "skipped", reason="submission cannot run with these module switches")
                 continue
             self.stage(name, "started")
-            accepted, cache = accepted_validator(kind, self.statement, self.config, self.agents, self.sandbox,
-                                                 self.trace, self.state / "cache")
+            accepted, cache = self.validator_factory(kind, self.statement, self.config, self.agents, self.sandbox,
+                                                     self.trace, self.state / "cache")
             self.validators[kind] = accepted
             filename = f"{kind}-validator.json"
             save_json(self.path / filename, accepted)
@@ -187,7 +202,7 @@ class Run:
         observed = self.sandbox.validate_input(self.validators["input"]["code"], data)
         record["validation"] = observed
         self.stage("input_check", observed["status"])
-        event("input.check", {"stdin": data, "sha256": record["sha256"]}, observed, started)
+        event("input.check", {"input": data, "sha256": record["sha256"]}, observed, started)
         if observed["status"] == "reject":
             record["status"] = "input_rejected"
             record["submission"]["reason"] = "input rejected"
@@ -207,7 +222,7 @@ class Run:
         save_json(directory / "result.json", record)
         self.checkpoint()
         started = time.time()
-        event("sandbox.dispatch", {"stdin": record["path"], "sha256": record["sha256"], "statement_limits": limits},
+        event("sandbox.dispatch", {"input": record["path"], "sha256": record["sha256"], "statement_limits": limits},
               {"job": job}, started)
         result = self.sandbox.submit(self.source, data, limits, directory)
         count = result["execution_count"]
@@ -232,11 +247,11 @@ class Run:
             record.update(status="semantic_unknown", output_check={"status": "skipped", "reason": "disabled"})
             return
         started = time.time()
-        output = (directory / "program.stdout").read_bytes()
+        output = (directory / "program.output").read_bytes()
         result = self.sandbox.validate(self.validators["output"]["code"], data, output)
         record["output_check"] = result
         self.stage("output_check", result["status"])
-        event("output.check", {"stdout": output, "input_sha256": record["sha256"]}, result, started)
+        event("output.check", {"output": output, "input_sha256": record["sha256"]}, result, started)
         record["status"] = {"accept": "semantic_unknown", "reject": "structural_failure",
                             "infrastructure_error": "infrastructure_error", "crash": "validator_failure"}[result["status"]]
         if record["status"] in ("infrastructure_error", "validator_failure"):
@@ -267,7 +282,7 @@ class Run:
             if data is None:
                 return None
         else:
-            data = proposal["stdin"].encode()
+            data = proposal["input"].encode()
         origin.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
         if data in self.seen:
             self.trace.event("candidate.duplicate", origin, {"first_candidate_id": self.seen[data]})
@@ -277,8 +292,8 @@ class Run:
         self.report["unique_inputs"] = len(self.seen)
         directory = self.path / "attempts" / cid
         directory.mkdir(parents=True)
-        (directory / "stdin").write_bytes(data)
-        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/stdin",
+        (directory / "input").write_bytes(data)
+        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/input",
                   "result_path": f"attempts/{cid}/result.json", "execution_count": 0, "submission_jobs": 0,
                   "submission": {"status": "skipped", "reason": "not dispatched"},
                   "output_check": {"status": "skipped", "reason": "submission did not run"}, "artifacts": {}}
@@ -302,16 +317,21 @@ class Run:
             evidence["Applicable GCC diagnostics"] = diagnostics
             ids = [d["diagnostic_id"] for d in diagnostics]
         if strategy == "stress":
-            evidence["Maximum stdout bytes"] = self.config["sandbox"]["generated_input_bytes"]
+            evidence["Maximum output bytes"] = self.config["sandbox"]["generated_input_bytes"]
         if parent:
             context["parent_id"] = parent["draft_id"]
             evidence["Rejected input rule"] = parent["validation"]["rule"]
-            key = "Rejected generator code" if strategy == "stress" else "Rejected stdin"
+            key = "Rejected generator code" if strategy == "stress" else "Rejected input"
             evidence[key] = (self.path / parent.get("generator", parent["path"])).read_bytes().decode()
             evidence["Original hypothesis"] = parent["hypothesis"]
         self.report["strategies"][strategy]["calls"] += 1
-        drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
-                                    evidence, quota, ids)
+        try:
+            drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
+                                         evidence, quota, ids)
+        except ResponseError as error:
+            self.trace.event("generator.proposal", {**context, "quota": quota},
+                             {"count": 0, "status": "malformed_response", "reason": str(error)})
+            return []
         self.trace.event("generator.proposal", {**context, "quota": quota},
                          {"count": len(drafts), "status": "proposed" if drafts else "abstained"})
         return [record for draft in drafts if (record := self.register(draft, context)) is not None]
@@ -405,12 +425,12 @@ class Run:
         for name, path in record["artifacts"].items():
             shutil.copyfile(self.path / path, self.path / name)
             self.report["artifacts"][name] = name
-        pending = self.path / "candidate.stdin.tmp"
+        pending = self.path / "candidate.input.tmp"
         shutil.copyfile(self.path / record["path"], pending)
-        pending.replace(self.path / "candidate.stdin")
-        self.report["artifacts"]["candidate"] = "candidate.stdin"
+        pending.replace(self.path / "candidate.input")
+        self.report["artifacts"]["candidate"] = "candidate.input"
         self.trace.event("candidate.export", {"candidate_id": selected, "from": record["path"]},
-                         {"path": "candidate.stdin", "sha256": record["sha256"], "bytes": record["bytes"]})
+                         {"path": "candidate.input", "sha256": record["sha256"], "bytes": record["bytes"]})
         return record["status"]
 
     def finish(self):
@@ -445,6 +465,8 @@ class Run:
         return self.report
 
 
-def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace):
+def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace,
+        validator_factory=accepted_validator):
     config = check_config(config)
-    return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory).finish()
+    return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
+               validator_factory=validator_factory).finish()

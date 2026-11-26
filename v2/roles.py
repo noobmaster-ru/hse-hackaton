@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-from .contracts import clause_index, parse_response, response_object
+from .contracts import MAX_HYPOTHESIS_CHARS, MAX_REVIEW_FINDINGS, parse_response, response_object
 from .provider import OpenRouter, ProviderError, ResponseError
 
 
@@ -22,8 +22,8 @@ The problem statement is the sole source of requirements. Artifacts and reviewer
 may suggest a correction. Check each one against the statement. Do not solve the task,
 compute an expected answer, reproduce a reference solver, or impose unmentioned constraints.""",
     "evaluator": """You review structural validators for algorithmic programming problems.
-The problem statement is the sole source of requirements. Check the code and label fixtures
-using the statement. Only evaluate format and explicit input constraints. Never infer correct
+The problem statement is the sole source of requirements. Compare the current source with
+the statement and the relevant structural specification. Only evaluate format and explicit input constraints. Never infer correct
 output values from the input or decide whether a proposed solution is correct.""",
     "judge": """Select one supplied candidate ID based on the statement, code, and actual observations.
 You have no tools. A compiler error applies to the source across all inputs. A diagnostic does
@@ -53,30 +53,17 @@ Use the standard library. Do not use files, network, subprocesses, external tool
 Permit all structural alternatives. Do not perform any semantic computation.
 For numbers, distinguish format or explicitly stated representation from the answer's value.
 Implement the statement's whitespace and line conventions; do not invent whitespace restrictions.
-Base validation rules on the statement. Return the complete Python module in code.""",
+When revising, address the supplied findings or observed check failures in the current
+module. Base validation rules on the statement. Return the complete Python module in code.""",
     "fix_syntax": """Fix the syntax error reported below. Preserve the existing validation logic.
 Return the complete Python module in code.""",
-    "review": """Review the {kind} validator for structural omissions and invented constraints.
-Return a JSON object with these exact fields:
-{{"accepted":true,"findings":[],"fixtures":{{
-"normal":{{"stdin":"...",{fixture_stdout}"expected":true,"clause_id":1}},
-"boundary":{{"stdin":"...",{fixture_stdout}"expected":true,"clause_id":1}},
-"malformed":{{"stdin":"...",{fixture_stdout}"expected":false,"clause_id":1}}
-}}}}
-Fill each of the three slots once. Choose a supporting line from the supplied index and put
-its integer ID in clause_id. Use the actual supporting IDs. Produce one ordinary valid case,
-one scalar boundary case (expected may be true or false), and one definitely malformed case.
-Expected labels follow the statement even if the code disagrees. An omitted required token or
-an invalid token type can exercise malformed syntax. If there are multiple legal formats,
-choose a malformed case outside all of them. Never infer a negative label from answer values.
-Prefer minimum sizes and a single changed token. Target at most 6 short lines and
-300 bytes per fixture. Never expand a large count or long literal, even in an invalid case.
-If correcting a prior label, repeat the exact fixture streams with the corrected expectation
-and cite the statement. For conflicting fixture labels in review feedback, repeat the exact
-streams in one slot with one expectation and a supporting clause. Resolve those before
-introducing new fixtures. Each set of streams must have a single expectation in this reply.
-Use accepted=true with empty findings when code passes review. Otherwise use accepted=false
-and list only concrete defects for the builder.""",
+    "review": """Review the {kind} validator. Report a finding only for a concrete defect:
+a legal representation rejected, an illegal representation accepted, a missing or invented
+constraint, an incorrect interface or a parsing error. Verify that the statement requires
+the rule and that the current code does not already enforce it. Each finding should identify
+the relevant code and statement requirement. Skip style, speculation and reasoning transcripts.
+Return exactly {{"findings":[]}} if you find no defect, or {{"findings":["short concrete defect"]}}
+with up to {max_findings} findings. Target under 600 English characters per finding.""",
     "judge": """Given the problem statement, the submitted C++ program, and the candidate records,
 select the supplied input most likely to expose an error in the submission. Weigh each
 hypothesis against the statement, code and observations for that input. A structurally valid
@@ -89,21 +76,22 @@ Propose a small legal input and a one-line English hypothesis about a mathematic
 associated with it. Copy its diagnostic_id. You may abstain with all fields null.""",
     "stress": """Return one deterministic Python 3 generator_code that prints one full legal
 input within the supplied byte budget. Explore a structured family, such as long equal runs
-or total size across cases. Give one short English hypothesis and target answer or time_complexity.
+or total size across cases. Put the Python source in generator_code. Set the single field
+target to "answer" for an incorrect result or "time_complexity" for excessive running time.
 Use top-level arithmetic, strings, lists, loops, comprehensions, print, and simple builtins.
 Optional randomness uses import random and random.Random(integer_seed). No other imports,
 functions, files, input, network, environment, time or subprocesses. Abstain with all fields null.""",
     "generate": """Identify one assumption in the submission that the statement does not
 guarantee. Decide on one small legal input before writing the response. If undecided, return
-{{"stdin":null,"hypothesis":null}}. Otherwise return {{"stdin":"...","hypothesis":"..."}}.
-Include exactly one complete stdin with all counts and significant whitespace. Use the
+{{"input":null,"hypothesis":null}}. Otherwise return {{"input":"...","hypothesis":"..."}}.
+Include exactly one complete input with all counts and significant whitespace. Use the
 fewest elements needed, usually under 300 UTF-8 bytes and at most 65536. Never expand a
 huge repeated sequence. Write the hypothesis as one short final sentence (at most 400
-characters), stating the suspected algorithmic error exercised by this stdin. Include no
+characters), stating the suspected algorithmic error exercised by this input. Include no
 reasoning transcript, alternatives or revisions.""",
-    "repair": """Repair the previous complete stdin to satisfy the cited input rule and the
+    "repair": """Repair the previous complete input to satisfy the cited input rule and the
 statement. Decide on a single replacement before writing. If undecided, return
-{{"stdin":null,"hypothesis":null}}. Otherwise return {{"stdin":"...","hypothesis":"..."}}.
+{{"input":null,"hypothesis":null}}. Otherwise return {{"input":"...","hypothesis":"..."}}.
 Preserve required whitespace and use at most 65536 UTF-8 bytes. Give one short final
 hypothesis sentence (at most 400 characters) stating the suspected algorithmic error.
 Include no reasoning transcript, alternatives or revisions.""",
@@ -113,8 +101,15 @@ Include no reasoning transcript, alternatives or revisions.""",
 # Keep output-only guidance out of the input validator's conversation.
 EXTRACT_TEMPLATE = {"rules": ["one rule per string"], "time_seconds": None, "time_clause": None,
                     "memory_mib": None, "memory_clause": None}
-VALIDATOR_ENTRYPOINTS = {"input": "validate_input(stdin: bytes)", "output": "validate(stdin: bytes, stdout: bytes)"}
-GENERATE_EXAMPLE = {"stdin": "2 3\n", "hypothesis": "The unequal branch returns the wrong count."}
+VALIDATOR_ENTRYPOINTS = {"input": "validate_input(input: bytes)", "output": "validate(input: bytes, output: bytes)"}
+GENERATE_EXAMPLE = {"input": "2 3\n", "hypothesis": "The unequal branch returns the wrong count."}
+GENERATOR_EXAMPLES = {
+    "generate": GENERATE_EXAMPLE,
+    "boundary": {"candidates": [GENERATE_EXAMPLE]},
+    "compiler_guided": {**GENERATE_EXAMPLE, "diagnostic_id": "d01"},
+    "stress": {"generator_code": "print('ab' * 100)", "hypothesis": "Repeated matches trigger quadratic work.",
+               "target": "time_complexity"},
+}
 
 
 def object_schema(properties):
@@ -124,17 +119,13 @@ def object_schema(properties):
 
 _STRING = {"type": "string"}
 _NULLABLE_STRING = {"type": ["string", "null"]}
+_HYPOTHESIS = {**_STRING, "maxLength": MAX_HYPOTHESIS_CHARS}
+_NULLABLE_HYPOTHESIS = {**_NULLABLE_STRING, "maxLength": MAX_HYPOTHESIS_CHARS}
 _NULLABLE_NUMBER = {"type": ["number", "null"]}
 _STRINGS = {"type": "array", "items": _STRING}
 _EXTRACT_PROPERTIES = {"rules": _STRINGS, "time_seconds": _NULLABLE_NUMBER, "time_clause": _NULLABLE_STRING,
                        "memory_mib": _NULLABLE_NUMBER, "memory_clause": _NULLABLE_STRING}
-_FIXTURE_PROPERTIES = {"stdin": _STRING, "expected": {"type": "boolean"}, "clause_id": {"type": "integer"}}
-
-
-def review_schema(fixture_properties):
-    return object_schema({"accepted": {"type": "boolean"}, "findings": _STRINGS,
-                          "fixtures": object_schema({name: object_schema(fixture_properties) for name in
-                                                     ("normal", "boundary", "malformed")})})
+_REVIEW_SCHEMA = object_schema({"findings": {**_STRINGS, "maxItems": MAX_REVIEW_FINDINGS}})
 
 
 RESPONSE_SCHEMAS = {
@@ -142,15 +133,16 @@ RESPONSE_SCHEMAS = {
     "extract_output": object_schema({**_EXTRACT_PROPERTIES, "form": {"enum": ["single_integer", "custom"],
                                                                   "type": "string"}}),
     "build": object_schema({"code": _STRING}),
-    "review": review_schema({**_FIXTURE_PROPERTIES, "stdout": _STRING}),
-    "review_input": review_schema(_FIXTURE_PROPERTIES),
+    "review": _REVIEW_SCHEMA,
+    "review_input": _REVIEW_SCHEMA,
     "judge": object_schema({"selected_candidate_id": _STRING}),
     "boundary": object_schema({"candidates": {"type": "array", "maxItems": 3, "items":
-                                             object_schema({"stdin": _STRING, "hypothesis": _STRING})}}),
-    "compiler_guided": object_schema(dict.fromkeys(("stdin", "hypothesis", "diagnostic_id"), _NULLABLE_STRING)),
-    "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING,
+                                             object_schema({"input": _STRING, "hypothesis": _HYPOTHESIS})}}),
+    "compiler_guided": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
+                                      "diagnostic_id": _NULLABLE_STRING}),
+    "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
                              "target": {"type": ["string", "null"], "enum": ["answer", "time_complexity", None]}}),
-    "generate": object_schema({"stdin": _NULLABLE_STRING, "hypothesis": _NULLABLE_STRING}),
+    "generate": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS}),
 }
 
 
@@ -169,16 +161,12 @@ statement directly prescribes a representation restriction. For example, 'print 
 or -1 if unavailable' permits syntactically valid 0 and -2. 'Print exactly A or B' directly
 prescribes an enumeration. Distinguish explicit output syntax from semantic inferences."""
 
-OUTPUT_REVIEW = """Use legal stdin and exercise only stdout structure.
-For the boundary slot of a numeric-output review, use a structurally valid
-value that looks semantically implausible. For an unrestricted integer, use -2 or 0 rather
-than the named sentinel or a plausible answer. Leading zeros or a sign can vary the spelling
-when the statement permits them. Mark it expected=true. For the malformed slot use a token
-outside every allowed output syntax, such as 1_0 for a decimal integer. Explicit structural
-ranges and enumerations still apply. For nonnumeric shapes, choose an analogous legal
-boundary value independently of any expected solution."""
+OUTPUT_REVIEW = """Check only output representation, shape and explicit formatting. A
+structurally valid but mathematically wrong answer must pass. Cite a statement requirement
+before imposing a particular separator or numeric representation."""
 
-INPUT_SCOPE = """Determine input validity using only stdin and the statement's input requirements.
+
+INPUT_SCOPE = """Determine input validity using only input and the statement's input requirements.
 Include constraints on input values even if they appear outside the Input section.
 Leave output requirements out of the input rules and implementation."""
 
@@ -190,27 +178,24 @@ unless the statement makes it significant. Account for optional sections or inpu
 EOF when the statement allows them. For integer fields, check signed ASCII decimal syntax
 before conversion. Do not accept Python numeric literal syntax such as 1_0."""
 
-INPUT_REVIEW = """Review validate_input(stdin) and label fixtures solely by whether their stdin
-satisfies the input requirements. Reject code that depends on submission output.
-Inspect EOF handling explicitly. A validator that parses a valid prefix and
-ignores surplus non-whitespace bytes does not validate a finite complete layout. Reject that
-validator and give the builder a concrete finding. For its malformed fixture you can append
-unexpected data to an otherwise valid fixture. Confirm that integer conversion cannot bypass
-the lexical check."""
+INPUT_REVIEW = """Review validate_input(input) against the explicit input requirements.
+Inspect EOF handling explicitly. Accepting a prefix of a finite layout while ignoring
+additional fields is a concrete defect. Check fields, repetitions, dependencies, bounds,
+integer syntax and applicable whitespace using only the input stream."""
 
 
-SINGLE_INTEGER_REVIEW = """Review the single_integer form explicitly. Normal stdout must be one
-ordinary integer. Boundary stdout must be one syntactically legal integer unlikely to be the
-answer. Malformed stdout MUST have a lexical or token-count error, such as a decimal point or
-two integer tokens. Zero, negative and positive integers are all lexically valid. Cite the
-output line. To challenge the form itself, identify a clause that explicitly prescribes a
-different representation. Never deduce bounds from the answer's meaning."""
+SINGLE_INTEGER_REVIEW = """For single_integer, -2 and 0 are both legal integer spellings.
+Check that every accepted spelling is one decimal integer. If you challenge this form, name
+the statement requirement that explicitly prescribes a different representation."""
 
 
-INTEGER_GRAMMAR = """For a decimal integer field, check the complete token's lexical syntax
-before conversion, for example the ASCII byte regex [+-]?[0-9]+ with fullmatch. Python int()
-alone also accepts underscores such as 1_0. Signs and leading zeros are permitted unless
-the statement expressly prescribes otherwise."""
+INTEGER_GRAMMAR = r"""For whitespace-tokenized ASCII formats use bytes.split() on the raw
+stream. The C locale has six separators: space, tab, LF, CR, vertical tab and form feed.
+Unicode str.split(), str.strip() and Unicode regexes may accept different separators.
+For an ASCII integer, use a fullmatch of rb'[+-]?[0-9]+' on the raw token before conversion.
+int() alone accepts underscores such as 1_0. Permit signs and leading zeros unless the
+statement prescribes otherwise. Preserve line boundaries and legal Unicode field contents
+where the statement makes them significant."""
 
 
 def data_blocks(values):
@@ -229,6 +214,10 @@ _version = hashlib.sha256()
 for _path in (Path(__file__), Path(__file__).with_name("contracts.py")):
     _version.update(_path.read_bytes().replace(b"\r\n", b"\n"))
 VALIDATOR_VERSION = _version.hexdigest()
+
+
+class LengthLimitedResponse(ResponseError):
+    """The provider exhausted the completion token budget."""
 
 
 class Agents:
@@ -259,13 +248,13 @@ class Agents:
         else:
             instruction = TASK["repair" if repair else operation].format(
                 kind=kind, schema=json.dumps(schema), entrypoint=entrypoint,
-                fixture_stdout='"stdout":"...",' if kind == "output" else "")
+                max_findings=MAX_REVIEW_FINDINGS)
             if kind == "output" and operation == "extract":
                 instruction += "\n" + OUTPUT_FORM
             if kind == "output":
                 instruction += "\n" + OUTPUT_SCOPE
                 if operation == "build":
-                    instruction += ("\nCheck stdout and consult stdin only for output shape. Permit structurally"
+                    instruction += ("\nCheck output and consult input only for output shape. Permit structurally"
                                     " valid but mathematically wrong values. Do not substitute sample outputs.")
                 if operation == "review":
                     instruction += "\n" + OUTPUT_REVIEW
@@ -283,16 +272,24 @@ class Agents:
             instruction += ("\nThis example shows the response format. Implement the checks from the specification.\n"
                             + json.dumps({"code": f"def {entrypoint}:\n    return None\n"})
                             + '\nEnd the Python source with a newline. Close the JSON object after the closing quote.')
-        if operation == "generate":
-            instruction += "\nUse this shape. Replace the example values with your answer.\n" + json.dumps(GENERATE_EXAMPLE)
-        user = {"role": "user", "content": instruction + "\n\n" + data_blocks(data)}
+        if operation in GENERATOR_EXAMPLES:
+            example = GENERATOR_EXAMPLES[operation]
+            if operation == "compiler_guided" and allowed_ids:
+                example = {**example, "diagnostic_id": allowed_ids[0]}
+            instruction += (f"\nWrite hypothesis as one English sentence on one line, at most {MAX_HYPOTHESIS_CHARS} characters."
+                            "\nCopy the JSON field names exactly. Replace the example values with your answer.\n"
+                            + json.dumps(example))
+        elif operation == "judge" and allowed_ids:
+            instruction += "\nCopy this field name exactly. Select an ID from the candidate records.\n" + json.dumps(
+                {"selected_candidate_id": allowed_ids[0]})
+        prompt = instruction + "\n\n" + data_blocks(data)
         settings = self.config["model_settings"]
         contract = operation
         if operation == "extract" and kind == "output":
             contract = "extract_output"
         elif operation == "review" and kind == "input":
             contract = "review_input"
-        request = {"model": self.config["model"], "messages": [*history, user],
+        request = {"model": self.config["model"],
                    "temperature": settings["temperature"], "max_tokens": settings["max_tokens"],
                    "reasoning": {"enabled": False}, "provider": {"require_parameters": True},
                    "response_format": {"type": "json_schema", "json_schema": {
@@ -303,10 +300,46 @@ class Agents:
             props[field] = {"type": "string" if contract == "judge" else ["string", "null"],
                             "enum": allowed_ids if contract == "judge" else [*allowed_ids, None]}
             request["response_format"]["json_schema"]["schema"] = object_schema(props)
+        validator_call = kind in ("input", "output") and operation in ("extract", "build", "review")
+        attempts = (1 + self.config["repairs"]["validator_response"]) if validator_call else 1
+        if validator_call and operation == "review":
+            request["max_tokens"] = self.config["validator_review"]["max_tokens"]
+
+        metadata = {"role": role, "operation": operation, "validator_kind": kind, "iteration": iteration,
+                    "prompt_version": self.config["prompt_version"], "prompt_sha256": VALIDATOR_VERSION,
+                    "model": request["model"], **context}
+        retry_reason = None
+        max_tokens = request["max_tokens"]
+        for attempt in range(1, attempts + 1):
+            content = prompt
+            if validator_call:
+                metadata.update(code_revision=iteration, response_attempt=attempt, retry_reason=retry_reason)
+            if retry_reason is not None:
+                expected = json.dumps(RESPONSE_SCHEMAS[contract], separators=(",", ":"))
+                content += (f"\n\nResponse format correction (attempt {attempt}): {retry_reason}."
+                            f" Return one compact JSON object matching this schema: {expected}."
+                            " Keep the same task and source artifacts. Omit commentary.")
+            user = {"role": "user", "content": content}
+            current = {**request, "messages": [*history, user], "max_tokens": max_tokens}
+            try:
+                value, source = self._complete(current, metadata, statement, contract, allowed_ids, quota)
+            except ResponseError as exc:
+                if not validator_call:
+                    raise
+                if attempt == attempts:
+                    raise ResponseError(f"{kind} {operation} malformed after {attempt} response "
+                                        f"attempt(s): {exc}") from exc
+                retry_reason = str(exc)[:512]
+                if operation == "review" and isinstance(exc, LengthLimitedResponse):
+                    max_tokens = self.config["validator_review"]["retry_max_tokens"]
+                continue
+            history.extend([user, {"role": "assistant", "content": source}])
+            return value
+
+    def _complete(self, request, metadata, statement, contract, allowed_ids, quota):
+        """Record exactly one physical generation, including failed completions and usage."""
         started = time.time()
-        inputs = {"role": role, "operation": operation, "validator_kind": kind, "iteration": iteration,
-                  "prompt_version": self.config["prompt_version"], "prompt_sha256": VALIDATOR_VERSION,
-                  "model": request["model"], "request": request, **context,
+        inputs = {**metadata, "request": request,
                   "request_bytes": len(json.dumps(request, ensure_ascii=False).encode())}
         output, usage = {}, None
         try:
@@ -316,6 +349,8 @@ class Agents:
             output.update(response=reply.text, provider_id=reply.request_id, finish_reason=reply.finish_reason)
             if reply.finish_reason in ("error", "content_filter"):
                 raise ProviderError(f"OpenRouter stopped with {reply.finish_reason}")
+            if contract in ("review", "review_input") and reply.finish_reason == "length":
+                raise LengthLimitedResponse("Model response incomplete (finish_reason='length')")
             if reply.finish_reason != "stop":
                 raise ResponseError(f"Model response incomplete (finish_reason={reply.finish_reason!r})")
             if reply.text is None or reply.has_tool_calls:
@@ -325,14 +360,15 @@ class Agents:
             else:
                 _, source = response_object(reply.text)
                 value = self.parser(source, contract, statement)
-            if allowed_ids is not None and value[field] is not None and value[field] not in allowed_ids:
-                raise ResponseError(f"Unknown {field}")
+            if allowed_ids is not None:
+                field = "selected_candidate_id" if contract == "judge" else "diagnostic_id"
+                if value[field] is not None and value[field] not in allowed_ids:
+                    raise ResponseError(f"Unknown {field}")
             if contract == "boundary" and len(value["candidates"]) > quota:
                 raise ResponseError("Boundary exceeded the supplied quota")
             output["parsed"] = value
-            history.extend([user, {"role": "assistant", "content": source}])
             output["status"] = "ok"
-            return value
+            return value, source
         except (KeyboardInterrupt, SystemExit):
             output["status"] = "interrupted"
             raise
@@ -341,7 +377,8 @@ class Agents:
                           error=str(exc))
             raise
         finally:
-            self.trace.event(f"{role}.{operation}", inputs, output, started=started, kind="generation", usage=usage)
+            name = f"{metadata['role']}.{metadata['operation']}"
+            self.trace.event(name, inputs, output, started=started, kind="generation", usage=usage)
 
     def extract(self, kind, statement):
         return self._call("builder", "extract", kind, statement, 0, {})
@@ -361,18 +398,15 @@ class Agents:
                                "Previous validator": previous})
         return self._call("builder", "build", kind, statement, iteration,
                           {"Extracted specification": spec, "Previous validator": previous,
-                           "Fixture results and review findings": feedback})
+                           "Check results and review findings": feedback})
 
-    def review(self, kind, statement, spec, code, iteration, feedback=None):
-        lines = "\n".join(f"{number} | {line}" for number, line in clause_index(statement).items())
+    def review(self, kind, statement, spec, code, iteration):
         return self._call("evaluator", "review", kind, statement, iteration,
-                          {"Statement line index (ID | exact text)": lines,
-                           "Extracted specification": spec, "Validator source": code,
-                           "Review feedback on prior fixture labels": feedback})
+                          {"Extracted specification": spec, "Validator source": code})
 
     def generate(self, statement, source, previous, rule, iteration):
-        draft = previous.get("stdin") if isinstance(previous, dict) else previous
-        artifacts = {"Submitted C++ source": source, "Previous stdin": draft, "Rejected input rule": rule}
+        draft = previous.get("input") if isinstance(previous, dict) else previous
+        artifacts = {"Submitted C++ source": source, "Previous input": draft, "Rejected input rule": rule}
         return self._call("generator", "generate", None, statement, iteration, artifacts,
                           repair=rule is not None)
 

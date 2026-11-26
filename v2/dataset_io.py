@@ -9,8 +9,8 @@ import tempfile
 
 
 INPUTS = ("statement", "submission", "reference")
-TEXT_FIELDS = ("statement", "candidate_stdin", "hypothesis")
-STREAM_FIELDS = ("reference_stdout", "submission_stdout")
+TEXT_FIELDS = ("statement", "candidate_input", "hypothesis")
+STREAM_FIELDS = ("reference_output", "submission_output")
 
 
 @dataclass(frozen=True)

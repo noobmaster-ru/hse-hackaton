@@ -8,3 +8,4 @@
 
 - [x] Verify middle-candidate selection through the CLI and collector, including its own execution count, empty and unavailable streams, byte-match verification and legacy report reading.
 - [x] Verify an 80,002-byte generated input on the work server with a real C++ submission, both validators, compact judge representation and full collector input.
+- [x] Verify the full benchmark on a deterministic fixture with official samples, zero reviewer requests, all four generation strategies, selection and reference execution on the selected bytes.

@@ -3,9 +3,9 @@
 ### Requirement: One bounded and attributable proposal
 The system SHALL isolate builder, evaluator, strategy and judge histories using qwen/qwen3.6-27b and explicit application-owned dispatch. It SHALL snapshot configuration, enforce bounded repairs and keep secret-free local evidence even when tracing fails.
 
-#### Scenario: A legal proposal produces well-formed stdout
-- **WHEN** the submission exits normally and its stdout passes the structural validator
-- **THEN** retain exact stdin and stdout for that attempt. If selected, export its bytes and semantic_unknown without replay.
+#### Scenario: A legal proposal produces well-formed output
+- **WHEN** the submission exits normally and its output passes the structural validator
+- **THEN** retain exact input and output for that attempt. If selected, export its bytes and semantic_unknown without replay.
 
 #### Scenario: Input remains invalid or is absent
 - **WHEN** input repairs are exhausted or the generator returns no candidate
@@ -16,7 +16,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 - **THEN** log both drafts, execute once and export only the accepted draft.
 
 #### Scenario: Structural rejection
-- **WHEN** normal stdout violates an explicit format rule
+- **WHEN** normal output violates an explicit format rule
 - **THEN** retain the raw stream, rule and structural_failure.
 
 #### Scenario: Sandbox failures
@@ -27,21 +27,27 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 - **WHEN** two processes receive the same statement and different sources
 - **THEN** reuse accepted validators using their versioned identity, generate anew, and exclude all submission-specific data from every validator model request.
 
-#### Scenario: An input validator is reviewed or invoked on a candidate
-- **WHEN** the system evaluates a labeled input fixture or checks proposed stdin
-- **THEN** call the same `validate_input(stdin)` entry point in a sandbox supplied with stdin and validator source. The input fixture schema SHALL reject a `stdout` field.
+#### Scenario: Independent execution before review
+- **WHEN** a candidate module compiles
+- **THEN** run applicable published samples and deterministic format or interface controls. Input jobs receive only input. Output jobs receive both streams. Record sample provenance or `not_available`. An execution mismatch or validator crash requests a code revision, while a sandbox infrastructure failure stops the run with its own status.
 
-#### Scenario: Evaluator disagreement
-- **WHEN** a labeled fixture fails or the evaluator requests a repair
-- **THEN** retain the fixture, observed result and clause, rebuild within budget, and recheck all retained fixtures. Exhaustion terminates before generation.
+#### Scenario: Reviewer finds a defect
+- **WHEN** the reviewer returns a valid object containing a nonempty findings array
+- **THEN** return the concrete findings to the builder using the code repair budget. An empty array after successful gates permits atomic cache publication with the actual checks and specification.
 
-#### Scenario: An evaluator corrects a prior fixture label
-- **WHEN** a later review supplies one expectation for the exact streams of a retained fixture
-- **THEN** replace the prior label for those streams and run the fixture once per round.
+#### Scenario: Independent response budget
 
-#### Scenario: An evaluator submits two opposite labels for identical streams
-- **WHEN** one review supplies conflicting expectations for the same input fixture bytes or the same pair of output fixture streams
-- **THEN** suspend that fixture, ask the evaluator to resolve its label and block acceptance until a later review labels those streams consistently. Exhaustion gives `validator_failure`.
+- **WHEN** a validator extract, build or review reply is malformed or length-limited
+- **THEN** repeat that operation on the same artifacts within its response budget. Trace the failed and subsequent requests separately and retain only the successful turn in history. Exhaustion yields `malformed_response`. Generator and judge calls keep their existing single-call contracts.
+
+#### Scenario: Optional reviewer ablation in the validator-only experiment
+
+- **WHEN** the experiment explicitly disables the validator reviewer
+- **THEN** let the builder repair compilation or deterministic check failures within the configured budgets and accept a module only after its checks pass. Record the mode and verify zero reviewer model calls. Keep its cache identity separate from reviewed modules.
+
+#### Scenario: Numeric and text representations
+- **WHEN** the statement establishes an integer-only tokenized input
+- **THEN** use ASCII decimal tokens and C-locale separators and pass the original bytes to the module. On a mixed, Unicode or line-sensitive format, preserve its statement-specific representation. Offline archive examples and mutations SHALL be excluded from construction and cache identity.
 
 #### Scenario: Missing evidence
 - **WHEN** a check is disabled or a provider, parser, validator or tracer fails
@@ -56,14 +62,18 @@ The system SHALL request a strict JSON Schema for each operation and independent
 
 #### Scenario: A model response cannot supply a valid object
 - **WHEN** a reply contains multiple objects, is truncated, or violates the operation's JSON contract
-- **THEN** record `malformed_response` and stop before using the response's fields.
+- **THEN** record the failed physical attempt. A malformed full-pipeline generator proposal or input repair ends that call, records the reason, and continues collection with its existing candidates and budgets. A provider failure, an exhausted validator response budget or an invalid judge selection retains its terminal disposition.
+
+#### Scenario: A malformed proposal follows an eligible candidate
+- **WHEN** a subsequent generator returns invalid fields, an overlong hypothesis or an incomplete response
+- **THEN** trace the strategy, round, call ID and reason, allocate no candidate slot to the failed call, continue subsequent strategies, and pass all eligible IDs to the judge. Each generator prompt SHALL show a complete example with exact field names. Direct proposals carry `input`; non-null hypotheses are a single English line of at most 400 characters.
 
 ### Requirement: Validator syntax before review
 The system SHALL compile each newly constructed validator using the fixture sandbox's Python interpreter before sending it for review or running fixtures. Syntax checking SHALL leave the module unexecuted.
 
 #### Scenario: Python reports a standalone closing brace at the end of the module
 - **WHEN** the syntax error identifies an unmatched `}` on the final nonblank line and that line contains only the brace and whitespace
-- **THEN** remove that line and compile again. If compilation succeeds, send the repaired source to review without spending a model repair attempt.
+- **THEN** remove that line and compile again. If compilation succeeds, run the deterministic checks on the repaired source before review, within the same code revision.
 
 #### Scenario: A syntax error requires the builder
 - **WHEN** the validator still fails to compile and a repair attempt remains
@@ -79,20 +89,25 @@ A run SHALL prepare enabled validators once, then use the effective generation p
 
 #### Scenario: All strategies disabled
 
-Return `no_candidate` with `all_strategies_disabled` before any model or sandbox jobs. Write the report, journal and trace delivery result.
+- **WHEN** all four generation strategies are disabled
+- **THEN** return `no_candidate` with `all_strategies_disabled` before any model or sandbox jobs. Write the report, journal and trace delivery result.
 
 #### Scenario: Budgeted rounds
 
-Each round SHALL reserve one slot for each available strategy within its quota, rotating when there are too few slots. Compute quota by ceiling division of remaining unique slots by remaining rounds. Original proposals precede repairs. Boundary may use up to three slots per call. Each repair uses the originating strategy, its rule and its remaining repair budget. Every strategy receives the same previous-round snapshot and its own private conversation. A duplicate links to the first exact-byte match and skips all validation and dispatch. Empty rounds count.
+- **WHEN** the orchestrator starts a search round with unique input slots remaining
+- **THEN** each round SHALL reserve one slot for each available strategy within its quota, rotating when there are too few slots. Compute quota by ceiling division of remaining unique slots by remaining rounds. Original proposals precede repairs. Boundary may use up to three slots per call. Each repair uses the originating strategy, its rule and its remaining repair budget. Every strategy receives the same previous-round snapshot and its own private conversation. A duplicate links to the first exact-byte match and skips all validation and dispatch. Empty rounds count.
 
 #### Scenario: Optional preprocessing
 
-Collect both GCC profiles once per source, preserve raw output and merge only allowed defined-behavior diagnostics with source locations, notes and stable IDs. Without an applicable warning, skip compiler-guided generation. Preserve source compile errors, diagnostic resource limits and infrastructure errors separately. A compiler-guided repair SHALL keep the diagnostic binding. Materialize each Stress script using the pinned sandbox with a distinct generated-input limit. Record generator code, image, streams and outcome. A failed script supplies no candidate. A Docker failure terminates the pipeline.
+- **WHEN** Compiler-guided or Stress is enabled
+- **THEN** collect both GCC profiles once per source, preserve raw output and merge only allowed defined-behavior diagnostics with source locations, notes and stable IDs. Without an applicable warning, skip compiler-guided generation. Preserve source compile errors, diagnostic resource limits and infrastructure errors separately. A compiler-guided repair SHALL keep the diagnostic binding. Materialize each Stress script using the pinned sandbox with a distinct generated-input limit. Record generator code, image, streams and outcome. A failed script supplies no candidate. A Docker failure terminates the pipeline.
 
 #### Scenario: Selecting from observations
 
-The judge SHALL receive every eligible candidate, its original hypothesis, exact input or generated representation, input disposition, observed compiler/program streams and structural check. For Stress over 4096 bytes use exact generator code, SHA-256, length and the first and last 512 bytes. A validated judge ID selects a single attempt. A missing required gate keeps the candidate unexecuted. A rejected input is ineligible. A nonempty pool requires exactly one judge call, including a singleton. Invalid selection gives malformed_response. Empty pools distinguish no proposals from only rejected proposals.
+- **WHEN** the orchestrator evaluates the pool for selection
+- **THEN** the judge SHALL receive every eligible candidate, its original hypothesis, exact input or generated representation, input disposition, observed compiler/program streams and structural check. For Stress over 4096 bytes use exact generator code, SHA-256, length and the first and last 512 bytes. A validated judge ID selects a single attempt. A missing required gate keeps the candidate unexecuted. A rejected input is ineligible. A nonempty pool requires exactly one judge call, including a singleton. Invalid selection gives malformed_response. Empty pools distinguish no proposals from only rejected proposals.
 
 #### Scenario: Interrupted search or model failure
 
-Each attempt SHALL have a separate dispatch marker and checkpoint. Preserve exact per-attempt counts and completed observations, including an unknown count when execution is uncertain. Operational errors terminate with the CLI failure code and preserve accumulated evidence. Link generation calls, rounds, candidate IDs, checks, selection and export in one private trace. Large sanitized events SHALL be reassemblable from ordered parts.
+- **WHEN** a search attempt is dispatched or an operational failure interrupts the search
+- **THEN** each attempt SHALL have a separate dispatch marker and checkpoint. Preserve exact per-attempt counts and completed observations, including an unknown count when execution is uncertain. Operational errors terminate with the CLI failure code and preserve accumulated evidence. Link generation calls, rounds, candidate IDs, checks, selection and export in one private trace. Large sanitized events SHALL be reassemblable from ordered parts.
