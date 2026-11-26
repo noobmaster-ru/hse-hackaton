@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from v2.sandbox import Sandbox, SandboxUnavailable
+from v2.validator_checks import INTEGER_INPUT_GUARD
 
 
 class SandboxIdentityTests(unittest.TestCase):
@@ -67,6 +68,23 @@ class DockerSandboxTests(unittest.TestCase):
         self.assertEqual((accepted["status"], accepted["observation"]["phase"]), ("accept", "validator_input"))
         self.assertEqual((refused["status"], refused["rule"]), ("reject", "mismatch"))
         self.assertEqual(old_abi["status"], "crash")
+
+    def test_ascii_numeric_input_in_the_real_validator_runtime(self):
+        fields = ("def validate_input(stdin):\n"
+                  "    fields = stdin.decode().split()\n"
+                  "    return None if len(fields) == 2 and all(int(x) >= 0 for x in fields) else 'two numbers'\n")
+        code = fields + INTEGER_INPUT_GUARD
+        cases = [(b"0" + sep + b"+12 \r\n", "accept")
+                 for sep in (b" ", b"\t", b"\n", b"\r\n", b"\v", b"\f")]
+        cases += [(text.encode(), "reject") for text in
+                  ("0\u00a012", "0\u202f12", "0\u200312", "٠ 1", "1_0 12", "0", "0 1 2")]
+        for data, expected in cases:
+            with self.subTest(data=data):
+                self.assertEqual(self.runner.validate_input(code, data)["status"], expected)
+        payload = "  text\u00a0文字\r\n\tend  ".encode()
+        line_sensitive = f"def validate_input(stdin): return None if stdin == {payload!r} else 'layout'"
+        self.assertEqual(self.runner.validate_input(line_sensitive, payload)["status"], "accept")
+        self.assertEqual(self.runner.validate_input(line_sensitive, payload.strip())["status"], "reject")
 
     def test_validator_syntax_uses_the_runtime_without_executing_code(self):
         accepted = self.runner.check_validator_syntax("raise RuntimeError('must not execute')\n")

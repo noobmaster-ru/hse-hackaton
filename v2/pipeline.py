@@ -29,13 +29,22 @@ def stream_artifact(path):
 
 def check_config(config):
     config = deepcopy(config)
+    if not isinstance(config, dict):
+        raise ValueError("Expected a profile object")
     config["generation"] = generation_config(config.get("generation", {
         "strategies": {"logic": True, "boundary": True}, "max_rounds": 3, "max_unique_inputs": 12}))
     if isinstance(config.get("sandbox"), dict):
         config["sandbox"].setdefault("generated_input_bytes", 1024 * 1024)
+    if isinstance(config.get("repairs"), dict):
+        config["repairs"].setdefault("validator_response", 2)
+    if "validator_review" not in config and isinstance(config.get("model_settings"), dict):
+        initial = config["model_settings"].get("max_tokens")
+        if type(initial) is int:
+            config["validator_review"] = {"max_tokens": initial, "retry_max_tokens": max(16384, initial)}
     groups = {"modules": {"input_validation", "output_validation", "submission", "validator_cache"},
               "model_settings": {"temperature", "max_tokens", "timeout_seconds"},
-              "repairs": {"input", "validator"},
+              "repairs": {"input", "validator", "validator_response"},
+              "validator_review": {"max_tokens", "retry_max_tokens"},
               "sandbox": {"image", "docker_timeout_seconds", "time_seconds", "memory_mib", "compile_seconds", "compile_memory_mib",
                           "validator_seconds", "validator_memory_mib", "pids", "output_bytes", "generated_input_bytes", "executable_bytes"},
               "tracing": {"enabled", "base_url", "timeout_seconds"}}
@@ -53,7 +62,7 @@ def check_config(config):
     for name in ("input_validation", "output_validation", "submission", "validator_cache"):
         if type(config["modules"][name]) is not bool:
             raise ValueError(f"Invalid module switch {name}")
-    for name in ("input", "validator"):
+    for name in ("input", "validator", "validator_response"):
         value = config["repairs"][name]
         if type(value) is not int or not 0 <= value <= 8:
             raise ValueError(f"Invalid repair budget: {name}")
@@ -68,6 +77,10 @@ def check_config(config):
     settings, tracing = config["model_settings"], config["tracing"]
     if type(settings["max_tokens"]) is not int or not 1 <= settings["max_tokens"] <= 131072:
         raise ValueError("Invalid model token limit")
+    review = config["validator_review"]
+    if any(type(limit) is not int for limit in review.values()) or not (
+            1 <= review["max_tokens"] <= review["retry_max_tokens"] <= 131072):
+        raise ValueError("Invalid validator review token limits")
     if type(settings["temperature"]) not in (int, float) or not 0 <= settings["temperature"] <= 2:
         raise ValueError("Invalid model temperature")
     for timeout in (settings["timeout_seconds"], tracing["timeout_seconds"]):

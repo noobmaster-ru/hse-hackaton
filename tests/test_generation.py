@@ -149,6 +149,8 @@ class GenerationTests(unittest.TestCase):
                 self.assertEqual(result["judge_calls"], int(bool(enabled)))
                 if not enabled:
                     self.assertEqual(self.model.requests, [])
+                    self.assertEqual(self.box.syntax_checks, [])
+                    self.assertEqual(self.box.validation_calls, [])
                     self.assertEqual(result["stop_reason"], "all_strategies_disabled")
                     self.assertFalse((self.directory / "candidate.stdin").exists())
                 elif warmed:
@@ -170,6 +172,44 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(len(diagnostics), 1)
         self.assertEqual(diagnostics[0]["profiles"], self.box.profiles)
         self.assertEqual(len(diagnostics[0]["notes"]), 1)
+
+    def test_review_retry_preserves_all_strategy_requests_and_selected_export(self):
+        cfg = config(STRATEGIES, rounds=2, budget=8)
+        cfg["modules"]["validator_cache"] = False
+        cfg["repairs"].update(validator=0, validator_response=1)
+        search_contracts = {*STRATEGIES.values(), "judge"}
+
+        def snapshot(model):
+            report = self.execute(cfg, model)
+            self.assertEqual(report["status"], "semantic_unknown", report.get("error"))
+            self.assertEqual((report["submission_jobs"], report["execution_count"], report["judge_calls"]), (8, 8, 1))
+            self.assertEqual(report["selected_candidate_id"], "c0005")
+            self.assertNotEqual(report["selected_candidate_id"], report["drafts"][-1]["candidate_id"])
+            roles = {kind: json.loads((self.directory / item["artifact"]).read_bytes())
+                     for kind, item in report["validators"].items()}
+            self.assertEqual([role["iteration"] for role in roles.values()], [0, 0])
+            exchanges = [(name, req) for name, req in model.requests if name in search_contracts]
+            self.assertEqual(Counter(name for name, _ in exchanges),
+                             {**dict.fromkeys(STRATEGIES.values(), 2), "judge": 1})
+            self.assertEqual((self.directory / "candidate.stdin").read_bytes(),
+                             (self.directory / report["drafts"][4]["path"]).read_bytes())
+            result = {key: report[key] for key in ("rounds", "strategies", "drafts", "eligible_candidate_ids",
+                                                   "selected_candidate_id", "inputs", "diagnostic_builds", "python_jobs")}
+            result.update(roles=roles, search_requests=exchanges, dispatched=self.box.jobs,
+                          exported=(self.directory / "candidate.stdin").read_bytes())
+            calls = [event for event in self.events if event.get("kind") == "generation"]
+            tokens = sum(event["usage"]["total_tokens"] for event in calls)
+            return result, report["model_calls"], tokens
+
+        baseline, calls, tokens = snapshot(Model())
+        responses = iter([{"accepted": True, "fixtures": {}, "findings": []}, {"findings": []}])
+        replay, retry_calls, retry_tokens = snapshot(Model({"review_input": lambda _: next(responses)}))
+        # Full requests include strategy histories, quotas, allowed IDs and the judge's observed streams.
+        self.assertEqual(replay, baseline)
+        self.assertEqual((retry_calls - calls, retry_tokens - tokens), (1, 1))
+        reviews = [e for e in self.events if e["name"] == "evaluator.review" and e["input"]["validator_kind"] == "input"]
+        self.assertEqual([(e["input"]["code_revision"], e["input"]["response_attempt"], e["output"]["status"])
+                          for e in reviews], [(0, 1, "malformed_response"), (0, 2, "ok")])
 
     def test_middle_selected_through_cli_and_collector(self):
         values = ["2", " 2", "2\r\n"]

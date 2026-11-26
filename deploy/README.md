@@ -2,7 +2,7 @@
 
 Deploy the input validator contract with its matching sandbox image. The report's `observation.phase` is `validator_input` for input checks, `validator` for output checks, and `validator_syntax` for compilation of validator source. Input fixture events record stdin and its label. Output fixture events also record stdout.
 
-The `validator.fixture_relabel` event records the old fixture and its replacement. The `fixture_conflicts` field in `validator.evaluation` lists unresolved labels sent back to the evaluator.
+Each `validator.fixture` event identifies the deterministic case, its source, the expected verdict and the sandbox observation. `validator.evaluation` records the checks and any findings or mismatches. On model generations, `code_revision` is zero-based and `response_attempt` starts at one for each operation. `retry_reason` on the next request links it to the previous failure. Sum usage across physical generations to include unsuccessful replies.
 
 Run these commands as root on the work server from `/root/hackathon_v2`. Docker Engine and the Compose v2 plugin are required.
 

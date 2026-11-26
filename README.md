@@ -65,15 +65,26 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 
 `profile.json` configures the validator builder, evaluator, four generation strategies and the selection judge and application-owned dispatch. Each operation requests a strict JSON Schema. The local parser validates the response against the operation's contract and can recover a single complete JSON object surrounded by text. Ambiguous, incomplete or invalid responses produce `malformed_response`.
 
-The builder extracts rules and constructs one validator at a time. A single unrestricted integer output has a built-in decimal-syntax implementation. The sandbox compiles each new Python validator without executing it before review. A standalone unmatched `}` on the final nonblank line is removed and the module is compiled again. Any remaining syntax error goes back to the builder within the existing repair budget. The evaluator independently labels fixtures against numbered statement lines. The orchestrator runs all retained fixtures, returns disagreements to the builder and caches only accepted validators. A second source for the same statement starts a fresh search. Passing the review and its finite fixture set does not prove a generated validator covers every legal input.
+### Building and accepting a validator
 
-Input review and the live input check both call `validate_input(stdin)`. The input fixture schema and the input sandbox job carry only stdin. Output review and the live output check call `validate(stdin, stdout)` so the checker can use input fields to determine output shape. The cache key includes the validator interface, prompt/schema fingerprint and sandbox image ID. The new prompt/schema fingerprint and sandbox image cause a one-time rebuild of older cache entries. Changing only strategy flags reuses the accepted validators.
+The builder extracts a structural specification from the statement and constructs a Python module. For a single unrestricted integer output it can use the built-in decimal grammar. Each version follows the same sequence.
 
-The evaluator can correct a retained fixture by repeating its exact streams with a new expectation. Two opposite labels for the same streams in one reply require the evaluator to resolve the conflict within the existing repair budget. A pending conflict blocks acceptance until the evaluator returns a single expectation for those exact streams.
+1. Compile the module in the validator sandbox. A standalone unmatched `}` on the final nonblank line can be removed and rechecked immediately. Other syntax errors go to the builder with the compiler diagnostic.
+2. Run independent checks. Input checks call `validate_input(stdin)` on the original bytes. Output checks call `validate(stdin, stdout)`. Use published sample pairs supplied by a trusted caller, or complete numbered and fenced sample pairs in the statement. Record missing samples as `not_available`. The scalar output grammar has fixed positive and negative controls, including negative integers. With no samples a custom validator receives an interface probe. A failed check goes to the builder before review.
+3. Ask the reviewer for exactly `{"findings":[]}` or an array of up to eight concrete defects under the same key (4,096 UTF-8 bytes per finding). A finding sends the current module back to the builder. A malformed or length-limited reply repeats only the corresponding extract, build or review operation with concise diagnostic feedback. Only successful exchanges enter role history.
+4. Publish the artifact when all available checks pass and findings are empty. It includes the specification, executable code, zero-based iteration, check provenance and results. Archived judge data and the separately labeled controls are reserved for offline evaluation. Finite checks measure coverage on the cases actually exercised.
+
+On a recognized, explicitly integer-only token layout, an independent byte-level guard checks decimal tokens against `[+-]?[0-9]+`. Its six separators are ASCII space, tab, LF, CR, VT and FF. Original bytes reach the generated validator, which checks shape, ranges and any required line layout. Other formats retain their own byte parsing, including legal Unicode string fields.
+
+The cache key includes the statement, role, interface, source of official samples and their hashes, implementation and prompt fingerprints, check policy, effective validator budgets and sandbox image ID. A different submission or strategy map can reuse an accepted artifact. Each physical model attempt has a separate trace with the response attempt, code revision, usage and failure reason.
+
+The worst case for a freshly built validator is `(1 + 2 × (1 + validator)) × (1 + validator_response)` physical model calls (one extraction, at most one build and one review per version, each with its own retries). The shipped budgets give 27. A cache hit makes zero calls. Legacy profiles keep their explicit code repair budget. An omitted response budget defaults to two. An omitted review block inherits the model's token limit for the initial request and uses at least 16,384 for a length-limited retry.
 
 | Setting | Development profile |
 | --- | --- |
-| Validator repair budget | 2 per validator |
+| Validator code repairs | 3 per validator after its initial version |
+| Validator response retries | 2 per extract, build or review operation (0 disables) |
+| Reviewer completion tokens | 8,192 initially, 16,384 on retry after truncation |
 | Rejected input repair budget | 1 per rejected original, using spare round quota |
 | Compiler | GNU C++17, -O2, 30 s, 768 MiB |
 | Submission | 1 CPU, 5 s wall time and 256 MiB local ceilings. Smaller statement limits apply. |

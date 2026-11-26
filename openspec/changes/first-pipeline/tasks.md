@@ -24,7 +24,7 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Replay the saved reviews for the 25 stdout-dependent TrickyBugs50 validators against the new input schema. Verify that the old `abc164_b` module cannot run as an input validator.
 - [ ] Rebuild and check the same 25 input validators against their official and archived inputs with live Qwen. Attempt `validator-contract-fixes-20261125T214240Z` stopped before model calls because the configured OpenRouter key file was missing.
 
-## Fixture label corrections
+## Historical fixture label corrections (superseded by findings-only review)
 
 - [x] Verify that an exact label correction replaces the earlier label, a same-round conflict requires resolution, and a pending conflict exhausts the existing budget.
 - [x] Run all 63 tests on the work server with Docker enabled.
@@ -40,3 +40,11 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Reconstruct a fragmented sanitized model exchange. Verify an ingestion failure retains local evidence.
 - [x] Rebuild the work-server sandbox. All 75 tests passed with `V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v` on 2026-11-26. Generation and judge regression tests use model doubles. The Docker cases exercise actual subprocesses, limits and bytes.
 - [x] Run the final profile on `acceptance/distance-on-a-line` with Qwen and private Langfuse. Run `716f86d406fb450bb501156321ae8d13` completed 3 rounds, 11 unique inputs, 11 submission jobs and 11 executions. Two diagnostic builds found no applicable warnings. Three Python jobs and one judge call completed. The judge selected Boundary attempt `c0005` from all 11 IDs. Status `semantic_unknown`. Langfuse acknowledged 116 ingestion events. Its authenticated trace API returned the same 115 observation IDs as the local journal and the selected attempt's parent generation. [Selected input and observed output](../../../acceptance/README.md)
+
+## Validator construction and independent verification
+
+- [x] Separate validator response retries from code revisions. Verify truncation, duplicate keys, strict findings, disabled retries, token usage and retained role history.
+- [x] Compile the current module, execute applicable deterministic checks, then review the same code. Verify that execution mismatches block acceptance and obsolete cache keys miss.
+- [x] Exercise numeric, Unicode and line-sensitive formats, including the full original bytes beyond 64 KiB.
+- [x] Compare a malformed review followed by recovery with a first-time success under identical generator and judge responses, across all four strategies and through export.
+- [x] Run the validator-only entry point against the 11 historical failures and an independent scorer. Record the smoke separately from both full budget settings.

@@ -29,16 +29,6 @@ INPUT_VALIDATOR = """def validate_input(stdin):
 """
 
 
-def review(input_check):
-    fixtures = {}
-    for name, value, expected in (("normal", "5", True), ("boundary", "0", True), ("malformed", "x", False)):
-        fixtures[name] = {"stdin": value if input_check else "5",
-                          "expected": expected, "clause_id": 1 if input_check else 2}
-        if not input_check:
-            fixtures[name]["stdout"] = value
-    return {"accepted": True, "findings": [], "fixtures": fixtures}
-
-
 class CollectorCliTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("V2_DOCKER_TESTS") == "1", "requires the v2 Docker sandbox")
     def test_repair_and_abstention_in_manifest_order(self):
@@ -62,8 +52,8 @@ class CollectorCliTests(unittest.TestCase):
             profile.write_text(json.dumps(config), encoding="utf-8")
             output = root / "result.jsonl"
 
-            scripted = iter([SPEC, {"code": INPUT_VALIDATOR}, review(True),
-                             dict(SPEC, form="single_integer"), review(False),
+            scripted = iter([SPEC, {"code": INPUT_VALIDATOR}, {"findings": []},
+                             dict(SPEC, form="single_integer"), {"findings": []},
                              {"stdin": "-1", "hypothesis": "The rejected input exercises a sign assumption."},
                              {"stdin": ACCEPTED, "hypothesis": REASON},
                              {"selected_candidate_id": "c0002"},
