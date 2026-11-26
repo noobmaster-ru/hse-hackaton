@@ -28,3 +28,9 @@ The collector SHALL emit exactly five fields per entry in manifest order and pre
 
 - **WHEN** the selected attempt differs from the last draft
 - **THEN** resolve the selected ID, verify its exact stdin against candidate.stdin, and read its original hypothesis, stdout artifact and own execution count. Retain all five fields and the distinction between missing, empty and binary streams. Legacy reports without selected_candidate_id use the final draft and top-level execution information.
+
+#### Scenario: Benchmark the full main-branch agent with validator review disabled
+
+- **WHEN** the full TrickyBugs50 runner operates in a new experiment directory
+- **THEN** it shall use the published statement examples as fixtures for the existing validation procedure, require their execution and issue zero validator reviewer model calls.
+- **AND** the usual configured generation, selection, submission and offline reference stages shall operate on their original inputs and preserve the ordered collector export.

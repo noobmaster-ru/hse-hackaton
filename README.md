@@ -42,6 +42,22 @@ JSON strings preserve whitespace, including CRLF and missing final newlines. A s
 
 See the [dataset collector specification](openspec/changes/collect-dataset/specs/dataset-collector/spec.md) for the observation contract and edge cases.
 
+### Full TrickyBugs50 benchmark without the validator reviewer
+
+Run this experiment from a checkout of the experiment branch on the Linux work server. The runner wraps the full agent from `main`. It replaces the validator review callback with public input/output samples from the statement. The original builder, Python syntax check, fixture sandbox, feedback on failed checks and repair budget still apply. In the standard mode the reviewer also proposes negative fixtures and code findings. This experiment uses the published positive examples only. Sample acceptance documents the checks exercised on a validator.
+
+```sh
+export OPENROUTER_API_KEY
+OPENROUTER_API_KEY=$(cat /etc/codehacker/openrouter.key)
+. ./deploy/load-tracing-env.sh
+image_id=$(docker image inspect --format '{{.Id}}' hackathon-v2-sandbox:1)
+series=/root/hackathon_experiments/trickybugs50-main-no-review-$(date -u +%Y%m%dT%H%M%SZ)
+python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybugs50 \
+  --output "$series/run" --image "$image_id" --workers 4
+```
+
+Use a new output directory to start with an empty validator cache. The normal generation strategies and selection judge run under the checked-in profile. The collector sends the selected bytes to a separate sandbox for the reference program. Use `observations.jsonl` for the ordered five-field export, `pairs/<task>/result.json` to find the corresponding run, and `state/runs/<run_id>/events.jsonl` to audit model calls.
+
 ## Runtime setup
 
 The deployment uses Python 3.11+, Docker Engine on Linux with cgroup v2, and the Docker Compose plugin. On the designated server:
