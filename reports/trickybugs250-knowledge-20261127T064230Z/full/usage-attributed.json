@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-11-27T08:25:55.481529+00:00",
+  "completed_cases_seen": 250,
+  "physical_generations_seen": 5261,
+  "physical_by_role": {
+    "builder.extract": 498,
+    "builder.build": 381,
+    "generator.generate": 770,
+    "generator.boundary": 784,
+    "generator.stress": 772,
+    "knowledge_profile.knowledge_profile": 247,
+    "knowledge_generator.knowledge_guided": 729,
+    "round_judge.round_feedback": 739,
+    "judge.judge": 245,
+    "generator.compiler_guided": 96
+  },
+  "unique_provider_ids": 5261,
+  "provider_id_missing": {},
+  "duplicate_ids": {},
+  "covered_ids": 5261,
+  "pending_ids": 0,
+  "sum_provider_total_cost_usd": "10.62156799",
+  "sum_by_role_usd": {
+    "builder.build": "1.03701108",
+    "builder.extract": "0.45039723",
+    "generator.boundary": "1.51939140",
+    "generator.compiler_guided": "0.16996995",
+    "generator.generate": "1.04204984",
+    "generator.stress": "1.30149106",
+    "judge.judge": "3.24779379",
+    "knowledge_generator.knowledge_guided": "0.92136686",
+    "knowledge_profile.knowledge_profile": "0.32147577",
+    "round_judge.round_feedback": "0.61062101"
+  },
+  "metadata_read_errors": {
+    "http_404": 12
+  }
+}

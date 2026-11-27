@@ -11,6 +11,8 @@ parser.add_argument(
     "--raw-trickybugs", type=Path, default=Path("/srv/hackathon_v2-datasets/TrickyBugs")
 )
 parser.add_argument("--output", type=Path, default=Path.cwd())
+parser.add_argument("--context-run", type=Path, help="Also verify actual Knowledge requests for this full-arm output")
+parser.add_argument("--partial", action="store_true", help="Allow an unfinished run for an interim context audit")
 args = parser.parse_args()
 root = args.root.resolve()
 kb = root / "knowledge"
@@ -88,6 +90,7 @@ assert len(manifest) == len(pairs) == len({v["task"] for v in pairs}) == 250
 rows = []
 joined = set()
 title_ambiguous = set()
+target_cases = {}
 
 
 def hits(key, vals):
@@ -136,6 +139,7 @@ for i, (entry, p) in enumerate(zip(manifest, pairs, strict=True), 1):
     ids = set().union(*v.values())
     joined.update(ids)
     t = hits("title", [title_key(p["title"])])
+    target_cases[p["task"]] = ids | t
     title_ambiguous.update(t - ids)
     exc = deny.match(
         canon,
@@ -256,6 +260,12 @@ mhead = {
 }
 (args.output / "preflight.json").write_text(json.dumps(mhead, indent=2) + "\n")
 (args.output / "split-audit.json").write_text(json.dumps(rows, indent=2) + "\n")
+if args.context_run:
+    from audit_context import audit_context
+
+    verification = audit_context(args.context_run, rows, target_cases, pats, rec, args.partial)
+    (args.output / "context-audit.json").write_text(json.dumps(verification, indent=2) + "\n")
+    print("Rendered Knowledge audit:", verification["totals"])
 print(
     mhead["cohorts"],
     mhead["distinct_overlapping_cases"],

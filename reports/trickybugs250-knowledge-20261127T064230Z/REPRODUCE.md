@@ -19,3 +19,15 @@ python3 -m experiments.full_eval --dataset "$DATASET" --expected-pairs 250 \
 Baseline делает один запрос к той же модели на пару. Полный агент генерирует и проверяет валидаторы на публичных примерах, использует пять стратегий, раундовую обратную связь и финального судью. LLM-ревьюер валидаторов выключен. Модель Qwen3.6-27B, температура 0. Каждый процесс использует свой холодный кэш. Снимок знаний зафиксирован в исследовательском режиме. Если нужен прогон только на заранее исключённых 50 задачах, укажите их датасет, `--expected-pairs 50` и `--split-mode strict`. Строгий режим проверяет каждую цель отдельно.
 
 Оригинальный каталог эксперимента — `/root/hackathon_experiments/trickybugs250-knowledge-20261127T064230Z`. В `output/{baseline,full}` лежат наблюдения, отчёты и трейсы. Служебные счётчики, журналы расходов и ресурсные пробы находятся в соседних каталогах `baseline` и `full`. Первичный скоринг использует только выбранный вход. Ревью требует привязки к ID запуска и SHA-256 байтов входа. Candidate HSR и Oracle@K этим протоколом не измеряются.
+
+## Итоговая сверка
+
+Из корня рабочего дерева, где сохранён каталог отчёта, задайте `REPORT` и `SERIES`. Для архивов используйте пути распакованных каталогов `run` обеих систем в аргументах `--full` и `--baseline`.
+
+```sh
+REPORT=reports/trickybugs250-knowledge-20261127T064230Z
+python3 "$REPORT/compare.py" --full "$SERIES/full" --baseline "$SERIES/baseline" \
+  --audit "$REPORT/split-audit.json" --full-review "$REPORT/full/adjudications.json" \
+  --baseline-review "$REPORT/baseline/adjudications.json" --output /tmp/trickybugs250-paired.json
+cmp /tmp/trickybugs250-paired.json "$REPORT/paired.json"
+```

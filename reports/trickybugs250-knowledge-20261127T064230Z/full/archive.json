@@ -1,0 +1,11 @@
+{
+  "leg": "full",
+  "bytes": 67447728,
+  "archive_sha256": "2ffdad5f402955ee34fa1d27fa6484d3a1094b74620111579fbdb29fe88486f5",
+  "verified_inner_hashes": 1724,
+  "raw_trace_files": 250,
+  "raw_run_reports": 250,
+  "verified_dataset_sources": 750,
+  "verified_git_sources": 228,
+  "includes_raw_knowledge_database": false
+}

@@ -1,0 +1,6239 @@
+{
+  "rows": 250,
+  "partial": false,
+  "initial_eligible_counts": {
+    "patterns": 60,
+    "cases": 63,
+    "recipes": 61
+  },
+  "totals": {
+    "retrievals": 247,
+    "ranked_pattern_ids": 3705,
+    "actual_requests": 729,
+    "rendered_pattern_ids": 2187,
+    "rendered_case_ids_including_refs": 2187,
+    "rendered_recipe_ids_including_refs": 2187,
+    "rows_with_issues": 0,
+    "rows_without_retrieval": 3,
+    "retrieved_rows_with_related_aggregates": 24
+  },
+  "per_target": [
+    {
+      "row": 1,
+      "task": "abc154_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 2,
+      "task": "abc164_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 3,
+      "task": "abc100_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 4,
+      "task": "abc156_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 5,
+      "task": "abc112_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 6,
+      "task": "abc157_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 7,
+      "task": "abc123_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 8,
+      "task": "agc014_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "contest_limit",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 9,
+      "task": "arc082_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 10,
+      "task": "abc159_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 11,
+      "task": "agc004_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 12,
+      "task": "abc133_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 13,
+      "task": "agc034_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 14,
+      "task": "abc129_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 15,
+      "task": "abc160_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 16,
+      "task": "abc172_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 17,
+      "task": "abc153_e",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 18,
+      "task": "abc129_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 19,
+      "task": "agc033_a",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 20,
+      "task": "abc147_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 21,
+      "task": "abc154_e",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 22,
+      "task": "abc119_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "provider_error",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": null,
+      "checks": {},
+      "issues": {}
+    },
+    {
+      "row": 23,
+      "task": "arc090_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 24,
+      "task": "abc123_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 25,
+      "task": "abc122_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 26,
+      "task": "arc076_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 27,
+      "task": "arc061_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 28,
+      "task": "agc025_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 29,
+      "task": "agc014_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 30,
+      "task": "agc004_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 31,
+      "task": "abc127_e",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 32,
+      "task": "arc075_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 33,
+      "task": "abc158_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 34,
+      "task": "abc145_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 35,
+      "task": "abc172_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 36,
+      "task": "abc136_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 37,
+      "task": "abc138_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 38,
+      "task": "arc102_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 39,
+      "task": "agc023_c",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 40,
+      "task": "agc027_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 41,
+      "task": "agc038_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 42,
+      "task": "agc012_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 43,
+      "task": "agc045_b",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 44,
+      "task": "agc005_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 45,
+      "task": "arc088_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "validator_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": null,
+      "checks": {},
+      "issues": {}
+    },
+    {
+      "row": 46,
+      "task": "arc069_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 47,
+      "task": "arc084_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 48,
+      "task": "arc100_d",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 49,
+      "task": "agc046_f",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 50,
+      "task": "agc021_e",
+      "stratum": "documented_pre_extraction_exclusion",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 51,
+      "task": "abc179_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 52,
+      "task": "abc179_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 53,
+      "task": "abc177_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 54,
+      "task": "abc177_f",
+      "stratum": "known_strong_overlap",
+      "status": "local_limit",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 55,
+      "task": "abc176_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 56,
+      "task": "abc176_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 57,
+      "task": "abc176_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 58,
+      "task": "abc175_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 59,
+      "task": "abc175_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 60,
+      "task": "agc047_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 61,
+      "task": "agc047_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 62,
+      "task": "abc174_a",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 63,
+      "task": "abc174_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 64,
+      "task": "abc174_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 65,
+      "task": "abc173_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 66,
+      "task": "agc046_c",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 67,
+      "task": "agc046_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 68,
+      "task": "agc045_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 69,
+      "task": "abc169_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 70,
+      "task": "agc044_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 71,
+      "task": "agc044_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 72,
+      "task": "abc167_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 73,
+      "task": "abc167_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 74,
+      "task": "abc165_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 75,
+      "task": "abc164_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 76,
+      "task": "abc164_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 77,
+      "task": "abc163_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 78,
+      "task": "abc162_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 79,
+      "task": "abc162_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 80,
+      "task": "abc161_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 81,
+      "task": "abc160_f",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 82,
+      "task": "abc159_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 83,
+      "task": "abc159_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 84,
+      "task": "agc043_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 85,
+      "task": "abc158_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 86,
+      "task": "abc158_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 87,
+      "task": "abc157_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 88,
+      "task": "abc156_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 89,
+      "task": "abc173_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 90,
+      "task": "abc152_f",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 91,
+      "task": "abc151_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 92,
+      "task": "abc150_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 93,
+      "task": "abc148_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 94,
+      "task": "abc147_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 95,
+      "task": "abc145_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 96,
+      "task": "agc039_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 97,
+      "task": "agc039_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 98,
+      "task": "abc142_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 99,
+      "task": "agc038_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 100,
+      "task": "agc038_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 101,
+      "task": "abc141_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 102,
+      "task": "abc140_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 103,
+      "task": "abc138_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 104,
+      "task": "agc037_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 105,
+      "task": "abc135_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 106,
+      "task": "abc135_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 107,
+      "task": "agc036_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 108,
+      "task": "agc051_a",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 109,
+      "task": "abc134_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 110,
+      "task": "abc134_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 111,
+      "task": "abc132_d",
+      "stratum": "known_strong_overlap",
+      "status": "runtime_error",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 112,
+      "task": "abc132_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 113,
+      "task": "abc131_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 114,
+      "task": "abc131_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 115,
+      "task": "abc130_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 116,
+      "task": "agc034_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 117,
+      "task": "abc128_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 118,
+      "task": "abc128_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 119,
+      "task": "abc126_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 120,
+      "task": "arc121_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "contest_limit",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 121,
+      "task": "agc033_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 122,
+      "task": "abc124_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 123,
+      "task": "abc124_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 124,
+      "task": "abc122_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 125,
+      "task": "agc032_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 126,
+      "task": "agc031_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 127,
+      "task": "abc118_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 128,
+      "task": "abc116_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 129,
+      "task": "abc116_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 130,
+      "task": "agc030_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 131,
+      "task": "agc029_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 132,
+      "task": "agc029_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 133,
+      "task": "abc114_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 134,
+      "task": "agc028_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 135,
+      "task": "abc112_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 136,
+      "task": "abc110_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 137,
+      "task": "abc192_e",
+      "stratum": "title_candidate_only",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 138,
+      "task": "abc106_c",
+      "stratum": "known_strong_overlap",
+      "status": "structural_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 139,
+      "task": "abc105_a",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 140,
+      "task": "abc105_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 141,
+      "task": "abc104_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 142,
+      "task": "abc103_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 143,
+      "task": "arc100_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 144,
+      "task": "arc099_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 145,
+      "task": "abc100_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 146,
+      "task": "abc099_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 147,
+      "task": "agc025_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 148,
+      "task": "agc025_c",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 149,
+      "task": "agc025_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 150,
+      "task": "abc098_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 151,
+      "task": "arc098_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 152,
+      "task": "arc098_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 153,
+      "task": "agc024_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 154,
+      "task": "agc024_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 155,
+      "task": "abc097_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 156,
+      "task": "abc097_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 157,
+      "task": "abc096_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 158,
+      "task": "arc095_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 159,
+      "task": "arc094_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 160,
+      "task": "agc022_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 161,
+      "task": "agc050_d",
+      "stratum": "known_strong_overlap",
+      "status": "structural_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 162,
+      "task": "arc093_a",
+      "stratum": "known_strong_overlap",
+      "status": "local_limit",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 163,
+      "task": "arc093_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 164,
+      "task": "abc091_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 165,
+      "task": "arc091_c",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 166,
+      "task": "abc089_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 167,
+      "task": "agc021_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 168,
+      "task": "abc088_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 169,
+      "task": "abc086_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 2
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 2
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 170,
+      "task": "arc089_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 171,
+      "task": "arc089_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 172,
+      "task": "abc085_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 173,
+      "task": "abc084_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 174,
+      "task": "arc087_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 175,
+      "task": "abc081_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 176,
+      "task": "arc086_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 177,
+      "task": "arc086_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 178,
+      "task": "abc080_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 179,
+      "task": "abc079_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 180,
+      "task": "abc079_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 181,
+      "task": "abc079_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 182,
+      "task": "arc085_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 183,
+      "task": "arc084_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 184,
+      "task": "arc084_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 185,
+      "task": "abc076_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 186,
+      "task": "abc075_a",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 187,
+      "task": "abc075_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 188,
+      "task": "abc075_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 189,
+      "task": "arc083_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 190,
+      "task": "abc073_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 191,
+      "task": "arc082_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 192,
+      "task": "agc019_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 193,
+      "task": "arc081_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 194,
+      "task": "arc081_c",
+      "stratum": "known_strong_overlap",
+      "status": "validator_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 1,
+        "rendered_pattern_ids": 3,
+        "rendered_case_ids_including_refs": 3,
+        "rendered_recipe_ids_including_refs": 3
+      },
+      "issues": {}
+    },
+    {
+      "row": 195,
+      "task": "arc081_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 196,
+      "task": "arc080_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 197,
+      "task": "arc079_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 198,
+      "task": "agc018_b",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 199,
+      "task": "arc078_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 200,
+      "task": "agc017_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 201,
+      "task": "abc065_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 202,
+      "task": "abc064_c",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 203,
+      "task": "agc015_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 204,
+      "task": "arc074_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 205,
+      "task": "arc074_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 206,
+      "task": "abc061_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 207,
+      "task": "abc061_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 208,
+      "task": "abc060_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 209,
+      "task": "arc073_b",
+      "stratum": "known_strong_overlap",
+      "status": "contest_limit",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 210,
+      "task": "agc013_f",
+      "stratum": "known_strong_overlap",
+      "status": "input_rejected",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 211,
+      "task": "arc071_c",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 212,
+      "task": "agc012_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 213,
+      "task": "agc012_e",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 214,
+      "task": "abc057_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 215,
+      "task": "abc057_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 216,
+      "task": "abc056_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 217,
+      "task": "agc011_d",
+      "stratum": "known_strong_overlap",
+      "status": "structural_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 218,
+      "task": "arc069_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 219,
+      "task": "abc054_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 220,
+      "task": "abc054_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 221,
+      "task": "abc054_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 222,
+      "task": "arc068_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 223,
+      "task": "agc009_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 224,
+      "task": "agc009_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 225,
+      "task": "arc067_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 226,
+      "task": "agc008_f",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 227,
+      "task": "abc050_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 228,
+      "task": "arc066_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 229,
+      "task": "arc066_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 230,
+      "task": "abc049_b",
+      "stratum": "known_strong_overlap",
+      "status": "validator_failure",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": null,
+      "checks": {},
+      "issues": {}
+    },
+    {
+      "row": 231,
+      "task": "arc065_a",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 232,
+      "task": "arc065_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 233,
+      "task": "arc065_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 234,
+      "task": "arc064_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 235,
+      "task": "agc007_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 236,
+      "task": "abc047_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 237,
+      "task": "agc006_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 238,
+      "task": "arc062_d",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 239,
+      "task": "agc005_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 2,
+        "rendered_pattern_ids": 6,
+        "rendered_case_ids_including_refs": 6,
+        "rendered_recipe_ids_including_refs": 6
+      },
+      "issues": {}
+    },
+    {
+      "row": 240,
+      "task": "abc045_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 241,
+      "task": "arc061_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 242,
+      "task": "agc004_f",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 243,
+      "task": "abc044_b",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 244,
+      "task": "arc060_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 245,
+      "task": "arc060_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 246,
+      "task": "agc003_c",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 247,
+      "task": "arc059_d",
+      "stratum": "no_observed_overlap_no_pre_extraction_proof",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 248,
+      "task": "abc042_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 1,
+        "patterns": 1,
+        "recipes": 1
+      },
+      "reported_exclusions": {
+        "patterns": 1,
+        "cases": 1,
+        "recipes": 1
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 249,
+      "task": "agc001_a",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    },
+    {
+      "row": 250,
+      "task": "agc001_e",
+      "stratum": "known_strong_overlap",
+      "status": "semantic_unknown",
+      "expected_exclusions": {
+        "cases": 0,
+        "patterns": 0,
+        "recipes": 0
+      },
+      "reported_exclusions": {
+        "patterns": 0,
+        "cases": 0,
+        "recipes": 0
+      },
+      "checks": {
+        "retrievals": 1,
+        "ranked_pattern_ids": 15,
+        "actual_requests": 3,
+        "rendered_pattern_ids": 9,
+        "rendered_case_ids_including_refs": 9,
+        "rendered_recipe_ids_including_refs": 9
+      },
+      "issues": {}
+    }
+  ]
+}

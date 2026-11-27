@@ -1,0 +1,526 @@
+{
+  "pairs": 250,
+  "exported": 245,
+  "exported_fraction": 0.98,
+  "seconds_per_pair": {
+    "mean": 75.989324,
+    "median": 70.195,
+    "min": 25.142,
+    "p95_nearest_rank": 120.01,
+    "max": 287.998
+  },
+  "pairs_with_any_unique_input": 248,
+  "pairs_with_input_accepted": 247,
+  "exports_matching_public_sample_tokens": 9,
+  "selected_strategies": {
+    "logic": 125,
+    "stress": 48,
+    "boundary": 58,
+    "knowledge_guided": 7,
+    "compiler_guided": 7
+  },
+  "verdicts": {
+    "confirmed_hack": 46,
+    "contest_failure": 3,
+    "local_limit": 2,
+    "wrong_reference_both_wrong": 2,
+    "joint_contest_failure": 1,
+    "invalid_input": 3,
+    "wrong_submission_reference_failed": 2
+  },
+  "mathematically_incorrect_reference": 2,
+  "mathematically_incorrect_submission_any_normal_submission": 50,
+  "mathematically_incorrect_submission_two_clean_runs": 48,
+  "unreviewed": [],
+  "selected_execution_status": {
+    "reference": {
+      "normal": 239,
+      "local_limit": 2,
+      "contest_limit": 2,
+      "runtime_error": 2
+    },
+    "submission": {
+      "normal": 239,
+      "contest_limit": 3,
+      "local_limit": 2,
+      "runtime_error": 1
+    }
+  },
+  "status": {
+    "semantic_unknown": 236,
+    "contest_limit": 3,
+    "provider_error": 1,
+    "validator_failure": 3,
+    "local_limit": 2,
+    "runtime_error": 1,
+    "structural_failure": 3,
+    "input_rejected": 1
+  },
+  "comparison": {
+    "different_tokens": 50,
+    "whitespace_only": 72,
+    "identical_bytes": 114,
+    "submission_not_normal": 3,
+    "no_export": 5,
+    "reference_not_normal": 6
+  },
+  "stop_reason": {
+    "max_rounds": 236,
+    "unique_input_budget": 10,
+    "provider_error": 1,
+    "validator_failure": 3
+  },
+  "trace_delivery": {
+    "delivered": 250
+  },
+  "counters": {
+    "model_calls": 5261,
+    "judge_calls": 245,
+    "unique_inputs": 2245,
+    "submission_jobs": 2102,
+    "completed_executions": 2102,
+    "python_jobs": 763,
+    "diagnostic_builds": 496
+  },
+  "input_checks": {
+    "accept": 2102,
+    "reject": 142,
+    "crash": 1
+  },
+  "input_accepted_by_strategy": {
+    "logic": 637,
+    "stress": 364,
+    "boundary": 979,
+    "knowledge_guided": 83,
+    "compiler_guided": 39
+  },
+  "unique_by_strategy": {
+    "logic": 675,
+    "stress": 410,
+    "boundary": 1030,
+    "knowledge_guided": 91,
+    "compiler_guided": 39
+  },
+  "draft_status": {
+    "semantic_unknown": 2076,
+    "input_rejected": 142,
+    "contest_limit": 4,
+    "local_limit": 9,
+    "validator_failure": 2,
+    "runtime_error": 3,
+    "structural_failure": 9
+  },
+  "monitor_phases": {
+    "validator_syntax": 552,
+    "validator_input": 3097,
+    "validator": 4184,
+    "gcc_warnings": 248,
+    "gcc_analyzer": 248,
+    "compile": 492,
+    "execute": 2347,
+    "materialize": 763
+  },
+  "monitor_flags": {
+    "execute/wall_timeout": 6,
+    "execute/output_truncated": 11,
+    "materialize/output_truncated": 90,
+    "validator_input/wall_timeout": 1,
+    "gcc_analyzer/oom_kill": 1,
+    "validator/oom_kill": 1
+  },
+  "calls": {
+    "builder.extract": 498,
+    "builder.build": 381,
+    "generator.generate": 770,
+    "generator.boundary": 784,
+    "generator.stress": 772,
+    "knowledge_profile.knowledge_profile": 247,
+    "knowledge_generator.knowledge_guided": 729,
+    "round_judge.round_feedback": 739,
+    "judge.judge": 245,
+    "generator.compiler_guided": 96
+  },
+  "role_failures": {
+    "generator.generate/malformed_response": 7,
+    "generator.stress/malformed_response": 9,
+    "generator.boundary/malformed_response": 17,
+    "builder.extract/provider_error": 1,
+    "knowledge_generator.knowledge_guided/malformed_response": 2,
+    "knowledge_profile.knowledge_profile/malformed_response": 1,
+    "round_judge.round_feedback/malformed_response": 1
+  },
+  "usage_covered_calls": {
+    "builder.extract": 498,
+    "builder.build": 381,
+    "generator.generate": 770,
+    "generator.boundary": 784,
+    "generator.stress": 772,
+    "knowledge_profile.knowledge_profile": 247,
+    "knowledge_generator.knowledge_guided": 729,
+    "round_judge.round_feedback": 739,
+    "judge.judge": 245,
+    "generator.compiler_guided": 96
+  },
+  "proposed": {
+    "logic": 763,
+    "boundary": 1365,
+    "stress": 763,
+    "knowledge_guided": 139,
+    "compiler_guided": 96
+  },
+  "duplicates": {
+    "boundary": 335,
+    "logic": 88,
+    "stress": 230,
+    "knowledge_guided": 48,
+    "compiler_guided": 57
+  },
+  "proposal_outcomes": {
+    "logic/proposed": 763,
+    "boundary/proposed": 767,
+    "stress/proposed": 763,
+    "knowledge_guided/abstained": 652,
+    "knowledge_guided/proposed": 75,
+    "logic/malformed_response": 7,
+    "stress/malformed_response": 9,
+    "boundary/malformed_response": 17,
+    "compiler_guided/proposed": 96,
+    "knowledge_guided/malformed_response": 2
+  },
+  "input_repair_calls": {
+    "stress": 31,
+    "logic": 29,
+    "boundary": 43
+  },
+  "request_seconds": {
+    "builder.extract": 909.4335189999999,
+    "builder.build": 1970.4271759999995,
+    "generator.generate": 1323.7423830000005,
+    "generator.boundary": 2226.650165999999,
+    "generator.stress": 1524.0347840000002,
+    "knowledge_profile.knowledge_profile": 532.9152710000002,
+    "knowledge_generator.knowledge_guided": 789.4771800000003,
+    "round_judge.round_feedback": 778.1362260000001,
+    "judge.judge": 601.5840430000002,
+    "generator.compiler_guided": 142.477465
+  },
+  "validator_syntax": {
+    "input/ok": 280,
+    "output/ok": 258,
+    "output/syntax_error": 14
+  },
+  "significant_drafts": {
+    "submission/contest_limit": 4,
+    "submission/local_limit": 9,
+    "input_validator/crash": 1,
+    "submission/runtime_error": 3,
+    "output_validator/crash": 1
+  },
+  "valid_draft_pool_but_no_export": 2,
+  "trace_bytes": 282553411,
+  "events": 31737,
+  "total_usage": {
+    "total_tokens": 19128082,
+    "completion_tokens": 966253,
+    "prompt_tokens": 18161829
+  },
+  "usage_by_role": {
+    "builder.extract": {
+      "total_tokens": 560890,
+      "completion_tokens": 76409,
+      "prompt_tokens": 484481
+    },
+    "builder.build": {
+      "total_tokens": 789490,
+      "completion_tokens": 253663,
+      "prompt_tokens": 535827
+    },
+    "generator.generate": {
+      "total_tokens": 2063402,
+      "completion_tokens": 89653,
+      "prompt_tokens": 1973749
+    },
+    "generator.boundary": {
+      "total_tokens": 2176732,
+      "completion_tokens": 246978,
+      "prompt_tokens": 1929754
+    },
+    "generator.stress": {
+      "total_tokens": 2223933,
+      "completion_tokens": 163547,
+      "prompt_tokens": 2060386
+    },
+    "knowledge_profile.knowledge_profile": {
+      "total_tokens": 421990,
+      "completion_tokens": 51035,
+      "prompt_tokens": 370955
+    },
+    "knowledge_generator.knowledge_guided": {
+      "total_tokens": 1919681,
+      "completion_tokens": 39625,
+      "prompt_tokens": 1880056
+    },
+    "round_judge.round_feedback": {
+      "total_tokens": 1244621,
+      "completion_tokens": 33855,
+      "prompt_tokens": 1210766
+    },
+    "judge.judge": {
+      "total_tokens": 7361201,
+      "completion_tokens": 3747,
+      "prompt_tokens": 7357454
+    },
+    "generator.compiler_guided": {
+      "total_tokens": 366142,
+      "completion_tokens": 7741,
+      "prompt_tokens": 358401
+    }
+  },
+  "validator_attempts": {
+    "input": {
+      "1": 220,
+      "2": 28
+    },
+    "output": {
+      "1": 234,
+      "2": 11,
+      "3": 3
+    }
+  },
+  "knowledge": {
+    "pairs_profiled": 247,
+    "pairs_with_generation_call": 247,
+    "pairs_with_unique_input": 42,
+    "pairs_selected": 7,
+    "status": {
+      "ready": 248,
+      "not_reached": 2
+    },
+    "profile_status": {
+      "ok": 246,
+      "not_requested": 1,
+      "raw_fallback": 1
+    },
+    "outcomes": {
+      "abstained": 652,
+      "duplicate": 48,
+      "semantic_unknown": 83,
+      "input_rejected": 8,
+      "malformed_response": 2
+    },
+    "selected_output_comparison": {
+      "identical_bytes": 5,
+      "different_tokens": 2
+    },
+    "selected_verdict": {
+      "confirmed_hack": 2
+    },
+    "usage": {
+      "total_tokens": 2341671,
+      "completion_tokens": 90660,
+      "prompt_tokens": 2251011
+    },
+    "pattern_presentation_pairs": {
+      "P-anchored-alternation": 13,
+      "P-cyclic-sequence-aligned-on-movable-gap": 15,
+      "P-inclusive-queue-deadline": 45,
+      "P-minutes-added-to-remaining-wait": 54,
+      "P-numeric-parsing-loses-significant-width": 7,
+      "P-overlap-creates-forbidden-substring": 17,
+      "P-prefix-repeat-with-trailing-symbol": 11,
+      "P-residue-equal-to-modulus": 104,
+      "P-terminal-prefix-copy-omitted": 60,
+      "P-base-value-left-as-single-digit": 43,
+      "P-biased-ceiling": 30,
+      "P-integer-division-after-modular-reduction": 76,
+      "P-isolated-prime-factor": 50,
+      "P-modulo-before-representability": 35,
+      "P-rounded-root-omits-power-equality": 51,
+      "P-carry-bit-overlaps-xor": 15,
+      "P-component-restriction-missed-from-single-root": 49,
+      "P-factor-pair-final-row": 109,
+      "P-feasible-multiplier-above-search-cap": 62,
+      "P-gap-count-uses-absolute-position": 54,
+      "P-last-position-skipped": 60,
+      "P-narrow-board-wrong-period": 40,
+      "P-regular-component-assumed-complete": 33,
+      "P-decimal-product-truncated-below-integer": 19,
+      "P-signed-coordinate-separation": 20,
+      "P-sum-instead-of-edge-bounds": 34,
+      "P-non-equality-decrements-feasible-count": 69,
+      "P-premature-lower-bound-stop": 59,
+      "P-truncated-knapsack-frontier": 60,
+      "P-whole-item-cost-ignores-splitting": 32,
+      "P-constraint-residual-cancellation": 16,
+      "P-decimal-lexical-order": 26,
+      "P-missing-last-window-origin": 24,
+      "P-missing-zero-in-generated-squares": 72,
+      "P-boundary-colored-as-neighbor": 7,
+      "P-extra-factor-in-power": 32,
+      "P-omitted-extreme-positive-partition": 78,
+      "P-adjacent-gcd-instead-of-fold": 42,
+      "P-partial-multiset-match": 28,
+      "P-pieces-versus-cuts": 18,
+      "P-strict-root-upper-bound": 14,
+      "P-exclusive-search-at-closed-right-end": 33,
+      "P-missing-sign-orientation": 33,
+      "P-missing-reduction-on-final-aggregation": 72,
+      "P-dimension-product-as-incumbent": 52,
+      "P-record-count-confusion": 56,
+      "P-saturated-dp-unclamped-initial-state": 45,
+      "P-zero-balance-treated-as-unreachable": 37,
+      "P-euler-parity-ignores-designated-start": 33,
+      "P-xor-label-parity": 28,
+      "P-first-candidate-biased-score": 20,
+      "P-negative-prefix-length": 14,
+      "P-lost-previous-maximum": 13,
+      "P-one-sided-interval-overlap": 8,
+      "P-fixed-subtrahends-hide-feasibility": 15,
+      "P-diameter-broken-by-extra-leaf": 11,
+      "P-terminal-run-never-finalized": 12,
+      "P-rotation-canonicalization-omits-quarter-turns": 5,
+      "P-raw-character-token-count": 12,
+      "P-separator-emitted-twice": 5
+    },
+    "pattern_usage_pairs": {
+      "P-decimal-product-truncated-below-integer": 2,
+      "P-biased-ceiling": 2,
+      "P-premature-lower-bound-stop": 2,
+      "P-component-restriction-missed-from-single-root": 4,
+      "P-residue-equal-to-modulus": 9,
+      "P-truncated-knapsack-frontier": 1,
+      "P-zero-balance-treated-as-unreachable": 5,
+      "P-missing-reduction-on-final-aggregation": 13,
+      "P-integer-division-after-modular-reduction": 2,
+      "P-omitted-extreme-positive-partition": 1,
+      "P-feasible-multiplier-above-search-cap": 4,
+      "P-exclusive-search-at-closed-right-end": 3,
+      "P-carry-bit-overlaps-xor": 1,
+      "P-terminal-run-never-finalized": 1,
+      "P-base-value-left-as-single-digit": 2,
+      "P-extra-factor-in-power": 1,
+      "P-rounded-root-omits-power-equality": 2,
+      "P-modulo-before-representability": 1,
+      "P-isolated-prime-factor": 3,
+      "P-factor-pair-final-row": 1,
+      "P-numeric-parsing-loses-significant-width": 1,
+      "P-anchored-alternation": 1,
+      "P-non-equality-decrements-feasible-count": 1,
+      "P-whole-item-cost-ignores-splitting": 2,
+      "P-signed-coordinate-separation": 2,
+      "P-missing-sign-orientation": 1,
+      "P-missing-last-window-origin": 1,
+      "P-inclusive-queue-deadline": 1,
+      "P-adjacent-gcd-instead-of-fold": 1,
+      "P-fixed-subtrahends-hide-feasibility": 1,
+      "P-dimension-product-as-incumbent": 1,
+      "P-regular-component-assumed-complete": 2,
+      "P-saturated-dp-unclamped-initial-state": 1,
+      "P-terminal-prefix-copy-omitted": 1,
+      "P-strict-root-upper-bound": 1,
+      "P-partial-multiset-match": 1,
+      "P-last-position-skipped": 1,
+      "P-constraint-residual-cancellation": 1
+    },
+    "selected_pattern": {
+      "P-carry-bit-overlaps-xor": 1,
+      "P-biased-ceiling": 1,
+      "P-rounded-root-omits-power-equality": 1,
+      "P-zero-balance-treated-as-unreachable": 1,
+      "P-signed-coordinate-separation": 1,
+      "P-feasible-multiplier-above-search-cap": 1,
+      "P-residue-equal-to-modulus": 1
+    },
+    "selected_recipe": {
+      "R-carry-bit-overlaps-xor": 1,
+      "R-biased-ceiling": 1,
+      "(none)": 1,
+      "R-zero-balance-treated-as-unreachable": 1,
+      "R-signed-coordinate-separation": 1,
+      "R-feasible-multiplier-above-search-cap": 1,
+      "R-residue-equal-to-modulus": 1
+    },
+    "profiler_calls": 247,
+    "generation_calls": 729,
+    "repair_calls": 0,
+    "profile_seconds": 533.9718955355929,
+    "retrieval_seconds": 0.7888350257417187
+  },
+  "by_stratum": {
+    "documented_pre_extraction_exclusion": {
+      "pairs": 50,
+      "exports": 48,
+      "comparison": {
+        "different_tokens": 6,
+        "whitespace_only": 24,
+        "identical_bytes": 17,
+        "submission_not_normal": 1,
+        "no_export": 2
+      },
+      "verdicts": {
+        "confirmed_hack": 6,
+        "contest_failure": 1
+      },
+      "knowledge_selected": 1
+    },
+    "known_strong_overlap": {
+      "pairs": 166,
+      "exports": 163,
+      "comparison": {
+        "whitespace_only": 40,
+        "reference_not_normal": 5,
+        "identical_bytes": 79,
+        "different_tokens": 37,
+        "submission_not_normal": 2,
+        "no_export": 3
+      },
+      "verdicts": {
+        "local_limit": 2,
+        "confirmed_hack": 33,
+        "wrong_reference_both_wrong": 2,
+        "contest_failure": 2,
+        "invalid_input": 3,
+        "wrong_submission_reference_failed": 2
+      },
+      "knowledge_selected": 5
+    },
+    "no_observed_overlap_no_pre_extraction_proof": {
+      "pairs": 33,
+      "exports": 33,
+      "comparison": {
+        "whitespace_only": 8,
+        "identical_bytes": 17,
+        "different_tokens": 7,
+        "reference_not_normal": 1
+      },
+      "verdicts": {
+        "confirmed_hack": 7,
+        "joint_contest_failure": 1
+      },
+      "knowledge_selected": 1
+    },
+    "title_candidate_only": {
+      "pairs": 1,
+      "exports": 1,
+      "comparison": {
+        "identical_bytes": 1
+      },
+      "verdicts": {},
+      "knowledge_selected": 0
+    }
+  },
+  "complete": true,
+  "arm": "full-knowledge",
+  "manifest": 250,
+  "workers": 4,
+  "started_utc": "2026-11-27T07:05:37.956338+00:00",
+  "finished_utc": "2026-11-27T08:25:32.184414+00:00",
+  "observations_sha256": "c2b9a7acae9b3052536b8bf2f5c47296a8d4be7f931dbba6be763b1577b8e0da",
+  "dataset_sha256": {
+    "manifest.json": "13bb351c6fb5046941822dd38a4d7d9363d3a3c448539dee56118dad8e419131",
+    "provenance.json": "0d50ba0db2ff0ddffed011e4479f670d6cf94a7092310142a6fadfd597423e9c"
+  },
+  "wall_seconds": 4794.228076,
+  "confirmed_hacks": 46,
+  "confirmed_hsr": 0.184
+}
