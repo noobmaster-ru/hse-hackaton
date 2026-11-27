@@ -1,0 +1,60 @@
+{
+  "expected_pairs": 250,
+  "processed_pairs": 250,
+  "candidates": 249,
+  "inference_status": {
+    "candidate_generated": 249,
+    "malformed_response": 1
+  },
+  "evaluation_status": {
+    "evaluated": 249,
+    "no_candidate": 1
+  },
+  "llm_calls": 250,
+  "calls_without_usage": 0,
+  "reported_tokens": {
+    "prompt_tokens": 300591,
+    "completion_tokens": 18445,
+    "total_tokens": 319036
+  },
+  "calls_missing_token_field": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "generation_seconds_sum": 373.5815217261552,
+  "evaluation_seconds_sum": 1368.5935233490309,
+  "wall_seconds": 440.13332026300486,
+  "execution_status": {
+    "submission": {
+      "normal": 249
+    },
+    "reference": {
+      "normal": 247,
+      "contest_limit.time_seconds": 1,
+      "runtime_error": 1
+    }
+  },
+  "both_normal": 247,
+  "comparisons": {
+    "different_tokens": 20,
+    "whitespace_only": 83,
+    "identical_bytes": 144,
+    "no_candidate": 1,
+    "execution_unavailable": 2
+  },
+  "raw_mismatches": 103,
+  "observed_mismatches": 20,
+  "proxy_hsr": 0.08,
+  "adjudications": {
+    "confirmed_hack": 16,
+    "no_hack": 85,
+    "invalid_input": 3,
+    "unresolved": 1
+  },
+  "candidates_needing_review": 1,
+  "confirmed_hacks": 16,
+  "confirmed_lower_bound": 0.064,
+  "hsr": null,
+  "confirmed_fraction_of_candidates": null
+}

@@ -1,0 +1,11 @@
+{
+  "since": "2026-11-27T06:58:12.781762+00:00",
+  "until": "2026-11-27T07:05:32.915056+00:00",
+  "kernel_records_in_window": 12,
+  "docker_unit_records_in_window": 1971,
+  "docker_service_start_events": 0,
+  "docker_service_stop_events": 0,
+  "oom_kill_events": 0,
+  "docker_unit_error_priority_events": 0,
+  "kernel_oom_trigger_by_scope": {}
+}
