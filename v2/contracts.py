@@ -170,6 +170,42 @@ def check_boundary(obj, statement):
             raise ResponseError("Boundary abstains with an empty array")
 
 
+PROFILE_LIMITS = {
+    "problem_tags": (8, 80), "algorithm_tags": (8, 80), "data_structure_tags": (8, 80),
+    "input_structure_tags": (8, 80), "code_signals": (8, 240), "search_queries": (5, 200),
+}
+
+
+def check_knowledge_profile(obj, statement):
+    exact(obj, *PROFILE_LIMITS)
+    for key, (count, chars) in PROFILE_LIMITS.items():
+        values = obj[key]
+        if not isinstance(values, list) or len(values) > count:
+            raise ResponseError(f"{key} must have up to {count} entries")
+        for value in values:
+            string(value, key, max_bytes=4 * chars)
+            if len(value) > chars or not value.isprintable():
+                raise ResponseError(f"{key} must contain short single-line strings")
+
+
+def check_knowledge_candidates(obj, statement):
+    exact(obj, "candidates")
+    batch = obj["candidates"]
+    if not isinstance(batch, list) or len(batch) > 3:
+        raise ResponseError("Expected up to three Knowledge candidates")
+    seen = set()
+    for item in batch:
+        exact(item, "input", "hypothesis", "pattern_id", "recipe_id")
+        string(item["input"], "input", empty=True)
+        check_hypothesis(item["hypothesis"])
+        string(item["pattern_id"], "pattern_id", max_bytes=256)
+        if item["recipe_id"] is not None:
+            string(item["recipe_id"], "recipe_id", max_bytes=256)
+        if item["input"] in seen:
+            raise ResponseError("Repeated Knowledge input within batch")
+        seen.add(item["input"])
+
+
 def check_compiler(obj, statement):
     exact(obj, "input", "hypothesis", "diagnostic_id")
     if all(value is None for value in obj.values()):
@@ -276,7 +312,8 @@ def parse_response(text, operation, statement):
               "build": check_build, "review": check_review, "review_input": check_review,
               "generate": check_generate, "boundary": check_boundary,
               "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge,
-              "round_feedback": check_feedback}
+              "round_feedback": check_feedback, "knowledge_profile": check_knowledge_profile,
+              "knowledge_guided": check_knowledge_candidates}
     obj, source = response_object(text)
     checks[operation](obj, statement)
     return obj, source

@@ -49,3 +49,7 @@ Inspect the `round_judge.round_feedback` generation and the following `round.fee
 ### Single-call experiment on the work server
 
 From the experiment checkout, use `sh run_baseline.sh` for one inference, or `sh run_baseline.sh --collect` for an ordered batch with offline execution. The launcher loads the existing OpenRouter and Langfuse credentials in the trusted process. The batch uses a fresh output directory, a separate inference state and the same pinned sandbox image for the submission and reference. The batch directory's `state/runs/<id>/events.jsonl` records each generator exchange. [Commands and artifact layout](../README.md#single-llm-baseline)
+
+### Local knowledge snapshot
+
+Place the schema-v1 directory on the trusted worker and pass its path to `--knowledge-path`. Snapshot files are read by the agent process outside the execution container. Keep private run reports and model traces with experiment artifacts. Reserve separate fresh output and state directories for each arm and pin the same sandbox image ID. [Profiles, split modes and commands](../README.md#knowledge-guided-generation)

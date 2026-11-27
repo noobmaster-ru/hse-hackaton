@@ -1,10 +1,12 @@
 """Strategy registry, statement-scoped diagnostic evidence, and judge card presentation."""
 import base64
 import json
+import math
 
 
 STRATEGIES = {"logic": "generate", "boundary": "boundary",
-              "compiler_guided": "compiler_guided", "stress": "stress"}
+              "compiler_guided": "compiler_guided", "stress": "stress",
+              "knowledge_guided": "knowledge_guided"}
 PROFILES = ("gcc_warnings", "gcc_analyzer")
 ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare", "-Wsign-compare",
                     "-Wparentheses", "-Wmisleading-indentation"}
@@ -15,7 +17,8 @@ def generation_config(value):
     if not isinstance(value, dict) or set(value) != {"strategies", "max_rounds", "max_unique_inputs"}:
         raise ValueError("Invalid generation configuration")
     flags = value["strategies"]
-    if not isinstance(flags, dict) or set(flags) not in ({"logic", "boundary"}, set(STRATEGIES)):
+    supported = ({"logic", "boundary"}, set(STRATEGIES) - {"knowledge_guided"}, set(STRATEGIES))
+    if not isinstance(flags, dict) or set(flags) not in supported:
         raise ValueError("Unknown or missing strategy switches")
     if any(type(flag) is not bool for flag in flags.values()):
         raise ValueError("Strategy switches must be boolean")
@@ -23,6 +26,43 @@ def generation_config(value):
         if type(value[key]) is not int or value[key] < 1:
             raise ValueError(f"Invalid generation budget {key}")
     return {**value, "strategies": {name: flags.get(name, False) for name in STRATEGIES}}
+
+
+KNOWLEDGE_DEFAULTS = {
+    "path": "knowledge", "usage_mode": "research", "retrieval_mode": "hybrid",
+    "top_k_patterns": 15, "patterns_per_round": 3, "cases_per_pattern": 1,
+    "recipes_per_pattern": 1, "max_context_bytes": 10000, "max_candidates_per_call": 3,
+    "weights": {"algorithm": .35, "problem": .15, "data_structure": .15, "text": .35},
+}
+
+
+def knowledge_config(overrides):
+    if not isinstance(overrides, dict) or overrides.keys() - KNOWLEDGE_DEFAULTS.keys():
+        raise ValueError("Unknown Knowledge configuration")
+    settings = {**KNOWLEDGE_DEFAULTS, **overrides}
+    path = settings["path"]
+    if not isinstance(path, str) or not path.strip() or "\0" in path:
+        raise ValueError("Invalid Knowledge path")
+    if settings["usage_mode"] not in ("contest", "research"):
+        raise ValueError("Unsupported Knowledge usage mode")
+    if settings["retrieval_mode"] not in ("hybrid", "bm25_only", "tags_only"):
+        raise ValueError("Unsupported Knowledge retrieval mode")
+    for key, low, high in (("top_k_patterns", 1, 1000), ("patterns_per_round", 1, 100),
+                           ("cases_per_pattern", 0, 20), ("recipes_per_pattern", 0, 20),
+                           ("max_context_bytes", 1, 65536), ("max_candidates_per_call", 1, 3)):
+        value = settings[key]
+        if type(value) is not int or not low <= value <= high:
+            raise ValueError(f"Invalid Knowledge setting {key}")
+    if settings["patterns_per_round"] > settings["top_k_patterns"]:
+        raise ValueError("patterns_per_round exceeds top_k_patterns")
+    weights = settings["weights"]
+    if not isinstance(weights, dict) or weights.keys() != KNOWLEDGE_DEFAULTS["weights"].keys():
+        raise ValueError("Invalid Knowledge weight keys")
+    if any(type(v) not in (float, int) or not 0 <= v <= 1e100 for v in weights.values()):
+        raise ValueError("Knowledge weights must be finite and nonnegative")
+    if not math.isfinite(sum(weights.values())) or not any(weights.values()):
+        raise ValueError("Invalid Knowledge weight total")
+    return {**settings, "weights": dict(weights)}
 
 
 def source_diagnostics(raw_by_profile):

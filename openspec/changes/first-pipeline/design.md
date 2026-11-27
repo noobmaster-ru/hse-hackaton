@@ -58,3 +58,7 @@ Each unprivileged Docker container has one CPU, no network, a read-only root, a 
 
 
 The [dataset collector](../collect-dataset/design.md) writes one observation per manifest entry. It uses the pipeline's recorded submission output and runs an available reference on the same final candidate input. Future calibration work includes scoring, ablations and sweeps, with dataset, problem, submission and run IDs, statuses and artifact hashes. Confirm Astra's ingestion interface before implementing it.
+
+## Knowledge-guided generation
+
+The run initializes enabled Knowledge before scheduling and requests a profile on its first allocated slot. The local loader validates the version, file identities and relationships of the three-layer research snapshot. A process can reuse immutable indexed data, while profile, cursor, provenance and repair bindings belong to the pair. Patterns are ranked first. Cases and recipes can enter a bundle only through eligible links. The existing transport handles profiling and text generation. The ordinary validators, sandbox and selection judge act on the proposed input. Retrieval evaluation consumes frozen search profiles independently of the provider. The experimental wrapper supplies public task identities and keeps the reference in the existing offline collector.

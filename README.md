@@ -63,6 +63,35 @@ python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybug
 
 The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All four generation strategies and the selection judge follow the regular pipeline. The collector runs the reference on the selected input. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
 
+### Knowledge-guided generation
+
+Set `generation.strategies.knowledge_guided` to `true` in a copy of the profile and supply `knowledge.path` for a schema-v1 snapshot. The default is off. Relative paths start at the repository root. Research snapshots require `knowledge.usage_mode=research`. Contest mode checks source and snapshot approval. For a single pair, pass the resulting profile to the ordinary entry point. [Runtime commands](#run-one-pair-on-the-work-server)
+
+The profiler reads the statement and the submitted program once when Knowledge first receives a slot. A malformed or empty profile falls back to a bounded lexical query. The retriever ranks eligible mathematical error patterns using query-tag coverage and Okapi BM25. The default weights are 0.35 for implementation algorithm, 0.15 for problem tags, 0.15 for data structure and 0.35 for text. Unspecified query groups drop out of the weighted mean. NFKC, case folding, identifier splitting and taxonomy aliases apply to search text. BM25 uses a separate document collection for each layer, with `k1=1.5` and `b=0.75`.
+
+The generator receives up to three fresh patterns from the top 15, with at most one linked case and one recipe per pattern. The complete serialized knowledge block fits in 10,000 UTF-8 bytes. Records carry evidence status, prerequisites and limitations. Each response supplies up to three concrete input strings within its round quota. The shared budget is still three rounds and 12 unique inputs. Repairs retain the original pattern and recipe. Each run records the search profile, ranking, bundle membership, timing and the origin of candidates in its private report. The updated role/contract fingerprint causes one cold build of earlier cached validators.
+
+For dataset experiments the named arms use the same profile, validator review setting, candidate budget and sandbox. Use a fresh output directory for each arm. The single-call baseline has its own command below.
+
+| `--arm` | Generators | Retrieval |
+| --- | --- | --- |
+| `full` | Logic, Boundary, Compiler-guided, Stress | Off |
+| `full-knowledge` | All five | Hybrid |
+| `knowledge-hybrid` | Knowledge only | Hybrid |
+| `knowledge-tags` | Knowledge only | Tag coverage |
+| `knowledge-bm25` | Knowledge only | BM25 |
+
+```sh
+python3 -m experiments.knowledge.retrieval_eval --kb "$KB" --output retrieval_eval.json
+python3 -m experiments.full_eval --dataset "$DATASET" --expected-pairs 250 \
+  --arm full-knowledge --knowledge-path "$KB" --split-mode strict \
+  --image "$IMAGE" --workers 4 --output "$SERIES/full"
+python3 -m v2.baseline.collector "$DATASET/manifest.json" "$SERIES/baseline/observations.jsonl" \
+  --image "$IMAGE" --workers 4
+```
+
+Strict knowledge retrieval checks pre-extraction exclusion of the target. Known target IDs, aliases and hashes filter both historical cases and the patterns or recipes derived from them. The current snapshot documents pre-extraction exclusions for TrickyBugs50. Use `--split-mode exploratory` to measure this snapshot on TrickyBugs250 and report matched strata separately. The full-250 rate cannot establish performance on unseen tasks. Reference execution takes place offline after selection. [Snapshot and retrieval diagnostics](reports/knowledge-generator-v1/REPORT.md)
+
 ### Single-LLM baseline
 
 One fresh Logic Generator call receives the problem statement and submitted C++. It returns one candidate and a short hypothesis, or abstains. A provider error or malformed answer ends the pair immediately. The generator uses the same model, settings, generator instructions and response schema as the full pipeline. The one-shot request contains no round quota or previous observations. Each pair starts a fresh history. Model traces and exact candidate bytes are available under the separate state directory.

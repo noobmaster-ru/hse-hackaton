@@ -39,3 +39,12 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 - **WHEN** the benchmark runs all 50 source pairs with the validator reviewer disabled
 - **THEN** build fresh validators using the statements' official examples and deterministic checks, use the configured generation strategies and judge, and collect the selected input and both observed streams in manifest order.
 - **AND** record the source and dataset hashes, effective configuration, pinned sandbox image and the pipeline run ID for each pair.
+
+### Requirement: Paired knowledge experiment
+
+The TrickyBugs experiment wrapper SHALL verify each source digest and official sample block against the declared cohort before collection. It SHALL accept the 50-pair and 250-pair cohorts and record the strategy arm, data fingerprints, split mode and sandbox image.
+
+#### Scenario: Offline reference isolation
+
+- **WHEN** running a knowledge arm on a known target
+- **THEN** forward only public problem identity and aliases to search. Preserve the five-field observation format and execute the reference on the selected candidate through the offline collector. A published success rate must state the denominator, split evidence and adjudication rules.

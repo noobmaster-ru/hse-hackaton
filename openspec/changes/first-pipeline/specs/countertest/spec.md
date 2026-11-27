@@ -121,3 +121,26 @@ A run SHALL prepare enabled validators once, then use the effective generation p
 
 - **WHEN** a search attempt is dispatched or an operational failure interrupts the search
 - **THEN** each attempt SHALL have a separate dispatch marker and checkpoint. Preserve exact per-attempt counts and completed observations, including an unknown count when execution is uncertain. Operational errors terminate with the CLI failure code and preserve accumulated evidence. Link generation calls, rounds, candidate IDs, checks, selection and export in one private trace. Large sanitized events SHALL be reassemblable from ordered parts.
+
+### Requirement: Optional knowledge-guided generation
+
+The system SHALL support a disabled-by-default strategy that retrieves transferable algorithmic error mechanisms from an approved local snapshot. Each run SHALL use a single immutable snapshot identity, separate search state and the shared candidate budget.
+
+#### Scenario: Disabled or unavailable knowledge
+
+- **WHEN** Knowledge is disabled or absent from a legacy profile
+- **THEN** preserve the original generator sequence, model requests and quotas and perform zero snapshot reads or profiling calls.
+- **WHEN** an enabled strategy encounters an empty, ineligible or corrupt snapshot
+- **THEN** record the skip reason and allow other enabled strategies to proceed.
+
+#### Scenario: Ranked mechanism and bound repair
+
+- **WHEN** a run allocates its first Knowledge slot
+- **THEN** profile the target once, rank eligible patterns with local tag coverage and BM25, select only explicitly linked eligible cases and recipes, and send a bounded bundle to the generator. An invalid profile falls back to lexical retrieval.
+- **WHEN** a generator supplies an input
+- **THEN** validate quota and binding against IDs in that request, register it through ordinary exact-byte deduplication, validators, execution and selection, and keep a replacement tied to its original mechanism.
+
+#### Scenario: Split and evidence
+
+- **WHEN** target provenance overlaps a historical case
+- **THEN** exclude the case and contaminated aggregate patterns and recipes before constructing any bundle. Strict benchmark mode requires evidence of pre-extraction exclusion. Preserve evidence status and keep offline references, unpublished target witnesses and evaluating outputs outside inference.

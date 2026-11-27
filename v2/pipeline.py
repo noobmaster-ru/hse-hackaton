@@ -12,7 +12,7 @@ import uuid
 
 from .contracts import statement_limits
 from .generation import (PROFILES, STRATEGIES, STREAMS, candidate_card, feedback_snapshot,
-                         generation_config, round_record, source_diagnostics)
+                         generation_config, knowledge_config, round_record, source_diagnostics)
 from .roles import Agents, ProviderError, ResponseError, VALIDATOR_VERSION
 from .sandbox import Sandbox
 from .trace import Trace
@@ -54,7 +54,9 @@ def check_config(config):
     required = {"agent_mode": "multi_agent", "provider": "openrouter",
                 "api_type": "openai_chat_completions", "tool_calling": False,
                 "model": "qwen/qwen3.6-27b"}
-    if set(config) != {*required, *groups, "generation", "prompt_version"}:
+    if "knowledge" in config or config["generation"]["strategies"]["knowledge_guided"]:
+        config["knowledge"] = knowledge_config(config.get("knowledge", {}))
+    if config.keys() - {"knowledge"} != {*required, *groups, "generation", "prompt_version"}:
         raise ValueError("Expected the top-level fields in profile.json")
     for group, fields in groups.items():
         if not isinstance(config[group], dict) or set(config[group]) != fields:
@@ -100,7 +102,7 @@ def check_config(config):
 
 class Run:
     def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
-                 *, validator_factory=accepted_validator):
+                 *, validator_factory=accepted_validator, knowledge_target=None):
         self.state = Path(state).resolve()
         run_id = uuid.uuid4().hex
         self.path = self.state / "runs" / run_id
@@ -114,6 +116,8 @@ class Run:
         self.submission_build = None
         self.validators = {}
         self.validator_factory = validator_factory
+        self.knowledge_target = knowledge_target
+        self.knowledge = None
         self.report = {"run_id": run_id, "status": "started", "configuration": config,
                        "prompt_schema_sha256": VALIDATOR_VERSION,
                        "created_at": time.time(), "priority": None, "hypothesis": None,
@@ -283,8 +287,9 @@ class Run:
     def register(self, proposal, context):
         self.draft_number += 1
         origin = {**context, "draft_id": f"p{self.draft_number:04}", "hypothesis": proposal["hypothesis"]}
-        if "diagnostic_id" in proposal:
-            origin["diagnostic_id"] = proposal["diagnostic_id"]
+        for field in ("diagnostic_id", "pattern_id", "recipe_id"):
+            if field in proposal:
+                origin[field] = proposal[field]
         if "generator_code" in proposal:
             directory = self.path / "generation" / origin["draft_id"]
             directory.mkdir(parents=True)
@@ -308,6 +313,8 @@ class Run:
             data = proposal["input"].encode()
         origin.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
         if data in self.seen:
+            if context["strategy"] == "knowledge_guided":
+                self.knowledge.record(origin, "duplicate", first_candidate_id=self.seen[data])
             self.trace.event("candidate.duplicate", origin, {"first_candidate_id": self.seen[data]})
             return None
         cid = f"c{len(self.seen) + 1:04}"
@@ -325,6 +332,9 @@ class Run:
         try:
             self.observe(record, data, directory)
         finally:
+            if context["strategy"] == "knowledge_guided":
+                self.knowledge.record(origin, record.get("status", "interrupted"), candidate_id=cid,
+                                      repaired="parent_id" in context)
             save_json(directory / "result.json", record)
             self.checkpoint()
         return record
@@ -347,16 +357,33 @@ class Run:
             key = "Rejected generator code" if strategy == "stress" else "Rejected input"
             evidence[key] = (self.path / parent.get("generator", parent["path"])).read_bytes().decode()
             evidence["Original hypothesis"] = parent["hypothesis"]
+        if strategy == "knowledge_guided":
+            prepared = self.knowledge.prepare(self, context, quota, parent)
+            if prepared is None:
+                self.trace.event("generator.proposal", {**context, "quota": quota},
+                                 {"count": 0, "status": "skipped",
+                                  "reason": self.knowledge.report.get("reason", "no_applicable_bundle")})
+                return []
+            knowledge_evidence, bindings = prepared
+            # Current observations already carry their actual submission stdout and provenance.
+            evidence.pop("Prior round feedback")
+            evidence.update(knowledge_evidence)
         self.report["strategies"][strategy]["calls"] += 1
         try:
-            drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
-                                         evidence, quota, ids)
+            if strategy == "knowledge_guided":
+                drafts, disposition = self.knowledge.generate(self, context, evidence, quota, bindings)
+            else:
+                drafts = self.agents.propose(STRATEGIES[strategy], self.statement, self.source, context,
+                                             evidence, quota, ids)
+                disposition = "proposed" if drafts else "abstained"
         except ResponseError as error:
+            if strategy == "knowledge_guided":
+                self.knowledge.record(context, "malformed_response")
             self.trace.event("generator.proposal", {**context, "quota": quota},
                              {"count": 0, "status": "malformed_response", "reason": str(error)})
             return []
         self.trace.event("generator.proposal", {**context, "quota": quota},
-                         {"count": len(drafts), "status": "proposed" if drafts else "abstained"})
+                         {"count": len(drafts), "status": disposition})
         return [record for draft in drafts if (record := self.register(draft, context)) is not None]
 
     def collect(self, active):
@@ -381,6 +408,8 @@ class Run:
                     break
                 capacity = max(1, free - len(order[index + 1:]))
                 slots = min(3, capacity) if strategy == "boundary" else 1
+                if strategy == "knowledge_guided":
+                    slots = min(self.config["knowledge"]["max_candidates_per_call"], capacity)
                 info["calls"].append(strategy)
                 originals = self.proposals(strategy, number, snapshot, slots)
                 rejects.extend(d for d in originals if d["status"] == "input_rejected")
@@ -427,9 +456,19 @@ class Run:
         self.prepare()
         if flags["compiler_guided"]:
             self.diagnostic_evidence()
+        if flags["knowledge_guided"]:
+            from .knowledge.strategy import KnowledgeStrategy
+            self.report["knowledge"] = {}
+            self.knowledge = KnowledgeStrategy(self.config["knowledge"], self.knowledge_target, self.report["knowledge"],
+                                               self.statement, self.source)
+            if self.knowledge.report["status"] == "skipped":
+                self.report["strategies"]["knowledge_guided"].update(status="skipped", reason=self.knowledge.report["reason"])
+            self.trace.event("knowledge.snapshot", {"usage_mode": self.config["knowledge"]["usage_mode"]},
+                             self.report["knowledge"].copy())
         active = [k for k, s in self.report["strategies"].items() if s["status"] == "enabled"]
         self.stage("generation", "started")
-        self.report["stop_reason"] = self.collect(active) if active else self.report["strategies"]["compiler_guided"]["reason"]
+        self.report["stop_reason"] = self.collect(active) if active else next(
+            info["reason"] for name, info in self.report["strategies"].items() if flags[name])
         self.stage("generation", "completed", reason=self.report["stop_reason"])
         pool = {d["candidate_id"]: d for d in self.report["drafts"] if d["status"] != "input_rejected"}
         self.report["eligible_candidate_ids"] = list(pool)
@@ -501,7 +540,7 @@ class Run:
 
 
 def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace,
-        validator_factory=accepted_validator):
+        validator_factory=accepted_validator, knowledge_target=None):
     config = check_config(config)
     return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
-               validator_factory=validator_factory).finish()
+               validator_factory=validator_factory, knowledge_target=knowledge_target).finish()

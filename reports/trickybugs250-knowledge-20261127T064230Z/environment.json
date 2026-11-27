@@ -1,0 +1,47 @@
+{
+  "at_utc": "2026-11-27T06:49:50.828280+00:00",
+  "snapshot": {
+    "main_base": "ddfd0f1aa88a4923250e74b3e169c979733178f9",
+    "docker_image_id": "sha256:d4c4f9f7d838cd45f35ffe8fa7e038bd3ee334c0ebe48ad8a6b5b57f1d50823a",
+    "image_file_hashes": {
+      "/tmp/monitor": "8a432a7119935a3d0da47da558d6e34550cc147c4e101fe4a63098534b79673e",
+      "/usr/local/bin/monitor": "8a432a7119935a3d0da47da558d6e34550cc147c4e101fe4a63098534b79673e",
+      "/usr/local/lib/v2_validate.py": "ce364d7fff9f95b1bb52e99915e421d2483cba0cbd512e3e6fb93f9c7debd4aa",
+      "/usr/local/lib/v2_materialize.py": "99184a2c4690ca6184471ce838246a611de871d656a7872485aad79a8e524a35"
+    },
+    "public_sample_pairs": 764,
+    "dataset_copy_bytes_verified_files": 754,
+    "all_headers_match_limits": 250
+  },
+  "system": {
+    "logical_cores": 8,
+    "host_memory_kib": {
+      "MemTotal": 16369960,
+      "MemAvailable": 11559552
+    },
+    "load": [
+      0.60400390625,
+      0.62109375,
+      0.5439453125
+    ],
+    "free_disk_bytes": 76293877760,
+    "active_containers": [
+      "hackathon-v2-tracing-web-1",
+      "hackathon-v2-tracing-worker-1",
+      "hackathon-v2-tracing-store-1",
+      "hackathon-v2-tracing-clickhouse-1",
+      "hackathon-v2-tracing-postgres-1",
+      "hackathon-v2-tracing-redis-1"
+    ]
+  },
+  "key_preflight": {
+    "limit": 50,
+    "limit_remaining": 40.715577335,
+    "usage": 9.284422665
+  },
+  "tracing_health": {
+    "status": "OK",
+    "version": "3.150.0"
+  },
+  "calls_to_paid_completion_endpoint": 0
+}

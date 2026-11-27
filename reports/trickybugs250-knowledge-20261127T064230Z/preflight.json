@@ -1,0 +1,126 @@
+{
+  "group": "trickybugs250-knowledge-20261127T064230Z",
+  "time": "2026-11-27T06:48:47.235832+00:00",
+  "dataset": {
+    "tasks": 250,
+    "verified_files": 750,
+    "official_sample_pairs": 764,
+    "manifest_sha256": "13bb351c6fb5046941822dd38a4d7d9363d3a3c448539dee56118dad8e419131",
+    "provenance_sha256": "0d50ba0db2ff0ddffed011e4479f670d6cf94a7092310142a6fadfd597423e9c",
+    "first50_byte_matched": true,
+    "time_seconds_range": [
+      1.0,
+      5.0
+    ],
+    "memory_mib_values": [
+      256,
+      512,
+      976,
+      1024
+    ]
+  },
+  "snapshot": {
+    "build_id": "kb-v1-e481e4e9fe083d3d",
+    "scope": "Historical functional programming errors; competition eligibility unconfirmed.",
+    "status": "research_only",
+    "manifest_files_verified": 15,
+    "counts": {
+      "cases": 6510,
+      "patterns": 60,
+      "problems": 2325,
+      "recipes": 61,
+      "verified_cases": 4
+    },
+    "excluded_inputs": [
+      "datasets/trickybugs50/manifest.json",
+      "datasets/trickybugs50/provenance.json",
+      "reports/trickybugs50-20261124T212259Z-ykm09fx_/source-manifest.json",
+      "knowledge/splits/codeforces-title-check.json",
+      "knowledge/splits/openr1-problem-aliases.json"
+    ],
+    "pre_extraction_exclusions_by_split": {
+      "trickybugs50": 50,
+      "acceptance": 2
+    },
+    "quarantine_ids": 3,
+    "broken_case_links": 0,
+    "source_license_status_counts": {
+      "codehacks/figshare_cc_by_4_0_derivatives_and_numeric_data_only": 4140,
+      "openr1/derived_metadata_only": 151,
+      "trickybugs/metadata_and_derived_only": 2219
+    }
+  },
+  "cohorts": {
+    "all": {
+      "tasks": 250,
+      "pre_extraction_rule": {
+        "excluded_problem_id": 50,
+        "None": 200
+      },
+      "strong_overlap_tasks": 166,
+      "case_overlap_by_field": {
+        "alias_or_canonical": 166,
+        "archive_code_locator": 163,
+        "canonical_id": 166,
+        "normalized_code": 163,
+        "normalized_statement": 166,
+        "statement_hash": 166,
+        "submission_hash": 161,
+        "reference_hash": 14
+      },
+      "possible_title_match_tasks": 5,
+      "new_title_only_candidates_tasks": 5
+    },
+    "original50": {
+      "tasks": 50,
+      "pre_extraction_rule": {
+        "excluded_problem_id": 50
+      },
+      "strong_overlap_tasks": 0,
+      "case_overlap_by_field": {},
+      "possible_title_match_tasks": 0,
+      "new_title_only_candidates_tasks": 0
+    },
+    "additional200": {
+      "tasks": 200,
+      "pre_extraction_rule": {
+        "None": 200
+      },
+      "strong_overlap_tasks": 166,
+      "case_overlap_by_field": {
+        "alias_or_canonical": 166,
+        "archive_code_locator": 163,
+        "canonical_id": 166,
+        "normalized_code": 163,
+        "normalized_statement": 166,
+        "statement_hash": 166,
+        "submission_hash": 161,
+        "reference_hash": 14
+      },
+      "possible_title_match_tasks": 5,
+      "new_title_only_candidates_tasks": 5
+    }
+  },
+  "distinct_overlapping_cases": 2084,
+  "directly_affected_patterns": 24,
+  "directly_affected_recipes": 24,
+  "directly_affected_cases_including_title_suspects": 2089,
+  "directly_affected_patterns_including_title_suspects": 24,
+  "directly_affected_recipes_including_title_suspects": 24,
+  "normalized_title_candidate_cases_beyond_canonical_and_hash": 5,
+  "strata": {
+    "documented_pre_extraction_exclusion": 50,
+    "known_strong_overlap": 166,
+    "no_observed_overlap_no_pre_extraction_proof": 33,
+    "title_candidate_only": 1
+  },
+  "checkpoint_exclusions": {
+    "excluded_problem_id": 449
+  },
+  "snapshot_files_sha256": {
+    "manifest": "088b6784c700b0754364d4d619366f9fe8369ee202ad022465077e157eb0855f",
+    "published_denylist": "2b5cfc44280814668c049d3f997771e2c9fa56e1bd6d4fc73bccddd298f3bd6a",
+    "tricky_preextraction_checkpoint": "33d30b230d45aab84b34a52200b0c4569c5979babc8113b9e8d5b2b6840ea916"
+  },
+  "paid_model_calls": 0
+}

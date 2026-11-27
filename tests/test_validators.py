@@ -89,7 +89,7 @@ class ValidatorProfileTests(unittest.TestCase):
         self.assertEqual(actual["validator_review"], {"max_tokens": 320, "retry_max_tokens": 16384})
         self.assertEqual(actual["sandbox"]["generated_input_bytes"], 1048576)
         self.assertEqual(actual["generation"]["strategies"], {
-            "logic": True, "boundary": True, "compiler_guided": False, "stress": False})
+            "logic": True, "boundary": True, "compiler_guided": False, "stress": False, "knowledge_guided": False})
         self.assertEqual(check_config(actual), actual)
 
     def test_validator_limits_and_exact_keys(self):

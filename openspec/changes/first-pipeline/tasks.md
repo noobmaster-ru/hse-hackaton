@@ -69,3 +69,9 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Replay both archived GCC profiles for all 50 tasks. Preserve 38 unique source findings and expose 23 defined-logic diagnostics in five tasks. Check `arc069_d` against both raw streams. Verify the signed-comparison fixture end to end, its diagnostic binding and the clean-source skip.
 - [x] Verify one ordinary build and three isolated executions, a rejected first draft, shared compiler evidence on success and failure, independent reference builds and simultaneous task runs.
 - [x] Inspect actual model requests for a frozen two-round snapshot, exact stdout, status, elapsed time and a candidate-bound judge comment. Cover missing and malformed comments, stream truncation, payload bounds and one final selection. [Measurements and reproduction](../../../reports/pipeline-20261127-42ef542f/REPORT.md)
+
+## Knowledge-guided generator V1
+
+- [x] Validate and index the real schema-v1 snapshot locally, filter by source and target provenance, and preserve linked evidence in bounded bundles.
+- [x] Add lazy profiling, stateless generation, bounded per-call quota, origin tracking and repair through the ordinary selection path. Verify disabled legacy profiles, strict skips and mixed operation.
+- [x] Freeze independent query labels and compare tags, BM25 and hybrid on the same 22 profiles. Record retrieval results, example failures and split evidence. [Diagnostics](../../../reports/knowledge-generator-v1/REPORT.md)

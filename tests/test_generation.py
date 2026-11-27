@@ -54,6 +54,9 @@ class Box(SandboxDouble):
         return super().submit(source, input, limits, directory)
 
 
+LEGACY_STRATEGIES = {k: STRATEGIES[k] for k in ("logic", "boundary", "compiler_guided", "stress")}
+
+
 class Model(ScriptedTransport):
     def __init__(self, overrides=None):
         super().__init__([])
@@ -145,9 +148,9 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("400 characters", failure["output"]["reason"])
 
     def test_examples_in_sent_requests_match_the_local_parser(self):
-        self.execute(config(STRATEGIES, rounds=1))
+        self.execute(config(LEGACY_STRATEGIES, rounds=1))
         for operation, request in self.model.requests:
-            if operation not in STRATEGIES.values():
+            if operation not in LEGACY_STRATEGIES.values():
                 continue
             with self.subTest(operation=operation):
                 prompt = request["messages"][-1]["content"]
@@ -185,7 +188,8 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(effective["sandbox"]["generated_input_bytes"], 1048576)
         cfg["generation"] = {"strategies": {"logic": False, "boundary": True}, "max_rounds": 3, "max_unique_inputs": 12}
         self.assertEqual(check_config(cfg)["generation"], config(["boundary"])["generation"])
-        self.assertTrue(all(check_config(json.loads((ROOT/"profile.json").read_bytes()))["generation"]["strategies"].values()))
+        production = check_config(json.loads((ROOT / "profile.json").read_bytes()))["generation"]["strategies"]
+        self.assertEqual({key for key, flag in production.items() if flag}, set(LEGACY_STRATEGIES))
         for group, key, value in [("strategies", "strses", True), ("strategies", "logic", 1),
                                   ("generation", "max_rounds", False), ("generation", "max_unique_inputs", 0),
                                   ("sandbox", "generated_input_bytes", 0)]:
@@ -202,13 +206,13 @@ class GenerationTests(unittest.TestCase):
     def test_all_switches_and_cache_reuse(self):
         warmed = False
         for flags in itertools.product([False, True], repeat=4):
-            enabled = [name for name, flag in zip(STRATEGIES, flags) if flag]
+            enabled = [name for name, flag in zip(LEGACY_STRATEGIES, flags) if flag]
             with self.subTest(enabled=enabled):
                 result = self.execute(config(enabled))
                 self.assertEqual(result["status"], "semantic_unknown" if enabled else "no_candidate", result.get("error"))
                 counts = Counter(k for k, _ in self.model.requests)
-                for name in STRATEGIES:
-                    self.assertEqual(counts[STRATEGIES[name]], 3 if name in enabled else 0)
+                for name in LEGACY_STRATEGIES:
+                    self.assertEqual(counts[LEGACY_STRATEGIES[name]], 3 if name in enabled else 0)
                 self.assertEqual(self.box.profiles, ["gcc_warnings", "gcc_analyzer"] if flags[2] else [])
                 self.assertEqual(len(self.box.scripts), 3 * flags[3])
                 self.assertEqual((len(self.box.jobs), result["submission_jobs"], result["execution_count"]),
@@ -224,13 +228,13 @@ class GenerationTests(unittest.TestCase):
                     self.assertTrue(all(v["cache"]["status"] == "hit" for v in result["validators"].values()))
                 warmed |= bool(enabled)
         self.assertEqual(result["unique_inputs"], 12)
-        for name in STRATEGIES:
-            calls = [r for k, r in self.model.requests if k == STRATEGIES[name]]
+        for name in LEGACY_STRATEGIES:
+            calls = [r for k, r in self.model.requests if k == LEGACY_STRATEGIES[name]]
             self.assertIn("c0004", calls[1]["messages"][-1]["content"])
             self.assertNotIn("c0005", calls[1]["messages"][-1]["content"])
-            for other in STRATEGIES:
+            for other in LEGACY_STRATEGIES:
                 if other != name:
-                    self.assertNotIn(f"Case {list(STRATEGIES).index(other)+1} probes",
+                    self.assertNotIn(f"Case {list(LEGACY_STRATEGIES).index(other)+1} probes",
                                      calls[1]["messages"][2]["content"])
         for op, req in self.model.requests:
             if op in ("compiler_guided", "judge"):
@@ -241,10 +245,10 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(len(diagnostics[0]["notes"]), 1)
 
     def test_review_retry_preserves_all_strategy_requests_and_selected_export(self):
-        cfg = config(STRATEGIES, rounds=2, budget=8)
+        cfg = config(LEGACY_STRATEGIES, rounds=2, budget=8)
         cfg["modules"]["validator_cache"] = False
         cfg["repairs"].update(validator=0, validator_response=1)
-        search_contracts = {*STRATEGIES.values(), "judge"}
+        search_contracts = {*LEGACY_STRATEGIES.values(), "judge"}
 
         def snapshot(model):
             report = self.execute(cfg, model)
@@ -257,7 +261,7 @@ class GenerationTests(unittest.TestCase):
             self.assertEqual([role["iteration"] for role in roles.values()], [0, 0])
             exchanges = [(name, req) for name, req in model.requests if name in search_contracts]
             self.assertEqual(Counter(name for name, _ in exchanges),
-                             {**dict.fromkeys(STRATEGIES.values(), 2), "judge": 1})
+                             {**dict.fromkeys(LEGACY_STRATEGIES.values(), 2), "judge": 1})
             self.assertEqual((self.directory / "candidate.input").read_bytes(),
                              (self.directory / report["drafts"][4]["path"]).read_bytes())
             result = {key: report[key] for key in ("rounds", "strategies", "drafts", "eligible_candidate_ids",
@@ -317,7 +321,7 @@ class GenerationTests(unittest.TestCase):
             self.assertEqual(row["submission_output"], expected)
 
     def test_round_rotation_and_rejections(self):
-        cfg = config(STRATEGIES, rounds=3, budget=3)
+        cfg = config(LEGACY_STRATEGIES, rounds=3, budget=3)
         result = self.execute(cfg)
         self.assertEqual([r["calls"] for r in result["rounds"]], [["logic"], ["boundary"], ["compiler_guided"]])
         def invalid(_):
@@ -405,7 +409,7 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(len(self.box.jobs), 1)
         invalid = Model({"boundary": lambda _: {"candidates": [{"input": str(i), "hypothesis": "Probe."}
                                                               for i in range(2)]}})
-        result = self.execute(config(STRATEGIES), invalid)
+        result = self.execute(config(LEGACY_STRATEGIES), invalid)
         self.assertEqual(result["status"], "semantic_unknown")
         self.assertIn("c0001", result["eligible_candidate_ids"])
         self.assertEqual(result["judge_calls"], 1)

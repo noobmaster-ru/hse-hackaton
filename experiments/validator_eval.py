@@ -63,12 +63,13 @@ def official_pairs(statement, count):
     return list(zip(blocks[::2], blocks[1::2]))
 
 
-def dataset_tasks(dataset):
+def dataset_tasks(dataset, *, expected_pairs=50):
     manifest = load(dataset / "manifest.json")
     pairs = load(dataset / "provenance.json")["pairs"]
     tasks = {}
-    if len(manifest) != 50 or len(pairs) != 50:
-        raise ValueError("Expected 50 tasks")
+    sample_totals = {50: 161, 250: 764}
+    if expected_pairs not in sample_totals or len(manifest) != expected_pairs or len(pairs) != expected_pairs:
+        raise ValueError(f"Expected {expected_pairs} TrickyBugs pairs")
     for i, (entry, passport) in enumerate(zip(manifest, pairs), 1):
         task = passport["task"]
         if (not re.fullmatch(r"[a-z0-9_]+", task) or task in tasks or i != passport["row"]
@@ -78,8 +79,8 @@ def dataset_tasks(dataset):
         if sha(raw) != passport["sha256"]["statement"]:
             raise ValueError(f"Statement digest mismatch for {task}")
         tasks[task] = (raw.decode("utf-8"), official_pairs(raw, passport["sample_pairs"]))
-    if sum(len(pairs) for _, pairs in tasks.values()) != 161:
-        raise ValueError("Expected 161 official sample pairs")
+    if sum(len(samples) for _, samples in tasks.values()) != sample_totals[expected_pairs]:
+        raise ValueError(f"Expected {sample_totals[expected_pairs]} official sample pairs")
     return tasks
 
 
