@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge snapshot v1 pattern",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "category",
+    "algorithm_tags",
+    "problem_tags",
+    "data_structure_tags",
+    "aliases",
+    "description",
+    "wrong_assumption",
+    "code_signals",
+    "preconditions",
+    "trigger_conditions",
+    "non_applicable_when",
+    "failure_modes",
+    "attack_summary",
+    "case_ids",
+    "recipe_ids",
+    "support",
+    "knowledge_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^P-[A-Za-z0-9._-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "algorithm_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "problem_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "data_structure_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wrong_assumption": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_signals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "trigger_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "non_applicable_when": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "attack_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^C-[A-Za-z0-9._-]+$"
+      },
+      "minItems": 1
+    },
+    "recipe_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R-[A-Za-z0-9._-]+$"
+      },
+      "minItems": 1
+    },
+    "support": {
+      "type": "object",
+      "required": [
+        "case_count",
+        "verified_case_count"
+      ],
+      "properties": {
+        "case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_case_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "knowledge_status": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

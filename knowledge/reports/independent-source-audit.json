@@ -1,0 +1,319 @@
+{
+  "cases": {
+    "C-codehacks-1037063-31214": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-1413487-36833": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-1425900-37285": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-1588350-38834": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-1631388-39292": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-16409255-216892": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-16992464-222159": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-17328118-226174": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-17345041-226283": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-179084-2543": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-22535600-267275": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-23394869-278550": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-245232-5405": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-246075-5504": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-25619846-307558": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-264169-6350": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-26930437-320310": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-29016998-339212": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-36361170-427920": {
+      "source": "codehacks",
+      "source_code_available_and_checked": false,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-607639-21753": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-codehacks-996164-29784": {
+      "source": "codehacks",
+      "source_code_available_and_checked": true,
+      "verified_protocol_test_and_target_submission": true
+    },
+    "C-openr1-12926048": {
+      "original_contest_and_index": [
+        "577/A",
+        "577/A"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-13590102": {
+      "original_contest_and_index": [
+        "585/F",
+        "585/F"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-33502296": {
+      "original_contest_and_index": [
+        "910/A",
+        "910/A"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-33586150": {
+      "original_contest_and_index": [
+        "910/C",
+        "910/C"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-33714235": {
+      "original_contest_and_index": [
+        "911/B",
+        "911/B"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-34491596": {
+      "original_contest_and_index": [
+        "914/A",
+        "914/A"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-34760965": {
+      "original_contest_and_index": [
+        "919/B",
+        "919/B"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-34843685": {
+      "original_contest_and_index": [
+        "920/B",
+        "920/B"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-35010729": {
+      "original_contest_and_index": [
+        "922/E",
+        "922/E"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-35298129": {
+      "original_contest_and_index": [
+        "932/B",
+        "932/B"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-36115473": {
+      "original_contest_and_index": [
+        "949/E",
+        "949/E"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-36470719": {
+      "original_contest_and_index": [
+        "954/B",
+        "954/B"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-openr1-36536841": {
+      "original_contest_and_index": [
+        "955/A",
+        "955/A"
+      ],
+      "source": "openr1",
+      "verified_wa_and_ac_source_rows": true
+    },
+    "C-trickybugs-p02576-sol_2-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02598-sol_35-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02733-sol_145-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02761-sol_59-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02860-sol_189-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02958-sol_176-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p02971-sol_107-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03011-sol_34-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03073-sol_63-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03253-sol_76-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03292-sol_151-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03326-sol_41-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03351-sol_147-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03352-sol_149-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03391-sol_76-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03408-sol_125-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03424-sol_107-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 2
+    },
+    "C-trickybugs-p03435-sol_156-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03494-sol_117-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03497-sol_116-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03651-sol_103-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03778-sol_10-py": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 2
+    },
+    "C-trickybugs-p03804-sol_2-java": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p03859-sol_130-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p04012-sol_137-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    },
+    "C-trickybugs-p04043-sol_113-cpp": {
+      "source": "trickybugs",
+      "verified_mapping_and_input_output_hashes": 1
+    }
+  },
+  "raw_cases_checked": 60,
+  "selected_cases": 60
+}

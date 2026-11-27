@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "competition_use": "unconfirmed",
+  "scope": "Offline research snapshot. Contest rules do not explicitly authorize these historical corpora. Original third-party submissions and statements are referenced in place.",
+  "sources": [
+    {
+      "source_id": "trickybugs",
+      "name": "TrickyBugs",
+      "revision": "2.0 / 10.5281/zenodo.10252289",
+      "authors": "Kaibo Liu and the TrickyBugs authors",
+      "url": "https://zenodo.org/records/10252289",
+      "directory": "TrickyBugs",
+      "license": "Zenodo release CC BY 4.0. Bundled code license MIT.",
+      "inputs": "324 task directories with AtCoder URL, statement, code, original and additional tests where available. Per-task metainfo maps additional tests to buggy programs. Source tests and expected outputs can have defects.",
+      "locator_format": "Paths from the release root, optionally followed by an RFC 6901 pointer into a metadata document.",
+      "source_archive": {
+        "path": ".downloads/TrickyBugs.zip",
+        "bytes": 1591787611,
+        "md5": "93d10f3872957c2a3e549cb0d74e3275"
+      }
+    },
+    {
+      "source_id": "codehacks",
+      "name": "Codehacks",
+      "revision": "2 / 10.6084/m9.figshare.24773754.v2",
+      "authors": "Max Hort and Leon Moonen",
+      "url": "https://doi.org/10.6084/m9.figshare.24773754.v2",
+      "directory": "Codehacks",
+      "license": "Figshare CC BY 4.0; original Codeforces contributions may have separate rights.",
+      "inputs": "Published JSON hack protocols, separate problem descriptions, target URL table and smaller source table. A problem's alternative Code4Bench test set does not identify which test failed for a submission.",
+      "locator_format": "Zero-based JSON array index after #/; #L identifies a one-based line in submissionUrls.txt. ::Input, ::Output and ::Answer name rendered judge protocol sections.",
+      "source_archive": {
+        "path": ".downloads/Codehacks-v2.zip",
+        "bytes": 38602136,
+        "sha256": "af709d8eea462d374d787f08f6c8a4a4a776faab8cef5592527fb2312e6708bb"
+      }
+    },
+    {
+      "source_id": "openr1",
+      "name": "Open-R1 Codeforces Submissions",
+      "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+      "authors": "Guilherme Penedo et al., Open-R1",
+      "url": "https://huggingface.co/datasets/open-r1/codeforces-submissions/tree/07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+      "directory": "Open-R1-Codeforces-Submissions",
+      "license": "Dataset card front matter says CC BY 4.0; its prose names an Open Data Commons Attribution License 4.0. Retain attribution and restrict redistribution to derived metadata. Rights to individual submissions are not independently verified.",
+      "inputs": "Submission ID, code, language, verdict, original contest/index and canonical problem_id. Selected subsets overlap default. No historical failing stdin, checker, statement or expected output in this dataset.",
+      "locator_format": "Release-relative Parquet filename followed by #row=N, a zero-based file-local row number.",
+      "inventory": "reports/openr1_inventory.json"
+    }
+  ],
+  "evidence_policy": {
+    "historical": "Source-linked failure and official WA verdicts are recorded separately from root cause. Unknown source execution mode remains unspecified.",
+    "strict_verification": "A locally replayed, source-linked input satisfying an independently checked task grammar, unique oracle-checked expected token, differing actual output and pinned isolated execution.",
+    "hypotheses": "A near-identical OK solution can suggest a cause but cannot establish a historical failing input or prove causality."
+  }
+}

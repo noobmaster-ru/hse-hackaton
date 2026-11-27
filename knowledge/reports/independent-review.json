@@ -1,0 +1,27 @@
+{
+  "reviewer": "split and independent QA worker",
+  "scope": "Eight targeted cause reviews and six independent comparisons of paired verdict-only submissions, including four semantically annotated pairs. The full-population checks and stratified source sample have separate results.",
+  "selection": "All four local replay cases, four Codehacks cases covering bit constraints, graph structure, search bounds and integer powers, and six Open-R1 pairs covering distinct boundary or arithmetic edits.",
+  "targeted_findings": [
+    {"case_id":"C-trickybugs-p03326-sol_41-cpp","result":"supported","evidence":"The localized fix adds the eighth sign triple. An independent dynamic program minimized the contribution of seven omitted vectors for each sign triple. The highest and second-highest totals were 258037404303 and 251138344369, matching the archived and submitted answers respectively."},
+    {"case_id":"C-trickybugs-p03352-sol_149-cpp","result":"supported","evidence":"The fix includes the square-root endpoint. Multiplying each integer base by itself and successive powers gives 400 as the largest perfect power up to the archived limit of 400. The old executable reported 361."},
+    {"case_id":"C-trickybugs-p04012-sol_137-cpp","result":"supported","evidence":"The archived word has sixteen odd-frequency labels but the XOR of its character codes is zero. The source patch maps each label to a separate bit. Directly counting odd multiplicities confirms the expected answer."},
+    {"case_id":"C-trickybugs-p04043-sol_113-cpp","result":"supported","evidence":"The patch checks the third value as well as the pair of fives. A multiset comparison on the complete source input rejects it, matching the published answer."},
+    {"case_id":"C-codehacks-16409255-216892","result":"supported","evidence":"The source rejects odd sum-minus-XOR and counts set bits without checking overlap between XOR and the inferred AND. The reviewed case needs a common set bit and a differing bit at the same position, which is impossible."},
+    {"case_id":"C-codehacks-25619846-307558","result":"supported","evidence":"The implementation computes degrees and accepts when every edge has equal-degree endpoints. A regular cycle of length four satisfies those comparisons and has two nonadjacent neighbors of a common vertex. The recipe requires a simple undirected graph."},
+    {"case_id":"C-codehacks-26930437-320310","result":"supported","evidence":"The submitted loop checks multipliers 1 through 1000000. With 100000000 initial successes and a one-half target, feasibility needs a multiplier of at least 100000000. The construction respects integer counts."},
+    {"case_id":"C-codehacks-29016998-339212","result":"supported","evidence":"The source converts an approximate cube root plus 0.1 to integer and checks two divisibilities. For 90 and 72 the resulting 18 divides both values, while their product 6480 lies strictly between consecutive cubes."},
+    {"case_id":"C-openr1-35481557","result":"source_diff_only","evidence":"Read the WA and OK Parquet rows for 935/A, verified both program digests and IDs, and compared the complete source texts. The sole changed line extends the right endpoint of the loop guard to equality. A hidden failure input and causal attribution remain unverified."},
+    {"case_id":"C-openr1-35996732","result":"source_diff_only","evidence":"The checked WA/OK pair for 946/A changes the subtraction of a signed subtotal to addition in the printed expression. The records support this edit and the verdicts; they do not supply a concrete failing input."},
+    {"case_id":"C-openr1-36536841","result":"source_diff_only","evidence":"The checked WA/OK pair for 955/A changes the sign of elapsed minutes in a time calculation. The remaining source lines match. The original judge input is unavailable."},
+    {"case_id":"C-openr1-13590102","result":"source_diff_only","evidence":"The final DP accumulator reduces only when strictly above the modulus. The companion program also reduces at equality. This changes the residue at that endpoint; reachability of the endpoint in the original hidden test is unknown."},
+    {"case_id":"C-openr1-34760965","result":"source_diff_only","evidence":"The digit extraction loop terminates when the remaining value is 10; the accepted companion continues at 10. The change supports an endpoint hypothesis in the decimal-digit sum."},
+    {"case_id":"C-openr1-34843685","result":"source_diff_only","evidence":"The queue implementation changes the expired predicate from deadline at or before the current time to deadline strictly before it. The branch decides whether to assign a service time or zero. This supports the suspected equality-boundary mechanism."}
+  ],
+  "targets_with_conflicting_mechanism": 0,
+  "pilot_provenance": {
+    "trickybugs": {"cases":24,"mapped_test_pairs_with_hashes":30,"failed":0},
+    "codehacks": {"cases":15,"classified":10,"other":5,"failed":0}
+  },
+  "limitations": "The independent replay review used arithmetic and stored observations. It did not run the submitted binaries again. Evidence for generalized recipes depends on the stated preconditions."
+}

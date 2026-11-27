@@ -2,6 +2,8 @@
 
 See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbox, collector and validator issues.
 
+- [x] Verify the standalone [knowledge snapshot](../../../knowledge/reports/BUILD_REPORT.md) against the original release files on the work server. All 6,510 source records, 25 offline tests and the checkpoint rebuild passed.
+
 - [x] Verify published contract and standalone adapter.
 - [x] Implement role schemas, prompts, isolated histories and tunneled provider.
 - [x] Build isolated validator, compiler and single-launch executor.

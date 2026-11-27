@@ -1,0 +1,569 @@
+[
+  {
+    "slug": "residue-equal-to-modulus",
+    "submissions": [
+      "13590102"
+    ],
+    "problems": {
+      "13590102": "585/F"
+    },
+    "edits": {
+      "13590102": [
+        ">",
+        ">="
+      ]
+    },
+    "name": "A modular accumulator preserves the modulus as a residue",
+    "tags": [
+      "dynamic_programming",
+      "modular_arithmetic"
+    ],
+    "problem_tags": [
+      "counting"
+    ],
+    "structure": "integer_sum",
+    "titles": {
+      "13590102": null
+    },
+    "summaries": {
+      "13590102": null
+    },
+    "description": "After adding a term, the accumulator subtracts the modulus only when the sum strictly exceeds it. The reported residue can be m where the mathematical residue is zero.",
+    "signal": "After adding a term, the accumulator subtracts the modulus only when the sum strictly exceeds it.",
+    "assumption": "Equality already represents a canonical residue.",
+    "pre": "The output must lie in [0,m) and the accumulated sum can reach m exactly.",
+    "trigger": "Arrange two attainable contributions whose sum equals m at the final addition.",
+    "exception": "A later unconditional reduction canonicalizes the value before it is observed.",
+    "recipe": "Make the final accumulation equal the modulus",
+    "steps": [
+      "Identify independently countable branches and the modulus.",
+      "Choose legal parameters so the last addition totals exactly m; contrast with totals just below and above m."
+    ],
+    "parameter": "sum relative to m",
+    "parameter_desc": "Arrange two attainable contributions whose sum equals m at the final addition.",
+    "values": [
+      "m-1",
+      "m",
+      "m+1"
+    ],
+    "effect": "The reported residue can be m where the mathematical residue is zero.",
+    "check": "Count with exact integers on a reduced instance and take the remainder only for the oracle.",
+    "validity": "The output must lie in [0,m) and the accumulated sum can reach m exactly.",
+    "variant": "Vary which branch supplies the complementary contribution."
+  },
+  {
+    "slug": "extra-factor-in-power",
+    "submissions": [
+      "33586150"
+    ],
+    "problems": {
+      "33586150": "910/C"
+    },
+    "edits": {
+      "33586150": [
+        "0",
+        "1"
+      ]
+    },
+    "name": "A multiplication loop counts its initial factor twice",
+    "tags": [
+      "integer_arithmetic",
+      "number_theory"
+    ],
+    "problem_tags": [
+      "positional_notation"
+    ],
+    "structure": "digit_string",
+    "titles": {
+      "33586150": "Minimum Sum"
+    },
+    "summaries": {
+      "33586150": "Assign distinct digits to letters and minimize the sum of the decoded positive integers."
+    },
+    "description": "A power routine initializes the product to the base and then multiplies by the base once per exponent unit. Positive-power terms can acquire one extra factor of the base.",
+    "signal": "A power routine initializes the product to the base and then multiplies by the base once per exponent unit.",
+    "assumption": "The initialized product represents zero multiplications.",
+    "pre": "A positional contribution depends on the absolute value of a positive power and the base exceeds one.",
+    "trigger": "Select nonzero coefficients at positions requiring the first and second positive powers.",
+    "exception": "Only a common ranking of equally scaled weights is observed, or a compensating division is applied.",
+    "recipe": "Separate the first two positive positional weights",
+    "steps": [
+      "Construct legal short words with a leading digit necessarily nonzero.",
+      "Compare the numeric decoding against explicit place values for exponent one and two."
+    ],
+    "parameter": "exponent",
+    "parameter_desc": "Select nonzero coefficients at positions requiring the first and second positive powers.",
+    "values": [
+      1,
+      2
+    ],
+    "effect": "Positive-power terms can acquire one extra factor of the base.",
+    "check": "Evaluate each small decoded number by repeated multiply-and-add from the most significant position.",
+    "validity": "A positional contribution depends on the absolute value of a positive power and the base exceeds one.",
+    "variant": "Repeat a symbol at two different positions to make its combined weight visible."
+  },
+  {
+    "slug": "omitted-extreme-positive-partition",
+    "submissions": [
+      "33714235"
+    ],
+    "problems": {
+      "33714235": "911/B"
+    },
+    "edits": {
+      "33714235": [
+        "<",
+        "<="
+      ]
+    },
+    "name": "A two-way positive partition omits its last feasible split",
+    "tags": [
+      "enumeration",
+      "optimization"
+    ],
+    "problem_tags": [
+      "allocation"
+    ],
+    "structure": "integer_tuple",
+    "titles": {
+      "33714235": "Two Cakes"
+    },
+    "summaries": {
+      "33714235": "Allocate two indivisible types of cake pieces to nonempty single-type plates and maximize the minimum plate load."
+    },
+    "description": "The first group's plate count stops strictly before n−1 while the second receives the remainder. The best split may be absent, or the candidate loop can be empty.",
+    "signal": "The first group's plate count stops strictly before n−1 while the second receives the remainder.",
+    "assumption": "An optimum never gives the second group just one plate.",
+    "pre": "Both groups must have a positive allocation; the first may consume all but one slot.",
+    "trigger": "Choose asymmetric resources favoring the n−1 to 1 split, including the smallest legal n.",
+    "exception": "The endpoint is evaluated explicitly or the objective is symmetric and both orientations are covered.",
+    "recipe": "Force one resource to occupy exactly one slot",
+    "steps": [
+      "Choose a legal n and give the scarce type only enough for one slot at the target load.",
+      "Compare all positive split sizes, including n−1, and reverse the resource labels in a control."
+    ],
+    "parameter": "number of slots",
+    "parameter_desc": "Choose asymmetric resources favoring the n−1 to 1 split, including the smallest legal n.",
+    "values": [
+      2,
+      3,
+      4
+    ],
+    "effect": "The best split may be absent, or the candidate loop can be empty.",
+    "check": "Enumerate every positive split and compute both floor shares.",
+    "validity": "Both groups must have a positive allocation; the first may consume all but one slot.",
+    "variant": "Keep the number of slots fixed and vary scarcity around the transition."
+  },
+  {
+    "slug": "missing-zero-in-generated-squares",
+    "submissions": [
+      "34491596"
+    ],
+    "problems": {
+      "34491596": "914/A"
+    },
+    "edits": {
+      "34491596": [
+        "1",
+        "0"
+      ]
+    },
+    "name": "A generated square-membership set omits zero",
+    "tags": [
+      "number_theory",
+      "enumeration"
+    ],
+    "problem_tags": [
+      "classification"
+    ],
+    "structure": "integer_array",
+    "titles": {
+      "34491596": "Perfect Squares"
+    },
+    "summaries": {
+      "34491596": "Select the largest array value that is not an integer square."
+    },
+    "description": "The generated set starts at the square of one although zero can appear in the input. Zero can be selected as the largest supposed nonsquare.",
+    "signal": "The generated set starts at the square of one although zero can appear in the input.",
+    "assumption": "All relevant square roots have positive magnitude.",
+    "pre": "Zero is admissible and mathematical square membership includes 0².",
+    "trigger": "Mix zero with a negative nonsquare and optionally positive squares only.",
+    "exception": "Zero cannot occur or has a separate membership check.",
+    "recipe": "Make zero compete with a negative nonsquare",
+    "steps": [
+      "Choose a small admissible negative number and include zero.",
+      "Append positive perfect squares that the filter should also discard."
+    ],
+    "parameter": "square root",
+    "parameter_desc": "Mix zero with a negative nonsquare and optionally positive squares only.",
+    "values": [
+      0,
+      1,
+      2
+    ],
+    "effect": "Zero can be selected as the largest supposed nonsquare.",
+    "check": "Check square membership with exact integer roots, handling negative integers separately.",
+    "validity": "Zero is admissible and mathematical square membership includes 0².",
+    "variant": "Include duplicates of zero without changing the mathematical choice."
+  },
+  {
+    "slug": "base-value-left-as-single-digit",
+    "submissions": [
+      "34760965"
+    ],
+    "problems": {
+      "34760965": "919/B"
+    },
+    "edits": {
+      "34760965": [
+        ">",
+        ">="
+      ]
+    },
+    "name": "Digit extraction treats the radix itself as one digit",
+    "tags": [
+      "integer_arithmetic"
+    ],
+    "problem_tags": [
+      "digit_aggregation"
+    ],
+    "structure": "integer",
+    "titles": {
+      "34760965": null
+    },
+    "summaries": {
+      "34760965": null
+    },
+    "description": "A digit-sum loop reduces its argument only while it exceeds ten, then adds the remaining number as one digit. The aggregate can be too large by radix minus one, changing a count or a selection.",
+    "signal": "A digit-sum loop reduces its argument only while it exceeds ten, then adds the remaining number as one digit.",
+    "assumption": "The radix is an admissible digit value.",
+    "pre": "The aggregated predicate distinguishes the radix from the two digits in its representation.",
+    "trigger": "Use a legal value whose high-order remainder becomes exactly the radix during division.",
+    "exception": "The loop handles equality separately or extracts digits until the value reaches zero.",
+    "recipe": "Force the final unprocessed prefix to equal the radix",
+    "steps": [
+      "Identify the radix and an attainable candidate whose representation starts with 10 in that radix.",
+      "Pick suffix digits that place the correct aggregate near the decision threshold."
+    ],
+    "parameter": "high-order prefix",
+    "parameter_desc": "Use a legal value whose high-order remainder becomes exactly the radix during division.",
+    "values": [
+      "10",
+      "100",
+      "101"
+    ],
+    "effect": "The aggregate can be too large by radix minus one, changing a count or a selection.",
+    "check": "Write out the representation and sum its digits individually.",
+    "validity": "The aggregated predicate distinguishes the radix from the two digits in its representation.",
+    "variant": "Use a neighboring leading prefix as a control."
+  },
+  {
+    "slug": "inclusive-queue-deadline",
+    "submissions": [
+      "34843685"
+    ],
+    "problems": {
+      "34843685": "920/B"
+    },
+    "edits": {
+      "34843685": [
+        "<=",
+        "<"
+      ]
+    },
+    "name": "Queue simulation discards a client on the final service tick",
+    "tags": [
+      "simulation",
+      "scheduling"
+    ],
+    "problem_tags": [
+      "event_order"
+    ],
+    "structure": "time_intervals",
+    "titles": {
+      "34843685": "Tea Queue"
+    },
+    "summaries": {
+      "34843685": "Simulate a single-server queue with arrival times and last acceptable service times."
+    },
+    "description": "Expiration treats an available start time equal to the client's deadline as too late. The client may be marked unserved, potentially shifting later clients.",
+    "signal": "Expiration treats an available start time equal to the client's deadline as too late.",
+    "assumption": "Starting exactly on the deadline violates the service window.",
+    "pre": "A client may begin service at the final admissible tick; queue order and service durations are fixed.",
+    "trigger": "Make prior service release the resource exactly at the next waiting client's deadline.",
+    "exception": "The problem defines completion rather than start as the deadline, or uses a half-open service window.",
+    "recipe": "Align the next service start with a waiting client's deadline",
+    "steps": [
+      "Fix the earlier clients so their service ends on a known tick.",
+      "Give the next client an earlier arrival and that exact tick as its final start; add neighboring deadlines as controls."
+    ],
+    "parameter": "deadline offset",
+    "parameter_desc": "Make prior service release the resource exactly at the next waiting client's deadline.",
+    "values": [
+      -1,
+      0,
+      1
+    ],
+    "effect": "The client may be marked unserved, potentially shifting later clients.",
+    "check": "Simulate each tick using the specification's event order.",
+    "validity": "A client may begin service at the final admissible tick; queue order and service durations are fixed.",
+    "variant": "Test equal-arrival clients while respecting the stated tie-breaking order."
+  },
+  {
+    "slug": "exclusive-search-at-closed-right-end",
+    "submissions": [
+      "35298129"
+    ],
+    "problems": {
+      "35298129": "932/B"
+    },
+    "edits": {
+      "35298129": [
+        "lower_bound",
+        "upper_bound"
+      ]
+    },
+    "name": "A closed range count drops values equal to the upper bound",
+    "tags": [
+      "binary_search"
+    ],
+    "problem_tags": [
+      "range_counting"
+    ],
+    "structure": "sorted_list",
+    "titles": {
+      "35298129": null
+    },
+    "summaries": {
+      "35298129": null
+    },
+    "description": "Both endpoints are located with the first element greater than or equal to the endpoint before iterator subtraction. The count loses every occurrence equal to the upper endpoint.",
+    "signal": "Both endpoints are located with the first element greater than or equal to the endpoint before iterator subtraction.",
+    "assumption": "The right endpoint of an inclusive query is the first value to exclude.",
+    "pre": "The query includes both ends and the sorted bucket may contain the upper endpoint.",
+    "trigger": "End the query exactly at a stored value, ideally using a singleton interval.",
+    "exception": "The query is explicitly half-open or endpoints are adjusted correctly before searching.",
+    "recipe": "Place a stored element exactly on the query's upper boundary",
+    "steps": [
+      "Choose a legal element belonging to the queried bucket.",
+      "Use a singleton closed range around it, then extend the upper endpoint just beyond it."
+    ],
+    "parameter": "endpoint relationship",
+    "parameter_desc": "End the query exactly at a stored value, ideally using a singleton interval.",
+    "values": [
+      "singleton",
+      "right equals member",
+      "right between members"
+    ],
+    "effect": "The count loses every occurrence equal to the upper endpoint.",
+    "check": "Enumerate elements satisfying both non-strict inequalities.",
+    "validity": "The query includes both ends and the sorted bucket may contain the upper endpoint.",
+    "variant": "If repeated values are legal, vary their multiplicity at the upper endpoint."
+  },
+  {
+    "slug": "zero-balance-treated-as-unreachable",
+    "submissions": [
+      "35010729"
+    ],
+    "problems": {
+      "35010729": "922/E"
+    },
+    "edits": {
+      "35010729": [
+        ">",
+        ">="
+      ]
+    },
+    "name": "Feasible DP states with zero remaining resource are discarded",
+    "tags": [
+      "dynamic_programming"
+    ],
+    "problem_tags": [
+      "resource_allocation"
+    ],
+    "structure": "resource_states",
+    "titles": {
+      "35010729": null
+    },
+    "summaries": {
+      "35010729": null
+    },
+    "description": "The final scan recognizes a stored resource balance only if it is strictly positive. The maximum reported feasible objective may be too small.",
+    "signal": "The final scan recognizes a stored resource balance only if it is strictly positive.",
+    "assumption": "A zero resource balance is equivalent to an unreachable state.",
+    "pre": "Zero remaining resource is legal and unreachable states have a distinct representation.",
+    "trigger": "Construct an attainable optimum that spends the budget exactly.",
+    "exception": "Every valid result must preserve a positive reserve.",
+    "recipe": "Make the optimal reachable state exhaust its budget exactly",
+    "steps": [
+      "Build a small instance with a known feasible selection that consumes the full resource.",
+      "Ensure the next larger objective is unaffordable; test a one-unit budget increase as a control."
+    ],
+    "parameter": "residual balance",
+    "parameter_desc": "Construct an attainable optimum that spends the budget exactly.",
+    "values": [
+      0,
+      1
+    ],
+    "effect": "The maximum reported feasible objective may be too small.",
+    "check": "Enumerate feasible decisions and allow residual balance zero.",
+    "validity": "Zero remaining resource is legal and unreachable states have a distinct representation.",
+    "variant": "Place exact exhaustion at the final stage after earlier positive balances."
+  },
+  {
+    "slug": "minutes-added-to-remaining-wait",
+    "submissions": [
+      "36536841"
+    ],
+    "problems": {
+      "36536841": "955/A"
+    },
+    "edits": {
+      "36536841": [
+        "+",
+        "-"
+      ]
+    },
+    "name": "Elapsed-time calculation adds the current minute within the hour",
+    "tags": [
+      "simulation",
+      "integer_arithmetic"
+    ],
+    "problem_tags": [
+      "time_arithmetic"
+    ],
+    "structure": "clock_time",
+    "titles": {
+      "36536841": "Feed the cat"
+    },
+    "summaries": {
+      "36536841": "Compare the cost of buying food now with buying it after the evening discount begins."
+    },
+    "description": "The wait to a whole-hour event is formed from the hour difference plus the current minute. The modeled waiting cost can be inflated and change the chosen option.",
+    "signal": "The wait to a whole-hour event is formed from the hour difference plus the current minute.",
+    "assumption": "Minutes already elapsed in the current hour increase the remaining wait.",
+    "pre": "There is a whole-hour threshold, time advances on the same day, and waiting has a nonzero cost.",
+    "trigger": "Move the current time close to the event with a nonzero minute field.",
+    "exception": "The minute term describes a target offset and the start time is exactly on an hour.",
+    "recipe": "Approach a whole-hour threshold from below",
+    "steps": [
+      "Choose a legal clock time one minute before the threshold and nonzero waiting cost.",
+      "Choose prices or demand so a difference in wait can affect the preferred option; compare with the exact threshold."
+    ],
+    "parameter": "minutes before event",
+    "parameter_desc": "Move the current time close to the event with a nonzero minute field.",
+    "values": [
+      1,
+      2,
+      59
+    ],
+    "effect": "The modeled waiting cost can be inflated and change the chosen option.",
+    "check": "Convert both times to absolute minutes and subtract.",
+    "validity": "There is a whole-hour threshold, time advances on the same day, and waiting has a nonzero cost.",
+    "variant": "Hold all values fixed and vary only the minute of the current hour."
+  },
+  {
+    "slug": "terminal-prefix-copy-omitted",
+    "submissions": [
+      "36470719"
+    ],
+    "problems": {
+      "36470719": "954/B"
+    },
+    "edits": {
+      "36470719": [
+        "<",
+        "<="
+      ]
+    },
+    "name": "A prefix-copy optimization omits a copy ending exactly at the target length",
+    "tags": [
+      "strings",
+      "enumeration"
+    ],
+    "problem_tags": [
+      "string_construction"
+    ],
+    "structure": "string",
+    "titles": {
+      "36470719": "String Typing"
+    },
+    "summaries": {
+      "36470719": "Minimize operations to type a string with one optional duplication of the current prefix."
+    },
+    "description": "The duplicate-prefix check requires twice the prefix length to be strictly less than the total length. The cheapest final duplication can be missed.",
+    "signal": "The duplicate-prefix check requires twice the prefix length to be strictly less than the total length.",
+    "assumption": "An optimal copy must leave at least one character to type afterward.",
+    "pre": "Copying the current prefix is legal as the final operation.",
+    "trigger": "Choose a target consisting of exactly two equal nontrivial halves.",
+    "exception": "The specification requires a nonempty suffix following the copy.",
+    "recipe": "Use a target made of exactly two copies of a prefix",
+    "steps": [
+      "Choose a nontrivial legal prefix without a useful longer internal repetition.",
+      "Concatenate it with itself; compare with strings one character shorter and one character longer."
+    ],
+    "parameter": "prefix length",
+    "parameter_desc": "Choose a target consisting of exactly two equal nontrivial halves.",
+    "values": [
+      2,
+      3,
+      4
+    ],
+    "effect": "The cheapest final duplication can be missed.",
+    "check": "Enumerate every copy location including the one ending at the final character.",
+    "validity": "Copying the current prefix is legal as the final operation.",
+    "variant": "Change only the last character to invalidate the exact doubling."
+  },
+  {
+    "slug": "factor-pair-final-row",
+    "submissions": [
+      "12926048"
+    ],
+    "problems": {
+      "12926048": "577/A"
+    },
+    "edits": {
+      "12926048": [
+        "<",
+        "<="
+      ]
+    },
+    "name": "Factor enumeration forgets the final row of a closed multiplication table",
+    "tags": [
+      "number_theory",
+      "enumeration"
+    ],
+    "problem_tags": [
+      "counting"
+    ],
+    "structure": "integer_pair",
+    "titles": {
+      "12926048": "Multiplication Table"
+    },
+    "summaries": {
+      "12926048": "Count ordered cells of an n by n multiplication table equal to a given target."
+    },
+    "description": "An enumerator tests divisibility for row divisors strictly smaller than the maximum row index. At least the final-row contribution can be lost.",
+    "signal": "An enumerator tests divisibility for row divisors strictly smaller than the maximum row index.",
+    "assumption": "The other orientation of a factor pair also accounts for the omitted ordered cell.",
+    "pre": "Both dimensions are indexed inclusively and cells are counted separately.",
+    "trigger": "Choose a target equal to the maximum row index times a legal column index.",
+    "exception": "Counting unordered pairs or combining symmetric contributions separately can change the enumeration rule.",
+    "recipe": "Force an ordered factor pair into the final table row",
+    "steps": [
+      "Pick a legal dimension n and a column j between one and n.",
+      "Use n times j as the query; count the final-row cell independently of the transposed cell."
+    ],
+    "parameter": "column position",
+    "parameter_desc": "Choose a target equal to the maximum row index times a legal column index.",
+    "values": [
+      "first",
+      "interior",
+      "last"
+    ],
+    "effect": "At least the final-row contribution can be lost.",
+    "check": "Enumerate all row and column pairs on a small table.",
+    "validity": "Both dimensions are indexed inclusively and cells are counted separately.",
+    "variant": "Use j equal to n to isolate a diagonal endpoint."
+  }
+]

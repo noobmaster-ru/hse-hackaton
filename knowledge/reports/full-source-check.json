@@ -1,0 +1,20 @@
+{
+  "case_id_digest_format": "UTF-8 lexicographically ordered case IDs, one LF after each ID",
+  "case_source_links_checked": {
+    "codehacks": 4140,
+    "openr1": 151,
+    "trickybugs": 2219
+  },
+  "codehacks_original_source_hashes_checked": 1988,
+  "codehacks_protocol_sections_checked": 12420,
+  "codehacks_target_submission_url_joins_checked": 4140,
+  "findings": [],
+  "historical_test_links_checked": 7619,
+  "openr1_parquet_rows_checked": 302,
+  "scope": "Every final case compared to local original release files. Code and checksum operations only; no binary executions or independent input-validity checks in this audit.",
+  "snapshot_cases_sha256": "f01b2e75f84d8a69937ad6fe4503595bfc3ac3ffa850de7338bdfec50a8cf869",
+  "sorted_case_ids_sha256": "61995196315ca3f5d1cd5552d00017bfd9c218f532029e7d43d653feaddc8a13",
+  "total_digest_comparisons_including_repeated_artifacts": 38824,
+  "trickybugs_source_mappings_checked": 3479,
+  "unique_cases_checked": 6510
+}

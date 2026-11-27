@@ -1,0 +1,189 @@
+{
+  "sources": {
+    "codehacks": {
+      "cases": 4140,
+      "classified": 23,
+      "evidence": {
+        "source_confirmed": 4140
+      },
+      "problems": 2065,
+      "root_cause": {
+        "supported": 23,
+        "unknown": 4117
+      }
+    },
+    "openr1": {
+      "cases": 151,
+      "classified": 11,
+      "evidence": {
+        "verdict_only": 151
+      },
+      "problems": 78,
+      "root_cause": {
+        "hypothesis": 11,
+        "unknown": 140
+      }
+    },
+    "trickybugs": {
+      "cases": 2219,
+      "classified": 29,
+      "evidence": {
+        "locally_reproduced": 4,
+        "source_confirmed": 2215
+      },
+      "problems": 229,
+      "root_cause": {
+        "supported": 29,
+        "unknown": 2190
+      }
+    }
+  },
+  "workers": {
+    "codehacks": {
+      "archive_sha256": "af709d8eea462d374d787f08f6c8a4a4a776faab8cef5592527fb2312e6708bb",
+      "counts": {
+        "accepted_cases": 4140,
+        "accepted_problems": 2291,
+        "cases_with_inline_numeric_input": 3400,
+        "cases_with_linked_code": 1988,
+        "conflicting_url_hack_ids": 0,
+        "description_problem_ids": 5563,
+        "eligible_before_selection": 195046,
+        "locally_reproduced": 0,
+        "resolved_source_code_rows": 2196,
+        "resolved_submission_url_rows": 282907,
+        "reviewed_mechanisms": 23,
+        "rows": 288617,
+        "source_code_records": 2196,
+        "source_confirmed": 4140,
+        "split_affected_hack_problems": 0,
+        "unique_problems": 4189,
+        "unique_resolved_submissions": 282870
+      },
+      "description_rows": 5592,
+      "evidence": "Historical checker decision in the published protocol. Numeric strings preserve decoded protocol sections. Original judge transport bytes, independent input validity and local execution are unverified.",
+      "exclusions": {
+        "ambiguous_or_incomplete_protocol": 63660,
+        "interactive": 724,
+        "not_functional_wrong_answer": 24088,
+        "representative_selection_and_duplicate_sources": 190906,
+        "unresolved_target_url_or_contest": 5099
+      },
+      "file_count": 2106,
+      "input_sha256": {
+        "README.md": "cdabb57910a13c317040aead1c013f7f2412eef409e897f9d5d98653215a34bd",
+        "codehacks.json": "055f9c444ba975b6d6455676963b9973106059170e21cac790d2ca9271381251",
+        "problemDescriptions.json": "97cf7e7fba6eea32ee79bafc29c713eb3df604bb932d5be51a5ea6a126083fbd",
+        "submissionCode.json": "68a18fcb47a8cb9051b41470eb4c50003bd9aa177f483f3775794c4fd7648563",
+        "submissionUrls.txt": "09fd2c04b4b853b54c1d0ea686c895bcc3095cd856df65444dc179c0e14ec526"
+      },
+      "join": "Join codehacks.id to submissionUrls hack ID and verify contest against problem.contestId; join submission ID to submissionCode.submissionID. The misleading submissionCode.hackId stores contest ID. Problem-wide Code4Bench fixture sets are not linked failure evidence.",
+      "license": "Figshare CC BY 4.0. Attribution: Max Hort and Leon Moonen. Third-party submissions, statements and nonnumeric test text represented by pointers and hashes. Competition permission not established.",
+      "published_fields": "Problem title and CF tags; versioned statement/input/output descriptions in HTML; target source and language for a minority. Judge verdict, rendered input, participant output, jury answer and checker diagnostics. No identified fixed submission or independent code oracle used.",
+      "release": "10.6084/m9.figshare.24773754.v2",
+      "selection": "One representative per problem and distinct published source text; otherwise one linked target per problem. Rank reviewed, then numeric input, then shortest input, then lowest hack ID. Unknown causes have no semantic links.",
+      "solution_verdicts": {
+        "IDLENESS_LIMIT_EXCEEDED": 3,
+        "MEMORY_LIMIT_EXCEEDED": 580,
+        "PRESENTATION_ERROR": 6310,
+        "RUNTIME_ERROR": 4482,
+        "TIME_LIMIT_EXCEEDED": 12709,
+        "WRONG_ANSWER": 264529,
+        "unreported": 4
+      },
+      "url_file_lines": 310145
+    },
+    "openr1": {
+      "accepted_cases": 151,
+      "accepted_problems": 78,
+      "candidate_signatures": 14920,
+      "default_rows": 12591518,
+      "eligible_candidate_problems": 271,
+      "input_problems": 9906,
+      "profile_by_config": {
+        "data": {
+          "excluded_problem_ids": [
+            "1423/B",
+            "1530/F",
+            "93/D"
+          ],
+          "excluded_rows": 673,
+          "rows": 12591518,
+          "unique_numeric_submission_ids": 12591518,
+          "unique_problem_ids": 9906
+        },
+        "selected_accepted": {
+          "excluded_problem_ids": [
+            "1423/B",
+            "1530/F",
+            "93/D"
+          ],
+          "excluded_rows": 15,
+          "rows": 42467,
+          "unique_numeric_submission_ids": 42467,
+          "unique_problem_ids": 9183
+        },
+        "selected_incorrect": {
+          "excluded_problem_ids": [],
+          "rows": 18097,
+          "unique_numeric_submission_ids": 18097,
+          "unique_problem_ids": 2385
+        }
+      },
+      "reviewed_cases": 11,
+      "reviewed_patterns": 11,
+      "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+      "row_occurrences": 12652082,
+      "shards": [
+        {
+          "denied_problem_ids": [
+            "1423/B",
+            "1530/F",
+            "93/D"
+          ],
+          "operator_pairs": 81,
+          "problems_with_candidates": 133,
+          "raw_candidate_signatures": 7225,
+          "sample_cap": 64,
+          "scan_counts": {}
+        },
+        {
+          "denied_problem_ids": [
+            "1423/B",
+            "1530/F",
+            "93/D"
+          ],
+          "operator_pairs": 70,
+          "problems_with_candidates": 138,
+          "raw_candidate_signatures": 7695,
+          "sample_cap": 64,
+          "scan_counts": {}
+        }
+      ],
+      "source_limit": "Verdicts only. No failing test or fix lineage. C++ WA length 60–4096 source characters; OK 50–5200. Up to 64 distinct signatures per canonical problem; token alignment is a selection heuristic, not a C++ parser."
+    },
+    "tricky": {
+      "archive_md5": "93d10f3872957c2a3e549cb0d74e3275",
+      "counts": {
+        "accepted_cases": 2219,
+        "accepted_problems": 229,
+        "classified_cases": 29,
+        "eligible_problems": 274,
+        "excluded_problems": 50,
+        "excluded_submissions": 449,
+        "input_problems": 324,
+        "input_submissions": 3043,
+        "missing_mapped_test_file": 98,
+        "reproduced_cases": 4,
+        "test_links": 3479,
+        "unmapped_submissions": 375,
+        "violates_published_input_constraints": 1
+      },
+      "exclusions": {
+        "excluded_problem_id": 449
+      },
+      "release": "10.5281/zenodo.10252289",
+      "scope": "Full release metadata, publication-linked tests and references. Semantically labelled cases are explicitly identified."
+    }
+  }
+}

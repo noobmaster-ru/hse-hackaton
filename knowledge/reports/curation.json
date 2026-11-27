@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "scope": "Source-level semantic curation before canonical merge",
+  "sources": {
+    "trickybugs": {
+      "proposed_patterns": 27,
+      "proposed_recipes": 27,
+      "annotated_cases": 29,
+      "cases_examined_by_id": 2219
+    },
+    "codehacks": {
+      "proposed_patterns": 23,
+      "proposed_recipes": 23,
+      "annotated_cases": 23,
+      "cases_examined_by_id": 4140
+    },
+    "openr1": {
+      "proposed_patterns": 11,
+      "proposed_recipes": 11,
+      "annotated_cases": 11,
+      "cases_examined_by_id": 151
+    }
+  },
+  "method": [
+    "Read the mechanism signals, false assumptions, trigger families and referenced cases across the three proposal lists. Inspect the closest semantic neighbors at the level of required inputs, failure predicates and correctness oracles.",
+    "Join all eleven Open-R1 annotations to a published WA/AC pair and verify the expected task and exact differing token. Their mechanisms retain hypothesis status.",
+    "Compare Codehacks and sampled Open-R1 submission IDs and available raw wrong-submission hashes. No shared identifier or exact source hash was found across those two case exports.",
+    "For TrickyBugs inspect every original buggy_programs filename and every archive mapping, then verify task and original filename including extension in every exported ID."
+  ],
+  "merge_decisions": [
+    {
+      "operation": "canonicalize_pattern",
+      "from": "P-divisibility-is-not-square",
+      "to": "P-rounded-root-omits-power-equality",
+      "retain_alias": "P-divisibility-is-not-square",
+      "case_ids": [
+        "C-codehacks-29016998-339212",
+        "C-trickybugs-p03456-sol_198-py"
+      ],
+      "shared_signal": "The program checks divisibility against an approximate integer root and omits the necessary equality r^d = x.",
+      "generalized_precondition": "The specification requires an exact integer power. Auxiliary divisibility constraints, if present, do not establish that equality.",
+      "generalized_trigger": "A legal non-power has a candidate integer root that passes the program's divisibility tests.",
+      "evidence": "In the TrickyBugs case the concatenated value 360 is divisible by 18 but lies between 18 squared and 19 squared. In the Codehacks case 90 and 72 are divisible by 18, yet their product 6480 lies strictly between 18 cubed and 19 cubed.",
+      "recipe_decision": "Retain both recipes with the canonical pattern. The square recipe produces k(k+1) in a legal concatenation. The cube recipe additionally requires a pair of factors divisible by the same candidate.",
+      "retained_recipes": [
+        "R-divisibility-is-not-square",
+        "R-rounded-root-omits-power-equality"
+      ]
+    }
+  ],
+  "distinct_neighbors": [
+    {
+      "pattern_ids": [
+        "P-missing-reduction-on-final-aggregation",
+        "P-residue-equal-to-modulus"
+      ],
+      "case_ids": [
+        "C-codehacks-1588350-38834",
+        "C-openr1-13590102"
+      ],
+      "reason": "Both produce a noncanonical residue. Word Cut omits the final reduction over multiple matching rotations and can exceed the modulus many times. The WA/AC edit instead changes a strict subtraction guard at exact equality. The latter family needs a sum exactly m, and tests far above m need not expose it."
+    },
+    {
+      "pattern_ids": [
+        "P-integer-division-after-modular-reduction",
+        "P-modulo-before-representability"
+      ],
+      "case_ids": [
+        "C-codehacks-264169-6350",
+        "C-trickybugs-p03285-sol_11-cpp"
+      ],
+      "reason": "Both reduce too soon. The modular counting case loses information needed for ordinary division in a recurrence. The coin case loses the absolute lower bounds implied by nonnegative coefficients. One construction stresses quotients, the other separates representability within a residue class."
+    },
+    {
+      "pattern_ids": [
+        "P-numeric-parsing-loses-significant-width",
+        "P-decimal-lexical-order"
+      ],
+      "case_ids": [
+        "C-codehacks-17328118-226174",
+        "C-trickybugs-p03011-sol_34-py",
+        "C-trickybugs-p03813-sol_91-py"
+      ],
+      "reason": "Converting 00 and 0 to the same number destroys meaningful identifier width. Comparing ordinary integer magnitudes as decimal strings creates the opposite mismatch. Numeric conversion fixes the latter and causes the former."
+    },
+    {
+      "pattern_ids": [
+        "P-decimal-product-truncated-below-integer",
+        "P-biased-ceiling"
+      ],
+      "case_ids": [
+        "C-codehacks-607639-21753",
+        "C-trickybugs-p02576-sol_2-py"
+      ],
+      "reason": "The decimal-product case fails for an exact integral rational result when binary floating-point places it below the integer. A fixed bias below one fails for small positive fractional parts even with exact arithmetic."
+    },
+    {
+      "pattern_ids": [
+        "P-saturated-dp-unclamped-initial-state",
+        "P-truncated-knapsack-frontier",
+        "P-zero-balance-treated-as-unreachable"
+      ],
+      "case_ids": [
+        "C-codehacks-1425900-37285",
+        "C-trickybugs-p03734-sol_6-py",
+        "C-openr1-35010729"
+      ],
+      "reason": "The Codehacks state is seeded outside the iteration range. Knapsack computes legal states and truncates the final scan of residual weights. The Open-R1 token edit suggests that a reachable balance equal to zero is confused with a sentinel. The control cases target initialization, extraction and equality respectively."
+    },
+    {
+      "pattern_ids": [
+        "P-rotation-canonicalization-omits-quarter-turns",
+        "P-missing-sign-orientation",
+        "P-anchored-alternation"
+      ],
+      "case_ids": [
+        "C-codehacks-245232-5405",
+        "C-trickybugs-p03326-sol_41-cpp",
+        "C-trickybugs-p03073-sol_63-py"
+      ],
+      "reason": "All enumerate fewer configurations than the specification permits. A quarter turn identifies equivalent tiles, a sign mask changes a vector selection optimum, and the initial binary color fixes an editable phase. The oracle and admissible transformations differ."
+    },
+    {
+      "pattern_ids": [
+        "P-prefix-repeat-with-trailing-symbol",
+        "P-terminal-prefix-copy-omitted"
+      ],
+      "case_ids": [
+        "C-trickybugs-p02860-sol_189-cpp",
+        "C-openr1-36470719"
+      ],
+      "reason": "The archived odd-length word leaves an unmatched suffix and is incorrectly accepted. The WA/AC operator edit concerns rejecting the complete equal-halves boundary. Appending a symbol is essential for the former and removes the latter boundary."
+    },
+    {
+      "pattern_ids": [
+        "P-strict-root-upper-bound",
+        "P-missing-zero-in-generated-squares",
+        "P-rounded-root-omits-power-equality"
+      ],
+      "case_ids": [
+        "C-trickybugs-p03352-sol_149-cpp",
+        "C-openr1-34491596",
+        "C-codehacks-29016998-339212"
+      ],
+      "reason": "The reproduced TrickyBugs case excludes an inclusive square-root endpoint during enumeration. The Open-R1 edit changes whether zero belongs to the generated square set. The cube case admits an inexact power after a divisibility test. The three triggers are disjoint in these representatives."
+    },
+    {
+      "pattern_ids": [
+        "P-missing-last-window-origin",
+        "P-exclusive-search-at-closed-right-end",
+        "P-factor-pair-final-row"
+      ],
+      "case_ids": [
+        "C-trickybugs-p03804-sol_2-java",
+        "C-openr1-35298129",
+        "C-openr1-12926048"
+      ],
+      "reason": "All use an inclusive boundary. Border template placements can make the entire search loop empty. An upper-bound rank in a sorted array must include all equal endpoint values. A factor enumerator needs the last row only when its index divides the product and the paired column is legal. These need different structures and witnesses."
+    },
+    {
+      "pattern_ids": [
+        "P-feasible-multiplier-above-search-cap",
+        "P-premature-lower-bound-stop"
+      ],
+      "case_ids": [
+        "C-codehacks-26930437-320310",
+        "C-trickybugs-p03494-sol_117-cpp"
+      ],
+      "reason": "The feasibility search has an arbitrary upper cap and needs a first admissible multiplier above it. The minimizer exits below most observed values but above the true lower bound, and a later element disproves its incumbent."
+    },
+    {
+      "pattern_ids": [
+        "P-omitted-extreme-positive-partition",
+        "P-fixed-subtrahends-hide-feasibility"
+      ],
+      "case_ids": [
+        "C-openr1-33714235",
+        "C-codehacks-17345041-226283"
+      ],
+      "reason": "The partition case excludes just an endpoint of its allowed group-size range. The signed-assignment case freezes an entire variable group at its lower bound, making interior negative terms inaccessible."
+    },
+    {
+      "pattern_ids": [
+        "P-whole-item-cost-ignores-splitting",
+        "P-pieces-versus-cuts"
+      ],
+      "case_ids": [
+        "C-codehacks-22535600-267275",
+        "C-trickybugs-p02598-sol_35-cpp"
+      ],
+      "reason": "The Codehacks objective evaluates a complete item although legal decompositions can improve its score. The TrickyBugs feasibility bound already models splitting, but miscounts separators for exact multiples."
+    }
+  ],
+  "trickybugs_filename_check": {
+    "source_tasks": 324,
+    "source_buggy_programs": 3043,
+    "distinct_stem_groups_within_task_shared_by_languages": 164,
+    "tasks_with_reused_stem_across_languages": 35,
+    "within_task_duplicate_full_basenames": 0,
+    "ambiguous_original_mapping_entries": 0,
+    "distinct_full_basenames_used_by_multiple_tasks": 565,
+    "export_cases": 2219,
+    "export_unique_case_ids": 2219,
+    "export_distinct_source_locators": 2219,
+    "all_case_ids_encode_task_stem_and_language_extension": true,
+    "interpretation": "Dropping the extension or problem key would cause collisions. The actual IDs retain both, and the published mapping uses the full basename scoped to a problem."
+  },
+  "errata": [
+    {
+      "target": "P-rounded-root-omits-power-equality",
+      "finding": "The original Codehacks precondition required extra divisibility conditions in the problem statement. These conditions arise from the checked code in the square case, so the canonical precondition must cover exact-power recognition with or without ancillary constraints."
+    }
+  ],
+  "limitations": [
+    "The semantic review compares retained proposals. Unclassified and held-out tasks contributed no new semantic proposals to this pass.",
+    "Exact Codehacks/Open-R1 matching covers the published identifiers and available raw code fingerprints of the selected cases. Translated or independently implemented cases can still share logic.",
+    "Pattern merging preserves the evidence level of each case. An Open-R1 token difference does not provide a particular historical failing input."
+  ]
+}

@@ -8,6 +8,10 @@ The validator-only TrickyBugs50 experiment builds each input and output validato
 
 The paired experiment on `fix/validator-builder-stability@3fe5c24` found 9 confirmed wrong answers in 50 tasks with the full no-review agent and 2 in 50 with the one-call baseline. Both methods returned 50 candidates. [Paired report, adjudications and reproduction commands](reports/trickybugs50-paired-20261126T182347Z-3fe5c24/REPORT.md)
 
+## Offline knowledge base
+
+The [knowledge snapshot](knowledge/README.md) contains 6,510 historical cases from TrickyBugs, Codehacks and Open-R1, with 60 bug patterns and 61 test-construction recipes. Verify the local data with `python3 -B knowledge/tools/validate.py`. The [build report](knowledge/reports/BUILD_REPORT.md) documents held-out problems, source coverage and four independently checked local reproductions.
+
 ## Run one pair on the work server
 
 ```sh

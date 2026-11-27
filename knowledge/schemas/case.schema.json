@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge snapshot v1 case",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "problem",
+    "submission",
+    "reference",
+    "bug",
+    "counterexamples",
+    "pattern_ids",
+    "recipe_ids",
+    "evidence_status",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^C-[A-Za-z0-9._-]+$"
+    },
+    "problem": {
+      "type": "object",
+      "required": [
+        "canonical_id",
+        "title",
+        "summary",
+        "tags",
+        "constraints",
+        "input_structure",
+        "output_semantics",
+        "statement_artifact"
+      ],
+      "properties": {
+        "canonical_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "input_structure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_semantics": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statement_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "required": [
+        "id",
+        "language",
+        "verdict",
+        "sha256",
+        "source_artifact"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verdict": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "relation",
+        "verdict",
+        "sha256",
+        "source_artifact"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "missing",
+            "same_submission_fix",
+            "same_problem_accepted",
+            "independent_reference"
+          ]
+        },
+        "verdict": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "bug": {
+      "type": "object",
+      "required": [
+        "summary",
+        "wrong_assumption",
+        "mechanism",
+        "wrong_code_excerpt",
+        "correct_code_excerpt",
+        "root_cause_status",
+        "generalization"
+      ],
+      "properties": {
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wrong_assumption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mechanism": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wrong_code_excerpt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "correct_code_excerpt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "root_cause_status": {
+          "enum": [
+            "unknown",
+            "hypothesis",
+            "supported",
+            "demonstrated"
+          ]
+        },
+        "generalization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stdin",
+          "expected_stdout",
+          "actual_stdout",
+          "failure_mode",
+          "input_validity_status",
+          "comparison_method",
+          "verification_status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "stdin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_stdout": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actual_stdout": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "failure_mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_validity_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comparison_method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "pattern_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^P-[A-Za-z0-9._-]+$"
+      },
+      "minItems": 0
+    },
+    "recipe_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R-[A-Za-z0-9._-]+$"
+      },
+      "minItems": 0
+    },
+    "evidence_status": {
+      "enum": [
+        "source_confirmed",
+        "locally_reproduced",
+        "verdict_only",
+        "hypothesis",
+        "unverified",
+        "conflicting"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "record_locator",
+          "license_status"
+        ],
+        "properties": {
+          "source_id": {
+            "enum": [
+              "trickybugs",
+              "codehacks",
+              "openr1"
+            ]
+          },
+          "record_locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license_status": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

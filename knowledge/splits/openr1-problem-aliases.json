@@ -1,0 +1,9 @@
+{
+  "source": "open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "method": "Compare canonical problem_id with the raw contestId and problem_index in the full Parquet metadata census. Store only affected canonical and alias pairs.",
+  "relationships": [
+    {"canonical": "codeforces:1423/b", "alias": "codeforces:1424/B"},
+    {"canonical": "codeforces:1530/f", "alias": "codeforces:1544/F"}
+  ]
+}

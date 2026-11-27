@@ -1,0 +1,76 @@
+{
+  "build_id": "kb-v1-e481e4e9fe083d3d",
+  "counts": {
+    "cases": 6510,
+    "patterns": 60,
+    "problems": 2325,
+    "recipes": 61,
+    "verified_cases": 4
+  },
+  "files": {
+    "cases.jsonl": {
+      "bytes": 14377522,
+      "sha256": "f01b2e75f84d8a69937ad6fe4503595bfc3ac3ffa850de7338bdfec50a8cf869"
+    },
+    "excluded_problems.json": {
+      "bytes": 61013,
+      "sha256": "2b5cfc44280814668c049d3f997771e2c9fa56e1bd6d4fc73bccddd298f3bd6a"
+    },
+    "patterns.jsonl": {
+      "bytes": 78179,
+      "sha256": "fb03c1f05927ddd5ea877335daabaf1370541b21f8aa8640f1039062fe18dcfb"
+    },
+    "recipes.jsonl": {
+      "bytes": 77077,
+      "sha256": "ed3cb221fe906705d69c3ab70c28ef583c8b02510c0dbdc9190dca8d5fcee482"
+    },
+    "reports/coverage.json": {
+      "bytes": 6934,
+      "sha256": "ca89a92c0f16ba5f4d7313bcc29f8d4c155cb7a307dfcbd4a695db3c6a9a1480"
+    },
+    "reports/openr1_inventory.json": {
+      "bytes": 424368,
+      "sha256": "e1b35b957e85251aa2635f84524d65743fb2a77dd5637faf8f1f4f097405b082"
+    },
+    "reports/quality.json": {
+      "bytes": 3097,
+      "sha256": "df5670740066126bbd11d8340e6a7efad3508eb3cf0b711cc5a997435e143880"
+    },
+    "schemas/case.schema.json": {
+      "bytes": 6964,
+      "sha256": "55afeb353d8daa8781445342ed4b7b0d61810a03d84091b77211f196344cd38b"
+    },
+    "schemas/manifest.schema.json": {
+      "bytes": 1260,
+      "sha256": "f53ef1b4d2316e66236f08e220a7d90002e1d61c061dcc5d789f7f9377493517"
+    },
+    "schemas/pattern.schema.json": {
+      "bytes": 3145,
+      "sha256": "4ccf188975ddeb152c1b5bfe144345deea620dc161471b7b9b255bf3304a7ee0"
+    },
+    "schemas/recipe.schema.json": {
+      "bytes": 2769,
+      "sha256": "1bcad50774804046b05e7c3b527e169077fa955c6d4fc4aa174fec2d9393bce9"
+    },
+    "sources.json": {
+      "bytes": 3665,
+      "sha256": "d029b9b4c08f2b862793beba72f4628911c20319dc8d416bfd1cd1fc1e60501b"
+    },
+    "splits/codeforces-title-check.json": {
+      "bytes": 933,
+      "sha256": "4e24db0ea29840349396c66372c938b05e7d26d0b5a4c9dd9557354207de8e12"
+    },
+    "splits/openr1-problem-aliases.json": {
+      "bytes": 441,
+      "sha256": "a93029d3316c5f30ff267376ddfdba8883176571aacc9e62d82884fcc888ecb8"
+    },
+    "taxonomy.json": {
+      "bytes": 7719,
+      "sha256": "746b07a50873ada751622116e142c0bc68920b7a9ff25a7df11d0b47718d3d0c"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Historical functional programming errors; competition eligibility unconfirmed.",
+  "split": "excluded_problems.json",
+  "status": "research_only"
+}
