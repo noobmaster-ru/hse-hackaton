@@ -7,6 +7,7 @@ from pathlib import Path
 import signal
 import sys
 
+from .cli import add_profile_arguments, dispatch_collection, load_profile
 from .pipeline import run
 
 
@@ -19,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description="Propose one countertest for a C++ submission.")
     parser.add_argument("statement", type=Path, help="UTF-8 problem statement")
     parser.add_argument("source", type=Path, help="UTF-8 C++ source")
-    parser.add_argument("--config", type=Path, default=root / "profile.json")
+    add_profile_arguments(parser)
     parser.add_argument("--state", type=Path, default=root / ".state")
     args = parser.parse_args()
     os.umask(0o077)
@@ -27,7 +28,7 @@ def main():
     try:
         statement = args.statement.read_bytes().decode("utf-8")
         source = args.source.read_bytes().decode("utf-8")
-        config = json.loads(args.config.read_bytes())
+        config = load_profile(args)
         report = run(statement, source, config, args.state)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"Configuration or input error: {error}\n")
@@ -41,4 +42,5 @@ def main():
 
 
 if __name__ == "__main__":
+    dispatch_collection(__package__)
     sys.exit(main())

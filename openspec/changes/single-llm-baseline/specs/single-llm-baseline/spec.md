@@ -2,6 +2,8 @@
 
 ### Requirement: Single generator attempt per available pair
 
+The single-pair and batch commands SHALL resolve `--llm`, `--config` and the shipped default using the full pipeline's profile selection and transport.
+
 The baseline SHALL create a fresh Logic Generator conversation and attempt one completion on the problem statement and submitted solution when both inputs are available. It SHALL preserve the response disposition and exact candidate bytes before offline evaluation.
 
 #### Scenario: An attempt fails

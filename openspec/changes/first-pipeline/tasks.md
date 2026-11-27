@@ -77,3 +77,11 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Validate and index the real schema-v1 snapshot locally, filter by source and target provenance, and preserve linked evidence in bounded bundles.
 - [x] Add lazy profiling, stateless generation, bounded per-call quota, origin tracking and repair through the ordinary selection path. Verify disabled legacy profiles, strict skips and mixed operation.
 - [x] Freeze independent query labels and compare tags, BM25 and hybrid on the same 22 profiles. Record retrieval results, example failures and split evidence. [Diagnostics](../../../reports/knowledge-generator-v1/REPORT.md)
+
+## LLM launch profiles
+
+- [x] Check help for both launchers and both collection modes. Run both collectors on an empty manifest with an explicit override of the legacy profile. Check both explicit OpenRouter choices in the full CLI with generation disabled.
+- [x] Use the genuine pre-update configuration in a live baseline invocation. OpenRouter Qwen 3.6 run `fc8aec9f1ec34fe9841e92bb5bc6deec` and default Coder Next run `1acf9bdc80ee437cb91c3967a2b7a27f` each returned one locally validated candidate with the strict generator schema through the SSH tunnel. Both traces were delivered. Reports and journals recorded the chosen pair and passed a check for the OpenRouter credential. [Verification record](../../../reports/llm-profiles-1795811471177/verified.json)
+- [x] Reopen a validator cache entry written on the server before deployment. The legacy configuration hit the same artifact with zero model calls. Hashing the same identity with each of the three provider/model pairs gave three distinct keys.
+- [x] Pass all 126 tests on the work server with `V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v`. The server log is `/root/hackathon_experiments/llm-profiles-1795811471177/final-regression.log`.
+- [x] Verify the GitHub integration with the knowledge-guided strategy enabled in the test suite. All 147 tests passed with Docker. Both launchers and their collection modes displayed the three profiles, and the validator fingerprint matched the previous main revision. Server log: `/root/hackathon_experiments/llm-publication-1795812412121/regression.log`.

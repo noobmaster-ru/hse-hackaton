@@ -24,6 +24,30 @@ From Windows, use `wsl -- ssh root@work-server.example`. Replace the two argumen
 
 The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Paths within a report are relative to that report. A hard interruption during Docker dispatch leaves an intermediate report marked `interrupted` with an unknown execution count. Check the report and journal for the last completed phase.
 
+### Select the LLM
+
+Both launchers accept `--llm` for a single pair and for `--collect`. An explicit choice overrides only `provider` and `model`. Without that option, an explicit `--config` supplies both values, including the original Qwen 3.6 profile. With neither option the shipped `profile.json` selects `openrouter-coder-next`. The selected pair applies to every role in the run. Provider errors follow the existing error handling without switching models.
+
+| Profile | Provider | Model | Connection |
+| --- | --- | --- | --- |
+| `openrouter-coder-next` (default) | `openrouter` | `qwen/qwen3-coder-next` | OpenRouter SSH tunnel |
+| `openrouter-qwen36` | `openrouter` | `qwen/qwen3.6-27b` | Same tunnel and key |
+| `hse-coder-next` | `hse` | `Qwen/Qwen3-Coder-Next` | Direct HTTPS |
+
+```sh
+set -- acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
+sh run.sh "$@"
+sh run.sh --llm openrouter-coder-next "$@"
+sh run.sh --llm openrouter-qwen36 "$@"
+sh run.sh --llm hse-coder-next "$@"
+
+sh run_baseline.sh --llm openrouter-qwen36 "$@"
+sh run.sh --collect manifest.json observations.jsonl --llm openrouter-coder-next
+sh run_baseline.sh --collect manifest.json batch/observations.jsonl --llm openrouter-qwen36
+```
+
+The report's `configuration` and the trace record the effective provider and model. Validator cache keys include both values. An existing OpenRouter Qwen 3.6 entry can still be reused with the same validator settings and sandbox image.
+
 ## Collect a dataset
 
 Run the collector from `/root/hackathon_v2` on the work server.
@@ -46,7 +70,7 @@ The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifes
 
 The JSONL contains one row per entry, in order, with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The submission runs through the usual pipeline. The collector takes its recorded output and runs the reference in a separate sandbox on the exact final input. The row uses the selected attempt's original English hypothesis and its own captured output and execution count. Reports predating candidate IDs retain their final-draft interpretation. Reference diagnostics stay in the run's `reference/` directory.
 
-JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config` and `--state` options also work in collection mode.
+JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config`, `--llm` and `--state` options also work in collection mode.
 
 See the [dataset collector specification](openspec/changes/collect-dataset/specs/dataset-collector/spec.md) for the observation contract and edge cases.
 
@@ -127,7 +151,7 @@ python3 deploy/init-tracing.py
 docker compose --env-file /etc/hackathon-v2/langfuse.env -f deploy/compose.yaml up -d
 ```
 
-The launch script reads the OpenRouter credential from `/etc/codehacker/openrouter.key`. The work server's SSH forward through `relay.example:22` must be listening on `127.0.0.1:18443` and forwarding to `openrouter.ai:443`. The client connects to the local socket with HTTP Host, TLS SNI and CA verification for `openrouter.ai`. Docker receives an allowlisted environment. Langfuse credentials are generated in `/etc/hackathon-v2` and the trusted process loads the client credentials at startup.
+For either OpenRouter profile, the launcher reads the credential from `/etc/codehacker/openrouter.key`. The work server's SSH forward through `relay.example:22` must be listening on `127.0.0.1:18443` and forwarding to `openrouter.ai:443`. The client connects to the local socket with HTTP Host, TLS SNI and CA verification for `openrouter.ai`. Both models use `POST /api/v1/chat/completions`. When the HSE profile is selected, the launcher requires the owner-only file `/etc/codehacker/hse-team.key` (mode 0600) before starting a run or batch. The adapter sends the team bearer token directly to `https://hack-contest.hse-hack-club.ru/v1/chat/completions` with normal TLS verification, bypassing the tunnel and system proxies. Each profile requests the existing strict schema and validates the reply locally. Docker receives an allowlisted environment. Langfuse credentials are generated in `/etc/hackathon-v2` and the trusted process loads the client credentials at startup.
 
 Langfuse listens on the server's loopback interface. To open a report's trace link from your computer, keep this SSH forward running and sign in as `owner@hackathon-v2.local` with the generated `UI_PASSWORD` in the protected server configuration.
 

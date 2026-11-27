@@ -1,7 +1,14 @@
 ## ADDED Requirements
 
 ### Requirement: One bounded and attributable proposal
-The system SHALL isolate builder, evaluator, strategy and judge histories using qwen/qwen3.6-27b and explicit application-owned dispatch. It SHALL snapshot configuration, enforce bounded repairs and keep secret-free local evidence even when tracing fails.
+The system SHALL isolate builder, evaluator, strategy and judge histories using the configured provider and model and explicit application-owned dispatch. It SHALL snapshot configuration, enforce bounded repairs and keep secret-free local evidence even when tracing fails.
+
+#### Scenario: Select an LLM for a run or batch
+
+- **WHEN** a launcher receives `--llm`
+- **THEN** replace only the provider and model in the effective configuration. Otherwise use the pair from the explicit configuration or default to the shipped OpenRouter Coder Next profile. Reject unsupported pairs. Record the effective pair and preserve cache identity for matching validator settings.
+- **WHEN** the selected provider is HSE and the team key file is unavailable
+- **THEN** report the required file and stop before network access. Use the selected provider throughout the run.
 
 #### Scenario: A legal proposal produces well-formed output
 - **WHEN** the submission exits normally and its output passes the structural validator

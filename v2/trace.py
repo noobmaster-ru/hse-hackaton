@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 PRIVATE_FIELDS = {
-    "authorization", "api_key", "openrouter_api_key", "langfuse_public_key",
+    "authorization", "api_key", "openrouter_api_key", "hse_team_api_key", "langfuse_public_key",
     "langfuse_secret_key", "password", "secret", "cookie", "set-cookie",
 }
 TOKEN_PATTERN = re.compile(r"\b(?:sk-or-v1-|sk-lf-|pk-lf-)[A-Za-z0-9_-]{8,}")
@@ -81,7 +81,8 @@ class Trace:
         self.started = time.time()
         self.settings = config["tracing"]
         self.secrets = tuple(value for name in (
-            "OPENROUTER_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"
+            "HSE_TEAM_API_KEY" if config.get("provider") == "hse" else "OPENROUTER_API_KEY",
+            "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"
         ) if (value := os.environ.get(name)))
         self.config = sanitize(config, self.secrets)
         self.confirmed = set()

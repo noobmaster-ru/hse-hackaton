@@ -1,15 +1,14 @@
 """Collect offline observations for a manifest of programming problems."""
 
 import argparse
-import json
 import os
 from pathlib import Path
 import signal
 import sys
 
+from .cli import SHIPPED_PROFILE, add_profile_arguments, load_profile
 from .dataset_io import load_manifest, write_jsonl
 from .dataset_run import collect_entry
-from .pipeline import check_config
 
 
 def main(argv=None):
@@ -17,15 +16,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Collect one JSONL observation per manifest entry.")
     parser.add_argument("manifest", type=Path, help="UTF-8 JSON array of file paths")
     parser.add_argument("output", type=Path, help="destination JSONL file")
-    parser.add_argument("--config", type=Path, default=root / "profile.json")
+    add_profile_arguments(parser)
     parser.add_argument("--state", type=Path, default=root / ".state")
     args = parser.parse_args(argv)
     try:
         if args.output.is_dir():
             raise ValueError("Output must be a JSONL file path")
-        if args.output.exists() and args.output.samefile(args.config):
+        if args.output.exists() and args.output.samefile(args.config or SHIPPED_PROFILE):
             raise ValueError("Output would replace the runtime configuration")
-        config = check_config(json.loads(args.config.read_bytes()))
+        config = load_profile(args)
         entries = load_manifest(args.manifest, args.output)
         rows = (collect_entry(entry.statement, entry.submission, entry.reference, config, args.state)
                 for entry in entries)

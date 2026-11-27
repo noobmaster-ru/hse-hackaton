@@ -3,5 +3,7 @@ __pycache__/
 .state/
 .env
 *.env
+openrouter.key
+hse-team.key
 .secrets/
 .state-baseline/

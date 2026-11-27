@@ -6,6 +6,7 @@ from pathlib import Path
 import signal
 import sys
 
+from ..cli import add_profile_arguments, dispatch_collection, load_profile
 from .inference import infer
 
 
@@ -25,13 +26,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Propose one contest test with one Logic Generator call.")
     parser.add_argument("statement", type=Path)
     parser.add_argument("submission", type=Path)
-    parser.add_argument("--config", type=Path, default=root / "profile.json")
+    add_profile_arguments(parser)
     parser.add_argument("--state", type=Path, default=root / ".state-baseline")
     args = parser.parse_args(argv)
     os.umask(0o077)
     signal.signal(signal.SIGTERM, _interrupt)
     try:
-        config = json.loads(args.config.read_bytes())
+        config = load_profile(args)
         report = infer(_read_input(args.statement), _read_input(args.submission), config, args.state)
     except KeyboardInterrupt:
         return 130
@@ -46,4 +47,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    dispatch_collection(__package__)
     sys.exit(main())

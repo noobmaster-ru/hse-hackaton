@@ -1,6 +1,6 @@
 # Shared interfaces
 
-The public command is `sh run.sh --collect MANIFEST.json OUTPUT.jsonl`. It uses the existing trusted launcher, server profile, sandbox and state directory. The original two-file CLI continues to work. The collector's Python CLI accepts optional `--config` and `--state` for the same purposes as the two-file CLI.
+The public command is `sh run.sh --collect MANIFEST.json OUTPUT.jsonl`. It uses the existing trusted launcher, server profile, sandbox and state directory. The original two-file CLI continues to work. The collector's Python CLI accepts optional `--llm`, `--config` and `--state` for the same purposes as the two-file CLI.
 
 The manifest is a UTF-8 JSON array. Each object names files using `statement`, `submission` and `reference`. Relative paths resolve from the manifest's parent. Both programs use the existing C++ toolchain. Omitted keys, null paths and missing files denote unavailable data. A non-object entry, invalid path type, unreadable file other than a missing file, or invalid UTF-8 source/statement is an input error. Other metadata is never sent to the pipeline. Read bytes before strict UTF-8 decoding to preserve line endings and final whitespace.
 

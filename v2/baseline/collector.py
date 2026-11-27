@@ -11,9 +11,9 @@ from pathlib import Path
 import signal
 import time
 
+from ..cli import add_profile_arguments, load_profile
 from v2.dataset_io import load_manifest, write_jsonl
 from v2.contracts import statement_limits
-from v2.pipeline import check_config
 from v2.sandbox import Sandbox, SandboxUnavailable
 from v2.validators import save_json
 
@@ -146,13 +146,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output", type=Path, help="new JSONL file in a new batch directory")
-    parser.add_argument("--config", type=Path, default=ROOT / "profile.json")
+    add_profile_arguments(parser)
     parser.add_argument("--state", type=Path, help="default: state/ in the batch directory")
     parser.add_argument("--image", help="sandbox image ID for offline evaluation")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args(argv)
     try:
-        config = check_config(json.loads(args.config.read_bytes()))
+        config = load_profile(args)
         if args.image:
             config["sandbox"]["image"] = args.image
         collect(args.manifest, args.output, config, args.state or args.output.parent / "state",

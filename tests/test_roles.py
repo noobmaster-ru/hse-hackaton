@@ -9,7 +9,7 @@ from v2.provider import OpenRouter, ProviderError, Reply, ResponseError, TunnelC
 from v2.roles import Agents, VALIDATOR_VERSION
 
 
-CONFIG = {"model": "qwen/qwen3.6-27b", "model_settings": {
+CONFIG = {"provider": "openrouter", "model": "qwen/qwen3.6-27b", "model_settings": {
     "temperature": 0.0, "max_tokens": 8192, "timeout_seconds": 150}, "prompt_version": "v1",
           "repairs": {"validator_response": 2}, "validator_review": {"max_tokens": 512, "retry_max_tokens": 1024}}
 RULE = "Print one integer."
@@ -348,6 +348,18 @@ class RoleTests(unittest.TestCase):
                 quoted = dict(SPEC, time_seconds=1, time_clause=text)
                 self.assertEqual(parse(json.dumps(quoted), "extract", text), quoted)
                 self.assertEqual(parse(json.dumps(SPEC), "extract", text), SPEC)
+
+    def test_openrouter_options_match_model_capabilities(self):
+        for model in ("qwen/qwen3-coder-next", "qwen/qwen3.6-27b"):
+            transport = RecordingTransport({"input": None, "hypothesis": None})
+            Agents({**CONFIG, "model": model}, Mock(), transport).generate(STATEMENT, "", None, None, 0)
+            request, = transport.requests
+            self.assertEqual(request["provider"], {"require_parameters": True})
+            self.assertTrue(request["response_format"]["json_schema"]["strict"])
+            if model == "qwen/qwen3.6-27b":
+                self.assertEqual(request["reasoning"], {"enabled": False})
+            else:
+                self.assertNotIn("reasoning", request)
 
     def test_tls_and_host(self):
         context = ssl.create_default_context()

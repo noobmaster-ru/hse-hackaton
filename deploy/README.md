@@ -46,9 +46,17 @@ Follow `sandbox.build` to `builds/submission/build.json`. Each executed attempt 
 
 Inspect the `round_judge.round_feedback` generation and the following `round.feedback` event for each completed round. The next `round.start` and generator request contain the shared snapshot. The last round also records its comment. The report counts these calls in `feedback_calls` and final selections in `judge_calls`.
 
+## LLM connections
+
+The launchers resolve `--llm` before loading the selected credential. Both single-pair and collection mode use the same precedence and profile names. The effective pair appears in the run report, the trace configuration and each generation event. [Commands for all three profiles](../README.md#select-the-llm)
+
+Both OpenRouter models read `/etc/codehacker/openrouter.key` into the trusted process. Requests use `POST /api/v1/chat/completions` through `127.0.0.1:18443` on the server. The forward reaches `openrouter.ai:443` via `relay.example:22`. The HTTP Host, SNI and certificate hostname are all `openrouter.ai`.
+
+The HSE profile requires the operator-supplied file `/etc/codehacker/hse-team.key`, readable only by its owner (mode 0600). An absent or empty file stops the launcher before network access. The client sends `Authorization: Bearer` to `POST https://hack-contest.hse-hack-club.ru/v1/chat/completions` using direct, certificate-verified HTTPS regardless of proxy settings. Credentials stay in the trusted process and are excluded from job containers, configs and run evidence.
+
 ### Single-call experiment on the work server
 
-From the experiment checkout, use `sh run_baseline.sh` for one inference, or `sh run_baseline.sh --collect` for an ordered batch with offline execution. The launcher loads the existing OpenRouter and Langfuse credentials in the trusted process. The batch uses a fresh output directory, a separate inference state and the same pinned sandbox image for the submission and reference. The batch directory's `state/runs/<id>/events.jsonl` records each generator exchange. [Commands and artifact layout](../README.md#single-llm-baseline)
+From the experiment checkout, use `sh run_baseline.sh` for one inference, or `sh run_baseline.sh --collect` for an ordered batch with offline execution. The launcher loads the selected provider credential and the Langfuse credentials in the trusted process. The batch uses a fresh output directory, a separate inference state and the same pinned sandbox image for the submission and reference. The batch directory's `state/runs/<id>/events.jsonl` records each generator exchange. [Commands and artifact layout](../README.md#single-llm-baseline)
 
 ### Local knowledge snapshot
 
