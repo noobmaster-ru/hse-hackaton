@@ -1,0 +1,2275 @@
+{
+  "run_id": "01956acdb04947fa8503d43510d70f6e",
+  "source_sha256": "502e2ed573472a78615f4f914d7ebb64e76d00d556da90b0a0d642a924199004",
+  "result_sha256": "80571e7186abed0781a33ca9bd37ac3de40d1746bf64e950db4f277001c6e719",
+  "basis": "recorded native turns; first trigger only",
+  "detector_sha256": "185da0c63381a1fc9bfbcecedbe6e552075622cb59c283448f376b41e3b43ff8",
+  "definitions": "First eligible detection on unchanged historical trajectory. Pending gets verification grace in production; reported available slots do not imply extra findings. The legacy verifier omits pending queue and sometimes rejection target.",
+  "budgets": {
+    "max_calls": 100,
+    "max_cases_per_task": 450,
+    "task_seconds": 600
+  },
+  "processed_pairs": 50,
+  "executed_pairs": 50,
+  "locally_verified_pairs": 14,
+  "elapsed_seconds": 1252.3917446510168,
+  "tasks": {
+    "1": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 8,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 0,
+        "successful_zero_new_input_actions": 0,
+        "native_actions": 10,
+        "ok_generators": 2,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 0,
+        "range": null
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-3"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 7,
+          "reason": "soft_stagnation",
+          "targets": [
+            "variant-2",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 437,
+          "available_call_slots": 3,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 3,
+          "subsequent_historical_search_inputs": 3,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "3/7": {
+          "call": 9,
+          "reason": "soft_stagnation",
+          "targets": [
+            "variant-2",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 435,
+          "available_call_slots": 1,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 1,
+          "subsequent_historical_search_inputs": 1,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "4/9": null
+      }
+    },
+    "10": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 3,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 1,
+        "successful_zero_new_input_actions": 1,
+        "ok_generators": 2,
+        "ok_generators_with_no_new_inputs": 0,
+        "native_actions": 10
+      },
+      "longest_idle": {
+        "calls": 2,
+        "range": [
+          3,
+          4
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-2"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-4"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 10,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-3"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": null,
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "2": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 10,
+        "exact_argument_repeats": 2,
+        "zero_new_input_actions": 2,
+        "successful_zero_new_input_actions": 2,
+        "native_actions": 10,
+        "ok_generators": 3,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 1,
+        "range": [
+          7,
+          7
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 3,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": null,
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "3": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 6,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 1,
+        "successful_zero_new_input_actions": 1,
+        "native_actions": 9,
+        "ok_generators": 1,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 3,
+        "range": [
+          4,
+          6
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "provider_error",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": true,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 8,
+          "reason": "soft_stagnation",
+          "targets": [
+            "variant-2",
+            "variant-3",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 441,
+          "available_call_slots": 2,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 2,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": 2,
+          "until_next_actual_local_final": null
+        },
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "4": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 2,
+        "exact_argument_repeats": 1,
+        "zero_new_input_actions": 1,
+        "successful_zero_new_input_actions": 1,
+        "native_actions": 10
+      },
+      "longest_idle": {
+        "calls": 7,
+        "range": [
+          4,
+          10
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-5"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-4"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 6,
+          "reason": "verification_stall",
+          "targets": [
+            "variant-1",
+            "variant-2",
+            "variant-3"
+          ],
+          "pending": null,
+          "remaining_task_cases": 449,
+          "available_call_slots": 4,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 4,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "3/7": {
+          "call": 7,
+          "reason": "verification_stall",
+          "targets": [
+            "variant-1",
+            "variant-2",
+            "variant-3"
+          ],
+          "pending": null,
+          "remaining_task_cases": 449,
+          "available_call_slots": 3,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 3,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "4/9": {
+          "call": 8,
+          "reason": "verification_stall",
+          "targets": [
+            "variant-1",
+            "variant-2",
+            "variant-3"
+          ],
+          "pending": null,
+          "remaining_task_cases": 449,
+          "available_call_slots": 2,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 2,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        }
+      }
+    },
+    "5": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 7,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 0,
+        "successful_zero_new_input_actions": 0,
+        "native_actions": 10
+      },
+      "longest_idle": {
+        "calls": 1,
+        "range": [
+          7,
+          7
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-5"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 7,
+          "reason": "soft_stagnation",
+          "targets": [
+            "variant-2",
+            "variant-3",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 445,
+          "available_call_slots": 3,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 3,
+          "subsequent_historical_search_inputs": 2,
+          "until_next_actual_signal": 2,
+          "until_next_actual_local_final": 3
+        },
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "6": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 4,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 0,
+        "successful_zero_new_input_actions": 0,
+        "native_actions": 6,
+        "ok_generators": 2,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 2,
+        "range": [
+          7,
+          8
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "provider_error",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": true,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 10,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-2"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "provider_error",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": true,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "provider_error",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        }
+      ],
+      "first_signals": {
+        "2/5": null,
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "7": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 5,
+        "exact_argument_repeats": 1,
+        "zero_new_input_actions": 1,
+        "successful_zero_new_input_actions": 1,
+        "native_actions": 10,
+        "ok_generators": 2,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 2,
+        "range": [
+          5,
+          6
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 10,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 4,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": null,
+        "3/7": null,
+        "4/9": null
+      }
+    },
+    "8": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 4,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 0,
+        "successful_zero_new_input_actions": 0,
+        "ok_generators": 4,
+        "ok_generators_with_no_new_inputs": 0,
+        "native_actions": 9
+      },
+      "longest_idle": {
+        "calls": 3,
+        "range": [
+          8,
+          10
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 0
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 5,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "semantic_match"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 3,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 8,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 9,
+          "reason": "verification_stall",
+          "targets": [
+            "variant-2",
+            "variant-3",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 429,
+          "available_call_slots": 1,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 1,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "3/7": {
+          "call": 10,
+          "reason": "verification_stall",
+          "targets": [
+            "variant-2",
+            "variant-3",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 429,
+          "available_call_slots": 0,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 0,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "4/9": null
+      }
+    },
+    "9": {
+      "calls": 10,
+      "counts": {
+        "search_actions": 9,
+        "exact_argument_repeats": 0,
+        "zero_new_input_actions": 4,
+        "successful_zero_new_input_actions": 0,
+        "native_actions": 10,
+        "ok_generators": 4,
+        "ok_generators_with_no_new_inputs": 0
+      },
+      "longest_idle": {
+        "calls": 2,
+        "range": [
+          1,
+          2
+        ]
+      },
+      "sequence": [
+        {
+          "call": 1,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "run_generator",
+              "invalid_request"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 0,
+          "previous_tool_count": 0,
+          "tools_in_wire": 0,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 2,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "run_generator",
+              "invalid_request"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 1,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 3,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "test_input",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 2,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 4,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "test_input",
+              "invalid_request"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 3,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 5,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 4,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 6,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 5,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 7,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 6,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 8,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 1,
+          "actions": [
+            [
+              "run_generator",
+              "ok"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 7,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 9,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "verify_candidates",
+              "locally_verified_under_generated_check"
+            ]
+          ],
+          "new_local_finals": [
+            "variant-1"
+          ],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 8,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        },
+        {
+          "call": 10,
+          "transport": "received",
+          "retry": false,
+          "new_inputs": 0,
+          "actions": [
+            [
+              "run_generator",
+              "invalid_request"
+            ]
+          ],
+          "new_local_finals": [],
+          "previous_tools_in_wire": 1,
+          "previous_tool_count": 1,
+          "tools_in_wire": 9,
+          "pending_visible": false,
+          "response_tools_matched": 1
+        }
+      ],
+      "first_signals": {
+        "2/5": {
+          "call": 10,
+          "reason": "soft_stagnation",
+          "targets": [
+            "variant-2",
+            "variant-3",
+            "variant-4",
+            "variant-5"
+          ],
+          "pending": null,
+          "remaining_task_cases": 445,
+          "available_call_slots": 0,
+          "remaining_seconds": null,
+          "subsequent_historical_calls": 0,
+          "subsequent_historical_search_inputs": 0,
+          "until_next_actual_signal": null,
+          "until_next_actual_local_final": null
+        },
+        "3/7": null,
+        "4/9": null
+      }
+    }
+  },
+  "policies": {
+    "2/5": {
+      "detected_tasks": 6,
+      "eligible_tasks": 3,
+      "eligible_ids": [
+        "1",
+        "4",
+        "5"
+      ],
+      "eligible_future_actual_calls": 10,
+      "nearby_signal_3": 1,
+      "nearby_final_3": 1
+    },
+    "3/7": {
+      "detected_tasks": 3,
+      "eligible_tasks": 1,
+      "eligible_ids": [
+        "4"
+      ],
+      "eligible_future_actual_calls": 3,
+      "nearby_signal_3": 0,
+      "nearby_final_3": 0
+    },
+    "4/9": {
+      "detected_tasks": 1,
+      "eligible_tasks": 0,
+      "eligible_ids": [],
+      "eligible_future_actual_calls": 0,
+      "nearby_signal_3": 0,
+      "nearby_final_3": 0
+    }
+  },
+  "counts": {
+    "search_actions": 58,
+    "exact_argument_repeats": 4,
+    "zero_new_input_actions": 10,
+    "successful_zero_new_input_actions": 6,
+    "native_actions": 94,
+    "ok_generators": 20,
+    "ok_generators_with_no_new_inputs": 0
+  }
+}

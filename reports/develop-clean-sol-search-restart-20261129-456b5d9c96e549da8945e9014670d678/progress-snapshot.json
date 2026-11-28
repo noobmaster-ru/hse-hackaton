@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-11-28T23:42:50.591755+00:00",
+  "run_id": "456b5d9c96e549da8945e9014670d678",
+  "status": "running",
+  "code_commit": "ec21e4f66cf6313c5ca29fbb9db0a4b8924fecc4",
+  "physical_request_records": 138,
+  "summary_request_records": 9,
+  "started_tasks": 6,
+  "closed_task_rows": {
+    "1": {
+      "status": "inconclusive",
+      "reason": "case_budget",
+      "requests": 29,
+      "locally_verified": 2
+    },
+    "10": {
+      "status": "inconclusive",
+      "reason": "llm_call_budget",
+      "requests": 41,
+      "locally_verified": 4
+    },
+    "2": {
+      "status": "completed",
+      "reason": "all_locally_verified",
+      "requests": 10,
+      "locally_verified": 5
+    },
+    "3": {
+      "status": "inconclusive",
+      "reason": "llm_call_budget",
+      "requests": 45,
+      "locally_verified": 4
+    },
+    "4": {
+      "status": "completed",
+      "reason": "all_locally_verified",
+      "requests": 9,
+      "locally_verified": 5
+    }
+  },
+  "local_in_closed_tasks": 20,
+  "independent_accepted": null,
+  "oracle": null
+}
