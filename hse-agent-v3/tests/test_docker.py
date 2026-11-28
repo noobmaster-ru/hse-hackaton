@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -69,47 +70,58 @@ else:
                 raise KeyboardInterrupt()
         self.assertNotEqual(subprocess.run(["docker", "inspect", box.id], capture_output=True).returncode, 0)
 
+    def cli(self, base, *, slow=False):
+        from tests.fixtures.semantic_cli import statement
+
+        task = base / "1"
+        task.mkdir()
+        (task / "statement.md").write_bytes(statement)
+        delay = "import time\ntime.sleep(5)\n" if slow else ""
+        (task / "1-correct.py").write_text(delay + "print(int(input()))")
+        (task / "1-1.cpp").write_text('#include <cstdio>\nint main() { puts("0"); }')
+        return [sys.executable, "-I", str(ROOT / "tests/fixtures/semantic_cli.py"),
+                "--dataset", ".", "--runs-dir", "runs", "--max-calls", "1"]
+
     def test_cli_in_fresh_containers(self):
         with tempfile.TemporaryDirectory() as tmp:
-            base = ROOT / "tests/fixtures/max-pair"
-            cmd = [str(ROOT / "run.sh"), "--statement", str(base / "statement.md"),
-                   "--submission", str(base / "submission.cpp"), "--reference", str(base / "reference.py"),
-                   "--config", str(ROOT / "tests/fixtures/fast.json"), "--replay", str(ROOT / "tests/fixtures/replies.json"),
-                   "--runs-dir", tmp, "--problem-id", "synthetic", "--submission-id", "17"]
+            cmd = self.cli(Path(tmp))
             reports = []
             for _ in range(2):
-                output = subprocess.check_output(cmd, cwd=tmp, text=True)
-                report = Path(json.loads(output)["report"])
+                output = subprocess.check_output(cmd, cwd=tmp, text=True, timeout=90)
+                report = Path(json.loads(output.splitlines()[0])["report"])
                 reports.append(report)
-                result = json.loads(report.read_bytes())
-                self.assertEqual((result["status"], result["llm_calls"], result["attempts"]), ("verified", 4, 4))
-                self.assertEqual((report.parent / "final_counterexample.in").read_bytes(), b"1 2\n")
-                envs = [json.loads(path.read_bytes())["container_id"] for path in report.parent.rglob("environment.json")]
-                self.assertEqual(len(set(envs)), 2)
-                self.assertEqual(len(list(report.parent.glob("*/**/build/*/execution.json"))), 4)
+                batch = json.loads(report.read_bytes())
+                self.assertEqual((batch["status"], batch["llm_calls"]), ("completed", 1))
+                task = report.parent / "tasks/1"
+                row = batch["tasks"]["1"]["solutions"]["1-1"]
+                self.assertEqual((row["status"], row["failure_type"]), ("verified", "wrong_answer"))
+                self.assertEqual((task / row["artifact"]).read_bytes(), b"1")
+                verification = task / row["verification"]
+                self.assertEqual(json.loads(verification.read_bytes())["observed"], ["wrong_answer"])
+                builds = list(task.rglob("environment.json"))
+                self.assertEqual(len(builds), 3)
+                self.assertEqual(len({json.loads(p.read_bytes())["container_id"] for p in builds}), 3)
+                self.assertEqual(len(list(task.glob("build/*/execution.json"))), 2)
+                self.assertEqual(len(list(verification.parent.glob("build/*/execution.json"))), 2)
             self.assertNotEqual(*reports)
             self.assertTrue(all(p.exists() for p in reports))
 
     def test_cli_cancellation_during_execution(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            (base / "statement.md").write_text("Time limit: 1 s")
-            (base / "reference.py").write_text("import time; time.sleep(5)")
-            (base / "submission.py").write_text("print(1)")
-            runs = base / "runs"
-            with subprocess.Popen([str(ROOT / "run.sh"), "--problem", tmp, "--runs-dir", str(runs),
-                                   "--replay", str(ROOT / "tests/fixtures/replies.json")],
-                                  stdout=subprocess.PIPE, text=True) as proc:
-                deadline = time.monotonic() + 20
-                while not list(runs.glob("*/generators/logic/attempts/*/input.txt")):
+            cmd = self.cli(base, slow=True)
+            with subprocess.Popen(cmd, cwd=tmp, stdout=subprocess.PIPE, text=True) as proc:
+                self.addCleanup(proc.kill)
+                deadline = time.monotonic() + 30
+                while not list(base.glob("runs/*/tasks/1/contract/001/input.txt")):
                     if proc.poll() is not None or time.monotonic() > deadline:
                         proc.kill()
-                        self.fail("CLI never reached the execution")
+                        self.fail("CLI never reached contract execution")
                     time.sleep(.01)
                 proc.terminate()
-                output, _ = proc.communicate(timeout=15)
+                output, _ = proc.communicate(timeout=20)
                 self.assertEqual(proc.returncode, 130)
-                report = Path(json.loads(output)["report"])
+                report = Path(json.loads(output.splitlines()[0])["report"])
             self.assertEqual(json.loads(report.read_bytes())["status"], "cancelled")
-            info = json.loads((report.parent / "generators/logic/build/environment.json").read_bytes())
+            info = json.loads((report.parent / "tasks/1/build/reference/environment.json").read_bytes())
             self.assertNotEqual(subprocess.run(["docker", "inspect", info["container_id"]], capture_output=True).returncode, 0)

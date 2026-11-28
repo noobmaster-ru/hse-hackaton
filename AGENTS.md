@@ -1,7 +1,5 @@
-# Repository instructions
+# Разработка HSE Agent v3
 
-Follow the [v3 development instructions](hse-agent-v3/AGENTS.md) and keep the [v3 README](hse-agent-v3/README.md) aligned with changes to the launchers, configuration, verification and run artifacts.
+Исполняемый проект находится в `hse-agent-v3/`. При изменениях следуйте [правилам проекта](hse-agent-v3/AGENTS.md) и обновляйте [руководство запуска](hse-agent-v3/README.md). Для реальных программ и проверок провайдеров используйте выделенный Linux-сервер. Документируйте настройку трассировки в [deploy](deploy/README.md). Используйте примеры с подстановочными именами хостов.
 
-Use the designated Linux work server for Docker or live provider checks. Update the [deployment instructions](deploy/README.md) when tracing setup changes. Use placeholders for environment-specific hostnames and keep credentials out of tracked files and logs.
-
-Preserve historical experiment evidence under `reports/` and record new results with their own run IDs. The v2 code, fixtures and reproduction instructions are archived on [legacy_main_v2](https://github.com/noobmaster-ru/hse-hackaton/tree/legacy_main_v2).
+Исторические отчёты сохранены без изменений в дереве `4f711ff:reports` и в локальной архивной ветке `archive/pre-final-harness`. Версия v2 доступна в ветке `legacy_main_v2`. Сохраняйте новые результаты в отдельных каталогах с идентификаторами запусков. Ключи, датасеты и сырые конкурсные артефакты храните вне Git.
