@@ -1,0 +1,97 @@
+"""Replay the exact evidence of an offline batch through the public audit entry point."""
+from contextlib import redirect_stdout
+from functools import partial
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from acceptance.recheck_harness import audit
+from harness import batch
+from harness.agent import run_agent
+from harness.engine import ExperimentEngine
+from harness.generated import ExperimentTools
+from tests.fixtures.session import CORRECT, FixtureBox, REFERENCE, STATEMENT, SUBMISSION, scripted_provider
+
+
+class ReplayTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.dataset = self.root / "dataset"
+        self.task = self.dataset / "p"
+        self.task.mkdir(parents=True)
+        for name, data in (("statement.md", STATEMENT.encode()), ("p-correct.py", REFERENCE),
+                           ("p-bad.py", SUBMISSION), ("p-good.py", CORRECT)):
+            (self.task / name).write_bytes(data)
+        config = self.root / "settings.json"
+        config.write_text(json.dumps({"model": {"request_interval_seconds": 0}}))
+        runs = self.root / "runs"
+        provider = scripted_provider("p-bad")
+        with patch.object(batch, "ExperimentEngine", partial(ExperimentEngine, factory=FixtureBox)), \
+             patch.object(batch, "ExperimentTools", partial(ExperimentTools, factory=FixtureBox)), \
+             patch.object(batch, "run_agent", partial(run_agent, provider=provider)), redirect_stdout(io.StringIO()):
+            result = batch.main(["--dataset", str(self.dataset), "--config", str(config), "--llm", "hse-coder-next",
+                                 "--max-calls", "6", "--runs-dir", str(runs)])
+        self.assertEqual(result, 0)
+        self.run, = runs.iterdir()
+        self.evidence = self.run / "tasks/p"
+        self.info = json.loads((self.run / "result.json").read_bytes())
+        self.assertEqual(self.info["coverage"]["verified"], 1)
+        self.assertEqual(len(provider.requests), 6)
+
+    def replay(self, output_name):
+        # A future change must not turn audit into another model call or generator run.
+        with patch("harness.agent.timed_request", side_effect=AssertionError("unexpected model request")), \
+             patch.object(ExperimentTools, "generate_family", side_effect=AssertionError("unexpected generation")):
+            return audit(self.run, self.dataset, self.root / output_name, factory=FixtureBox)
+
+    def test_exact_saved_contract_and_witness(self):
+        result = self.replay("reproduced")
+        self.assertEqual((result["status"], result["model_calls"]), ("reproduced", 0))
+        replayed = result["tasks"]["p"]
+        self.assertEqual(set(replayed), {"p-bad"})
+        self.assertEqual(replayed["p-bad"]["observed"], ["wrong_answer"])
+        original = (self.evidence / "solutions/p-bad/final_counterexample.in").read_bytes()
+        self.assertEqual((self.root / "reproduced/p/replays/p-bad/input.in").read_bytes(), original)
+        self.assertFalse((self.root / "reproduced/p/families").exists())
+
+    def test_changed_statement_sources_or_limits_refuse_replay(self):
+        for i, (name, edited) in enumerate((("statement.md", STATEMENT.replace("Read", "Accept").encode()),
+                                            ("statement.md", STATEMENT.replace("64 MiB", "65 MiB").encode()),
+                                            ("p-correct.py", REFERENCE + b"# new source\n"),
+                                            ("p-bad.py", CORRECT))):
+            with self.subTest(name=name, revision=i):
+                file = self.task / name
+                original = file.read_bytes()
+                file.write_bytes(edited)
+                try:
+                    with self.assertRaisesRegex(ValueError, "revision_mismatch"):
+                        self.replay(f"revision-{i}")
+                finally:
+                    file.write_bytes(original)
+
+    def test_tampered_artifacts_rejected(self):
+        frozen = self.evidence / "contract/frozen.json"
+        manifest = json.loads(frozen.read_bytes())
+        generator, = (self.evidence / "generators").iterdir()
+        for i, (path, replacements) in enumerate((
+            (self.evidence / manifest["source"], b"# substitute"),
+            (generator / "source.py", b"# substitute generator"),
+            (self.evidence / manifest["controls"], b"[]"),
+            (self.evidence / manifest["qualification"], b'{"ok":true}'),
+            (frozen, json.dumps(dict(manifest, sha256="0" * 64)).encode()),
+            (self.evidence / "input/p-bad.py", b"unrecorded source"),
+            (self.evidence / "solutions/p-bad/final_counterexample.in", b"new-input\n"),
+        )):
+            with self.subTest(artifact=path.name, index=i):
+                original = path.read_bytes()
+                path.write_bytes(replacements)
+                try:
+                    with self.assertRaisesRegex(ValueError, "mismatch|differs"):
+                        self.replay(f"tampered-{i}")
+                finally:
+                    path.write_bytes(original)

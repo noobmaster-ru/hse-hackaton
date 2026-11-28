@@ -71,40 +71,57 @@ else:
         self.assertNotEqual(subprocess.run(["docker", "inspect", box.id], capture_output=True).returncode, 0)
 
     def cli(self, base, *, slow=False):
-        from tests.fixtures.semantic_cli import statement
+        from tests.fixtures.semantic_cli import STATEMENT
 
-        task = base / "1"
-        task.mkdir()
-        (task / "statement.md").write_bytes(statement)
+        task = base / "dataset" / "letters"
+        task.mkdir(parents=True)
+        (task / "statement.md").write_bytes(STATEMENT)
         delay = "import time\ntime.sleep(5)\n" if slow else ""
-        (task / "1-correct.py").write_text(delay + "print(int(input()))")
-        (task / "1-1.cpp").write_text('#include <cstdio>\nint main() { puts("0"); }')
+        (task / "letters-correct.py").write_text(delay + "print(input().count('x'))\n")
+        (task / "letters-consistent.py").write_text("print(sum(c == 'x' for c in input()))\n")
+        (task / "letters-variant.cpp").write_text(
+            '#include <iostream>\n#include <string>\nint main() { std::string s; std::cin >> s; '
+            "std::cout << (s.find('x') != std::string::npos); }\n")
         return [sys.executable, "-I", str(ROOT / "tests/fixtures/semantic_cli.py"),
-                "--dataset", ".", "--runs-dir", "runs", "--max-calls", "1"]
+                "--dataset", "dataset", "--runs-dir", "runs", "--llm", "hse-coder-next",
+                "--max-calls", "5", "--config", str(ROOT / "tests/fixtures/fast.json")]
 
-    def test_cli_in_fresh_containers(self):
+    def test_cli_in_fresh_containers_and_independent_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
-            cmd = self.cli(Path(tmp))
+            base = Path(tmp)
+            cmd = self.cli(base)
             reports = []
             for _ in range(2):
-                output = subprocess.check_output(cmd, cwd=tmp, text=True, timeout=90)
+                output = subprocess.check_output(cmd, cwd=tmp, text=True, timeout=180)
                 report = Path(json.loads(output.splitlines()[0])["report"])
                 reports.append(report)
                 batch = json.loads(report.read_bytes())
-                self.assertEqual((batch["status"], batch["llm_calls"]), ("completed", 1))
-                task = report.parent / "tasks/1"
-                row = batch["tasks"]["1"]["solutions"]["1-1"]
-                self.assertEqual((row["status"], row["failure_type"]), ("verified", "wrong_answer"))
-                self.assertEqual((task / row["artifact"]).read_bytes(), b"1")
+                self.assertEqual((batch["status"], batch["planned_pairs"], batch["llm_calls"]),
+                                 ("inconclusive", 2, 5))
+                item = batch["tasks"]["letters"]
+                self.assertEqual((item["shared_tested"], item["submission_executions"]), (2, 6))
+                self.assertEqual(item["solutions"]["letters-consistent"]["matches"], 3)
+                row = item["solutions"]["letters-variant"]
+                self.assertEqual((row["evidence_status"], row["failure_type"]),
+                                 ("locally_verified_under_generated_contract", "wrong_answer"))
+                task = report.parent / "tasks/letters"
+                self.assertEqual((task / row["artifact"]).read_bytes(), b"xx\n")
                 verification = task / row["verification"]
                 self.assertEqual(json.loads(verification.read_bytes())["observed"], ["wrong_answer"])
-                builds = list(task.rglob("environment.json"))
-                self.assertEqual(len(builds), 3)
-                self.assertEqual(len({json.loads(p.read_bytes())["container_id"] for p in builds}), 3)
-                self.assertEqual(len(list(task.glob("build/*/execution.json"))), 2)
+                builds = list(task.glob("build/*/environment.json")) + [verification.parent / "build/environment.json"]
+                self.assertEqual(len({json.loads(p.read_bytes())["container_id"] for p in builds}), 4)
                 self.assertEqual(len(list(verification.parent.glob("build/*/execution.json"))), 2)
+                first = json.loads((task / "agent/calls/001/request.json").read_bytes())
+                self.assertEqual({tool["function"]["name"] for tool in first["tools"]}, {"register_contract", "load_skill"})
             self.assertNotEqual(*reports)
             self.assertTrue(all(p.exists() for p in reports))
+
+            audit = [sys.executable, "-I", str(ROOT / "acceptance/recheck_harness.py"), "--run", str(reports[0].parent),
+                     "--dataset", "dataset", "--out", "audit"]
+            subprocess.run(audit, check=True, cwd=base, timeout=150)
+            result = json.loads((base / "audit/result.json").read_bytes())
+            self.assertEqual((result["status"], result["model_calls"]), ("reproduced", 0))
+            self.assertEqual(result["tasks"]["letters"]["letters-variant"]["observed"], ["wrong_answer"])
 
     def test_cli_cancellation_during_execution(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,7 +130,7 @@ else:
             with subprocess.Popen(cmd, cwd=tmp, stdout=subprocess.PIPE, text=True) as proc:
                 self.addCleanup(proc.kill)
                 deadline = time.monotonic() + 30
-                while not list(base.glob("runs/*/tasks/1/contract/001/input.txt")):
+                while not list(base.glob("runs/*/tasks/letters/build/reference/execution.json")):
                     if proc.poll() is not None or time.monotonic() > deadline:
                         proc.kill()
                         self.fail("CLI never reached contract execution")
@@ -123,5 +140,5 @@ else:
                 self.assertEqual(proc.returncode, 130)
                 report = Path(json.loads(output.splitlines()[0])["report"])
             self.assertEqual(json.loads(report.read_bytes())["status"], "cancelled")
-            info = json.loads((report.parent / "tasks/1/build/reference/environment.json").read_bytes())
+            info = json.loads((report.parent / "tasks/letters/build/reference/environment.json").read_bytes())
             self.assertNotEqual(subprocess.run(["docker", "inspect", info["container_id"]], capture_output=True).returncode, 0)
