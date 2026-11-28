@@ -1,0 +1,141 @@
+"""One OpenRouter Chat Completions request through the work server's TLS tunnel."""
+
+import http.client
+import json
+import os
+from pathlib import Path
+import socket
+import ssl
+from dataclasses import dataclass
+
+from .trace import environment_secrets, sanitize
+
+MODEL = "qwen/qwen3-coder-next"
+KEY_ENV = "OPENROUTER_API_KEY"
+KEY_PATH = Path("/etc/codehacker/openrouter.key")
+MAX_RESPONSE_BYTES = 4 * 1024 * 1024
+
+
+class ProviderError(Exception):
+    """The transport or provider did not deliver a complete chat response."""
+
+    def __init__(self, message, *, http_status=None, retry_after=None, response=None, request_id=None):
+        super().__init__(message)
+        self.http_status = http_status
+        self.retry_after = retry_after
+        self.response = response
+        self.request_id = request_id
+
+
+@dataclass(frozen=True)
+class Reply:
+    text: str | None
+    usage: dict
+    request_id: str | None = None
+    finish_reason: str | None = "stop"
+    has_tool_calls: bool = False
+    envelope: dict | None = None
+    http_status: int = 200
+    retry_after: str | None = None
+
+
+class TunnelConnection(http.client.HTTPSConnection):
+    """Connect to the loopback forward while authenticating openrouter.ai."""
+
+    def connect(self):
+        raw = socket.create_connection(("127.0.0.1", 18443), self.timeout)
+        try:
+            self.sock = self._context.wrap_socket(raw, server_hostname=self.host)
+        except BaseException:
+            raw.close()
+            raise
+
+
+def load_provider_key():
+    key = os.environ.get(KEY_ENV)
+    if not key:
+        try:
+            key = KEY_PATH.read_bytes().strip().decode("ascii")
+        except (OSError, UnicodeDecodeError):
+            raise ProviderError(f"OpenRouter credential unavailable in {KEY_ENV} or {KEY_PATH}") from None
+    if not key or any(not 33 <= ord(char) <= 126 for char in key):
+        raise ProviderError("Expected a single OpenRouter bearer token")
+    os.environ[KEY_ENV] = key
+    return key
+
+
+class OpenRouter:
+    name = "OpenRouter"
+    host = "openrouter.ai"
+    path = "/api/v1/chat/completions"
+
+    def __init__(self, settings):
+        self.timeout = settings["timeout_seconds"]
+        if settings.get("model", MODEL) != MODEL or settings.get("provider", "openrouter") != "openrouter":
+            raise ValueError(f"Expected OpenRouter model {MODEL}")
+
+    @staticmethod
+    def request_options():
+        return {"provider": {"require_parameters": True}}
+
+    def connect(self):
+        return TunnelConnection(self.host, timeout=self.timeout, context=ssl.create_default_context())
+
+    def complete(self, request):
+        if request.get("model", MODEL) != MODEL or "models" in request or "route" in request:
+            raise ValueError(f"Expected a single OpenRouter model {MODEL}")
+        request = {**request, **self.request_options(), "model": MODEL}
+        key = load_provider_key()
+        connection = self.connect()
+        try:
+            payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
+            connection.request(
+                "POST", self.path,
+                body=payload,
+                headers={"Host": self.host, "Authorization": "Bearer " + key, "Content-Type": "application/json"},
+            )
+            response = connection.getresponse()
+            request_id = response.getheader("X-Request-ID")
+            retry_after = response.getheader("Retry-After")
+            body = response.read(MAX_RESPONSE_BYTES + 1)
+            error_meta = {"http_status": response.status, "request_id": request_id, "retry_after": retry_after}
+            if len(body) > MAX_RESPONSE_BYTES:
+                raise ProviderError(f"{self.name} response exceeded the transport limit",
+                                    response={"truncated": True, "prefix": body[:MAX_RESPONSE_BYTES]}, **error_meta)
+            if response.status != 200:
+                try:
+                    diagnostic = json.loads(body)
+                except (ValueError, UnicodeDecodeError):
+                    diagnostic = body
+                raise ProviderError(f"{self.name} returned HTTP {response.status}",
+                                    response=sanitize(diagnostic, environment_secrets()), **error_meta)
+        except (OSError, http.client.HTTPException) as exc:
+            raise ProviderError(f"{self.name} connection failed ({type(exc).__name__})") from None
+        finally:
+            connection.close()
+
+        try:
+            envelope = json.loads(body)
+        except (ValueError, UnicodeDecodeError):
+            raise ProviderError(f"Malformed {self.name} response JSON", response=sanitize(body, environment_secrets()), **error_meta) from None
+        safe_envelope = sanitize(envelope, environment_secrets())
+        try:
+            if envelope.get("error"):
+                raise ProviderError(f"{self.name} returned an error envelope", **error_meta,
+                                    response=safe_envelope)
+            choice, = envelope["choices"]
+            reason = choice["finish_reason"]
+            message = choice["message"]
+            text = message.get("content")
+            if text is not None and not isinstance(text, str):
+                raise ProviderError(f"Malformed {self.name} text content", **error_meta,
+                                    response=safe_envelope)
+            usage = envelope.get("usage") or {}
+            counts = {k: v for k, v in usage.items() if k in
+                      ("prompt_tokens", "completion_tokens", "total_tokens") and type(v) is int}
+            request_id = envelope.get("id") or request_id
+            return Reply(text, counts, request_id if isinstance(request_id, str) else None,
+                         reason, bool(message.get("tool_calls")), safe_envelope, response.status, retry_after)
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise ProviderError(f"Malformed {self.name} completion envelope", **error_meta,
+                                response=safe_envelope) from None
