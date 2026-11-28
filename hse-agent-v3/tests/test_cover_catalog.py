@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from acceptance.cover_catalog import audit_prior, catalog_task, open_ids
-from agent_v3.task import ROOT, configuration
-from agent_v3.sandbox import Execution
+from harness.runtime.config import ROOT, configuration
+from harness.runtime.sandbox import Execution
 from harness.dataset import TaskSet
 from tests.test_harness_engine import MemoryBox, NumberContract
 
@@ -35,7 +35,7 @@ class CatalogFollowup(unittest.TestCase):
         for name, data in {"statement.md":"number","1-correct.py":"ref","1-1.py":"first","1-2.py":"second"}.items():
             (self.dataset/"1"/name).write_text(data)
         task = TaskSet.load(self.dataset/"1",self.cfg)
-        from agent_v3.observations import Artifacts
+        from harness.runtime.artifacts import Artifacts
         task.save(Artifacts(self.src))
 
     def test_deadline_and_missing_observations(self):

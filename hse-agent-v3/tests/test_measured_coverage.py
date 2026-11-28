@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from agent_v3.sandbox import Execution
+from harness.runtime.sandbox import Execution
 from harness.contracts import contract_for
 from harness.prior import family_coverage
 from tests import test_harness_engine

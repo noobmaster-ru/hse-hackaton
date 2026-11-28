@@ -12,8 +12,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agent_v3.observations import Artifacts
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.trace import Trace
 from harness.agent import run_agent
 from harness.generated import tool
 from harness.contracts import contract_for

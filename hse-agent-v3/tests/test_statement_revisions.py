@@ -5,7 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from agent_v3.task import ROOT, configuration
+from harness.runtime.config import ROOT, configuration
 from harness.dataset import KNOWN_STATEMENTS, TaskSet
 
 
@@ -34,7 +34,7 @@ class StatementRevisions(unittest.TestCase):
 
     def test_other_reviewed_revision_excludes_its_observations(self):
         from harness.prior import prior_coverage
-        from agent_v3.observations import Artifacts
+        from harness.runtime.artifacts import Artifacts
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             directory = root / "2"

@@ -5,9 +5,9 @@ import time
 import unittest
 from unittest.mock import MagicMock, patch
 
-from agent_v3.observations import Artifacts
-from agent_v3.openrouter import MODEL, OpenRouter, ProviderError, Reply
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.openrouter import MODEL, OpenRouter, ProviderError, Reply
+from harness.runtime.trace import Trace
 from harness.agent import run_agent
 from harness.smoke import smoke
 
@@ -154,7 +154,7 @@ class ModelLoop(unittest.TestCase):
         response.read.return_value = json.dumps({"id": "request-id", "choices": [{
             "message": {"role": "assistant", "content": None, "tool_calls": [native]},
             "finish_reason": "tool_calls"}]}).encode()
-        with patch("agent_v3.openrouter.load_provider_key", return_value="fake"), patch.object(provider, "connect") as connect:
+        with patch("harness.runtime.openrouter.load_provider_key", return_value="fake"), patch.object(provider, "connect") as connect:
             connect.return_value.getresponse.return_value = response
             result = provider.complete({"model": MODEL, "tools": self.engine.tools})
         self.assertTrue(result.has_tool_calls)

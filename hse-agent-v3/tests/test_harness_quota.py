@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from agent_v3.openrouter import ProviderError
-from agent_v3.providers import HSE
+from harness.runtime.openrouter import ProviderError
+from harness.runtime.providers import HSE
 from harness.agent import run_agent
 from tests.test_harness_agent import Engine, QueueProvider, answer, call
 

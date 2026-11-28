@@ -5,8 +5,8 @@ import json
 import uuid
 from pathlib import Path
 
-from agent_v3.sandbox import Docker, Failure
-from agent_v3.trace import sanitize, environment_secrets
+from harness.runtime.sandbox import Docker, Failure
+from harness.runtime.trace import sanitize, environment_secrets
 
 
 class HelperError(ValueError):

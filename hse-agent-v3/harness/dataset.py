@@ -4,8 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-from agent_v3.task import limit
-from agent_v3.trace import environment_secrets
+from harness.runtime.limits import limit
+from harness.runtime.trace import environment_secrets
 
 
 # Select a reviewed checker by the exact problem text. Submission IDs and

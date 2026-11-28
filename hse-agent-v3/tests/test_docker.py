@@ -7,8 +7,8 @@ import tempfile
 import time
 import unittest
 
-from agent_v3.sandbox import Docker
-from agent_v3.task import ROOT, configuration
+from harness.runtime.sandbox import Docker
+from harness.runtime.config import ROOT, configuration
 
 
 @unittest.skipUnless(os.getenv("V3_DOCKER_TESTS") == "1", "enable Linux integration with V3_DOCKER_TESTS=1")

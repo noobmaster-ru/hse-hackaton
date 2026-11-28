@@ -6,9 +6,9 @@ import time
 import unittest
 from unittest.mock import patch
 
-from agent_v3.observations import Artifacts
-from agent_v3.task import ROOT, configuration
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.config import ROOT, configuration
+from harness.runtime.trace import Trace
 from harness import batch
 from harness.dataset import TaskSet
 from harness.generated import ExperimentTools, GeneratedContract

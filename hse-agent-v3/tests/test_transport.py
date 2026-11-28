@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
-from agent_v3.openrouter import MODEL, OpenRouter, ProviderError
-from agent_v3.trace import Trace
-from agent_v3.observations import Artifacts
+from harness.runtime.openrouter import MODEL, OpenRouter, ProviderError
+from harness.runtime.trace import Trace
+from harness.runtime.artifacts import Artifacts
 
 
 class Transport(unittest.TestCase):

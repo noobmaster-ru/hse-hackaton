@@ -3,10 +3,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from agent_v3.observations import Artifacts
-from agent_v3.openrouter import ProviderError, Reply
-from agent_v3.providers import HSE
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.openrouter import ProviderError, Reply
+from harness.runtime.providers import HSE
+from harness.runtime.trace import Trace
 from harness.agent import run_agent
 from harness.history import HISTORY_BYTES, hse_view, wire_size
 

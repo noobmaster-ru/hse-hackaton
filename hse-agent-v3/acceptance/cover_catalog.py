@@ -12,9 +12,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agent_v3.observations import Artifacts
-from agent_v3.task import configuration
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.config import configuration
+from harness.runtime.trace import Trace
 from harness.contracts import contract_for
 from harness.dataset import TaskSet
 from harness.engine import ExperimentEngine

@@ -8,10 +8,10 @@ import re
 import time
 import uuid
 
-from agent_v3.observations import Artifacts
-from agent_v3.task import ROOT, configuration
-from agent_v3.providers import LLM_PROFILES
-from agent_v3.trace import Trace, utc
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.config import ROOT, configuration
+from harness.runtime.providers import LLM_PROFILES
+from harness.runtime.trace import Trace, utc
 
 from .agent import run_agent
 from .dataset import TaskSet
@@ -22,10 +22,12 @@ from .prior import prior_coverage
 
 def fingerprint():
     digest = hashlib.sha256()
-    for folder in (ROOT / "agent_v3", ROOT / "harness"):
-        for path in sorted(folder.rglob("*")):
-            if path.is_file() and "__pycache__" not in path.parts:
-                digest.update(str(path.relative_to(ROOT)).encode() + b"\0" + path.read_bytes() + b"\0")
+    paths = [ROOT / "harness_cli.py", ROOT / "run-harness.sh"]
+    for folder in ("harness", "acceptance", "sandbox"):
+        paths.extend((ROOT / folder).rglob("*"))
+    for path in sorted(paths):
+        if path.is_file() and "__pycache__" not in path.parts:
+            digest.update(str(path.relative_to(ROOT)).encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
 
 

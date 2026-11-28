@@ -5,10 +5,10 @@ import json
 import time
 from pathlib import Path
 
-from agent_v3.logic import retry_delay, timed_request
-from agent_v3.openrouter import MODEL, ChatCompletions, ProviderError
-from agent_v3.providers import select_transport
-from agent_v3.trace import environment_secrets, sanitize, utc
+from harness.runtime.requests import retry_delay, timed_request
+from harness.runtime.openrouter import MODEL, ChatCompletions, ProviderError
+from harness.runtime.providers import select_transport
+from harness.runtime.trace import environment_secrets, sanitize, utc
 from .history import hse_view
 
 PROFILE = Path(__file__).resolve().parent

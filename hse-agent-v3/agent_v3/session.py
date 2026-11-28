@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 
 from .observations import compare
-from .sandbox import Docker, Execution, Failure
+from harness.runtime.sandbox import Docker, Execution, Failure
 from .task import ROLES
 
 

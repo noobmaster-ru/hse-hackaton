@@ -2,8 +2,8 @@ from pathlib import Path
 import time
 
 from .logic import Logic
-from .openrouter import OpenRouter
-from .sandbox import Docker, Failure
+from harness.runtime.openrouter import OpenRouter
+from harness.runtime.sandbox import Docker, Failure
 from .session import Session
 
 

@@ -10,8 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from acceptance.recheck_harness import read, recheck_one
-from agent_v3.observations import Artifacts
-from agent_v3.task import configuration
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.config import configuration
 from harness.contracts import contract_for
 from harness.dataset import TaskSet
 

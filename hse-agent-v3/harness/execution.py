@@ -2,7 +2,7 @@
 import subprocess
 from pathlib import Path
 
-from agent_v3.sandbox import Execution, Failure
+from harness.runtime.sandbox import Execution, Failure
 
 
 def perform(box, phase, role, program, data, files, destination):

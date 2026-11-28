@@ -11,12 +11,12 @@ import uuid
 # -I isolates the launcher from PYTHONPATH and the caller's working directory.
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from agent_v3.observations import Artifacts
-from agent_v3.openrouter import OpenRouter, Reply
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.openrouter import OpenRouter, Reply
 from agent_v3.pipeline import run
-from agent_v3.storage import StorageError
+from harness.runtime.storage import StorageError
 from agent_v3.task import Task, configuration
-from agent_v3.trace import Trace, utc, sanitize, environment_secrets
+from harness.runtime.trace import Trace, utc, sanitize, environment_secrets
 
 
 class Replay:
@@ -30,7 +30,7 @@ class Replay:
         self.rows = iter(rows)
 
     def complete(self, request):
-        from agent_v3.openrouter import ProviderError
+        from harness.runtime.openrouter import ProviderError
         try:
             text = next(self.rows)
         except StopIteration:

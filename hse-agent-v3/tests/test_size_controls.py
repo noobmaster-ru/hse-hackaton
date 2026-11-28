@@ -3,7 +3,7 @@ import tempfile
 import time
 import unittest
 from unittest.mock import Mock
-from agent_v3.observations import Artifacts
+from harness.runtime.artifacts import Artifacts
 from acceptance.scale_controls import SizeStudy, sparse_series
 
 

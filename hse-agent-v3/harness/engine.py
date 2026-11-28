@@ -8,7 +8,7 @@ import re
 import subprocess
 import time
 
-from agent_v3.sandbox import Docker, Failure
+from harness.runtime.sandbox import Docker, Failure
 from .coverage import record_metrics
 from .execution import classify, perform, prepare
 from .tools.experiments import experiment_tools

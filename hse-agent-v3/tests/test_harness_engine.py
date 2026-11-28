@@ -3,10 +3,10 @@ from tempfile import TemporaryDirectory
 import json
 import unittest
 
-from agent_v3.observations import Artifacts
-from agent_v3.sandbox import Execution
-from agent_v3.task import ROOT, configuration
-from agent_v3.trace import Trace
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.sandbox import Execution
+from harness.runtime.config import ROOT, configuration
+from harness.runtime.trace import Trace
 from harness.dataset import Program, TaskSet
 from harness.engine import ExperimentEngine
 

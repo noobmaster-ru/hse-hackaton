@@ -9,8 +9,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agent_v3.observations import Artifacts
-from agent_v3.sandbox import Docker, Failure
+from harness.runtime.artifacts import Artifacts
+from harness.runtime.sandbox import Docker, Failure
 from harness.batch import fingerprint
 from harness.contracts import contract_for
 from harness.dataset import TaskSet

@@ -6,11 +6,11 @@ from unittest.mock import patch
 
 from agent_v3.logic import Example
 from agent_v3.observations import Artifacts, compare, parse_input
-from agent_v3.openrouter import ProviderError, Reply
+from harness.runtime.openrouter import ProviderError, Reply
 from agent_v3.pipeline import run, verify
-from agent_v3.sandbox import Execution
+from harness.runtime.sandbox import Execution
 from agent_v3.task import ROOT, Task, configuration, limit
-from agent_v3.trace import Trace
+from harness.runtime.trace import Trace
 
 
 class Parsing(unittest.TestCase):
