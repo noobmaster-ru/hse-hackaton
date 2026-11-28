@@ -80,8 +80,18 @@ class ReplayTests(unittest.TestCase):
         manifest = json.loads(summary.read_bytes())
         candidate = json.loads((self.evidence / f"candidates/{row['candidate_id']}.json").read_bytes())
         generator = (self.evidence / candidate["call_origin"]["generator_manifest"]).parent
+        group = self.evidence / manifest["group"]
+        verification_group = json.loads(group.read_bytes())
+        checker_manifest = (self.evidence / manifest["checker"]).parent / "manifest.json"
+        checker_record = json.loads(checker_manifest.read_bytes())
+        # This witness reused a checker supplied in a different physical request.
+        self.assertNotEqual(checker_record["origin"]["call_id"], manifest["origin"]["call_id"])
         for i, (path, replacement) in enumerate((
             (self.evidence / manifest["checker"], b"# substituted checker"),
+            (checker_manifest, json.dumps({**checker_record, "sha256": "invalid"}).encode()),
+            (group, json.dumps({**verification_group, "candidate_ids": []}).encode()),
+            (summary.parent / "1/submission/stdout.txt", b"substitute"),
+            (self.evidence / f"observations/{row['case_id']}/reference/stderr.txt", b"substitute"),
             (generator / "source.py", b"# substituted generator"),
             (generator / "1/stdout", b'["altered"]'),
             (summary, json.dumps({**manifest, "verified": False}).encode()),

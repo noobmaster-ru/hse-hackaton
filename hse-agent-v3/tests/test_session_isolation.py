@@ -31,6 +31,9 @@ class SessionIsolation(unittest.TestCase):
                 self.assertEqual(req["tools"], first_tools)
                 self.assertEqual(len(req["messages"]), 2)
                 context = json.loads(req["messages"][1]["content"])
+                self.assertEqual(context["state"]["pending_count"], 0)
+                self.assertEqual(context["state"]["pending_by_target"], {})
+                self.assertFalse(context["state"]["checker_ready"])
                 self.assertEqual(context["statement"], statement)
                 self.assertEqual(context["reference"]["source"], REFERENCE.decode())
                 self.assertCountEqual([v["source"] for v in context["submissions"].values()],

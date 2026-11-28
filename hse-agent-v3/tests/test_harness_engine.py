@@ -8,6 +8,7 @@ import unittest
 
 from harness.dataset import Program, TaskSet
 from harness.engine import ExperimentEngine, VERIFIED
+from harness.execution import classify
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import ROOT, configuration
 from harness.runtime.sandbox import Docker, Execution, Failure
@@ -40,7 +41,7 @@ def numeric(entry, stdin, *outputs):
     if entry == "validate_input":
         return stdin.strip().isascii() and stdin.strip().isdigit()
     reference, submission = outputs
-    return "match" if reference.split() == submission.split() else "wrong_answer"
+    return "match" if reference.strip().isdigit() and submission.strip().isdigit() and int(reference) == int(submission) else "wrong_answer"
 
 
 def different(box, program, data):
@@ -68,8 +69,46 @@ class EngineTest(unittest.TestCase):
         self.addCleanup(engine.__exit__, None, None, None)
         return engine.__enter__()
 
-    def verify(self, engine, checker=numeric):
-        return engine.verify_candidate("candidate-0001", checker, checker_source="fixture")
+    def verify(self, engine, checker=numeric, cid="candidate-0001"):
+        return engine.verify_one(cid, checker, checker.__name__, "fixture.py", group="test-group")
+
+    def test_whitespace_policies_preserve_tokens_and_boundaries(self):
+        def compare(a, b, mode="tokens"):
+            return classify(Execution("success", a), Execution("success", b), mode)[0]
+        for a, b in ((b"", b"  \t\r\n"), (b"7  13\n", b" 7\t13 \r\n\n"), (b"a\nb", b"a\r\n b\n")):
+            self.assertEqual(compare(a, b), "observed_match")
+            self.assertEqual(compare(a, b, "lines"), "observed_match")
+        for a, b in ((b"1 23", b"12 3"), (b"a b", b"ab"), (b"1 2", b"2 1"), (b"01", b"1")):
+            self.assertEqual(compare(a, b), "candidate_output_difference")
+            self.assertEqual(compare(a, b, "lines"), "candidate_output_difference")
+        for a, b in ((b"a b", b"a\nb"), (b"a\nb", b"a\n\nb"), (b"x", b"\nx")):
+            self.assertEqual(compare(a, b), "observed_match")
+            self.assertEqual(compare(a, b, "lines"), "candidate_layout_difference")
+
+    def test_format_only_is_counted_and_exact_streams_remain_on_disk(self):
+        import hashlib
+        engine = self.start(lambda _, prog, data: Execution("success", b" 1\r\n" if prog == b"first" else b"1"))
+        self.assertEqual(engine.test_inputs(["1 "])["state"]["pending_count"], 0)
+        self.assertEqual(engine.report()["counts"]["whitespace_equivalent"], 1)
+        directory = self.root / "observations/case-0001/letters-X"
+        self.assertEqual((directory / "stdout.txt").read_bytes(), b" 1\r\n")
+        streams = json.loads((directory / "execution.json").read_bytes())["streams"]
+        self.assertEqual(streams["stdout"], {"captured_bytes": 4, "sha256": hashlib.sha256(b" 1\r\n").hexdigest()})
+
+    def test_rank_complete_measured_failures_and_tokens_above_layout(self):
+        def run(box, prog, data):
+            if prog == b"first":
+                if data == b"longer":
+                    return Execution("runtime_error", metrics={"exit_code": 1})
+                return Execution("success", b"1\n2" if data == b"x" else b"2 1")
+            return Execution("success", b"1 2")
+        engine = self.start(run)
+        engine.output_comparison = "lines"
+        state = engine.test_inputs(["x", "xy"])["state"]
+        self.assertEqual(state["pending_by_target"]["variant-1"]["recommended"][0]["case_id"], "case-0002")
+        state = engine.test_inputs(["longer"])["state"]
+        self.assertEqual(state["pending_by_target"]["variant-1"]["recommended"][0]["failure_type"], "runtime_error")
+
 
     def test_one_reference_per_exact_input_reports_first_physical_call(self):
         engine = self.start()
@@ -77,7 +116,7 @@ class EngineTest(unittest.TestCase):
         inputs = [" 1\r\n", " 1\r\n", "1\n"]
         result = engine.test_inputs(inputs)
         self.assertEqual((result["tested"], result["duplicates"]), (2, 1))
-        self.assertEqual(len(result["new_candidates"]), 1)  # one preview per target
+        self.assertEqual(len(result["state"]["pending_by_target"]), 1)  # one preview per target
         self.assertEqual(len(list(self.root.glob("candidates/*.json"))), 2)
         self.assertEqual(engine.report()["raw_candidate_pairs"], 1)
         self.assertEqual(engine.report()["locally_verified_pairs"], 0)
@@ -86,7 +125,7 @@ class EngineTest(unittest.TestCase):
             self.assertEqual([args[0] for args in box.calls], ["build", "run", "run"])
         result = self.verify(engine)
         self.assertEqual(result["status"], VERIFIED)
-        self.assertEqual(result["open_targets"], ["variant-2"])
+        self.assertEqual(engine.state()["open_targets"], ["variant-2"])
         self.assertEqual(engine.test_inputs(["2"])["outcome_counts"]["variant-2"]["observed_match"], 1)
         row = engine.report()["solutions"]["letters-X"]
         self.assertEqual((self.root / row["artifact"]).read_bytes(), inputs[0].encode())
@@ -100,7 +139,7 @@ class EngineTest(unittest.TestCase):
         self.assertIsNone(engine.report()["externally_verified_pairs"])
 
     def test_semantic_equivalence_and_retry_immutable_evidence(self):
-        engine = self.start(lambda _, prog, data: Execution("success", b" 1\n" if prog == b"first" else b"1"))
+        engine = self.start(lambda _, prog, data: Execution("success", b"01\n" if prog == b"first" else b"1"))
         engine.test_inputs(["1"])
         self.assertEqual(self.verify(engine)["status"], "semantic_match")
         def rejects(entry, *args):
@@ -119,7 +158,7 @@ class EngineTest(unittest.TestCase):
             return True if entry == "validate_input" else ("match" if set(outputs) <= {"left", "right"} else "wrong_answer")
         engine = self.start(choices)
         result = engine.test_inputs(["left right"], detailed=True)
-        self.assertEqual(result["new_candidates"][0]["failure_type"], "wrong_answer")
+        self.assertEqual(result["state"]["pending_by_target"]["variant-1"]["recommended"][0]["failure_type"], "wrong_answer")
         self.assertEqual(self.verify(engine, interchangeable)["status"], "semantic_match")
 
     def test_invalid_input_and_changed_class(self):
@@ -131,7 +170,7 @@ class EngineTest(unittest.TestCase):
         engine.test_inputs(["bad", "13"])
         self.assertEqual(self.verify(engine)["status"], "invalid_input")
         self.assertEqual(len(self.boxes), 3)
-        result = engine.verify_candidate("candidate-0002", numeric, checker_source="fixture")
+        result = self.verify(engine, numeric, "candidate-0002")
         self.assertEqual((result["status"], result["observed"]), ("not_reproduced", ["observed_match"]))
 
     def test_reference_failure_or_incomplete_capture_has_no_targets(self):
@@ -149,19 +188,24 @@ class EngineTest(unittest.TestCase):
         engine.config["sandbox"]["max_input_bytes"] = 300
         engine.call_origin = {"call_id": 4, "generator_manifest": "generators/tool.json"}
         result = engine.test_inputs(["x"*300, "x"*300, "1", "excess"], detailed=True)
-        self.assertTrue(result["new_candidates"][0]["stdin"]["truncated"])
-        self.assertEqual((result["duplicates"], result["tested"], result["remaining_cases"]), (1, 2, 0))
-        self.assertEqual(engine.stop_reason, "case_budget")
+        self.assertTrue(engine.cases["case-0001"]["stdin"]["truncated"])
+        self.assertEqual(result["state"]["pending_by_target"]["variant-1"]["recommended"][0]["case_id"], "case-0002")
+        self.assertEqual((result["duplicates"], result["tested"], result["state"]["remaining_cases"]), (1, 2, 0))
+        self.assertFalse(engine.complete)
+        self.assertIsNone(engine.stop_reason)
+        self.assertEqual(engine.test_inputs(["more"])["status"], "case_budget_exhausted")
         manifest = json.loads((self.root / "observations/case-0002/origin.json").read_bytes())
         self.assertEqual(manifest["call_origin"]["generator_index"], 2)
-        self.assertIn("UTF-8 bytes", engine.test_inputs(["é"*151])["error"])
+        self.verify(engine, numeric, "candidate-0002")
+        self.assertTrue(engine.complete)
+        self.assertEqual(engine.stop_reason, "case_budget")
 
     def test_generator_preserves_results_around_rejected_input(self):
         engine = self.start()
         engine.config["sandbox"]["max_input_bytes"] = 2
         result = engine.test_inputs(["2", "oversized", "3"])
         self.assertEqual(result["status"], "invalid_request")
-        self.assertEqual((result["tested"], result["rejected_inputs"], len(result["new_candidates"])), (2, 1, 1))
+        self.assertEqual((result["tested"], result["rejected_inputs"], len(result["state"]["pending_by_target"])), (2, 1, 1))
         self.assertEqual(engine.report()["unique_inputs"], 2)
 
     def test_runtime_class_requires_process_evidence_and_tle_repeats(self):
@@ -174,7 +218,7 @@ class EngineTest(unittest.TestCase):
         engine = self.start(measured)
         engine.test_inputs(["22"])
         self.assertEqual(self.verify(engine)["observed"], ["time_limit"]*3)
-        self.assertEqual(engine.verify_candidate("candidate-0002", numeric, checker_source="fixture")["observed"],
+        self.assertEqual(self.verify(engine, numeric, "candidate-0002")["observed"],
                          ["runtime_error"])
         self.assertEqual(engine.report()["verification_pairs"], 4)
 
@@ -186,7 +230,7 @@ class EngineTest(unittest.TestCase):
         def observed(box, prog, data):
             return statuses[int(data)] if prog == b"first" else Execution("success", data)
         engine = self.start(observed)
-        self.assertFalse(engine.test_inputs([str(i) for i in range(len(statuses))])["new_candidates"])
+        self.assertFalse(engine.test_inputs([str(i) for i in range(len(statuses))])["state"]["pending_count"])
         self.assertEqual(engine.report()["locally_verified_pairs"], 0)
 
     def test_cancel_preserves_earlier_candidate_and_actual_execution_counts(self):
@@ -226,9 +270,10 @@ class DockerVerification(unittest.TestCase):
             with ExperimentEngine(task, config, Artifacts(root), Trace("integers", root, config), factory=Docker,
                                   deadline=time.monotonic()+120) as engine:
                 observations = engine.test_inputs(["10000000\n"])
-                self.assertEqual({item["failure_type"] for item in observations["new_candidates"]},
+                items = [r["recommended"][0] for r in observations["state"]["pending_by_target"].values()]
+                self.assertEqual({item["failure_type"] for item in items},
                                  {"time_limit", "runtime_error", "wrong_answer"})
-                for item in observations["new_candidates"]:
-                    result = engine.verify_candidate(item["candidate_id"], checker, checker_source="trusted fixture")
+                for item in items:
+                    result = engine.verify_one(item["candidate_id"], checker, "fixture", "fixture.py", group="test-group")
                     self.assertEqual(result["status"], VERIFIED)
                 self.assertEqual(engine.report()["verification_pairs"], 5)

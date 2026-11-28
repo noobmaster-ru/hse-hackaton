@@ -102,18 +102,12 @@ def new_session(root, stack, pid="p", submission_ids=("p-bad", "p-good"), statem
 
 
 def scripted_provider(target=None):
-    def verify(request):
-        tool = request["messages"][-1]
-        candidate = json.loads(tool["content"])["new_candidates"][0]["candidate_id"]
-        return answer(call("verify-" + tool["tool_call_id"], "verify_candidate",
-                           {"candidate_id": candidate, "python_code": CHECKER}))
-
     return QueueProvider(
         answer(call("malformed", "run_generator", {"python_code": "task_statement", "count": 1, "seed": 0})),
         answer(call("direct", "test_input", {"stdin": "ab\n"})),
-        verify,
+        answer(call("alternate", "verify_candidates", {"python_code": CHECKER})),
         answer(call("generated", "run_generator", {"python_code": GENERATOR, "count": 1, "seed": 0})),
-        verify,
+        answer(call("reuse-checker", "verify_candidates", {})),
         Reply("Experiments complete.", {}, finish_reason="stop"),
     )
 

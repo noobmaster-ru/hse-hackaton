@@ -22,7 +22,7 @@ from .smoke import smoke
 BUDGETS = ("max_calls", "max_cases_per_task", "task_seconds")
 BATCH_STOPS = {"cancelled", "insufficient_quota"}
 OPEN_STOPS = {"case_budget", "llm_call_budget", "wall_budget", "model_finished", "context_budget", "insufficient_quota"}
-FORMAT = "minimal-harness/2"
+FORMAT = "minimal-harness/3"
 
 
 def fingerprint():
@@ -82,7 +82,8 @@ def save_summary(files, batch):
     batch["coverage"] = {status: counts[status] for status in ("verified", "inconclusive", "error", "unprocessed")}
     planned = batch["planned_pairs"]
     batch["processed_pairs"] = planned - counts["unprocessed"]
-    for key in ("executed_pairs", "raw_candidate_pairs", "locally_verified_pairs", "unique_inputs",
+    for key in ("executed_pairs", "raw_candidate_pairs", "pairs_with_verification_attempt", "locally_verified_pairs",
+                "pending_count", "unique_inputs",
                 "reference_executions", "submission_executions", "helper_executions", "verification_pairs"):
         batch[key] = sum(item.get(key, 0) for item in batch["tasks"].values())
     totals = Counter()

@@ -39,8 +39,8 @@ def scripted_provider():
         ("run_generator", {"python_code": "task_statement", "seed": 0, "count": 1}),
         ("test_input", {"stdin": "a\n"}),
         ("run_generator", {"python_code": GENERATOR, "count": 1, "seed": 0}),
-        ("verify_candidate", {"candidate_id": "candidate-0001", "python_code": CHECKER}),
-        ("verify_candidate", {"candidate_id": "candidate-0003", "python_code": CHECKER}),
+        ("verify_candidates", {"candidate_ids": ["candidate-0001"], "python_code": CHECKER}),
+        ("verify_candidates", {"candidate_ids": ["candidate-0003"]}),
     ]
     return QueueProvider(*(answer(call(f"turn-{i}", name, args))
                            for i, (name, args) in enumerate(turns, 1)))

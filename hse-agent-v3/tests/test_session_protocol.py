@@ -1,10 +1,13 @@
 """Mock E2E through the production agent, native tools, engine and candidate verifier."""
 import json
+from contextlib import ExitStack
 from pathlib import Path
 import tempfile
 import unittest
 
-from tests.fixtures.session import scripted_session
+from harness.agent import run_agent
+from tests.fixtures.session import CHECKER, GENERATOR, new_session, scripted_session
+from tests.test_harness_agent import QueueProvider, answer, call, request_state
 
 
 class SessionProtocol(unittest.TestCase):
@@ -14,21 +17,56 @@ class SessionProtocol(unittest.TestCase):
             engine, _, provider, summary = scripted_session(root)
             self.assertEqual((summary["llm_calls"], summary["tool_errors"], summary["stop_reason"]),
                              (6, 1, "model_finished"))
-            expected = {"test_input", "run_generator", "verify_candidate"}
+            expected = {"test_input", "run_generator", "verify_candidates"}
             self.assertEqual({t["function"]["name"] for t in provider.requests[0]["tools"]}, expected)
             self.assertTrue(all(r["tools"] == provider.requests[0]["tools"] for r in provider.requests))
             results = [json.loads(p.read_bytes())["result"] for p in sorted((root / "agent/calls").glob("*/tool-*.json"))]
             self.assertIn("error", results[0])
-            self.assertEqual((results[1]["tested"], len(results[1]["new_candidates"])), (1, 1))
-            self.assertEqual(results[2]["status"], "semantic_match")
+            self.assertEqual((results[1]["tested"], results[1]["state"]["pending_count"]), (1, 1))
+            self.assertEqual(results[2]["results"][0]["status"], "semantic_match")
             self.assertEqual(results[3]["tested"], 1)
-            self.assertEqual(results[4]["status"], "locally_verified_under_generated_check")
+            self.assertEqual(results[4]["results"][0]["status"], "locally_verified_under_generated_check")
             rows = engine.report()["solutions"]
             self.assertEqual(rows["p-bad"]["failure_type"], "wrong_answer")
             self.assertEqual((root / rows["p-bad"]["artifact"]).read_bytes(), b"abb\n")
             self.assertEqual(rows["p-good"]["status"], "open")
             self.assertEqual(engine.report()["reference_executions"], 2)
             self.assertEqual(engine.report()["submission_executions"], 4)
+
+    def test_early_candidate_survives_search_errors_and_exhausted_case_budget(self):
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            engine, tools = new_session(root, stack)
+            engine.max_cases = 2
+            generate = {"python_code": GENERATOR, "seed": 0, "count": 1}
+            def verify(request):
+                state = request_state(request)
+                self.assertEqual((state["remaining_cases"], state["remaining_physical_requests"]), (0, 1))
+                recommended = state["pending_by_target"]["variant-1"]["recommended"]
+                self.assertEqual(len(recommended), 1)
+                return answer(call("verify", "verify_candidates", {
+                    "candidate_ids": [recommended[0]["candidate_id"]], "python_code": CHECKER}))
+            provider = QueueProvider(
+                answer(call("early", "run_generator", generate)),
+                answer(call("invalid", "test_input", {"stdin": 42})),
+                answer(call("second", "test_input", {"stdin": "aa\n"})),
+                answer(call("no-cases", "run_generator", generate)),
+                verify,
+            )
+            summary = run_agent(tools, provider=provider, max_calls=5,
+                                model_config={"request_interval_seconds": 0, "max_wall_seconds": 5})
+            self.assertEqual(summary["llm_calls"], 5)
+            for request in provider.requests[1:]:
+                state = request_state(request)
+                self.assertEqual(state["pending_count"], 1)
+                self.assertTrue(state["pending_by_target"]["variant-1"]["recommended"])
+            self.assertEqual(engine.report()["reference_executions"], 2)
+            self.assertEqual(engine.report()["locally_verified_pairs"], 1)
+            exhausted = json.loads((root / "agent/calls/004/tool-01.json").read_bytes())
+            self.assertEqual(exhausted["result"]["status"], "case_budget_exhausted")
+            last = json.loads((root / "agent/calls/005/tool-01.json").read_bytes())["result"]
+            self.assertEqual(last["state"]["pending_by_target"], {})
+            self.assertEqual(last["state"]["verified_targets"], ["variant-1"])
 
     def test_renaming_preserves_model_ids_and_outcomes(self):
         with tempfile.TemporaryDirectory() as tmp:

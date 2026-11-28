@@ -1,9 +1,10 @@
-"""Task-scoped differential tests and explicit verification of individual candidates."""
+"""Task-scoped differential tests and verification of candidates with one checker."""
 from collections import Counter
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
 import re
+from itertools import islice, zip_longest
 import time
 
 from harness.runtime.sandbox import Docker, Failure, remaining
@@ -44,6 +45,10 @@ class ExperimentEngine:
         self.cases = {}
         self.candidates = {}
         self.attempts = Counter()
+        self.checked = set()
+        self.checker_sha256 = None
+        self.checker_ready = False
+        self.output_comparison = config.get("output_comparison", "tokens")
         self.counts = Counter()
         self.call_origin = None
         self.milestones = dict.fromkeys(("first_input", "first_candidate", "first_verification"))
@@ -52,7 +57,8 @@ class ExperimentEngine:
         for sid in self.aliases:
             if not re.fullmatch(r"[A-Za-z0-9_-]+", sid) or sid == "reference":
                 raise ValueError("unsafe or reserved submission ID")
-            self.solutions[sid] = {"status": "open", "observations": 0, "matches": 0, "raw_candidates": 0}
+            self.solutions[sid] = {"status": "open", "observations": 0, "matches": 0, "raw_candidates": 0,
+                                   "verification_attempts": 0}
 
     def __enter__(self):
         return self
@@ -65,9 +71,9 @@ class ExperimentEngine:
         def source(program):
             return {"language": program.language, "source": program.source.decode("utf-8")}
         return {"statement": self.task.statement.decode("utf-8"), "limits": self.task.limits,
+                "output_comparison": self.output_comparison,
                 "reference": source(self.task.reference), "submissions": {
-                    self.aliases[sid]: source(program) for sid, program in self.task.submissions.items()},
-                "remaining_cases": self.remaining_cases}
+                    self.aliases[sid]: source(program) for sid, program in self.task.submissions.items()}}
 
     @property
     def open_targets(self):
@@ -77,9 +83,62 @@ class ExperimentEngine:
     def remaining_cases(self):
         return self.max_cases - len(self.cases)
 
+    def pending(self, checker_hash=None):
+        """Candidates still eligible for a given checker, ranked within each open target."""
+        checker_hash = self.checker_sha256 if checker_hash is None else checker_hash
+        groups = {}
+        for cid, item in self.candidates.items():
+            target = item["target"]
+            if self.solutions[target]["status"] == "open" and (cid, checker_hash) not in self.checked:
+                groups.setdefault(target, []).append(cid)
+
+        def priority(cid):
+            item = self.candidates[cid]
+            status = item["status"]
+            # Measured ordinary failures, substantive tokens, then possible row layout.
+            return (status != "candidate_runtime_failure", status == "candidate_layout_difference",
+                    self.cases[item["case_id"]]["stdin"]["bytes"], cid)
+
+        return {target: sorted(groups[target], key=priority) for target in
+                sorted(groups, key=lambda target: self.solutions[target]["verification_attempts"])}
+
+    def recommended_ids(self, limit, checker_hash=None):
+        # Round robin gives every open target in the group its first check before a second one.
+        ranked = self.pending(checker_hash)
+        order = (cid for group in zip_longest(*ranked.values()) for cid in group if cid is not None)
+        return list(islice(order, limit))
+
+    def state(self):
+        pending = self.pending()
+        selected, examples = {}, {}
+        for target, ids in list(pending.items())[:PREVIEW_TARGETS]:
+            cid = ids[0]
+            item = self.candidates[cid]
+            case = self.cases[item["case_id"]]
+            alias = self.aliases[target]
+            row = case["outcomes"].get(alias, {})
+            rec = {"candidate_id": cid, "case_id": item["case_id"], "kind": item["status"],
+                   "failure_type": item["failure_type"], "resources": row.get("resources", {})}
+            if "stdout" in row:
+                rec["submission_stdout"] = row["stdout"]
+            if row.get("stderr", {}).get("bytes"):
+                rec["submission_stderr"] = row["stderr"]
+            selected[alias] = {"count": len(ids), "recommended": [rec]}
+            examples[case["id"]] = {"stdin": case["stdin"], "reference_stdout": case["reference"]["stdout"]}
+        verified = [self.aliases[sid] for sid, row in self.solutions.items() if row["status"] == "verified"]
+        opened = self.open_targets
+        visible = list(dict.fromkeys([*selected, *opened]))[:PREVIEW_TARGETS]
+        return {"open_targets": visible, "open_target_count": len(opened),
+                "verified_targets": verified[:PREVIEW_TARGETS], "verified_target_count": len(verified),
+                "checker_ready": self.checker_ready, "remaining_cases": self.remaining_cases,
+                "remaining_task_seconds": (None if self.deadline == float("inf") else
+                                           max(0, round(self.deadline - time.monotonic(), 2))),
+                "pending_count": sum(map(len, pending.values())), "pending_by_target": selected,
+                "hidden_pending_targets": len(pending) - len(selected), "case_previews": examples}
+
     @property
     def complete(self):
-        return not self.open_targets or self.remaining_cases <= 0
+        return not self.open_targets or (self.remaining_cases <= 0 and not self.pending())
 
     @property
     def stop_reason(self):
@@ -87,14 +146,11 @@ class ExperimentEngine:
             if any(row["status"] == "error" for row in self.solutions.values()):
                 return "infrastructure_error"
             return "all_locally_verified"
-        return "case_budget" if self.remaining_cases <= 0 else None
+        return "case_budget" if self.complete else None
 
     def summary(self, status="ok", **fields):
         return {"status": status, "tested": 0, "duplicates": 0, "reference_issues": 0,
-                "remaining_cases": self.remaining_cases, "open_targets": self.open_targets,
-                "new_candidates": [], "verified_targets": [
-                    self.aliases[sid] for sid, row in self.solutions.items() if row["status"] == "verified"],
-                **fields}
+                **fields, "state": self.state()}
 
     def _milestone(self, name):
         if self.milestones[name] is None:
@@ -103,7 +159,9 @@ class ExperimentEngine:
 
     def report(self, stop_reason=None):
         rows = {sid: dict(row) for sid, row in self.solutions.items()}
-        for row in rows.values():
+        pending = self.pending()
+        for target, row in rows.items():
+            row["pending_candidates"] = len(pending.get(target, []))
             if row["status"] == "open" and stop_reason:
                 row.update(status="inconclusive", stop_reason=stop_reason)
         return {"problem_id": self.task.problem_id, "solutions": rows, "unique_inputs": len(self.cases),
@@ -113,6 +171,9 @@ class ExperimentEngine:
                 "externally_verified_pairs": None, "reference_executions": self.counts["search_reference_executions"],
                 "submission_executions": self.counts["search_submission_executions"],
                 "verification_pairs": self.counts["verification_pairs"],
+                "pairs_with_verification_attempt": sum(r["verification_attempts"] > 0 for r in rows.values()),
+                "pending_count": sum(map(len, pending.values())),
+                "checker_sha256": self.checker_sha256, "checker_ready": self.checker_ready,
                 "helper_executions": self.counts["helper_executions"], "counts": dict(self.counts),
                 "milestones": self.milestones}
 
@@ -197,7 +258,7 @@ class ExperimentEngine:
                     obs["outcomes"][self.aliases[target]] = {"status": exc.status}
                     continue
                 sub = self._run(box, target, data, base / target, "search")
-                status, failure_type = classify(ref, sub)
+                status, failure_type = classify(ref, sub, self.output_comparison)
                 decision = {**execution_preview(sub), "status": status, "failure_type": failure_type,
                             "executed": sub.metrics.get("executed", True)}
                 if failure_type:
@@ -205,6 +266,9 @@ class ExperimentEngine:
                     decision["candidate_id"] = candidate_id
                 elif status == "observed_match":
                     row["matches"] += 1
+                    if ref.stdout != sub.stdout:
+                        decision["whitespace_equivalent"] = True
+                        self.counts["whitespace_equivalent"] += 1
                 else:
                     self.counts["inconclusive_observations"] += 1
                 self.files.json(base / target / "comparison.json", decision)
@@ -214,7 +278,9 @@ class ExperimentEngine:
         return obs
 
     def test_inputs(self, inputs, *, detailed=False):
-        observations, examples = [], {}
+        if self.remaining_cases <= 0:
+            return self.summary("case_budget_exhausted")
+        observations = []
         duplicates = 0
         errors = []
         last = None
@@ -233,29 +299,38 @@ class ExperimentEngine:
                 self.counts["duplicates"] += 1
                 last = self.cases[self.by_digest[digest]]
                 continue
-            if self.complete:
+            if self.remaining_cases <= 0 or not self.open_targets:
                 break
             origin = self.call_origin
             if origin and "generator_manifest" in origin:
                 origin = {**origin, "generator_index": index}
             last = self._test(data, digest, origin)
             observations.append(last)
-            for target, row in last["outcomes"].items():
-                if "candidate_id" in row and target not in examples:
-                    examples[target] = {"target": target, "case_id": last["id"], "candidate_id": row["candidate_id"],
-                                        "size": len(data), "stdin": last["stdin"], "reference": last["reference"],
-                                        "submission": row, "status": row["status"], "failure_type": row["failure_type"]}
         stats = summarize(observations)
         result = self.summary(tested=len(observations), duplicates=duplicates,
                               reference_issues=sum(obs["reference_issue"] for obs in observations),
                               **{k: dict(list(v.items())[:PREVIEW_TARGETS]) for k, v in stats.items()},
-                              new_candidates=list(examples.values())[:PREVIEW_TARGETS],
                               previews_truncated=len(self.aliases) > PREVIEW_TARGETS)
         if errors:
             self.counts["argument_errors"] += 1
             result.update(status="invalid_request", error=errors[0], rejected_inputs=len(errors))
         if detailed and last is not None:
-            result["observation"] = {**last, "outcomes": dict(list(last["outcomes"].items())[:PREVIEW_TARGETS])}
+            state = result["state"]
+            observation = {"id": last["id"], "reference_issue": last["reference_issue"], "outcomes": {}}
+            if last["id"] not in state["case_previews"]:
+                observation.update(stdin=last["stdin"], reference=last.get("reference"))
+            else:
+                observation["reference"] = {k: v for k, v in last["reference"].items() if k != "stdout"}
+            for target, row in list(last["outcomes"].items())[:PREVIEW_TARGETS]:
+                entries = state["pending_by_target"].get(target, {}).get("recommended", [])
+                in_state = any(rec["candidate_id"] == row.get("candidate_id") for rec in entries)
+                if in_state or row["status"] == "observed_match":
+                    observation["outcomes"][target] = {k: v for k, v in row.items() if k not in ("stdout", "stderr")}
+                    if row.get("stderr", {}).get("bytes") and not in_state:
+                        observation["outcomes"][target]["stderr"] = row["stderr"]
+                else:
+                    observation["outcomes"][target] = row
+            result["observation"] = observation
         self.files.json("progress.json", self.report())
         return result
 
@@ -267,13 +342,21 @@ class ExperimentEngine:
         self.files.bytes(directory / "input.in", data)
         report = {"status": "inconclusive", "verified": False, "expected": expected, "observed": [],
                   "input_sha256": sha256(data).hexdigest()}
+        def check(entry, *args):
+            try:
+                return checker(entry, *args)
+            except ValueError:
+                # Distinguish a broken checker invocation from a valid uncertain verdict.
+                report["checker_error"] = entry
+                raise
+
         repeats = self.config["verification"]["repetitions"]
         if expected == "time_limit":
             repeats = max(3, repeats)
         try:
             remaining(self.deadline)
             stdin = data.decode("utf-8")
-            valid = checker("validate_input", stdin)
+            valid = check("validate_input", stdin)
             if valid is not True:
                 report["status"] = "invalid_input" if valid is False else "inconclusive"
                 report["diagnostic"] = "validate_input returned " + repr(valid)[:100]
@@ -293,15 +376,15 @@ class ExperimentEngine:
                     sub = self._run(box, target, data, dest / "submission", "verification")
                     if sub.metrics.get("executed", True):
                         self.counts["verification_pairs"] += 1
-                    observed, kind = classify(ref, sub)
+                    observed, kind = classify(ref, sub, self.output_comparison)
                     decision = kind or observed
                     if kind == expected == "wrong_answer":
                         ref_text = ref.stdout.decode("utf-8")
-                        if checker("compare_outputs", stdin, ref_text, ref_text) != "match":
+                        if check("compare_outputs", stdin, ref_text, ref_text) != "match":
                             decision = "inconclusive"
                             report["diagnostic"] = "comparator rejected reference self-comparison"
                         else:
-                            verdict = checker("compare_outputs", stdin, ref_text, sub.stdout.decode("utf-8"))
+                            verdict = check("compare_outputs", stdin, ref_text, sub.stdout.decode("utf-8"))
                             decision = {"wrong_answer": "wrong_answer", "match": "semantic_match"}.get(verdict, "inconclusive")
                     report["observed"].append(decision)
                     self.files.json(dest / "comparison.json", {"status": decision})
@@ -310,11 +393,15 @@ class ExperimentEngine:
                         break
             if report["observed"] == [expected] * repeats:
                 report.update(status=VERIFIED, verified=True)
+        except Failure as exc:
+            if exc.status in ("infrastructure_error", "sandbox_error", "wall_budget"):
+                raise
+            report["diagnostic"] = f"fresh build or execution failed: {exc}"
         except ValueError as exc:
             report["diagnostic"] = str(exc)
         return report
 
-    def verify_candidate(self, candidate_id, checker, *, checker_source):
+    def verify_one(self, candidate_id, checker, checker_sha256, checker_path, *, group):
         if candidate_id not in self.candidates:
             raise ValueError("unknown candidate_id")
         candidate = self.candidates[candidate_id]
@@ -323,16 +410,16 @@ class ExperimentEngine:
             raise Failure("infrastructure_error", "saved candidate input hash mismatch")
         self.attempts[candidate_id] += 1
         directory = Path("verification") / candidate_id / f"attempt-{self.attempts[candidate_id]:03}"
-        source = checker_source.encode("utf-8")
-        checker_path = str(directory / "checker.py")
-        self.files.bytes(checker_path, source)
         manifest = {key: candidate[key] for key in ("candidate_id", "case_id", "target")}
-        manifest.update(origin=self.call_origin, checker=checker_path, checker_sha256=sha256(source).hexdigest(),
+        manifest.update(origin=self.call_origin, checker=checker_path, checker_sha256=checker_sha256, group=group,
                         status="interrupted", verified=False, input_sha256=candidate["sha256"])
         summary = str(directory / "summary.json")
         self.files.json(summary, manifest)
         target = candidate["target"]
+        self.solutions[target]["verification_attempts"] += 1
+        self.counts["candidate_checks"] += 1
         report = self.replay(data, target, candidate["failure_type"], checker, directory)
+        self.checked.add((candidate_id, checker_sha256))
         manifest.update(report)
         self.files.json(summary, manifest)
         solution = self.solutions[target]
@@ -346,4 +433,4 @@ class ExperimentEngine:
             self._milestone("first_verification")
         self.trace.event("verification_completed", {"candidate_id": candidate_id}, report)
         self.files.json("progress.json", self.report())
-        return self.summary(**report, candidate_id=candidate_id)
+        return {**report, "candidate_id": candidate_id, "target": self.aliases[target]}

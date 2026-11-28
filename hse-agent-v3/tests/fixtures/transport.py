@@ -19,7 +19,7 @@ class Smoke:
                  {"ticket": {"type": "string"}, "value": {"type": "integer"}}, ["ticket", "value"])]
 
     def feedback(self):
-        return {}
+        return {"state": {"pending_count": 0}}
 
     def dispatch(self, name, args):
         if name == "observe_pair":

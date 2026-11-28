@@ -6,7 +6,6 @@ from pathlib import Path
 PROMPT = Path(__file__).with_name("prompts") / "search-task.prompt.md"
 
 
-def initial_messages(context, max_calls, task_seconds):
-    payload = {**context, "physical_requests_available": max_calls, "task_seconds_remaining": task_seconds}
+def initial_messages(context, state):
     return [{"role": "system", "content": PROMPT.read_text(encoding="utf-8")},
-            {"role": "user", "content": json.dumps(payload, ensure_ascii=False, allow_nan=False)}]
+            {"role": "user", "content": json.dumps({**context, "state": state}, ensure_ascii=False, allow_nan=False)}]

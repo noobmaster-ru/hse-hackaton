@@ -6,7 +6,7 @@ import unittest
 from harness.runtime.openrouter import ProviderError
 from harness.runtime.providers import HSE
 from harness.agent import run_agent
-from tests.test_harness_agent import Engine, QueueProvider, answer, call
+from tests.test_harness_agent import Engine, QueueProvider, answer, call, request_state
 
 
 class HseRequestPolicy(unittest.TestCase):
@@ -43,7 +43,8 @@ class HseRequestPolicy(unittest.TestCase):
                                     model_config={**self.cfg, "retry_limit": 1})
                 self.assertEqual((summary["llm_calls"], summary["stop_reason"]), (2, name))
                 self.assertEqual(summary["provider_failure_counts"], {name: 2})
-                self.assertEqual(provider.requests[0], provider.requests[1])
+                self.assertEqual([request_state(r)["remaining_physical_requests"] for r in provider.requests], [5, 4])
+                self.assertEqual([r["tools"] for r in provider.requests], [self.engine.tools] * 2)
 
     def test_configured_response_budget_applies_to_every_turn(self):
         provider = QueueProvider(answer(call("first", "probe", {})), answer(call("second", "probe", {})))

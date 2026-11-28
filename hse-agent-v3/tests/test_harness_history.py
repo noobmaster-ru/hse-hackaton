@@ -7,7 +7,7 @@ from harness.agent import run_agent
 from harness.history import HISTORY_BYTES, hse_view, wire_size
 from harness.runtime.openrouter import ProviderError
 from harness.runtime.providers import HSE
-from tests.test_harness_agent import Engine, QueueProvider, answer, call
+from tests.test_harness_agent import Engine, QueueProvider, answer, call, request_state
 
 
 class HistoryTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class HistoryTests(unittest.TestCase):
             messages.append({"role": "assistant", "content": None, "tool_calls": calls})
             for fn in calls:
                 result = {"status": "observed_match", "remaining_cases": 10,
-                          "new_candidates": [{"candidate_id": "example-id"}], "preview": "И" * 700}
+                          "results": [{"candidate_id": "example-id"}], "preview": "И" * 700}
                 messages.append({"role": "tool", "tool_call_id": fn["id"],
                                  "content": json.dumps(result, ensure_ascii=False)})
         snapshot = json.dumps(messages)
@@ -30,7 +30,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(meta["sent_dynamic_bytes"], wire_size(view[2:]))
         self.assertLessEqual(meta["sent_dynamic_bytes"], HISTORY_BYTES)
         facts = json.loads(view[2]["content"])["last_recorded_observations"]
-        self.assertEqual(facts[-1]["candidate_ids"], ["example-id"])
+        self.assertEqual(facts[-1]["checked_candidate_ids"], ["example-id"])
         for i, message in enumerate(view):
             if message["role"] == "assistant":
                 ids = [c["id"] for c in message["tool_calls"]]
@@ -40,13 +40,17 @@ class HistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             engine = Engine(root)
+            pending = {"variant-1": {"recommended": [{"candidate_id": "persisted-example"}]}}
+            engine.feedback = lambda: {"state": {"pending_count": 1, "pending_by_target": pending}}
             engine.dispatch = lambda *_: {"tested": 1, "preview": "д" * 20000}
             probe = answer(call("same", "probe", {}))
             provider = QueueProvider(probe, ProviderError("temporary", http_status=429), probe)
             result = run_agent(engine, max_calls=3, provider=provider, model_config={
                 "provider": "hse", "model": HSE.model, "request_interval_seconds": 0, "timeout_seconds": 1})
             self.assertEqual(result["llm_calls"], 3)
-            self.assertEqual(provider.requests[1], provider.requests[2])
+            self.assertEqual([request_state(r)["remaining_physical_requests"] for r in provider.requests], [3, 2, 1])
+            self.assertEqual(request_state(provider.requests[2])["pending_by_target"], pending)
+            self.assertEqual(provider.requests[1]["messages"][2:], provider.requests[2]["messages"][2:])
             self.assertLessEqual(wire_size(provider.requests[2]["messages"][2:]), HISTORY_BYTES)
             archive = json.loads((root / "agent/messages.json").read_bytes())
             self.assertEqual(len(json.loads(archive[-1]["content"])["preview"]), 20000)

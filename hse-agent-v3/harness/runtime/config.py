@@ -34,6 +34,8 @@ def configuration(path, *, harness=False, llm=None):
                     raise ValueError("invalid " + label)
                 base[k] = value
     merge(defaults, supplied)
+    if defaults["output_comparison"] not in {"tokens", "lines"}:
+        raise ValueError("output_comparison must be 'tokens' or 'lines'")
     model = defaults["model"]
     if llm is not None:
         if not harness or llm not in LLM_PROFILES:

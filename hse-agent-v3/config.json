@@ -1,4 +1,5 @@
 {
+  "output_comparison": "tokens",
   "model": {
     "provider": "openrouter",
     "model": "qwen/qwen3-coder-next",

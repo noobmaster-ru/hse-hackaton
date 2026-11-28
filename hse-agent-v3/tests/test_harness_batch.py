@@ -45,6 +45,16 @@ class BatchTests(unittest.TestCase):
         report, = (self.root / "out").glob("*/result.json")
         return json.loads(report.read_bytes()), allowances
 
+    def test_comparison_policy_is_explicit_and_validated(self):
+        from harness.runtime.config import ROOT, configuration
+        self.assertEqual(configuration(ROOT / "config.json")["output_comparison"], "tokens")
+        override = self.root / "settings.json"
+        override.write_text(json.dumps({"output_comparison": "lines"}))
+        self.assertEqual(configuration(override)["output_comparison"], "lines")
+        override.write_text(json.dumps({"output_comparison": "ignore-everything"}))
+        with self.assertRaisesRegex(ValueError, "output_comparison"):
+            configuration(override)
+
     def test_fair_global_limit(self):
         data, allowances = self.simulate("llm_call_budget")
         self.assertEqual(allowances, [2, 3])

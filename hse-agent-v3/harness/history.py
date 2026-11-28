@@ -1,4 +1,4 @@
-"""Bound HSE's dynamic history, keeping task sources and complete native turns."""
+"""Keep one authoritative state and complete native turns in the provider view."""
 import json
 
 
@@ -7,6 +7,24 @@ HISTORY_BYTES = 20 * 1024
 
 def wire_size(value):
     return len(json.dumps(value, ensure_ascii=False).encode("utf-8"))
+
+
+def request_view(transcript, state, provider):
+    # Replacing a snapshot only in the wire view preserves the original tool
+    # observations and replay provenance on disk. Both routes keep the task message.
+    messages = list(transcript)
+    task = json.loads(messages[1]["content"])
+    task["state"] = state
+    messages[1] = {"role": "user", "content": json.dumps(task, ensure_ascii=False, allow_nan=False)}
+    for index in range(2, len(messages)):
+        message = messages[index]
+        if message["role"] == "tool":
+            result = json.loads(message["content"])
+            result.pop("state", None)
+            messages[index] = {**message, "content": json.dumps(result, ensure_ascii=False, allow_nan=False)}
+    if provider == "hse":
+        return hse_view(messages)
+    return messages, None
 
 
 def hse_view(messages, budget=HISTORY_BYTES):
@@ -33,11 +51,10 @@ def hse_view(messages, budget=HISTORY_BYTES):
             if message["role"] != "tool":
                 continue
             result = json.loads(message["content"])
-            fact = {k: result[k] for k in ("status", "tested", "duplicates", "remaining_cases", "open_targets",
-                                           "verified_targets", "error") if k in result}
-            ids = [c.get("candidate_id", c.get("id")) for c in result.get("new_candidates", []) if isinstance(c, dict)]
-            if ids:
-                fact["candidate_ids"] = ids
+            fact = {k: result[k] for k in ("status", "tested", "duplicates", "error") if k in result}
+            checked = [r["candidate_id"] for r in result.get("results", []) if "candidate_id" in r]
+            if checked:
+                fact["checked_candidate_ids"] = checked
             if fact and wire_size(fact) < 1400:
                 facts.insert(0, fact)
             if len(facts) >= 3:

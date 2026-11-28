@@ -16,6 +16,10 @@ def call(cid, name, args):
     return {"type": "function", "id": cid, "function": {"name": name, "arguments": json.dumps(args)}}
 
 
+def request_state(request):
+    return json.loads(request["messages"][1]["content"])["state"]
+
+
 def answer(*calls):
     return Reply(text=None, usage={"prompt_tokens": 8}, finish_reason="tool_calls", has_tool_calls=True,
                  envelope={"choices": [{"message": {"role": "assistant", "tool_calls": list(calls)}}]},
@@ -49,7 +53,7 @@ class Engine:
         self.calls = []
 
     def feedback(self):
-        return {"open_targets": ["variant-1"]}
+        return {"state": {"open_targets": [] if self.complete else ["variant-1"], "pending_count": 0}}
 
     def dispatch(self, name, args):
         self.calls.append((name, args))
@@ -108,9 +112,50 @@ class ModelLoop(unittest.TestCase):
         provider = QueueProvider(ProviderError("busy", http_status=429, retry_after="0"), answer(call("x", "probe", {})))
         summary = self.run_search(provider, 2)
         self.assertEqual((summary["llm_calls"], summary["provider_errors"], summary["stop_reason"]), (2, 1, "llm_call_budget"))
-        self.assertEqual(provider.requests[0]["messages"], provider.requests[1]["messages"])
+        self.assertEqual([request_state(r)["remaining_physical_requests"] for r in provider.requests], [2, 1])
+        self.assertEqual([len(r["messages"]) for r in provider.requests], [2, 2])
         meta = self.root / "agent/calls/002/metadata.json"
         self.assertEqual(json.loads(meta.read_bytes())["retry_of"], 1)
+
+    def test_premature_final_with_pending_gets_one_reminder(self):
+        self.engine.feedback = lambda: {"state": {"pending_count": 1, "checker_ready": True}}
+        final = Reply("Finished.", {}, finish_reason="stop")
+        provider = QueueProvider(final, final)
+        result = self.run_search(provider, 4)
+        self.assertEqual((result["llm_calls"], result["finish_reminders"], result["stop_reason"]),
+                         (2, 1, "model_finished"))
+        self.assertIn("verify_candidates", provider.requests[1]["messages"][-1]["content"])
+        self.assertEqual(request_state(provider.requests[1])["remaining_physical_requests"], 3)
+
+    def test_last_request_reminds_only_when_pending(self):
+        for pending in (0, 1):
+            self.engine.feedback = lambda: {"state": {"pending_count": pending}}
+            provider = QueueProvider(Reply("Finished.", {}, finish_reason="stop"))
+            result = self.run_search(provider, 1)
+            self.assertEqual(result["llm_calls"], 1)
+            self.assertEqual("reminder" in request_state(provider.requests[0]), bool(pending))
+
+    def test_cached_observation_always_uses_current_state(self):
+        def state():
+            pending = {} if len(self.engine.calls) > 1 else {"variant-1": {"recommended": ["early"]}}
+            return {"state": {"pending_count": len(pending), "pending_by_target": pending}}
+        self.engine.feedback = state
+        def dispatch(name, args):
+            self.engine.calls.append((name, args))
+            return {"observed": len(self.engine.calls)}
+        self.engine.dispatch = dispatch
+        reuse = call("reuse", "probe", {})
+        provider = QueueProvider(answer(reuse), answer(call("check", "probe", {})), answer(reuse),
+                                 Reply("Finished.", {}, finish_reason="stop"))
+        self.run_search(provider, 4)
+        saved = json.loads((self.root / "agent/calls/003/tool-01.json").read_bytes())
+        self.assertTrue(saved["replayed"])
+        self.assertEqual(saved["result"]["observed"], 1)
+        self.assertEqual(saved["result"]["state"]["pending_by_target"], {})
+        self.assertEqual(request_state(provider.requests[-1])["remaining_physical_requests"], 1)
+        for message in provider.requests[-1]["messages"]:
+            if message["role"] == "tool":
+                self.assertNotIn("state", json.loads(message["content"]))
 
     def test_single_bad_id_does_not_execute_partial_turn(self):
         provider = QueueProvider(answer(call("dup", "probe", {}), call("dup", "probe", {})),

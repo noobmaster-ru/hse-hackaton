@@ -9,7 +9,7 @@ from harness.runtime.providers import select_transport
 from harness.runtime.sandbox import Failure
 from harness.runtime.trace import environment_secrets, sanitize, utc
 from .arguments import validate
-from .history import hse_view, wire_size
+from .history import request_view, wire_size
 from .profile import initial_messages
 
 
@@ -73,6 +73,14 @@ def provider_failure(exc):
     return "provider_error"
 
 
+def session_state(engine, remaining_calls, deadline):
+    state = {**engine.feedback()["state"], "remaining_physical_requests": remaining_calls,
+             "remaining_task_seconds": max(0, round(deadline - time.monotonic(), 1))}
+    if remaining_calls == 1 and state["pending_count"]:
+        state["reminder"] = "Final physical request. Use verify_candidates for the pending open targets now."
+    return state
+
+
 def execute_turn(engine, messages, calls, text, number, parent, cache, stats, deadline, offered):
     messages.append({"role": "assistant", "content": text, "tool_calls": calls})
     for index, call in enumerate(calls, 1):
@@ -89,26 +97,30 @@ def execute_turn(engine, messages, calls, text, number, parent, cache, stats, de
                 if saved != fingerprint:
                     raise ValueError("reused tool_call_id for different arguments")
                 record["replayed"] = True
-                current = engine.feedback()
-                result = {**result, **{k: current[k] for k in ("remaining_cases", "open_targets", "verified_targets")
-                                      if k in current}, "replayed": True}
+                result = {**result, "replayed": True}
             else:
                 if name not in offered:
                     raise ValueError("unknown tool: " + name)
                 args = arguments(raw)
                 validate(offered[name], args)
-                if engine.complete or time.monotonic() >= deadline:
-                    result = {**engine.feedback(), "status": "skipped", "reason": "search stopped"}
+                if time.monotonic() >= deadline:
+                    result = {"status": "skipped", "reason": "wall_budget"}
+                elif engine.complete and name != "verify_candidates":
+                    reason = getattr(engine, "stop_reason", "complete")
+                    result = {"status": "case_budget_exhausted" if reason == "case_budget" else "skipped",
+                              "reason": reason}
                 else:
                     engine.call_origin = {**record, "tool_artifact": str(artifact)}
                     result = engine.dispatch(name, args)
         except (ValueError, RecursionError) as exc:
-            result = {**engine.feedback(), "status": "invalid_request", "error": str(exc)}
+            result = {"status": "invalid_request", "error": str(exc)}
         cache.setdefault(cid, (fingerprint, result))
         if result.get("status") == "invalid_request":
             stats["argument_errors"] += 1
         if "error" in result:
             stats["tool_errors"] += 1
+        # A cached operation replays the observation; its session state is always live.
+        result = {**result, "state": session_state(engine, stats["max_calls"] - number, deadline)}
         result = sanitize(result, environment_secrets())
         engine.files.json(artifact, {**record, "arguments": raw, "result": result})
         engine.trace.event("tool_completed", record, result, started=started, parent_id=parent)
@@ -127,12 +139,12 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     started = time.monotonic()
     deadline = min(started + cfg["max_wall_seconds"], getattr(engine, "deadline", float("inf")))
     provider = provider if provider is not None else adapter
-    transcript = initial_messages(engine.context, max_calls, max(0, round(deadline - started, 3)))
+    transcript = initial_messages(engine.context, session_state(engine, max_calls, deadline))
     tools = engine.tools
     offered = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
              "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0,
-             "argument_errors": 0, "initial_context_bytes": wire_size(transcript), "token_usage": {}}
+             "argument_errors": 0, "finish_reminders": 0, "initial_context_bytes": wire_size(transcript), "token_usage": {}}
     for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
         stats["token_usage"][field] = {"known_sum": 0, "unknown_calls": 0}
     parent = engine.trace.event("harness_started", {}, stats)
@@ -157,7 +169,9 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 reason = "wall_budget"
                 break
             number = stats["llm_calls"] + 1
-            messages, history = hse_view(transcript) if adapter.provider == "hse" else (list(transcript), None)
+            # At request construction the remaining allowance includes this physical attempt.
+            state = session_state(engine, max_calls - stats["llm_calls"], deadline)
+            messages, history = request_view(transcript, state, adapter.provider)
             request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
                        **adapter.request_options(), "tools": tools, "tool_choice": "auto",
                        "messages": messages}
@@ -173,6 +187,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             meta["request_bytes"] = wire_size(request)
             if number == 1:
                 stats["initial_request_bytes"] = meta["request_bytes"]
+                stats["initial_context_bytes"] = wire_size(messages)
             if history is not None:
                 meta["history"] = history
             event = engine.trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=parent)
@@ -226,6 +241,13 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                     raise ValueError("sensitive model response")
                 if reply.finish_reason == "stop" and not reply.tool_calls and reply.text and reply.text.strip():
                     transcript.append({"role": "assistant", "content": reply.text})
+                    if state["pending_count"] and number < max_calls and not stats["finish_reminders"]:
+                        stats["finish_reminders"] += 1
+                        transcript.append({"role": "user", "content":
+                            "Open targets have pending candidates. Check the current state and use "
+                            "verify_candidates before finishing if the evidence permits."})
+                        engine.files.json("agent/messages.json", transcript)
+                        continue
                     reason = "model_finished"
                     break
                 calls = validate_turn(reply)

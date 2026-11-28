@@ -47,14 +47,31 @@ def model_call(folder, origin, names):
     path = origin["tool_artifact"]
     ensure(type(number) is int and number > 0 and re.fullmatch(rf"agent/calls/{number:03}/tool-[0-9]+\.json", path),
            "invalid model call path")
-    call = record(folder, path)
-    ensure(call["name"] in names and call["call_id"] == number and call["tool_call_id"] == origin["tool_call_id"],
-           "tool call provenance mismatch")
     envelope = record(folder, f"agent/calls/{number:03}/response.json")
-    native = envelope["choices"][0]["message"]["tool_calls"]
-    ensure(any(row["id"] == call["tool_call_id"] and row["function"]["name"] == call["name"]
-               and row["function"]["arguments"] == call["arguments"] for row in native), "model response mismatch")
-    return json.loads(call["arguments"])
+    choice = envelope["choices"][0]
+    finish = record(folder, f"agent/calls/{number:03}/metadata.json")["finish_reason"]
+    ensure(finish in ("tool_calls", "stop") and choice.get("finish_reason", finish) == finish,
+           "incomplete model response")
+    native = [row["function"] for row in choice["message"]["tool_calls"] if row["id"] == origin["tool_call_id"]]
+    ensure(len(native) == 1 and native[0]["name"] in names and native[0]["name"] == origin["name"],
+           "model call provenance mismatch")
+    # A deadline or cancellation can interrupt a group after its first confirmed
+    # witness, before the assistant loop saves the group's final tool result.
+    if (folder / path).exists():
+        call = record(folder, path)
+        ensure(call["call_id"] == number and call["tool_call_id"] == origin["tool_call_id"] and
+               call["name"] == native[0]["name"] and call["arguments"] == native[0]["arguments"],
+               "tool result and model response mismatch")
+    return json.loads(native[0]["arguments"])
+
+
+def checked_execution(folder, directory):
+    result = record(folder, f"{directory}/execution.json")
+    for stream in ("stdout", "stderr"):
+        raw = artifact(folder, f"{directory}/{stream}.txt")
+        ensure(result["streams"][stream] == {"captured_bytes": len(raw), "sha256": digest(raw)},
+               f"{stream} integrity mismatch")
+    return result
 
 
 def verify_revision(task, folder, identity):
@@ -98,6 +115,8 @@ def witness(folder, sid, row, repetitions):
         ensure(type(index) is int and 0 <= index < len(generated) and generated[index].encode() == data,
                "generator output differs from observed input")
 
+    checked_execution(folder, f"{obs}/reference")
+    checked_execution(folder, f"{obs}/{sid}")
     comparison = record(folder, f"{obs}/{sid}/comparison.json")
     ensure(comparison["candidate_id"] == candidate_id and comparison["failure_type"] == expected,
            "search class mismatch")
@@ -110,10 +129,22 @@ def witness(folder, sid, row, repetitions):
            "locally_verified_under_generated_check" and saved["expected"] == expected and
            saved["observed"] == [expected] * n and saved["input_sha256"] == digest(data) and
            saved["candidate_id"] == candidate_id and saved["target"] == sid, "verification record mismatch")
-    source = artifact(folder, f"{base}/checker.py")
-    check_call = model_call(folder, saved["origin"], {"verify_candidate"})
-    ensure(check_call == {"candidate_id": candidate_id, "python_code": source.decode()} and
-           saved["checker_sha256"] == digest(source), "checker source mismatch")
+    checker_hash = saved["checker_sha256"]
+    ensure(re.fullmatch(r"[a-f0-9]{64}", checker_hash) and saved["checker"] == f"checker/{checker_hash}/source.py",
+           "checker path or sha256 mismatch")
+    source = artifact(folder, saved["checker"])
+    checker = record(folder, f"checker/{checker_hash}/manifest.json")
+    supplied = model_call(folder, checker["origin"], {"verify_candidates"})
+    ensure(digest(source) == checker_hash == checker["sha256"] and supplied["python_code"].encode() == source,
+           "checker source mismatch")
+    ensure(re.fullmatch(r"verification/groups/group-[0-9]+\.json", saved["group"]), "invalid group path")
+    group = record(folder, saved["group"])
+    check_call = model_call(folder, saved["origin"], {"verify_candidates"})
+    ensure(group["origin"] == saved["origin"] and checker_hash == group["checker_sha256"] and
+           candidate_id in group["candidate_ids"] and
+           group["candidate_ids"] == check_call.get("candidate_ids", group["candidate_ids"]), "verification group mismatch")
+    if "python_code" in check_call:
+        ensure(check_call["python_code"].encode() == source, "group checker mismatch")
     ensure(artifact(folder, f"{base}/input.in") == data, "verification input mismatch")
     box = record(folder, f"{base}/build/environment.json")
     for who in ("reference", sid):
@@ -123,8 +154,8 @@ def witness(folder, sid, row, repetitions):
     for i in range(1, n + 1):
         ensure(artifact(folder, f"{base}/{i}/input.txt") == data, "repetition input mismatch")
         ensure(record(folder, f"{base}/{i}/comparison.json")["status"] == expected, "verification class mismatch")
-        ref = record(folder, f"{base}/{i}/reference/execution.json")
-        sub = record(folder, f"{base}/{i}/submission/execution.json")
+        ref = checked_execution(folder, f"{base}/{i}/reference")
+        sub = checked_execution(folder, f"{base}/{i}/submission")
         ensure(ref["container_id"] == sub["container_id"] == box["container_id"] and ref["status"] == "success",
                "invalid verification execution")
     return data, expected, source.decode(), box["image_id"]
@@ -173,7 +204,7 @@ def audit(run, dataset, out, *, factory=Docker):
                 engine = ExperimentEngine(task, settings, subfiles, trace, factory=factory, deadline=deadline)
                 with ExitStack() as stack:
                     checker = make_checker(stack, source, settings=settings["sandbox"], files=subfiles, deadline=deadline,
-                                           factory=factory, require_comparator=expected == "wrong_answer")
+                                           factory=factory)
                     result = engine.replay(data, sid, expected, checker, Path("replays") / sid)
                 verified = result["status"] == "locally_verified_under_generated_check"
                 report["tasks"][pid][sid] = {"expected": expected, "observed": result["observed"],

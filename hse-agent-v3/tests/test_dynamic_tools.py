@@ -9,6 +9,10 @@ from tempfile import TemporaryDirectory
 import time
 import unittest
 
+from harness.dataset import Program, TaskSet
+from harness.engine import ExperimentEngine, VERIFIED
+from harness.runtime.trace import Trace
+from tests.test_harness_engine import MemoryBox
 from harness.generated import ExperimentTools, HELPER_STDOUT_BYTES, Helper, HelperError
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import ROOT, configuration
@@ -26,7 +30,7 @@ class ToolEngine:
         self.files = files
         self.trace = None
         self.image_id = None
-        self.candidates = {"c1": {"failure_type": "wrong_answer"}}
+        self.remaining_cases = 100
         self.counts = Counter()
         self.complete = False
         self.observed = []
@@ -37,10 +41,6 @@ class ToolEngine:
     def test_inputs(self, values, *, detailed=False):
         self.observed.extend(values)
         return self.summary(tested=len(values), detailed=detailed)
-
-    def verify_candidate(self, cid, checker, *, checker_source):
-        return {"valid": checker("validate_input", "word"), "same": checker("compare_outputs", "word", "1", "1")}
-
 
 class SandboxDouble:
     """Simulate Docker's typed response without running generated Python in host tests."""
@@ -64,7 +64,12 @@ class SandboxDouble:
         self.messages.append((entry, args))
         if entry in self.overrides:
             return self.overrides[entry]
-        value = {"generate": self.result, "validate_input": True, "compare_outputs": "match"}[entry]
+        if entry == "compare_outputs":
+            value = "match" if args[1].lower() == args[2].lower() else "wrong_answer"
+        elif entry == "validate_input":
+            value = len(args[0].strip()) == 1 and args[0].strip().isascii() and args[0].strip().isalpha()
+        else:
+            value = self.result
         return Execution("success", json.dumps(value).encode(), stderr=b"helper stderr")
 
 
@@ -84,11 +89,12 @@ class ToolsTest(unittest.TestCase):
 
     def test_schemas_arguments_and_recoverable_diagnostics(self):
         self.assertEqual([x["function"]["name"] for x in self.tools.tools],
-                         ["test_input", "run_generator", "verify_candidate"])
+                         ["test_input", "run_generator", "verify_candidates"])
         for tool in self.tools.tools:
             schema = tool["function"]["parameters"]
             self.assertFalse(schema["additionalProperties"])
-            self.assertEqual(set(schema["properties"]), set(schema["required"]))
+            expected = set() if tool["function"]["name"] == "verify_candidates" else set(schema["properties"])
+            self.assertEqual(expected, set(schema["required"]))
             self.assertTrue(all(field["description"] for field in schema["properties"].values()))
         for args, reason in (({"python_code": "task_statement"}, "generate(seed, count)"),
                              ({"python_code": "def generate("}, "syntax"),
@@ -136,23 +142,134 @@ class ToolsTest(unittest.TestCase):
         self.assertIn("invalid JSON", self.generate()["error"])
         self.assertEqual(self.engine.observed, [])
 
-    def test_checker_interface_and_one_isolated_program_per_call(self):
-        for cid, src, message in (("lost", CHECKER, "Unknown candidate_id"),
-                                  ("c1", "def validate_input(stdin): return True", "compare_outputs"),
-                                  ("c1", GENERATOR, "validate_input")):
-            ret = self.tools.dispatch("verify_candidate", {"candidate_id": cid, "python_code": src})
-            self.assertIn(message, ret["error"])
+    def letter_experiment(self, max_cases=3):
+        # One-letter input. Either uppercase or lowercase representation is accepted.
+        # The two erroneous variants print a different character. This task is synthetic.
+        task = TaskSet("spelling", b"Print the input letter in either case.", Program(b"upper", "py"),
+                       {str(i): Program(role, "py") for i, role in enumerate((b"lower", b"other", b"wrong"))}, {})
+        def spell(box, role, data):
+            answer = {b"upper": data.strip().upper(), b"lower": data.strip().lower(),
+                      b"other": b"!", b"wrong": b"?"}
+            return Execution("success", answer[role])
+        boxes = []
+        def factory(*_):
+            box = MemoryBox(len(boxes), spell)
+            boxes.append(box)
+            return box
+        self.engine = ExperimentEngine(task, self.cfg, Artifacts(self.root), Trace("spelling", self.root, {}),
+                                       factory=factory, max_cases=max_cases, deadline=time.monotonic()+60)
+        self.addCleanup(self.engine.__exit__, None, None, None)
+        self.tools = ExperimentTools(self.engine, self.cfg, self.engine.deadline, factory=lambda *_: self.box)
+        self.addCleanup(self.tools.helpers.close)
+        return boxes
+
+    def verify(self, **arguments):
+        return self.tools.dispatch("verify_candidates", arguments)
+
+    def test_group_checks_unknown_alternative_wrong_and_closed_targets_once(self):
+        self.letter_experiment(max_cases=1)
+        self.assertEqual(self.verify(python_code=CHECKER)["status"], "no_pending_candidates")
+        self.assertFalse(list(self.root.glob("helpers/*")))
+        self.tools.dispatch("test_input", {"stdin": "a\n"})
+        self.assertEqual(self.generate()["status"], "case_budget_exhausted")
+        self.assertFalse(self.engine.complete)
+        for bad, message in (({}, "Supply python_code"),
+                             ({"python_code": "def validate_input(stdin): return True"}, "compare_outputs"),
+                             ({"python_code": GENERATOR}, "validate_input")):
+            response = self.verify(**bad)
+            self.assertIn(message, response["error"])
+            self.assertFalse(response["state"]["checker_ready"])
         self.assertFalse(self.box.messages)
-        ok = self.tools.dispatch("verify_candidate", {"candidate_id": "c1", "python_code": CHECKER})
-        self.assertEqual(ok, {"valid": True, "same": "match"})
-        self.assertEqual(len(list(self.root.glob("helpers/*/build/execution.json"))), 1)
-        self.assertEqual(len(self.box.messages), 2)
-        for entry, value in (("validate_input", 1), ("compare_outputs", {"status": "match"})):
-            with self.subTest(entry=entry):
-                self.box.overrides[entry] = Execution("success", json.dumps(value).encode())
-                result = self.tools.dispatch("verify_candidate", {"candidate_id": "c1", "python_code": CHECKER})
-                self.assertIn(entry + " must return", result["error"])
-                self.box.overrides.clear()
+        result = self.verify(candidate_ids=["missing", "candidate-0001", "candidate-0002"], python_code=CHECKER)
+        self.assertEqual([item["status"] for item in result["results"]], ["unknown_candidate", "semantic_match", VERIFIED])
+        self.assertTrue(result["state"]["checker_ready"])
+        self.assertEqual(result["state"]["pending_count"], 1)
+        self.assertIn("fixed after confirmation", self.verify(python_code=CHECKER+"\n")["error"])
+        result = self.verify(candidate_ids=["candidate-0001", "candidate-0002", "candidate-0003", "candidate-0003"])
+        self.assertEqual([row["status"] for row in result["results"]],
+                         ["already_checked", "already_verified", VERIFIED, "already_verified"])
+        self.assertEqual(self.engine.counts["checker_builds"], 1)
+        self.assertEqual(self.engine.counts["checker_creations"], 1)
+        self.assertEqual(self.engine.counts["checker_reuses"], 1)
+        self.assertEqual(self.engine.counts["candidate_checks"], 3)
+        self.assertEqual(len(list(self.root.glob("checker/*/source.py"))), 1)
+        self.assertTrue(self.engine.complete)
+        self.assertEqual(self.engine.stop_reason, "case_budget")
+        self.assertEqual(result["state"]["pending_by_target"], {})
+
+    def test_error_in_checker_can_be_repaired_before_confirmation(self):
+        self.letter_experiment(max_cases=1)
+        self.tools.dispatch("test_input", {"stdin": "x"})
+        self.box.overrides["validate_input"] = Execution("runtime_error", stderr=b"synthetic import failure")
+        old = CHECKER + "# first version\n"
+        result = self.verify(candidate_ids=["candidate-0002"], python_code=old)
+        self.assertEqual(result["results"][0]["status"], "inconclusive")
+        self.assertIn("synthetic import failure", result["results"][0]["diagnostic"])
+        self.assertFalse(result["state"]["checker_ready"])
+        self.assertEqual(result["state"]["pending_count"], 3)
+        self.assertEqual(self.verify(candidate_ids=["candidate-0002"], python_code=old)["results"][0]["status"],
+                         "already_checked")
+        self.assertEqual(self.engine.counts["checker_builds"], 1)
+        self.box.overrides.clear()
+        fixed = self.verify(candidate_ids=["candidate-0002"], python_code=CHECKER)
+        self.assertEqual(fixed["results"][0]["status"], VERIFIED)
+        self.assertEqual(self.engine.counts["checker_builds"], 2)
+        self.assertEqual(len(list(self.root.glob("verification/candidate-0002/*/summary.json"))), 2)
+        self.assertEqual(len(list(self.root.glob("checker/*/source.py"))), 2)
+
+    def test_broken_comparator_after_successful_validation_at_case_limit_is_repairable(self):
+        self.letter_experiment(max_cases=1)
+        self.tools.dispatch("test_input", {"stdin": "x"})
+        self.box.overrides["compare_outputs"] = Execution("runtime_error", stderr=b"synthetic check error")
+        old = CHECKER + "# broken comparator\n"
+        result = self.verify(python_code=old)
+        self.assertEqual([r["checker_error"] for r in result["results"]], ["compare_outputs"] * 3)
+        self.assertFalse(result["state"]["checker_ready"])
+        self.assertEqual(result["state"]["pending_count"], 3)
+        self.assertFalse(self.engine.complete)
+        repeats = self.verify(candidate_ids=list(self.engine.candidates), python_code=old)
+        self.assertTrue(all(row["status"] == "already_checked" for row in repeats["results"]))
+        self.assertEqual(self.engine.counts["checker_builds"], 1)
+        self.box.overrides.clear()
+        fixed = self.verify(python_code=CHECKER)
+        self.assertEqual([r["status"] for r in fixed["results"]], ["semantic_match", VERIFIED, VERIFIED])
+        self.assertTrue(self.engine.complete)
+        self.assertEqual(self.engine.counts["checker_builds"], 2)
+
+    def test_deliberately_uncertain_validator_remains_ready(self):
+        self.letter_experiment(max_cases=1)
+        self.tools.dispatch("test_input", {"stdin": "x"})
+        self.box.overrides["validate_input"] = Execution("success", b"null")
+        result = self.verify(python_code=CHECKER)
+        self.assertTrue(all(r["status"] == "inconclusive" and "checker_error" not in r for r in result["results"]))
+        self.assertTrue(result["state"]["checker_ready"])
+        self.assertEqual(self.engine.counts["verification_pairs"], 0)
+
+    def test_invalid_validator_and_comparator_types_are_inconclusive(self):
+        self.letter_experiment()
+        self.tools.dispatch("test_input", {"stdin": "x"})
+        for i, (entry, value) in enumerate((("validate_input", 1), ("compare_outputs", {"status": "match"}))):
+            self.box.overrides = {entry: Execution("success", json.dumps(value).encode())}
+            result = self.verify(candidate_ids=["candidate-0002"], python_code=CHECKER+f"# v{i}\n")
+            self.assertEqual(result["results"][0]["status"], "inconclusive")
+            self.assertIn(entry+" must return", result["results"][0]["diagnostic"])
+        self.assertEqual(self.engine.report()["locally_verified_pairs"], 0)
+
+    def test_default_group_fair_invalid_input_keeps_other_checks_alive(self):
+        self.letter_experiment()
+        self.tools.dispatch("test_input", {"stdin": "xy"})
+        self.tools.dispatch("test_input", {"stdin": "az"})
+        # Equal-size candidates preserve temporal order within a target; default batch
+        # traverses all three targets before a second input on any one of them.
+        ids = self.engine.recommended_ids(5)
+        self.assertEqual(ids, ["candidate-0001", "candidate-0002", "candidate-0003", "candidate-0004", "candidate-0005"])
+        rows = self.verify(python_code=CHECKER)["results"]
+        self.assertEqual([x["status"] for x in rows], ["invalid_input"]*6)
+        self.tools.dispatch("test_input", {"stdin": "s"})
+        result = self.verify()
+        self.assertEqual([row["status"] for row in result["results"]], ["semantic_match", VERIFIED, VERIFIED])
+        self.assertEqual(self.engine.counts["checker_builds"], 1)
+        self.assertEqual(self.engine.counts["verification_pairs"], 3)
 
 
 @unittest.skipUnless(os.getenv("V3_DOCKER_TESTS") == "1", "requires rootful Linux Docker/cgroup v2")

@@ -10,7 +10,7 @@ import uuid
 from .arguments import validate
 from .runtime.sandbox import Docker, Failure
 from .runtime.trace import environment_secrets, sanitize
-from .tools.experiments import TOOLS
+from .tools.experiments import TOOLS, MAX_VERIFY_BATCH
 
 
 SOURCE_BYTES = 24_000
@@ -102,13 +102,17 @@ class Helper:
                    "origin": origin, "parameters": parameters, "json_stdout_bytes": HELPER_STDOUT_BYTES})
         self.box = None
         self.serial = 0
+        self.successful_calls = 0
 
     def perform(self, phase, data):
         label = "build" if phase == "build" else str(self.serial)
         path = self.directory / label
         result = self.box.perform(phase, "submission", "py", data)
-        if phase == "run" and self.counts is not None and result.metrics.get("executed", True):
-            self.counts["helper_executions"] += 1
+        if self.counts is not None and result.metrics.get("executed", True):
+            if phase == "run":
+                self.counts["helper_executions"] += 1
+            elif "validate_input" in self.entries:
+                self.counts["checker_builds"] += 1
         self.files.bytes(path / "stdout", result.stdout)
         self.files.bytes(path / "stderr", result.stderr)
         self.files.json(path / "execution.json", {"status": result.status, **result.metrics})
@@ -144,14 +148,12 @@ class Helper:
             raise HelperError("validate_input must return True, False or None")
         if entry == "compare_outputs" and value not in ("match", "wrong_answer", "inconclusive"):
             raise HelperError("compare_outputs must return match, wrong_answer or inconclusive")
+        self.successful_calls += 1
         return value
 
 
-def make_checker(stack, source, *, require_comparator, **kwargs):
-    entries = ["validate_input"]
-    if require_comparator:
-        entries.append("compare_outputs")
-    return Helper(stack, source, entries, **kwargs)
+def make_checker(stack, source, **kwargs):
+    return Helper(stack, source, ["validate_input", "compare_outputs"], **kwargs)
 
 
 class ExperimentTools:
@@ -163,6 +165,8 @@ class ExperimentTools:
         self.factory = factory
         self.files, self.trace = engine.files, engine.trace
         self.helpers = ExitStack()
+        self.checker_stack = self.helpers.enter_context(ExitStack())
+        self.checker = None
         self.call_origin = None
 
     @property
@@ -178,7 +182,96 @@ class ExperimentTools:
         return self.engine.context
 
     def feedback(self):
-        return self.engine.summary()
+        return {"state": self.engine.state()}
+
+    def helper_settings(self):
+        settings = self.settings
+        if self.engine.image_id:
+            settings = {**settings, "image": self.engine.image_id}
+        return dict(settings=settings, files=self.files, deadline=self.deadline, factory=self.factory,
+                    origin=self.call_origin, counts=self.engine.counts)
+
+    def select_checker(self, source, digest):
+        if self.checker is not None and digest == self.engine.checker_sha256:
+            self.engine.counts["checker_reuses"] += 1
+            return self.checker
+        if source is None:
+            raise HelperError("Supply python_code for both task checker functions on the first verification")
+        if any(row["status"] == "verified" for row in self.engine.solutions.values()):
+            raise HelperError("The task checker is fixed after confirmation. Omit python_code to reuse it.")
+        # Validate the replacement interface before releasing the current checker.
+        helper = make_checker(self.checker_stack, source, **self.helper_settings())
+        self.checker_stack.close()
+        directory = Path("checker") / digest
+        if not (self.files.root / directory / "manifest.json").exists():
+            self.files.bytes(directory / "source.py", source.encode())
+            self.files.json(directory / "manifest.json", {"sha256": digest, "origin": self.call_origin,
+                            "first_helper": str(helper.directory)})
+        self.checker = helper
+        self.engine.checker_sha256, self.engine.checker_ready = digest, False
+        self.engine.counts["checker_creations"] += 1
+        return helper
+
+    def verify_candidates(self, arguments):
+        engine = self.engine
+        engine.counts["verification_groups"] += 1
+        source = arguments.get("python_code")
+        digest = engine.checker_sha256
+        if source is not None:
+            engine.counts["checker_source_submissions"] += 1
+            digest = sha256(source.encode("utf-8")).hexdigest()
+        ids = arguments.get("candidate_ids")
+        if ids is None:
+            ids = engine.recommended_ids(MAX_VERIFY_BATCH, digest)
+        group = f"verification/groups/group-{engine.counts['verification_groups']:04}.json"
+        record = {"origin": self.call_origin, "candidate_ids": ids, "checker_sha256": digest,
+                  "active_checker_before": engine.checker_sha256, "status": "started"}
+        self.files.json(group, record)
+        results = []
+
+        def finish(status, **extra):
+            record.update(status=status, active_checker_after=engine.checker_sha256,
+                          checker_ready=engine.checker_ready, results=results)
+            self.files.json(group, record)
+            self.files.json("progress.json", engine.report())
+            return engine.summary(status, results=results, **extra)
+
+        checker = None
+        for cid in ids:
+            if time.monotonic() >= self.deadline:
+                raise Failure("wall_budget", "verification deadline reached")
+            item = engine.candidates.get(cid)
+            if item is None:
+                results.append({"candidate_id": cid, "status": "unknown_candidate"})
+                continue
+            target = item["target"]
+            label = {"candidate_id": cid, "target": engine.aliases[target]}
+            if engine.solutions[target]["status"] == "verified":
+                engine.counts["already_verified_skips"] += 1
+                results.append({**label, "status": "already_verified"})
+                continue
+            if (cid, digest) in engine.checked:
+                engine.counts["already_checked_skips"] += 1
+                results.append({**label, "status": "already_checked"})
+                continue
+            if checker is None:
+                try:
+                    checker = self.select_checker(source, digest)
+                except ValueError as exc:
+                    engine.counts["argument_errors"] += 1
+                    return finish("invalid_request", error=str(exc))
+            row = engine.verify_one(cid, checker, digest, f"checker/{digest}/source.py", group=group)
+            results.append(row)
+            engine.checker_ready = checker.successful_calls > 0
+        broken = any("checker_error" in row for row in results)
+        confirmed = any(row["status"] == "verified" for row in engine.solutions.values())
+        if checker is not None and not confirmed and (broken or not engine.checker_ready):
+            # Reopen pending evidence for a corrected checker, even on the last input.
+            # The failed hash remains in engine.checked for every completed attempt.
+            self.checker_stack.close()
+            self.checker = None
+            engine.checker_sha256, engine.checker_ready = None, False
+        return finish("ok" if results else "no_pending_candidates")
 
     def dispatch(self, name, arguments):
         self.engine.call_origin = self.call_origin
@@ -191,33 +284,24 @@ class ExperimentTools:
                     break
             else:
                 raise HelperError(f"Unknown tool {name}")
+            if name == "verify_candidates":
+                return self.verify_candidates(arguments)
+            if self.engine.remaining_cases <= 0:
+                return self.engine.summary("case_budget_exhausted")
             if name == "test_input":
                 return self.engine.test_inputs([arguments["stdin"]], detailed=True)
+            if self.engine.complete:
+                return self.engine.summary(status=self.engine.stop_reason)
+            seed, count = arguments["seed"], arguments["count"]
             with ExitStack() as stack:
-                settings = self.settings
-                if self.engine.image_id:
-                    settings = {**settings, "image": self.engine.image_id}
-                kwargs = dict(settings=settings, files=self.files, deadline=self.deadline, factory=self.factory,
-                              origin=self.call_origin, counts=self.engine.counts)
-                if name == "run_generator":
-                    if self.engine.complete:
-                        return self.engine.summary(status=self.engine.stop_reason)
-                    seed, count = arguments["seed"], arguments["count"]
-                    helper = Helper(stack, arguments["python_code"], ["generate"], **kwargs,
-                                    parameters={"seed": seed, "count": count})
-                    values = helper("generate", seed, count)
-                    if type(values) is not list or len(values) > count or any(type(s) is not str for s in values):
-                        raise HelperError("Expected a list of at most count complete input strings")
-                    self.engine.call_origin = {**(self.call_origin or {}),
-                                               "generator_manifest": str(helper.directory / "manifest.json")}
-                    return self.engine.test_inputs(values)
-                cid = arguments["candidate_id"]
-                if cid not in self.engine.candidates:
-                    raise HelperError("Unknown candidate_id")
-                source = arguments["python_code"]
-                checker = make_checker(stack, source, **kwargs, parameters={"candidate_id": cid},
-                                       require_comparator=self.engine.candidates[cid]["failure_type"] == "wrong_answer")
-                return self.engine.verify_candidate(cid, checker, checker_source=source)
+                helper = Helper(stack, arguments["python_code"], ["generate"], **self.helper_settings(),
+                                parameters={"seed": seed, "count": count})
+                values = helper("generate", seed, count)
+            if type(values) is not list or len(values) > count or any(type(s) is not str for s in values):
+                raise HelperError("Expected a list of at most count complete input strings")
+            self.engine.call_origin = {**(self.call_origin or {}),
+                                       "generator_manifest": str(helper.directory / "manifest.json")}
+            return {**self.engine.test_inputs(values), "requested": count, "returned": len(values)}
         except (ValueError, RecursionError) as exc:
             self.engine.counts["argument_errors"] += 1
             return self.engine.summary(status="invalid_request", error=str(exc))

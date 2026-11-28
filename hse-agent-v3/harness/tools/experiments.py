@@ -1,6 +1,7 @@
 """The same native tools are available throughout a task."""
 
 MAX_GENERATED_INPUTS = 50
+MAX_VERIFY_BATCH = 8
 
 
 def function(name, description, properties, required=None):
@@ -10,22 +11,25 @@ def function(name, description, properties, required=None):
 
 
 TOOLS = [
-    function("test_input", "Test one complete input against the reference and every open submission.", {
+    function("test_input", "Run a complete input against the reference and every open submission.", {
         "stdin": {"type": "string", "description": "Exact UTF-8 standard input including its whitespace."},
     }),
-    function("run_generator", "Generate and test several complete inputs in the sandbox.", {
+    function("run_generator", "Explore a hypothesis with distinct legal inputs from a deterministic Python function. "
+             "For cheap cases, vary meaningful parameters systematically across 20–50 inputs when possible.", {
         "python_code": {"type": "string", "description":
-                        "Full deterministic Python defining generate(seed, count) -> list[str]."},
+                        "Full Python source defining generate(seed, count) -> list[str]. Each string is a complete input."},
         "seed": {"type": "integer", "minimum": 0, "description": "Nonnegative seed supplied to generate."},
         "count": {"type": "integer", "minimum": 1, "maximum": MAX_GENERATED_INPUTS,
-                  "description": "Maximum number of complete inputs to return (1–50)."},
+                  "description": "Budget of distinct complete inputs (1–50). Use smaller batches for expensive cases."},
     }),
-    function("verify_candidate", "Recheck one observed candidate in a fresh sandbox under the task rules.", {
-        "candidate_id": {"type": "string", "description": "ID from a previous search observation."},
+    function("verify_candidates", "Verify pending candidates across open submissions in fresh sandboxes. "
+             "Supply a general checker on the first call. Omit its code on later calls to reuse it.", {
+        "candidate_ids": {"type": "array", "minItems": 1, "maxItems": MAX_VERIFY_BATCH, "items": {"type": "string"},
+                          "description": "Current candidate IDs to check. Omit to check a recommended batch across open targets."},
         "python_code": {"type": "string", "description":
-                        "Full Python defining validate_input(stdin) -> True, False or None. For an output "
-                        "difference also define compare_outputs(stdin, reference_stdout, submission_stdout) "
-                        "-> 'match', 'wrong_answer' or 'inconclusive'. Check validity and answer semantics "
-                        "against the statement, including alternatives."},
-    }),
+                        "Full Python defining validate_input(stdin) -> True, False or None and "
+                        "compare_outputs(stdin, reference_stdout, submission_stdout) -> "
+                        "'match', 'wrong_answer' or 'inconclusive'. Implement the statement's input and output "
+                        "rules for all submissions, including alternative answers. Required until a checker is ready."},
+    }, required=[]),
 ]

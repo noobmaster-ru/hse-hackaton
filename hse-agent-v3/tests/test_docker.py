@@ -113,7 +113,7 @@ else:
                 self.assertEqual(len({json.loads(p.read_bytes())["container_id"] for p in builds}), 4)
                 self.assertEqual(len(list(verification.parent.glob("build/*/execution.json"))), 2)
                 first = json.loads((task / "agent/calls/001/request.json").read_bytes())
-                self.assertEqual({tool["function"]["name"] for tool in first["tools"]}, {"test_input", "run_generator", "verify_candidate"})
+                self.assertEqual({tool["function"]["name"] for tool in first["tools"]}, {"test_input", "run_generator", "verify_candidates"})
             self.assertNotEqual(*reports)
             self.assertTrue(all(p.exists() for p in reports))
 
