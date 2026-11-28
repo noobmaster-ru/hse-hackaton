@@ -22,8 +22,9 @@ TOOLS = [
         "count": {"type": "integer", "minimum": 1, "maximum": MAX_GENERATED_INPUTS,
                   "description": "Budget of distinct complete inputs (1–50). Use smaller batches for expensive cases."},
     }),
-    function("verify_candidates", "Verify pending candidates across open submissions in fresh sandboxes. "
-             "Supply a general checker on the first call. Omit its code on later calls to reuse it.", {
+    function("verify_candidates", "Use only after a search has returned a pending candidate. "
+             "An empty queue cannot initialize a checker. Supply the task checker on the first actual "
+             "verification, then omit its code to reuse it in fresh replays.", {
         "candidate_ids": {"type": "array", "minItems": 1, "maxItems": MAX_VERIFY_BATCH, "items": {"type": "string"},
                           "description": "Current candidate IDs to check. Omit to check a recommended batch across open targets."},
         "python_code": {"type": "string", "description":

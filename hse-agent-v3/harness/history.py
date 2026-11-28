@@ -21,6 +21,10 @@ def request_view(transcript, state, provider):
         if message["role"] == "tool":
             result = json.loads(message["content"])
             result.pop("state", None)
+            if index == len(messages) - 1 and state["pending_count"]:
+                result["next_action"] = ("Call verify_candidates with {} to check the recommended batch."
+                    if state.get("checker_ready") else
+                    "Call verify_candidates with python_code for the task checker to check the recommended batch.")
             messages[index] = {**message, "content": json.dumps(result, ensure_ascii=False, allow_nan=False)}
     if provider == "hse":
         return hse_view(messages)

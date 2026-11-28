@@ -172,8 +172,11 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             # At request construction the remaining allowance includes this physical attempt.
             state = session_state(engine, max_calls - stats["llm_calls"], deadline)
             messages, history = request_view(transcript, state, adapter.provider)
+            choice = "auto"
+            if number == max_calls and state["pending_count"] and "verify_candidates" in offered:
+                choice = {"type": "function", "function": {"name": "verify_candidates"}}
             request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
-                       **adapter.request_options(), "tools": tools, "tool_choice": "auto",
+                       **adapter.request_options(), "tools": tools, "tool_choice": choice,
                        "messages": messages}
             # Configuration credentials never enter the sandbox or model context.
             if sanitize(request, environment_secrets()) != request:

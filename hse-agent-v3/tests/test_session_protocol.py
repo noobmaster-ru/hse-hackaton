@@ -41,6 +41,8 @@ class SessionProtocol(unittest.TestCase):
             generate = {"python_code": GENERATOR, "seed": 0, "count": 1}
             def verify(request):
                 state = request_state(request)
+                self.assertEqual(request["tool_choice"], {"type": "function", "function": {"name": "verify_candidates"}})
+                self.assertIn("verify_candidates", json.loads(request["messages"][-1]["content"])["next_action"])
                 self.assertEqual((state["remaining_cases"], state["remaining_physical_requests"]), (0, 1))
                 recommended = state["pending_by_target"]["variant-1"]["recommended"]
                 self.assertEqual(len(recommended), 1)
