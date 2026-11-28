@@ -102,6 +102,53 @@ class EngineTest(unittest.TestCase):
         self.assertNotEqual(verify_env["container_id"], search_env["container_id"])
         self.assertEqual((checked / "1/input.txt").read_bytes(), b"1")
 
+    def test_batched_families_share_one_budget_and_return_actual_outputs(self):
+        class Families(NumberContract):
+            def describe(self):
+                return {"families": {"odd": "positive odd", "even": "positive even"}}
+
+            def generate(self, family, seed, count, scale):
+                offset = 1 if family == "odd" else 2
+                return (str(2 * i + offset).encode() for i in range(count))
+
+        engine = self.start(lambda box, prog, data: Execution("success", data + b"\n"),
+                            max_shared=5, contract=Families())
+        invalid = engine.dispatch("screen_families", {"families": ["odd", "absent"]})
+        self.assertIn("error", invalid)
+        self.assertEqual(engine.shared, 0)
+        result = engine.dispatch("screen_families", {"count_per_family": 8})
+        first, second = result["families"]
+        self.assertEqual((first["tested"], second["tested"], result["shared_remaining"]), (2, 3, 0))
+        self.assertEqual(first["verdict_counts"], {"match": 4})
+        self.assertEqual(second["verdict_counts"], {"match": 6})
+        for batch in (first, second):
+            obs = batch["example"]
+            self.assertEqual(obs["reference"]["stdout"], obs["p-1"]["stdout"])
+            self.assertEqual(obs["input_preview"] + "\n", obs["p-1"]["stdout"])
+        self.assertEqual(result["open"], ["p-1", "p-2"])
+
+    def test_ambiguous_interpretation_is_diagnostic_only(self):
+        class Ambiguous(NumberContract):
+            def judge(self, data, ref, actual):
+                if data == b"2":
+                    return {"status": "inconclusive", "detail": "undefined at this boundary", "ambiguity": True}
+                return super().judge(data, ref, actual)
+
+        def behavior(box, role, data):
+            return Execution("success", b"3" if role == "first" and data == b"2" else data)
+
+        engine = self.start(behavior, contract=Ambiguous())
+        result = engine.run_family("explicit", inputs=["2", "3"])
+        self.assertEqual(result["verified"], [])
+        self.assertEqual(result["verdict_counts"], {"inconclusive": 2, "match": 2})
+        example = result["example"]
+        self.assertEqual((example["reference"]["stdout"], example["p-1"]["stdout"]), ("2", "3"))
+        self.assertFalse(example["outcomes"]["p-1"]["outputs_equal_tokens"])
+        self.assertTrue(example["outcomes"]["p-2"]["outputs_equal_tokens"])
+        self.assertEqual(engine.solutions["p-1"]["ambiguous_disagreements"], 1)
+        self.assertFalse((self.root / "solutions/p-1/final_counterexample.in").exists())
+        self.assertEqual(engine.counts["verification_pairs"], 0)
+
     def test_reference_checker_conflict(self):
         engine = self.start(lambda box, program, data: Execution("success", b"1"))
         r = engine.run_family("explicit", inputs=["2"])

@@ -54,7 +54,7 @@ class TaskSet:
     limits: dict
 
     @classmethod
-    def load(cls, directory, config):
+    def load(cls, directory, config, selected=None):
         pid = directory.name
         if not re.fullmatch(r"[A-Za-z0-9_-]+", pid):
             raise ValueError("Expected an alphanumeric problem directory")
@@ -62,13 +62,18 @@ class TaskSet:
         references = list(directory.glob(f"{pid}-correct.*"))
         if len(references) != 1:
             raise ValueError(f"{pid}: expected one {pid}-correct source")
+        wanted = set(selected) if selected is not None else None
         variants = {}
         for p in sorted(directory.glob(f"{pid}-*")):
             if p == references[0]:
                 continue
+            if wanted is not None and p.stem not in wanted:
+                continue
             if not re.fullmatch(re.escape(pid) + r"-[0-9]+", p.stem) or p.stem in variants:
                 raise ValueError(f"Ambiguous submission name {p.name}")
             variants[p.stem] = Program.load(p)
+        if wanted is not None and wanted != set(variants):
+            raise ValueError(f"Unknown submissions in task {pid}: {sorted(wanted - set(variants))}")
         if not variants:
             raise ValueError(f"No submissions for {pid}")
         settings = config["sandbox"]

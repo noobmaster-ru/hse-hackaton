@@ -1,3 +1,3 @@
 # Test a mathematical assumption
 
-Inspect an open solution after a shared trial. Identify a recurrence, comparison, normalization, or boundary that changes the mathematical answer. Construct legal cases on both sides and predict a measurable output property. Use exact observed outputs to revise the hypothesis.
+Read one still-open solution after the initial shared experiment. Identify a specific assumption about the mathematical structure, such as uniqueness of the best path, event order, rounding, or monotonicity. Describe a positive control and a legal input family where that assumption can change the answer. Batch the controls with neighboring instances and compare the observed answers. If the tested region fully agrees, change the structure of the family before changing the seed. Use the verdict counts and a representative comparison already returned by the batch. A dispute about the interpretation of the statement stays a separate observation.

@@ -40,6 +40,59 @@ class BatchTests(unittest.TestCase):
             self.assertEqual([d["llm_calls"] for d in data["tasks"].values()], [2, 3])
             self.assertEqual((data["llm_calls"], data["pairs"], data["coverage"]), (5, 2, {"open": 2}))
 
+    def test_select_one_submission_and_profile(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            directory = make_task(base)
+            (directory/"1-2.py").write_text("print(0)")
+            def search(task, cfg, files, trace, allowance, args):
+                self.assertEqual(list(task.submissions), ["1-2"])
+                self.assertEqual(cfg["model"]["provider"], "hse")
+                return {"status": "completed", "solutions": {"1-2": {"status": "open"}}}
+            with patch.object(batch, "search", side_effect=search):
+                self.assertEqual(batch.main(["--dataset", tmp, "--submissions", "1-2", "--llm", "hse-coder-next",
+                                             "--runs-dir", str(base/"runs")]), 0)
+            report, = (base/"runs").glob("*/result.json")
+            self.assertEqual(json.loads(report.read_bytes())["selected_submissions"], {"1": ["1-2"]})
+            with self.assertRaisesRegex(ValueError, "Unknown submissions"):
+                TaskSet.load(directory, configuration(ROOT/"config.json"), ["1-3"])
+
+    def test_history_requires_the_same_programs(self):
+        from harness.prior import prior_coverage
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = TaskSet.load(make_task(root), configuration(ROOT/"config.json"))
+            files = Artifacts(root / "tasks/1")
+            task.save(files)
+            files.json("result.json", {"solutions":{"1-1":{"matches":3, "observations":4}}})
+            files.json("families/family-001/request.json", {"family":"grid","scale":2,"inputs":["PRIVATE_INPUT"]})
+            files.json("families/family-001/result.json", {"tested":4})
+            context, = prior_coverage([root], task)
+            self.assertEqual(context["families"]["grid"], {"scales":[2],"executed_inputs":4})
+            self.assertNotIn("PRIVATE_INPUT", json.dumps(context))
+            files.bytes("input/1-1.py", b"different source")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                prior_coverage([root], task)
+
+    def test_named_catalog_view(self):
+        from unittest.mock import Mock
+        engine = Mock()
+        engine.complete, engine.shared, engine.max_shared = False, 1, 4
+        engine.context = {"problem_id":"8"}
+        engine.tools = [{"type":"function","function":{"name":n}}
+                        for n in ("screen_families","read_submission","run_family","inspect_observation")]
+        tools = ExperimentTools(engine, configuration(ROOT/"config.json"), None, time.monotonic()+5)
+        tools.catalog_only = True
+        self.assertEqual([s["function"]["name"] for s in tools.tools], ["screen_families", "inspect_observation"])
+        self.assertIn("error", tools.dispatch("read_submission", {"target": "8-1"}))
+        self.assertIn("error", tools.dispatch("run_family", {"family":"explicit", "inputs":["..."]}))
+        engine.dispatch.assert_not_called()
+        tools.dispatch("screen_families", {"count_per_family": 4})
+        engine.dispatch.assert_called_once_with("screen_families", {"count_per_family": 4})
+        self.assertFalse(tools.complete)
+        engine.shared = 4
+        self.assertTrue(tools.complete)
+
     def test_archive_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = configuration(ROOT/"config.json")

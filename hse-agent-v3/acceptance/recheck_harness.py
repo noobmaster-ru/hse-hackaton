@@ -98,7 +98,7 @@ def main():
     total_calls = sum(len(list((args.run / "initial/tasks" / pid).glob("agent/calls/*/request.json")))
                       for pid in live.get("retired_tasks", ()))
     for pid in live["planned_tasks"]:
-        task = TaskSet.load(args.dataset / pid, cfg)
+        task = TaskSet.load(args.dataset / pid, cfg, live.get("selected_submissions", {}).get(pid))
         folder = args.run / "tasks" / pid
         contract = contract_for(task.contract_id)
         r = read(folder / "result.json")

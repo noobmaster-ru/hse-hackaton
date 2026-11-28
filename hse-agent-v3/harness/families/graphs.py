@@ -44,6 +44,26 @@ def oracle(case):
 
 
 def make(family, rng, i, scale):
+    if family == "cycles_and_spokes":
+        # A ring gives two directions; the hub adds alternate two-edge routes.
+        # Parallel edges and an off-route leaf vary the answer independently.
+        ring = 2 * rng.randint(2, 3 + scale)
+        labels = list(range(1, ring + 3))
+        rng.shuffle(labels)
+        cycle, hub, leaf = labels[:ring], labels[-2], labels[-1]
+        edges = [(v, cycle[(j + 1) % ring]) for j, v in enumerate(cycle)]
+        if i % 3:
+            edges.extend((hub, v) for v in cycle[::2])
+        else:
+            edges.append((hub, cycle[0]))
+        edges.append((hub, leaf))
+        edges.extend(rng.sample(edges, min(4, 1 + i % 4)))
+        start = rng.randrange(ring)
+        endpoints = (cycle[start], cycle[(start + ring // 2) % ring])
+        if i % 4 == 3:
+            endpoints = (leaf, cycle[start])
+        rng.shuffle(edges)
+        return encode((ring + 2, len(edges)), *edges, endpoints)
     n = rng.randint(2, 6 + 2 * scale)
     labels = list(range(1, n + 1))
     rng.shuffle(labels)
@@ -63,6 +83,7 @@ def make(family, rng, i, scale):
 
 GRAPH = Contract("Unused edges", "one integer count; parallel edges counted individually",
     {"parallel_paths": "Extend a connected chain with parallel edges and shortcuts, permuting labels and edge order.",
+     "cycles_and_spokes": "Ring with optional hub shortcuts, alternate shortest paths, parallel edges and a leaf. Terminals may be opposite or off the cycle.",
      "trees_and_branches": "Random trees with independently selected endpoints and off-path branches."},
     parse, make, integers(), oracle,
     ((b"3 3\n1 2\n1 2\n2 3\n1 3\n", b"0", b"1"),))

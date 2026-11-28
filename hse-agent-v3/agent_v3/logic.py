@@ -50,7 +50,7 @@ def timed_request(provider, payload, timeout):
     try:
         return provider.complete(payload)
     except TimeoutError:
-        raise ProviderError("OpenRouter request timeout") from None
+        raise ProviderError(f"{provider.name} request timeout") from None
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)

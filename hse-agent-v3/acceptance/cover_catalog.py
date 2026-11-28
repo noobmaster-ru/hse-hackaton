@@ -103,7 +103,7 @@ def schedule(engine, family_names, target_caps):
     return "case_budget" if engine.case_budget_exhausted else "families_exhausted"
 
 
-def catalog_task(pid, prior, live, dataset, out, cfg, budgets, factory=None):
+def catalog_task(pid, prior, live, dataset, out, cfg, budgets, factory=None, selected=None):
     start = time.monotonic()
     source = live / "tasks" / pid
     files = Artifacts(out / "tasks" / pid)
@@ -134,7 +134,7 @@ def catalog_task(pid, prior, live, dataset, out, cfg, budgets, factory=None):
             elif not max_shared and not any(caps.values()):
                 reason = "case_budget"
             else:
-                task = TaskSet.load(dataset / pid, cfg)
+                task = TaskSet.load(dataset / pid, cfg, selected)
                 if set(task.submissions) != set(old_rows) or not task.contract_id:
                     raise ValueError("catalog problem identity or submission list disagrees with prior run")
                 # Verify source identity without reading any prior counterexample or answer.
@@ -178,7 +178,7 @@ def cli(argv=None):
     original = read(live/"result.json")
     if original.get("status") in ("running", None):
         parser.error("--run must have a final result.json")
-    cfg = configuration(live/"config.json")
+    cfg = configuration(live/"config.json", harness=True)
     cfg["tracking"]["langfuse"]["enabled"] = False
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     files = Artifacts(out)
@@ -190,7 +190,8 @@ def cli(argv=None):
     for pid, prior in original["tasks"].items():
         if not pid.isascii() or not pid.isdigit():
             raise ValueError("unsafe problem ID")
-        t = catalog_task(pid, prior, live, dataset, out, cfg, original["budgets"])
+        t = catalog_task(pid, prior, live, dataset, out, cfg, original["budgets"],
+                         selected=original.get("selected_submissions", {}).get(pid))
         result["tasks"][pid] = t
         files.json("result.json", result)
         print(json.dumps({"task": pid, "stop": t["stop_reason"], "new_verified": sum(

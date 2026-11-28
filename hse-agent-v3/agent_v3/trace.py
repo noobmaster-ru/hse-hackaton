@@ -14,7 +14,7 @@ from urllib.parse import quote, urlsplit
 from .storage import StorageError
 
 PRIVATE_FIELDS = {
-    "authorization", "proxy-authorization", "api_key", "api-key", "x-api-key", "openrouter_api_key",
+    "authorization", "proxy-authorization", "api_key", "api-key", "x-api-key", "openrouter_api_key", "hse_team_api_key",
     "langfuse_public_key", "langfuse_secret_key", "password", "secret", "cookie", "set-cookie",
     "access_token", "refresh_token", "token", "client_secret",
 }
@@ -23,8 +23,17 @@ QUERY_SECRET = re.compile(r"([?&](?:api[_-]?key|access_token|refresh_token|token
 URL_USERINFO = re.compile(r"(https?://)[^/@\s]+@", re.I)
 
 
+_file_credentials = set()
+
+
+def protect_file_credential(value):
+    """Register a file-only credential for redaction without exporting it to child processes."""
+    _file_credentials.add(value)
+
+
 def environment_secrets():
-    return tuple(value for name in ("OPENROUTER_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
+    return tuple(_file_credentials) + tuple(value for name in ("OPENROUTER_API_KEY", "LANGFUSE_PUBLIC_KEY",
+                                                               "LANGFUSE_SECRET_KEY", "HSE_TEAM_API_KEY")
                  if (value := os.environ.get(name)))
 
 

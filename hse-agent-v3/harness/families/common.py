@@ -1,5 +1,5 @@
 """Statement-based input domains, deterministic generation and output interpretation."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from random import Random
 import re
@@ -62,6 +62,7 @@ class Contract:
     decode: Callable
     expected: Callable
     examples: tuple
+    group_sizes: dict = field(default_factory=dict)
 
     def describe(self):
         return {"name": self.name, "output": self.output, "families": dict(self.families)}
@@ -79,8 +80,14 @@ class Contract:
         require(type(scale) is int and 1 <= scale <= 100, "scale must be 1..100")
         require(type(seed) is int, "seed must be an integer")
         rng = Random(seed)
+        group = self.group_sizes.get(family)
         for index in range(count):
-            data = self.build(family, rng, index, scale)
+            if group and index % group == 0:
+                group_seed = rng.getrandbits(64)
+            # Paired controls share a generated base. Only the case-indexed
+            # experimental variable changes within a group.
+            case_rng = Random(group_seed) if group else rng
+            data = self.build(family, case_rng, index, scale)
             self.validate(data)
             yield data
 
@@ -99,6 +106,8 @@ class Contract:
     def judge(self, data, reference, actual):
         try:
             expected = self._reference(data, reference)
+        except Ambiguous as exc:
+            return {"status": "inconclusive", "ambiguity": True, "detail": str(exc)}
         except ValueError as exc:
             return verdict("inconclusive", str(exc))
         try:

@@ -125,7 +125,19 @@ def card_answer(case):
 
 def card_family(family, rng, i, scale):
     offers = [rng.randint(1, 7 + scale) for _ in range(31)]
-    if family == "near_cover":
+    if family == "exact_bundles":
+        # One efficient tier, many alternative purchases. Vary both operands
+        # of the integer multiple independently across most of the input range.
+        tier = rng.randint(0, 9)
+        copies = rng.randint(2, 32)
+        upper = min((10**9 - 1) // copies, 4096 * scale**3)
+        unit = rng.randint(max(2, upper // 2), upper)
+        offers[tier] = unit
+        # Interleave exact bundles with the two neighbors (most useful control
+        # for detecting rounding a purchase up or down by one card).
+        offset = (0, -1, 1)[i % 3]
+        target = unit * copies + offset
+    elif family == "near_cover":
         offers[0] = rng.randint(1, 10)
         tier = rng.randint(1, 5)
         offers[tier] = rng.randint(4, scale + 15)
@@ -140,6 +152,7 @@ def card_family(family, rng, i, scale):
 
 CARDS = Contract("Internet cards", "one integer minimum cost",
     {"near_cover": "Durations around exact multiples of offers, allowing oversupply and repeat purchases.",
+     "exact_bundles": "One efficient tier; compare exact integer multiples of its duration and their unit neighbors over a broad range.",
      "relative_prices": "Compare one tier to combinations of lower tiers; include both efficient and dominated offers."},
     card_input, card_family, integers(), card_answer,
-    ((encode((7,), [2] * 31), b"4", b"3"),))
+    ((encode((7,), [2] * 31), b"4", b"3"),), group_sizes={"exact_bundles": 3})

@@ -109,12 +109,17 @@ REGISTER = tool("register_contract", "Implement Python contract(mode,stdin,ref,o
                  "required": ["stdin", "valid", "invalid"], "additionalProperties": False}}}, ["source", "controls"])
 
 
+CATALOG_TOOLS = {"check_contract", "screen_families", "inspect_observation"}
+
+
 class ExperimentTools:
     def __init__(self, engine, config, dynamic, deadline, factory=Docker):
         self.engine, self.dynamic = engine, dynamic
         self.settings, self.deadline = config["sandbox"], deadline
         self.factory = factory
         self.helpers = ExitStack()
+        self.previous_coverage = []
+        self.catalog_only = False
         self.files, self.trace = engine.files, engine.trace
 
     @property
@@ -123,18 +128,27 @@ class ExperimentTools:
 
     @property
     def context(self):
-        return self.engine.context
+        result = self.engine.context
+        if self.previous_coverage:
+            result["previous_coverage"] = self.previous_coverage
+        if self.catalog_only:
+            result["experiment"] = "Black-box mathematical coverage: use screen_families to test named families, scales and seeds."
+        return result
 
     @property
     def complete(self):
-        return self.engine.complete
+        return self.engine.complete or (self.catalog_only and self.engine.shared >= self.engine.max_shared)
 
     @property
     def tools(self):
+        if self.catalog_only:
+            return [t for t in self.engine.tools if t["function"]["name"] in CATALOG_TOOLS]
         additional = [REGISTER] if self.dynamic is not None and not self.frozen else []
         return [*self.engine.tools, GENERATE, *additional]
 
     def dispatch(self, name, arguments):
+        if self.catalog_only and name not in CATALOG_TOOLS:
+            return {"error": "Select a registered mathematical family with screen_families"}
         if name not in ("generate_family", "register_contract"):
             return self.engine.dispatch(name, arguments)
         try:

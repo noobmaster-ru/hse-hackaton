@@ -95,6 +95,25 @@ def optimal_routes(case):
 
 
 def manager_family(family, rng, i, scale):
+    if family == "prefix_catalogs":
+        # Use unique base-26 codes for distinct browsing groups. A group's
+        # short name can also be the whole prefix of other files in the group.
+        n = min(1000, 12 + scale * scale // 10)
+        letters = list("abcdefghijklmnopqrstuvwxyz")
+        rng.shuffle(letters)
+        names = []
+        for j in range((n + 3) // 4):
+            prefix = letters[j // 26] + letters[j % 26]
+            names.extend(prefix + suffix for suffix in ("", "x", "xy", "xyz"))
+        names = names[:n]
+        if i % 2:
+            rng.shuffle(names)
+        else:
+            start = rng.randrange(n)
+            names = names[start:] + names[:start]
+        first = rng.randint(1, n)
+        targets = [first, first, (first - 2) % n + 1, (first + n // 2 - 1) % n + 1, 1, n]
+        return encode((n,), *((name,) for name in names), (len(targets),), targets)
     n = rng.randint(2, min(64, 11 + scale))
     alphabet = "abcde"
     names = []
@@ -114,6 +133,7 @@ def manager_family(family, rng, i, scale):
 FILE_CONTROL = b"4\na\nb\nc\nd\n1\n3\n"
 MANAGER = Contract("File manager", "replay each block; match minimal cost for each target",
     {"short_names": "Circular navigation between independent short names, including repeated targets.",
+     "prefix_catalogs": "Browse grouped or shuffled catalogs of nested filenames; scale 1..100 grows from 12 to 1000 files, with wraparound and repeated visits.",
      "shared_prefixes": "Groups with overlapping nonempty prefixes, varying name lengths and cursor wraparound."},
     manager_input, manager_family, replay, optimal_routes,
     ((FILE_CONTROL, b"2\nup\nup\n", b"2\nup\ndown\n"),

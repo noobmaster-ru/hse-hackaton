@@ -4,17 +4,20 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import time
 import uuid
 
 from agent_v3.observations import Artifacts
 from agent_v3.task import ROOT, configuration
+from agent_v3.providers import LLM_PROFILES
 from agent_v3.trace import Trace, utc
 
 from .agent import run_agent
 from .dataset import TaskSet
 from .generated import ExperimentTools, GeneratedContract
 from .smoke import smoke
+from .prior import prior_coverage
 
 
 def fingerprint():
@@ -32,16 +35,25 @@ def search(task, cfg, files, trace, allowance, args):
     dynamic = None if task.contract_id else GeneratedContract()
     contract = dynamic or contract_for(task.contract_id)
     deadline = time.monotonic() + args.task_seconds
+    previous = prior_coverage(args.previous_run, task)
+    if previous:
+        files.json("prior_coverage.json", previous)
     task.save(files)
     engine = ExperimentEngine(task, cfg, files, trace, max_shared=args.shared_cases, max_target=args.target_cases,
                               contract=contract, deadline=deadline)
     try:
         with engine:
             tools = ExperimentTools(engine, cfg, dynamic, deadline)
+            tools.previous_coverage = previous
+            tools.catalog_only = task.problem_id in args.catalog_tasks
             with tools.helpers:
                 agent = run_agent(tools, max_calls=allowance,
                                   model_config={**cfg["model"], "max_wall_seconds": args.task_seconds})
-        report = engine.report(agent["stop_reason"])
+        reason = agent["stop_reason"]
+        if tools.catalog_only and engine.shared >= engine.max_shared and any(
+                row["status"] == "open" for row in engine.solutions.values()):
+            reason = "shared_case_budget"
+        report = engine.report(reason)
         status = "completed" if agent["stop_reason"] in ("complete", "llm_call_budget", "wall_budget") else "error"
         return {**report, "status": status, "agent": agent}
     except Exception as exc:
@@ -57,7 +69,8 @@ def save_summary(files, batch):
     batch["pairs"] = len(rows)
     files.json("result.json", batch)
     lines = ["# Результаты прогона Qwen Coder Next", "",
-             f"Пар решений — {len(rows)}. Физических обращений к OpenRouter — {batch['llm_calls']}.",
+             f"Пар решений — {len(rows)}. Провайдер — {batch['provider']}. Модель — {batch['model']}. "
+             f"Физических обращений — {batch['llm_calls']}.",
              "", "| Задача | Решение | Статус | Результат | Вход |",
              "|---|---|---|---|---|"]
     for r in rows:
@@ -73,8 +86,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Semantic contest-testing harness for Qwen Coder Next")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dataset", type=Path, help="root containing numbered task directories")
-    group.add_argument("--smoke", action="store_true", help="two-turn synthetic OpenRouter tool check")
-    parser.add_argument("--tasks", nargs="+", help="ordered problem IDs (default: all numeric directories)")
+    group.add_argument("--smoke", action="store_true", help="two-turn synthetic tool check on the selected provider")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--tasks", nargs="+", help="ordered problem IDs (default: all numeric directories)")
+    selection.add_argument("--submissions", nargs="+", help="only these archive submission IDs, e.g. 2-5 3-2")
+    parser.add_argument("--catalog-tasks", nargs="+", default=[], help="use black-box mathematical families only for these task IDs")
+    parser.add_argument("--llm", choices=LLM_PROFILES, help="model route for this run")
+    parser.add_argument("--previous-run", type=Path, action="append", default=[],
+                        help="expose prior family coverage for identical sources; repeat for several runs")
     parser.add_argument("--config", default=ROOT / "config.json", type=Path)
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
     parser.add_argument("--max-calls", type=int, default=100)
@@ -85,13 +104,25 @@ def main(argv=None):
     if min(args.max_calls, args.shared_cases, args.target_cases, args.task_seconds) <= 0:
         parser.error("budgets must be positive")
     try:
-        config = configuration(args.config)
+        config = configuration(args.config, harness=True, llm=args.llm)
+        selected = {}
+        if args.smoke and (args.tasks or args.submissions or args.catalog_tasks):
+            raise ValueError("Use task selection with --dataset")
+        if args.submissions:
+            if len(set(args.submissions)) != len(args.submissions):
+                raise ValueError("Duplicate submission ID")
+            for sid in args.submissions:
+                if not re.fullmatch(r"[0-9]+-[0-9]+", sid):
+                    raise ValueError("Expected archive submission IDs, e.g. 2-5")
+                selected.setdefault(sid.split("-")[0], []).append(sid)
         tasks = []
         if args.dataset:
-            ids = args.tasks or sorted((p.name for p in args.dataset.iterdir() if p.is_dir() and p.name.isdigit()), key=int)
+            ids = args.tasks or list(selected) or sorted((p.name for p in args.dataset.iterdir() if p.is_dir() and p.name.isdigit()), key=int)
             if not ids or len(set(ids)) != len(ids) or any(not s.isascii() or not s.isdigit() for s in ids):
                 raise ValueError("Expected distinct numeric problem directories")
-            tasks = [TaskSet.load(args.dataset / pid, config) for pid in ids]
+            tasks = [TaskSet.load(args.dataset / pid, config, selected.get(pid)) for pid in ids]
+            if set(args.catalog_tasks) - {t.problem_id for t in tasks if t.contract_id}:
+                raise ValueError("Catalog-only selection needs a selected task with a reviewed contract")
             if args.max_calls < len(tasks):
                 raise ValueError("Need at least one call per task")
     except (OSError, ValueError) as exc:
@@ -110,7 +141,8 @@ def main(argv=None):
         return 0 if result["status"] == "verified" else 1
 
     batch = {"run_id": rid, "started_at": utc(time.time()), "status": "running",
-             "source_sha256": fingerprint(), "model": config["model"]["model"],
+             "source_sha256": fingerprint(), "provider": config["model"]["provider"], "model": config["model"]["model"],
+             "selected_submissions": selected, "catalog_tasks": args.catalog_tasks,
              "budgets": {k: getattr(args, k) for k in ("max_calls", "shared_cases", "target_cases", "task_seconds")},
              "planned_tasks": [t.problem_id for t in tasks], "tasks": {}, "llm_calls": 0}
     save_summary(files, batch)

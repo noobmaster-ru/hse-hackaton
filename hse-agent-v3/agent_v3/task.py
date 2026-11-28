@@ -5,11 +5,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 
+from .providers import LLM_PROFILES
+
 ROOT = Path(__file__).resolve().parent.parent
 ROLES = ("reference", "submission")
 
 
-def configuration(path):
+def configuration(path, *, harness=False, llm=None):
     defaults = json.loads((ROOT / "config.json").read_bytes())
     supplied = json.loads(path.read_bytes())
 
@@ -37,7 +39,14 @@ def configuration(path):
                 base[k] = value
     merge(defaults, supplied)
     model = defaults["model"]
-    if (model["provider"], model["model"]) != ("openrouter", "qwen/qwen3-coder-next"):
+    if llm is not None:
+        if not harness or llm not in LLM_PROFILES:
+            raise ValueError("unknown harness LLM profile")
+        model["provider"], model["model"] = LLM_PROFILES[llm]
+    route = model["provider"], model["model"]
+    if harness and route not in LLM_PROFILES.values():
+        raise ValueError("unknown harness provider/model pair")
+    if not harness and route != LLM_PROFILES["openrouter-coder-next"]:
         raise ValueError("expected OpenRouter qwen/qwen3-coder-next")
     if defaults["verification"]["comparison"] != "exact":
         raise ValueError("expected exact comparison")

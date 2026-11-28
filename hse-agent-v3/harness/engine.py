@@ -116,6 +116,7 @@ class ExperimentEngine:
 
     def dispatch(self, name, arguments):
         routes = {"check_contract": self.check_contract, "run_family": self.run_family,
+                  "screen_families": self.screen_families,
                   "read_submission": self.read_submission, "inspect_observation": self.inspect_observation,
                   "shrink_case": self.shrink_case}
         try:
@@ -223,6 +224,8 @@ class ExperimentEngine:
             return {"status": "inconclusive", "detail": f"reference execution: {ref.status}"}
         check = self.contract.judge(data, ref.stdout, ref.stdout)
         if check["status"] != "match":
+            if check.get("ambiguity") is True:
+                return {"status": "inconclusive", "ambiguity": True, "detail": check["detail"]}
             return {"status": "inconclusive", "detail": f"reference/checker conflict: {check.get('detail','')}"}
         return None
 
@@ -256,7 +259,7 @@ class ExperimentEngine:
             self.files.json(f"solutions/{target}/result.json", self.solutions[target])
         return report
 
-    def _check_target(self, data, case_id, target, ref, expected=None):
+    def _check_target(self, data, case_id, target, ref, expected=None, ambiguity=None):
         directory = Path("observations") / case_id / target
         row = self.solutions[target]
         row["observations"] += 1
@@ -269,7 +272,16 @@ class ExperimentEngine:
             result = {"status": "inconclusive", "detail": str(exc)}
         else:
             sub = self._run(box, target, data, directory, "search")
-            result = classify(self.contract, data, ref, sub)
+            if ambiguity is None:
+                result = classify(self.contract, data, ref, sub)
+            else:
+                result = {**ambiguity, "submission_status": sub.status}
+                if sub.status == "success" and not (sub.metrics.get("capture_incomplete") or sub.metrics.get("stdout_truncated")):
+                    reference_tokens = ref.stdout.split()
+                    result["outputs_equal_tokens"] = sub.stdout.split(None, len(reference_tokens)) == reference_tokens
+                    if not result["outputs_equal_tokens"]:
+                        row["ambiguous_disagreements"] = row.get("ambiguous_disagreements", 0) + 1
+                        row.setdefault("first_ambiguous_disagreement", str(directory / "comparison.json"))
             if result["status"] in FINDINGS and (expected is None or expected == result["status"]):
                 self.files.bytes(directory / "candidate.in", data)
                 try:
@@ -306,14 +318,14 @@ class ExperimentEngine:
         if issue:
             self.matrix[case_id]["reference"] = issue
             self.counts["reference_inconclusive"] += 1
-            for sid, row in self.solutions.items():
-                if row["status"] == "open" or (reduction and sid == target):
-                    row["reference_issues"] += 1
-        else:
-            for sid, row in self.solutions.items():
-                if row["status"] != "open" and not (reduction and sid == target):
+        for sid, row in self.solutions.items():
+            if row["status"] != "open" and not (reduction and sid == target):
+                continue
+            if issue:
+                row["reference_issues"] += 1
+                if not issue.get("ambiguity"):
                     continue
-                self._check_target(data, case_id, sid, ref, row["failure_type"] if reduction else None)
+            self._check_target(data, case_id, sid, ref, row["failure_type"] if reduction else None, ambiguity=issue)
         self.files.json(directory / "comparison.json", self.matrix[case_id])
         self.trace.event("case_completed", self.cases[case_id], self.matrix[case_id])
         return case_id, True
@@ -328,14 +340,14 @@ class ExperimentEngine:
             with path.open("rb") as stream:
                 return stream.read(1024).decode("utf-8", "backslashreplace")
         detail["input_preview"] = preview(directory / "input.txt")
-        if target is not None:
-            for role in ("reference", target):
-                streams = {}
-                for name in ("stdout", "stderr"):
-                    p = directory / role / (name + ".txt")
-                    if p.exists():
-                        streams[name] = preview(p)
-                detail[role] = streams
+        roles = ("reference", target) if target is not None else ("reference",)
+        for role in roles:
+            streams = {}
+            for name in ("stdout", "stderr"):
+                p = directory / role / (name + ".txt")
+                if p.exists():
+                    streams[name] = preview(p)
+            detail[role] = streams
         return detail
 
     def run_family(self, family, seed=0, count=None, scale=1, target=None, inputs=None):
@@ -392,11 +404,45 @@ class ExperimentEngine:
                   "verified": after, "open": [k for k,v in self.solutions.items() if v["status"] == "open"],
                   "observation_ids": observations, "shared_remaining": self._remaining(None)}
         if observations:
-            selected = self.solutions[after[0]]["case_id"] if after else observations[-1]
-            result["example"] = self.inspect_observation(selected, after[0] if after else None)
+            selected = observations[-1]
+            selected_target = next((sid for sid in self.solutions if sid in self.matrix[selected]), None)
+            if after:
+                selected_target = after[0]
+                selected = self.solutions[selected_target]["case_id"]
+            else:
+                selected, selected_target = next(
+                    ((cid, sid) for cid in observations for sid, evidence in self.matrix[cid].items()
+                     if evidence.get("outputs_equal_tokens") is False), (selected, selected_target))
+            result["example"] = self.inspect_observation(selected, selected_target)
+        result["verdict_counts"] = dict(Counter(outcome["status"] for cid in observations
+                                                for sid, outcome in self.matrix[cid].items() if sid != "reference"))
+        result["reference_issues"] = sum("reference" in self.matrix[cid] for cid in observations)
         self.files.json(f"families/{campaign}/result.json", result)
         self.files.json("progress.json", self.report())
         return result
+
+    def screen_families(self, families=None, count_per_family=16, scale=1, seed=0):
+        catalog = self.contract.describe()["families"]
+        names = list(catalog) if families is None else families
+        if not isinstance(names, list) or not names or not all(isinstance(name, str) and name in catalog for name in names):
+            raise ValueError("expected a nonempty list of advertised family names")
+        if len(set(names)) != len(names):
+            raise ValueError("family names must be unique")
+        bounded_int(count_per_family, 1, 200, "count_per_family")
+        bounded_int(scale, 1, 100, "scale")
+        bounded_int(seed, 0, 2**32-1, "seed")
+        summaries = []
+        for i, name in enumerate(names):
+            remaining = self._remaining(None)
+            if remaining == 0 or self.complete:
+                break
+            count = min(count_per_family, max(1, remaining // (len(names) - i)))
+            result = self.run_family(name, seed=seed, scale=scale, count=count)
+            if "error" in result:
+                return result
+            summaries.append({"family": name, **{k: v for k, v in result.items() if k != "observation_ids"}})
+        return {"families": summaries, "shared_remaining": self._remaining(None),
+                "open": [sid for sid, row in self.solutions.items() if row["status"] == "open"]}
 
     def shrink_case(self, id, target, inputs=None):
         if id not in self.cases or target not in self.solutions or self.solutions[target].get("case_id") != id:

@@ -58,6 +58,16 @@ def decode(case, raw):
 
 def build(family, rng, i, scale):
     a, b = rng.randint(4, 6 + scale), rng.randint(4, 6 + scale)
+    if family == "vertex_neighborhoods":
+        # A rotated square has no horizontal sides. The five query positions
+        # distinguish a vertex, a side midpoint, the interior and the exterior.
+        radius = 2 * a
+        vertices = [(0, -radius), (radius, 0), (0, radius), (-radius, 0)]
+        x, y = ((0, -radius), (0, 1-radius), (0, -radius-1), (a, -a), (1, 0))[i % 5]
+        dx, dy = rng.randint(-500, 500), rng.randint(-500, 500)
+        if rng.randrange(2):
+            vertices.reverse()
+        return encode((4, x + dx, y + dy), *((vx + dx, vy + dy) for vx, vy in vertices))
     vertices = [(0, 0), (a, 0), (0, b)]
     if family == "concave_shapes":
         vertices = [(0, 0), (a, 0), (a, b), (a//2, b//2), (0, b)]
@@ -73,6 +83,7 @@ def build(family, rng, i, scale):
 
 POLYGON = Contract("Point in polygon", "YES or NO; boundary-only results are inconclusive",
     {"translated_triangles": "Triangles, both orientations, query rows through vertices and off the boundary.",
+     "vertex_neighborhoods": "Compare boundary vertices and sloped edges to strict interior/exterior controls on translated simple polygons. Boundary verdict is inconclusive.",
      "concave_shapes": "Simple concave polygons with translated coordinates and rotated or reversed traversal."},
     parse, build, decode, oracle,
-    ((b"3 1 1\n0 0\n5 0\n0 5\n", b"YES\n", b"NO"),))
+    ((b"3 1 1\n0 0\n5 0\n0 5\n", b"YES\n", b"NO"),), group_sizes={"vertex_neighborhoods": 5})

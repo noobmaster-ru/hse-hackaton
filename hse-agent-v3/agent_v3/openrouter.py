@@ -1,4 +1,4 @@
-"""One OpenRouter Chat Completions request through the work server's TLS tunnel."""
+"""Chat Completions protocol, with a TLS tunnel adapter for OpenRouter."""
 
 import http.client
 import json
@@ -65,28 +65,27 @@ def load_provider_key():
     return key
 
 
-class OpenRouter:
-    name = "OpenRouter"
-    host = "openrouter.ai"
-    path = "/api/v1/chat/completions"
-
+class ChatCompletions:
     def __init__(self, settings):
         self.timeout = settings["timeout_seconds"]
-        if settings.get("model", MODEL) != MODEL or settings.get("provider", "openrouter") != "openrouter":
-            raise ValueError(f"Expected OpenRouter model {MODEL}")
+        if settings.get("model", self.model) != self.model or settings.get("provider", self.provider) != self.provider:
+            raise ValueError(f"Expected {self.name} model {self.model}")
 
     @staticmethod
     def request_options():
-        return {"provider": {"require_parameters": True}}
+        return {}
 
     def connect(self):
-        return TunnelConnection(self.host, timeout=self.timeout, context=ssl.create_default_context())
+        return http.client.HTTPSConnection(self.host, timeout=self.timeout, context=ssl.create_default_context())
 
     def complete(self, request):
-        if request.get("model", MODEL) != MODEL or "models" in request or "route" in request:
-            raise ValueError(f"Expected a single OpenRouter model {MODEL}")
-        request = {**request, **self.request_options(), "model": MODEL}
-        key = load_provider_key()
+        if request.get("model", self.model) != self.model or any(key in request for key in ("models", "route")):
+            raise ValueError(f"Expected a single {self.name} model {self.model}")
+        options = self.request_options()
+        if "provider" in request and ("provider" not in options or request["provider"] != options["provider"]):
+            raise ValueError(f"Unexpected provider options for {self.name}")
+        request = {**request, **options, "model": self.model}
+        key = self.load_key()
         connection = self.connect()
         try:
             payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
@@ -102,7 +101,8 @@ class OpenRouter:
             error_meta = {"http_status": response.status, "request_id": request_id, "retry_after": retry_after}
             if len(body) > MAX_RESPONSE_BYTES:
                 raise ProviderError(f"{self.name} response exceeded the transport limit",
-                                    response={"truncated": True, "prefix": body[:MAX_RESPONSE_BYTES]}, **error_meta)
+                                    response={"truncated": True, "prefix": sanitize(body[:MAX_RESPONSE_BYTES],
+                                                                                   environment_secrets())}, **error_meta)
             if response.status != 200:
                 try:
                     diagnostic = json.loads(body)
@@ -137,9 +137,28 @@ class OpenRouter:
             request_id = envelope.get("id") or request_id
             calls = message.get("tool_calls")
             if calls is not None and not isinstance(calls, list):
-                raise ProviderError("Malformed OpenRouter tool_calls array", response=safe_envelope, **error_meta)
+                raise ProviderError(f"Malformed {self.name} tool_calls array", response=safe_envelope, **error_meta)
             return Reply(text, counts, request_id if isinstance(request_id, str) else None,
                          reason, bool(calls), safe_envelope, response.status, retry_after, calls)
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise ProviderError(f"Malformed {self.name} completion envelope", **error_meta,
                                 response=safe_envelope) from None
+
+
+class OpenRouter(ChatCompletions):
+    provider = "openrouter"
+    model = MODEL
+    name = "OpenRouter"
+    host = "openrouter.ai"
+    path = "/api/v1/chat/completions"
+
+    @staticmethod
+    def request_options():
+        return {"provider": {"require_parameters": True}}
+
+    @staticmethod
+    def load_key():
+        return load_provider_key()
+
+    def connect(self):
+        return TunnelConnection(self.host, timeout=self.timeout, context=ssl.create_default_context())

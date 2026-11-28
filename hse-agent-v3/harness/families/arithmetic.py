@@ -70,6 +70,10 @@ def gcd_pairs(family, rng, i, scale):
     if family == "small_grid":
         # Walk short co-prime, divisible and equal pairs in both orders.
         a, b = rng.randint(1, 11 + scale), rng.randint(1, 11 + scale)
+    elif family == "bound_pairs":
+        # The exact upper endpoint has probability almost zero under uniform sampling.
+        gap = (0, 1, rng.randint(2, min(99, cap - 1)))[i % 3]
+        a, b = cap, cap - gap
     elif family == "remainder_chains":
         a, b = 1, 1
         for _ in range(2 + i % (3 + scale // 3)):
@@ -90,6 +94,7 @@ def gcd_pairs(family, rng, i, scale):
 GCD = Contract("Euclid", "one positive integer",
     {"small_grid": "Small independent positive inputs in either order.",
      "remainder_chains": "Construct a chain of Euclidean quotients backwards and scale both arguments.",
+     "bound_pairs": "Sample equal, consecutive and nearby pairs at each scale endpoint; scale=100 includes 10^9.",
      "scaled_pairs": "Large equal, adjacent or independent canonical integers. scale=100 approaches the stated bound."},
     gcd_input, gcd_pairs, integers(), lambda case: (gcd(*case),),
     ((b"6\n15\n", b"3", b"3 3"),))

@@ -9,7 +9,7 @@ def function(name, description, properties, required=()):
 
 def experiment_tools(families, targets):
     target = {"type": "string", "enum": list(targets)}
-    return [
+    tools = [
         function("check_contract", "Test the frozen semantic checker against the reference, accepted answers "
                  "and rejected answers. Run once before testing inputs.", {}),
         function("run_family", "Run a reproducible family on open solutions. Each unique valid input is "
@@ -31,3 +31,13 @@ def experiment_tools(families, targets):
                   "inputs": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string"}}},
                  ["id", "target"]),
     ]
+    if families:
+        tools.append(function("screen_families", "Test a batch of each named mathematical family against all "
+            "open solutions. The default covers every family. Returns per-family verdict counts and one "
+            "representative observation per family, including reference and submission output.",
+            {"families": {"type": "array", "minItems": 1, "uniqueItems": True,
+                          "items": {"type": "string", "enum": list(families)}},
+             "count_per_family": {"type": "integer", "minimum": 1, "maximum": 200},
+             "scale": {"type": "integer", "minimum": 1, "maximum": 100},
+             "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295}}))
+    return tools

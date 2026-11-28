@@ -6,8 +6,10 @@ import time
 from pathlib import Path
 
 from agent_v3.logic import retry_delay, timed_request
-from agent_v3.openrouter import MODEL, OpenRouter, ProviderError, load_provider_key
+from agent_v3.openrouter import MODEL, ChatCompletions, ProviderError
+from agent_v3.providers import select_transport
 from agent_v3.trace import environment_secrets, sanitize, utc
+from .history import hse_view
 
 PROFILE = Path(__file__).resolve().parent
 
@@ -34,6 +36,7 @@ def arguments(raw):
 class Profile:
     def __init__(self, engine):
         self.versions = {}
+        self.tool_artifacts = {}
 
         def read(path):
             raw = path.read_bytes()
@@ -117,8 +120,9 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
             stats["tool_errors"] += 1
             result = {"error": str(exc)}
         result = sanitize(result, environment_secrets())
-        engine.files.json(Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json",
-                          {**record, "arguments": raw, "result": result})
+        artifact = Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json"
+        engine.files.json(artifact, {**record, "arguments": raw, "result": result})
+        profile.tool_artifacts[len(profile.messages)] = str(artifact)
         engine.trace.event("tool_completed", record, result, started=started, parent_id=parent)
         profile.messages.append({"role": "tool", "tool_call_id": cid,
                                  "content": json.dumps(result, ensure_ascii=False, allow_nan=False)})
@@ -132,14 +136,13 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     cfg = {"provider": "openrouter", "model": MODEL, "timeout_seconds": 120, "retry_limit": 2,
            "temperature": .3, "max_tokens": 4096, "request_interval_seconds": 2, "max_wall_seconds": 600,
            **(model_config or {})}
-    if (cfg["provider"], cfg["model"]) != ("openrouter", MODEL):
-        raise ValueError("expected the configured OpenRouter Qwen model")
+    adapter = select_transport(cfg)
     started = time.monotonic()
     deadline = min(started + cfg["max_wall_seconds"], getattr(engine, "deadline", float("inf")))
-    provider = provider if provider is not None else OpenRouter(cfg)
+    provider = provider if provider is not None else adapter
     profile = Profile(engine)
     engine.files.json("agent/profile.json", {"sha256": profile.versions, "tools": profile.tools})
-    stats = {"model": MODEL, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
+    stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
              "provider_errors": 0, "protocol_errors": 0, "tool_errors": 0, "token_usage": {}}
     for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
         stats["token_usage"][field] = {"known_sum": 0, "unknown_calls": 0}
@@ -150,9 +153,9 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     cache = {}
     reason = "cancelled"
     try:
-        if isinstance(provider, OpenRouter) and max_calls and not engine.complete:
+        if isinstance(provider, ChatCompletions) and max_calls and not engine.complete:
             try:
-                load_provider_key()
+                provider.load_key()
             except ProviderError as exc:
                 stats["diagnostic"] = str(exc)
                 reason = "provider_error"
@@ -165,9 +168,11 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 reason = "wall_budget"
                 break
             number = stats["llm_calls"] + 1
-            request = {"model": MODEL, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
-                       **OpenRouter.request_options(), "tools": profile.tools, "tool_choice": "auto",
-                       "messages": list(profile.messages)}
+            messages, history = (hse_view(profile.messages, profile.tool_artifacts)
+                                 if adapter.provider == "hse" else (list(profile.messages), None))
+            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
+                       **adapter.request_options(), "tools": profile.tools, "tool_choice": "auto",
+                       "messages": messages}
             # Configuration credentials never enter the sandbox or model context.
             if sanitize(request, environment_secrets()) != request:
                 reason = "sensitive_context"
@@ -176,7 +181,9 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             engine.files.json(folder / "request.json", request)
             now = time.time()
             meta = {"call_id": number, "retry_of": retry_of, "started_at": utc(now), "status": "started",
-                    "model": MODEL, "provider": provider.name, "usage": None}
+                    "model": adapter.model, "provider": provider.name, "usage": None}
+            if history is not None:
+                meta["history"] = history
             event = engine.trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=parent)
             engine.files.json(folder / "metadata.json", meta)
             stats["llm_calls"] = number
