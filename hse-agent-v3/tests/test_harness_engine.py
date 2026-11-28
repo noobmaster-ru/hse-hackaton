@@ -12,6 +12,9 @@ from harness.engine import ExperimentEngine
 
 
 class NumberContract:
+    registered = True
+    version = "v001"
+
     def describe(self):
         return {"families": {"natural": "positive integers"}}
 
@@ -19,7 +22,7 @@ class NumberContract:
         return (str(n + 1).encode() for n in range(count))
 
     def controls(self):
-        return [(b"1", b"1\n", b"2")]
+        return [(b"1", b"1\n", b"2"), (b"7", b"7", b"8")]
 
     def validate(self, data):
         if not (data.isdigit() and data != b"0"):
@@ -61,7 +64,7 @@ class EngineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.boxes = []
 
-    def start(self, behavior, *, contract=None, max_shared=200):
+    def start(self, behavior, *, contract=None, max_shared=200, qualify=True):
         ref = Program(b"ref", "py")
         subs = {"p-1": Program(b"first", "cpp"), "p-2": Program(b"second", "py")}
         task = TaskSet("p", b"dummy task", ref, subs, {})
@@ -76,7 +79,10 @@ class EngineTest(unittest.TestCase):
         engine = ExperimentEngine(task, cfg, files, Trace("test", self.root, cfg), factory=factory,
                                   contract=contract or NumberContract(), max_shared=max_shared)
         self.addCleanup(engine.__exit__, None, None, None)
-        return engine.__enter__()
+        engine.__enter__()
+        if qualify:
+            engine.check_contract()
+        return engine
 
     def test_shared_inputs_and_exact_reproduction(self):
         def run(box, program, data):
@@ -86,7 +92,7 @@ class EngineTest(unittest.TestCase):
         controls = engine.check_contract()
         self.assertTrue(controls["ok"])
         self.assertEqual(engine.check_contract(), controls)
-        self.assertEqual(len(self.boxes[0].calls), 2)
+        self.assertEqual(len(self.boxes[0].calls), 3)
         r = engine.run_family("explicit", inputs=["1", "1", "2"])
         self.assertEqual((r["tested"], r["duplicates"], r["verified"]), (2, 1, ["p-1"]))
         r = engine.run_family("explicit", inputs=["1", "2"])
@@ -183,7 +189,7 @@ class EngineTest(unittest.TestCase):
         self.assertFalse((self.root / "solutions/p-1/final_counterexample.in").exists())
 
     def test_reference_checker_conflict(self):
-        engine = self.start(lambda box, program, data: Execution("success", b"1"))
+        engine = self.start(lambda box, program, data: Execution("success", b"1" if data == b"2" else data))
         r = engine.run_family("explicit", inputs=["2"])
         self.assertEqual(r["verified"], [])
         row = engine.report("llm_call_budget")["solutions"]["p-1"]
@@ -244,3 +250,59 @@ class EngineTest(unittest.TestCase):
         self.assertEqual((self.root/row["artifact"]).read_bytes(), b"1")
         self.assertEqual((self.root/"observations/case-0001/p-1/candidate.in").read_bytes(), b"1234")
         self.assertEqual(engine.counts["verification_pairs"], 2)
+
+
+    def test_only_qualified_shared_executions_unlock_source_and_directed_runs(self):
+        engine = self.start(lambda b, p, data: Execution("success", b"0" if data == b"2" else data),
+                            qualify=False)
+        self.assertIn("error", engine.run_family("explicit", inputs=["1"]))
+        self.assertIsNone(engine.checked)
+        self.assertTrue(engine.check_contract()["ok"])
+        self.assertIn("error", engine.dispatch("run_family", {"family": "explicit", "inputs": ["1"], "target": "p-1"}))
+        self.assertFalse(engine.run_family("explicit", inputs=["bad", "2"])["tested"])
+        self.assertEqual(engine.shared_tested, 0)
+        self.assertIn("error", engine.dispatch("read_submission", {"target": "p-2"}))
+        self.assertEqual(engine.run_family("explicit", inputs=["5"])["tested"], 1)
+        self.assertEqual(engine.read_submission("p-2")["source"], "second")
+
+    def test_resource_measurement_keeps_observation_and_target(self):
+        def behavior(box, program, data):
+            cpu = .2 if program == "first" and data == b"3" else .1
+            return Execution("success", data, metrics={"cpu_seconds": cpu, "peak_memory_bytes": 8192})
+        engine = self.start(behavior)
+        result = engine.run_family("explicit", inputs=["1", "3", "3", "wrong"])
+        self.assertEqual(result["coverage"]["tested_inputs"], 2)
+        self.assertEqual(result["coverage"]["input_size_bytes"], [1, 1])
+        self.assertEqual(result["coverage"]["maxima"]["cpu_seconds"], {"value": .2, "role": "p-1", "id": "case-0002"})
+        self.assertEqual(engine.inspect_observation("case-0002")["outcomes"]["p-1"]["resources"]["cpu_seconds"], .2)
+
+    def test_checker_limitation_has_its_own_diagnostic(self):
+        from harness.contracts import ValidationInconclusive
+
+        class Partial(NumberContract):
+            def validate(self, data):
+                super().validate(data)
+                if data == b"55":
+                    raise ValidationInconclusive("unsupported case")
+        engine = self.start(lambda b, p, data: Execution("success", data), contract=Partial())
+        result = engine.run_family("explicit", inputs=["bad", "55"])
+        self.assertEqual((result["invalid"], result["validation_inconclusive"], result["tested"]), (1, 1, 0))
+        self.assertEqual(result["validation_diagnostic"], "unsupported case")
+        self.assertFalse(engine.cases)
+
+    def test_unverified_case_cannot_be_reduced(self):
+        engine = self.start(lambda b, p, data: Execution("success", data))
+        engine.run_family("explicit", inputs=["15"])
+        with self.assertRaises(ValueError):
+            engine.shrink_case("case-0001", "p-1", ["9"])
+
+    def test_unexecuted_sandbox_error_is_not_a_finding_or_shared_search(self):
+        def behavior(box, program, data):
+            if program == "ref":
+                return Execution("success", data)
+            return Execution("runtime_error", metrics={"executed": False, "diagnostic": "launch failed"})
+        engine = self.start(behavior)
+        result = engine.run_family("explicit", inputs=["3"])
+        self.assertEqual((result["tested"], result["verified"], engine.shared_tested), (0, [], 0))
+        self.assertEqual(result["verdict_counts"], {"inconclusive": 2})
+        self.assertEqual(engine.report()["verification_pairs"], 0)

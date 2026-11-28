@@ -9,9 +9,9 @@ import subprocess
 import time
 
 from harness.runtime.sandbox import Docker, Failure
-from .coverage import record_metrics
-from .execution import classify, perform, prepare
-from .tools.experiments import experiment_tools
+from .contracts import ValidationInconclusive
+from .coverage import resources, summarize
+from .execution import classify, perform, prepare, reference_issue
 
 
 FINDINGS = {"wrong_answer", "runtime_error", "time_limit", "memory_limit"}
@@ -24,22 +24,15 @@ def bounded_int(value, lo, hi, label):
 
 
 class ExperimentEngine:
-    def __init__(self, taskset, config, files, trace, *, factory=Docker, contract=None,
-                 max_shared=200, max_target=50, deadline=None, exclude_sha256=(), target_limits=None):
-        if contract is None:
-            from .contracts import contract_for
-            contract = contract_for(taskset.problem_id)
+    def __init__(self, taskset, config, files, trace, *, contract, factory=Docker,
+                 max_shared=200, max_target=50, deadline=None):
         self.task = taskset
         self.config = config
         self.files, self.trace = files, trace
         self.factory, self.contract = factory, contract
         self.max_shared, self.max_target = max_shared, max_target
-        self.target_limits = ({sid: max_target for sid in taskset.submissions}
-                              if target_limits is None else dict(target_limits))
-        if set(self.target_limits) != set(taskset.submissions) or any(
-                type(n) is not int or n < 0 or n > max_target for n in self.target_limits.values()):
-            raise ValueError("invalid per-target limits")
-        self.exclude_sha256 = frozenset(exclude_sha256)
+        self.target_limits = dict.fromkeys(taskset.submissions, max_target)
+        self.call_origin = None
         self.deadline = deadline if deadline is not None else float("inf")
         self.stack = ExitStack()
         self.boxes = {}
@@ -49,6 +42,7 @@ class ExperimentEngine:
         self.matrix = {}
         self.families = 0
         self.shared = 0
+        self.shared_tested = 0
         self.target_counts = Counter()
         self.counts = Counter()
         self.solutions = {}
@@ -66,10 +60,6 @@ class ExperimentEngine:
         return self.stack.__exit__(*exc)
 
     @property
-    def tools(self):
-        return experiment_tools(self.contract.describe().get("families", {}), self.solutions)
-
-    @property
     def context(self):
         return {"problem_id": self.task.problem_id, "statement": self.task.statement.decode(),
                 "limits": self.task.limits, "contract": self.contract.describe(),
@@ -78,7 +68,7 @@ class ExperimentEngine:
 
     @property
     def case_budget_exhausted(self):
-        return (self.shared >= self.max_shared and all(
+        return self.shared >= self.max_shared and (self.shared_tested == 0 or all(
             self.target_counts[sid] >= self.target_limits[sid] for sid, row in self.solutions.items()
             if row["status"] == "open"))
 
@@ -95,12 +85,13 @@ class ExperimentEngine:
                 row["stop_reason"] = row["reason"]
             elif stop_reason:
                 row["stop_reason"] = "case_budget" if self.case_budget_exhausted else stop_reason
-                if self.checked is not None and not self.checked["ok"]:
+                row["status"] = "inconclusive"
+                if self.checked is None:
+                    row["evidence_status"] = "contract_not_qualified"
+                elif not self.checked["ok"]:
                     row.update(status="inconclusive", evidence_status="contract_controls_failed")
                 elif row["observations"] == 0:
                     row["evidence_status"] = "no_valid_reference" if row["reference_issues"] else "no_execution"
-                    if row["reference_issues"]:
-                        row["status"] = "inconclusive"
                 elif row.get("reference_disagreement"):
                     row.update(status="inconclusive", evidence_status="reproduced_reference_disagreement")
                 elif row["unreproduced"]:
@@ -110,7 +101,8 @@ class ExperimentEngine:
                 else:
                     row["evidence_status"] = "no_confirmed_discrepancy"
         return {"problem_id": self.task.problem_id, "solutions": rows,
-                "shared_inputs": self.shared, "target_inputs": dict(self.target_counts),
+                "shared_inputs": self.shared, "shared_tested": self.shared_tested,
+                "target_inputs": dict(self.target_counts),
                 "unique_inputs": len(self.cases), "counts": dict(self.counts),
                 "reference_executions": self.counts["search_reference_executions"],
                 "submission_executions": self.counts["search_submission_executions"],
@@ -159,34 +151,51 @@ class ExperimentEngine:
 
     def _validate(self, data):
         if not isinstance(data, bytes) or len(data) > self.config["sandbox"]["max_input_bytes"]:
-            raise ValueError("candidate exceeds input byte budget or is not bytes")
+            raise ValidationInconclusive("candidate exceeds input byte budget or is not bytes")
         data.decode("utf-8")
         self.contract.validate(data)
 
     def check_contract(self):
         if self.checked is not None:
             return self.checked
-        box = self._search_box(None)
-        controls = list(self.contract.controls())
-        if not controls:
-            raise ValueError("contract needs positive and negative controls")
+        if not self.contract.registered:
+            raise ValueError("register a contract before qualification")
+        base = Path("contract/versions") / self.contract.version / "checks"
         results = []
-        for i, (data, positive, negative) in enumerate(controls, 1):
-            self._validate(data)
-            directory = Path("contract") / f"{i:03}"
+        for i, (data, positive, negative, *alternatives) in enumerate(self.contract.controls(), 1):
+            directory = base / f"{i:03}"
+            outcomes = {"passed": False, "artifacts": str(directory)}
             self.files.bytes(directory / "input.txt", data)
-            self.files.bytes(directory / "accepted.txt", positive)
-            self.files.bytes(directory / "rejected.txt", negative)
-            ref = self._run(box, None, data, directory / "reference", "control")
-            outcomes = {"execution": ref.status}
-            if ref.status == "success":
-                for label, output in (("reference", ref.stdout), ("positive", positive), ("negative", negative)):
-                    outcomes[label] = self.contract.judge(data, ref.stdout, output)
-            passed = (ref.status == "success" and outcomes["reference"]["status"] == "match"
-                      and outcomes["positive"]["status"] == "match" and outcomes["negative"]["status"] == "wrong_answer")
-            results.append({"passed": passed, "artifacts": str(directory), **outcomes})
-        good = all(row["passed"] for row in results)
-        self.checked = {"ok": good, "status": "accepted" if good else "inconclusive", "controls": results}
+            try:
+                self._validate(data)
+                box = self._search_box(None)
+                ref = self._run(box, None, data, directory / "reference", "control")
+                outcomes["execution"] = ref.status
+                issue = reference_issue(self.contract, data, ref)
+                if issue:
+                    outcomes["reference"] = issue
+                else:
+                    samples = {"positive": positive, "negative": negative}
+                    if alternatives:
+                        samples["alternative"] = alternatives[0]
+                    outcomes["reference"] = {"status": "match"}
+                    for label, output in samples.items():
+                        self.files.bytes(directory / (label + ".txt"), output)
+                        outcomes[label] = self.contract.judge(data, ref.stdout, output)
+                    outcomes["passed"] = all(outcomes[label]["status"] == (
+                        "wrong_answer" if label == "negative" else "match") for label in samples)
+            except Failure as exc:
+                if exc.status != "compilation_error":
+                    raise
+                outcomes.update(execution=exc.status, diagnostic=str(exc))
+                results.append(outcomes)
+                break
+            except ValueError as exc:
+                outcomes["diagnostic"] = str(exc)
+            results.append(outcomes)
+        good = bool(results) and all(row["passed"] for row in results)
+        self.checked = {"ok": good, "status": "qualified" if good else "inconclusive", "controls": results}
+        self.files.json(base / "result.json", self.checked)
         self.files.json("contract/result.json", self.checked)
         self.trace.event("contract_checked", {}, self.checked)
         return self.checked
@@ -197,7 +206,7 @@ class ExperimentEngine:
         if self.solutions[target]["status"] != "open":
             return {"status": "already_closed", "target": target,
                     "open": [sid for sid, row in self.solutions.items() if row["status"] == "open"]}
-        if not self.cases:
+        if not self.shared_tested:
             raise ValueError("run a shared experiment before inspecting a submission")
         program = self._program(target)
         return {"target": target, "language": program.language, "source": program.source.decode()}
@@ -210,7 +219,7 @@ class ExperimentEngine:
         directory = Path("observations") / case_id
         digest = sha256(data).hexdigest()
         info = {"id": case_id, "family": family, "target": target, "sha256": digest, "size": len(data),
-                "artifact": str(directory / "input.txt")}
+                "artifact": str(directory / "input.txt"), "call_origin": self.call_origin}
         self.files.bytes(directory / "input.txt", data)
         self.files.json(directory / "origin.json", info)
         self.by_digest[digest] = case_id
@@ -221,16 +230,6 @@ class ExperimentEngine:
         else:
             self.target_counts[target] += 1
         return case_id
-
-    def _reference_issue(self, data, ref):
-        if ref.status != "success" or ref.metrics.get("stdout_truncated") or ref.metrics.get("capture_incomplete"):
-            return {"status": "inconclusive", "detail": f"reference execution: {ref.status}"}
-        check = self.contract.judge(data, ref.stdout, ref.stdout)
-        if check["status"] != "match":
-            if check.get("ambiguity") is True:
-                return {"status": "inconclusive", "ambiguity": True, "detail": check["detail"]}
-            return {"status": "inconclusive", "detail": f"reference/checker conflict: {check.get('detail','')}"}
-        return None
 
     def _prepare_pair(self, stack, target, directory):
         box = self._box(stack, directory)
@@ -274,7 +273,7 @@ class ExperimentEngine:
                 ref = self._run(box, None, data, root / "reference", "verification")
                 sub = self._run(box, target, data, root / "submission", "verification")
                 self.counts["verification_pairs"] += 1
-                decision = self._reference_issue(data, ref) or classify(self.contract, data, ref, sub)
+                decision = classify(self.contract, data, ref, sub)
                 self.files.json(root / "comparison.json", decision)
                 report["observed"].append(decision["status"])
                 if decision["status"] != expected:
@@ -286,7 +285,8 @@ class ExperimentEngine:
             artifact = f"solutions/{target}/final_counterexample.in"
             self.files.bytes(artifact, data)
             self.solutions[target].update(status="verified", failure_type=expected, artifact=artifact,
-                                          case_id=case_id, verification=str(directory / "summary.json"))
+                                          case_id=case_id, verification=str(directory / "summary.json"),
+                                          evidence_status="locally_verified_under_generated_contract")
             self.files.json(f"solutions/{target}/result.json", self.solutions[target])
         return report
 
@@ -304,7 +304,7 @@ class ExperimentEngine:
         else:
             sub = self._run(box, target, data, directory, "search")
             if ambiguity is None:
-                result = classify(self.contract, data, ref, sub)
+                result = classify(self.contract, data, ref, sub, reference_checked=True)
             else:
                 result = {**ambiguity, "submission_status": sub.status}
                 if sub.status == "success" and not (sub.metrics.get("capture_incomplete") or sub.metrics.get("stdout_truncated")):
@@ -318,6 +318,7 @@ class ExperimentEngine:
                             result["diagnostic_replay"] = replay
                             if replay["status"] == "reproduced_reference_disagreement":
                                 row["reference_disagreement"] = replay
+            result.update(executed=sub.metrics.get("executed", True), resources=resources(sub))
             if result["status"] in FINDINGS and (expected is None or expected == result["status"]):
                 self.files.bytes(directory / "candidate.in", data)
                 try:
@@ -340,9 +341,6 @@ class ExperimentEngine:
 
     def _evaluate(self, data, family, target, *, reduction=False):
         digest = sha256(data).hexdigest()
-        if digest in self.exclude_sha256:
-            self.counts["excluded_prior_inputs"] += 1
-            return None, False
         existing = self.by_digest.get(digest)
         if existing is not None:
             self.counts["duplicates"] += 1
@@ -350,7 +348,8 @@ class ExperimentEngine:
         case_id = self._record_input(data, family, target)
         directory = Path("observations") / case_id
         ref = self._run(self._search_box(None), None, data, directory / "reference", "search")
-        issue = self._reference_issue(data, ref)
+        self.cases[case_id]["reference_resources"] = resources(ref)
+        issue = reference_issue(self.contract, data, ref)
         if issue:
             self.matrix[case_id]["reference"] = issue
             self.counts["reference_inconclusive"] += 1
@@ -362,6 +361,8 @@ class ExperimentEngine:
                 if not issue.get("ambiguity"):
                     continue
             self._check_target(data, case_id, sid, ref, row["failure_type"] if reduction else None, ambiguity=issue)
+        if target is None and not issue and any(row.get("executed") for row in self.matrix[case_id].values()):
+            self.shared_tested += 1
         self.files.json(directory / "comparison.json", self.matrix[case_id])
         self.trace.event("case_completed", self.cases[case_id], self.matrix[case_id])
         return case_id, True
@@ -389,8 +390,10 @@ class ExperimentEngine:
     def run_family(self, family, seed=0, count=None, scale=1, target=None, inputs=None):
         if target is not None and (target not in self.solutions or self.solutions[target]["status"] != "open"):
             raise ValueError("target must be an open submission")
-        if not self.check_contract()["ok"]:
-            return {"status": "inconclusive", "error": "contract controls failed", "artifact": "contract/result.json"}
+        if not self.checked or not self.checked["ok"]:
+            return {"status": "inconclusive", "error": "qualify the contract before experiments"}
+        if target is not None and not self.shared_tested:
+            raise ValueError("run a shared experiment before targeting a submission")
         if family == "explicit":
             if not isinstance(inputs, list) or not 1 <= len(inputs) <= 200 or not all(type(s) is str for s in inputs):
                 raise ValueError("explicit family needs 1 to 200 UTF-8 input strings")
@@ -408,12 +411,10 @@ class ExperimentEngine:
         self.families += 1
         campaign = f"family-{self.families:03}"
         spec = {"family": family, "count": count, "scale": scale, "seed": seed, "target": target}
-        self.files.json(f"families/{campaign}/request.json", dict(spec, inputs=inputs))
+        self.files.json(f"families/{campaign}/request.json", dict(spec, inputs=inputs, call_origin=self.call_origin))
         candidates = (s.encode() for s in inputs) if family == "explicit" else self.contract.generate(family, seed, count, scale)
         before = {key for key, val in self.solutions.items() if val["status"] == "verified"}
-        observations, rejected = [], []
-        coverage = {"measured_inputs": 0, "ranges": {}}
-        measure = getattr(self.contract, "input_metrics", None)
+        observations, invalid, inconclusive = [], [], []
         duplicates = 0
         for data in islice(candidates, count):
             if time.monotonic() >= self.deadline:
@@ -422,16 +423,17 @@ class ExperimentEngine:
                 break
             try:
                 self._validate(data)
+            except ValidationInconclusive as exc:
+                inconclusive.append(str(exc))
+                self.counts["validation_inconclusive"] += 1
+                continue
             except ValueError as exc:
-                rejected.append(str(exc))
+                invalid.append(str(exc))
                 self.counts["invalid_inputs"] += 1
                 continue
-            executed = self.counts["search_submission_executions"]
             case_id, fresh = self._evaluate(data, campaign, target)
             if fresh:
                 observations.append(case_id)
-                if measure and self.counts["search_submission_executions"] > executed:
-                    record_metrics(coverage, measure(data))
             else:
                 duplicates += 1
         after = [k for k,v in self.solutions.items() if v["status"] == "verified" and k not in before]
@@ -440,12 +442,13 @@ class ExperimentEngine:
             self.shrink_case(self.solutions[sid]["case_id"], sid)
         # A smaller case may also confirm a previously open sibling.
         after = [k for k, v in self.solutions.items() if v["status"] == "verified" and k not in before]
-        result = {"family_id": campaign, "tested": len(observations), "duplicates": duplicates,
-                  "invalid": len(rejected), "invalid_example": next(iter(rejected), None),
+        coverage = summarize(self.cases, self.matrix, observations)
+        result = {"family_id": campaign, "tested": coverage["tested_inputs"], "duplicates": duplicates,
+                  "coverage": coverage, "invalid": len(invalid), "invalid_example": next(iter(invalid), None),
+                  "validation_inconclusive": len(inconclusive),
+                  "validation_diagnostic": next(iter(inconclusive), None),
                   "verified": after, "open": [k for k,v in self.solutions.items() if v["status"] == "open"],
                   "observation_ids": observations, "shared_remaining": self._remaining(None)}
-        if coverage["measured_inputs"]:
-            result["coverage"] = coverage
         if observations:
             selected = observations[-1]
             selected_target = next((sid for sid in self.solutions if sid in self.matrix[selected]), None)
@@ -465,9 +468,9 @@ class ExperimentEngine:
         return result
 
     def screen_families(self, families=None, count_per_family=16, scale=1, seed=0):
-        catalog = self.contract.describe()["families"]
-        names = list(catalog) if families is None else families
-        if not isinstance(names, list) or not names or not all(isinstance(name, str) and name in catalog for name in names):
+        registered = self.contract.describe()["families"]
+        names = list(registered) if families is None else families
+        if not isinstance(names, list) or not names or not all(isinstance(name, str) and name in registered for name in names):
             raise ValueError("expected a nonempty list of advertised family names")
         if len(set(names)) != len(names):
             raise ValueError("family names must be unique")

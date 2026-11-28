@@ -29,14 +29,28 @@ def prepare(box, role, program, files, destination):
         raise Failure(status, f"{role} build: {status}; see {destination}/execution.json")
 
 
-def classify(contract, data, reference, submission):
-    for role, result in (("reference", reference), ("submission", submission)):
-        if result.metrics.get("capture_incomplete") or result.metrics.get("stdout_truncated"):
-            return {"status": "inconclusive", "detail": f"incomplete {role} capture"}
-        if role == "reference" and result.status != "success":
-            return {"status": "inconclusive", "detail": f"reference: {result.status}"}
-        if result.status in ("runtime_error", "memory_limit", "time_limit"):
-            return {"status": result.status, "detail": f"{role}: {result.status}"}
-        if result.status != "success":
-            return {"status": "inconclusive", "detail": f"{role}: {result.status}"}
+def reference_issue(contract, data, reference):
+    if (reference.status != "success" or not reference.metrics.get("executed", True)
+            or reference.metrics.get("capture_incomplete")
+            or reference.metrics.get("stdout_truncated")):
+        return {"status": "inconclusive", "detail": f"incomplete or failed reference: {reference.status}"}
+    check = contract.judge(data, reference.stdout, reference.stdout)
+    if check["status"] != "match":
+        return {**check, "status": "inconclusive", "detail": f"reference/checker conflict: {check['detail']}"}
+    return None
+
+
+def classify(contract, data, reference, submission, *, reference_checked=False):
+    if not reference_checked:
+        issue = reference_issue(contract, data, reference)
+        if issue:
+            return issue
+    if not submission.metrics.get("executed", True):
+        return {"status": "inconclusive", "detail": f"submission did not execute: {submission.status}"}
+    if submission.metrics.get("capture_incomplete") or submission.metrics.get("stdout_truncated"):
+        return {"status": "inconclusive", "detail": "incomplete submission capture"}
+    if submission.status in ("runtime_error", "memory_limit", "time_limit"):
+        return {"status": submission.status, "detail": f"submission: {submission.status}"}
+    if submission.status != "success":
+        return {"status": "inconclusive", "detail": f"submission: {submission.status}"}
     return contract.judge(data, reference.stdout, submission.stdout)
