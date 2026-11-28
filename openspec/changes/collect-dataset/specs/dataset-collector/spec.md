@@ -2,11 +2,11 @@
 
 ### Requirement: Collect one observation per manifest entry
 
-The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output` per entry in manifest order. It SHALL preserve the original statement, selected input, hypothesis and available output bytes. When reading a saved run it SHALL follow the recorded candidate and output artifact paths, including legacy reports.
+The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output` for an ungrouped entry. Grouped entries also include problem_id and target_id. Preserve manifest order. It SHALL preserve the original statement, selected input, hypothesis and available output bytes. When reading a saved run it SHALL follow the recorded candidate and output artifact paths, including legacy reports.
 
 #### Scenario: A rejected draft is repaired
 - **WHEN** a later generator attempt supplies the final candidate
-- **THEN** use that attempt's exact input and hypothesis, read submission output from the original run and execute the reference on the same bytes.
+- **THEN** use that attempt's exact input and hypothesis, read submission output from the original run and read the judge observation for the same bytes.
 
 #### Scenario: No final candidate
 - **WHEN** the generator abstains or input checks exhaust the repair budget
@@ -18,8 +18,8 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 
 #### Scenario: Independent reference build and limits
 
-- **WHEN** the collector prepares a reference
-- **THEN** compile the reference separately for the task and use the selected build's image when available. Apply each statement limit up to the configured ceiling, reading labeled limits from the statement when the validator did not supply them. Record the build identity, binary digest and inspected execution memory. The default execution ceiling for both roles is 2048 MiB.
+- **WHEN** the judge receives a candidate
+- **THEN** compile the reference using its own language and apply the same effective execution limits as the generator. Store the input digest and original streams before selection. The collector uses this observation for export.
 
 #### Scenario: Stream representation
 - **WHEN** a stream is missing, captured as zero bytes or contains invalid UTF-8
@@ -27,7 +27,7 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 
 #### Scenario: Manifest order and isolation
 - **WHEN** a manifest contains several entries, including duplicates
-- **THEN** preserve their order, run each entry independently and keep reference data outside the generation pipeline.
+- **THEN** preserve their order, run each entry independently and supply the reference source to all generators.
 
 #### Scenario: A judge selects the middle of several attempts
 
@@ -44,7 +44,7 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 
 The TrickyBugs experiment wrapper SHALL verify each source digest and official sample block against the declared cohort before collection. It SHALL accept the 50-pair and 250-pair cohorts and record the strategy arm, data fingerprints, split mode and sandbox image.
 
-#### Scenario: Offline reference isolation
+#### Scenario: Benchmark provenance
 
 - **WHEN** running a knowledge arm on a known target
-- **THEN** forward only public problem identity and aliases to search. Preserve the five-field observation format and execute the reference on the selected candidate through the offline collector. A published success rate must state the denominator, split evidence and adjudication rules.
+- **THEN** forward only public problem identity and aliases to search. Preserve the five-field observation format and read the selected judge execution through the collector. A published success rate must state the denominator, split evidence and adjudication rules.

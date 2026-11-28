@@ -6,6 +6,7 @@ from pathlib import Path
 import signal
 import sys
 
+from ..language import Language
 from ..cli import add_profile_arguments, dispatch_collection, load_profile
 from .inference import infer
 
@@ -33,7 +34,8 @@ def main(argv=None):
     signal.signal(signal.SIGTERM, _interrupt)
     try:
         config = load_profile(args)
-        report = infer(_read_input(args.statement), _read_input(args.submission), config, args.state)
+        report = infer(_read_input(args.statement), _read_input(args.submission), config, args.state,
+                       language=Language.from_path(args.submission))
     except KeyboardInterrupt:
         return 130
     except (OSError, ValueError, KeyError, TypeError) as error:

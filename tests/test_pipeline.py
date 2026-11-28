@@ -110,7 +110,7 @@ class SandboxDouble:
         return {"status": self.disposition,
                 "execution_count": None if self.disposition == "interrupted" else int(self.disposition in ("normal", "runtime_error", "local_limit", "contest_limit"))}
 
-    def compile_program(self, source, workdir):
+    def compile_program(self, source, workdir, *, language):
         return ProgramBuild(workdir, {}, source.encode())
 
     def execute_program(self, build, input, limits, directory):
@@ -122,6 +122,8 @@ def exercise(state, drafts=(GOOD,), disposition="normal", output=b"7\n", source=
     config = json.loads((ROOT / "profile.json").read_bytes())
     config["tracing"]["enabled"] = False
     config["generation"] = {"strategies": {"logic": True, "boundary": False}, "max_rounds": 1, "max_unique_inputs": 2}
+    config["generation"]["local_attempts"] = 1
+    config["modules"].update(input_validation=True, output_validation=True)
     config["modules"].update(switches or {})
     config["repairs"].update(repairs or {})
     transport = ScriptedTransport(drafts, broken_validator, never_repair)
@@ -268,8 +270,9 @@ class PipelineTests(unittest.TestCase):
 
     def test_skipped_checks(self):
         r, _, _, box = exercise(self.state, switches={"input_validation": False})
-        self.assertEqual(r["status"], "unexecuted")
-        self.assertEqual(len(box.jobs), 0)
+        self.assertEqual(r["status"], "semantic_unknown")
+        self.assertEqual(len(box.jobs), 1)
+        self.assertEqual(r["validation"]["output"]["status"], "accept")
         self.assertEqual(r["stages"]["input_check"]["reason"], "disabled")
         r, _, _, _ = exercise(self.state, switches={"output_validation": False}, output=b"bad")
         self.assertEqual(r["status"], "semantic_unknown")

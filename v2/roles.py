@@ -38,12 +38,12 @@ the statement and the relevant structural specification. Only evaluate format an
 output values from the input or decide whether a proposed solution is correct.""",
     "judge": """Select one supplied candidate ID based on the statement, code, and actual observations.
 You have no tools. A compiler error applies to the source across all inputs. A diagnostic does
-not establish branch coverage or an incorrect answer. Leave semantic correctness open.""",
+not establish branch coverage or an incorrect answer. Use the supplied comparison verdicts and preserve any uncertainty.""",
     "generator": """You propose one concrete input for a submitted algorithm in a programming
 problem. Use the supplied problem data and observations. Explore a different algorithmic assumption or side of a boundary from earlier rounds. Write the hypothesis in English for both the initial
 candidate and any replacement. A hypothesis is a suspicion about the algorithm.
 Use ordinary legal algorithmic cases that exercise logic, boundaries or complexity. Work only
-on the algorithm and problem data. You have no execution tool or oracle.""",
+on the algorithm and problem data. The controller can run the target on proposed inputs and return its observations.""",
 }
 
 TASK = {
@@ -53,7 +53,8 @@ and concise search phrases about mathematical assumptions such as ordering or co
 A suspicion is not proof. Use empty lists for unknowns. Do not solve the task, propose inputs
 or describe security issues. Return the six schema fields as arrays of single-line strings.""",
     "knowledge_guided": """Check each supplied mechanism's preconditions and non-applicability
-against the current problem and source. Construct at most the supplied quota of distinct,
+against the current problem and source. Choose the most relevant examples from the entire
+ranked list, using the observed operations in the submitted code. Construct at most the supplied quota of distinct,
 complete legal text inputs, each exercising one compatible mathematical assumption. Select
 pattern_id and recipe_id from the same supplied bundle, or use null for recipe_id. For a repair
 keep the exact original binding. Write each hypothesis in one English sentence on one line
@@ -64,13 +65,13 @@ if the evidence does not apply. Return only the candidates array in the schema o
     "round_feedback": """Return a comment in two short English sentences. Aim for 150 characters total.
 First cite an observed candidate ID and its actual stdout or disposition. If there are no records, say so.
 Then ask one complete algorithmic question ending in '?' about a different input within the statement's
-bounds. Phrase suspected causes as questions. Leave correctness open. Omit derivations. Return only
+bounds, tied to the hypothesis and an actual branch or formula. Respect the comparison verdict. Omit derivations. Return only
 the JSON field comment (400 characters maximum).""",
     "extract": """Extract the {kind} specification from this statement. For input, list the
 fields in order, syntax, repetition counts, bounds and explicit relationships. For output,
 list only shape, syntax, counts and explicitly stated representation constraints; use input
 fields only to determine shape. Preserve legal alternatives and tokens. Also read any time
-and memory limits explicitly given for executing the C++ submission. Convert time to seconds
+and memory limits explicitly given for executing the submission. Convert time to seconds
 and memory to MiB (contest MB means MiB). Copy an exact contiguous substring containing the
 value and units from the original statement into its clause field. If absent, use null for
 both the value and the clause. Return JSON using the following exact fields:
@@ -94,10 +95,16 @@ the rule and that the current code does not already enforce it. Each finding sho
 the relevant code and statement requirement. Skip style, speculation and reasoning transcripts.
 Return exactly {{"findings":[]}} if you find no defect, or {{"findings":["short concrete defect"]}}
 with up to {max_findings} findings. Target under 600 English characters per finding.""",
-    "judge": """Given the problem statement, the submitted C++ program, and the candidate records,
+    "judge": """Given the problem statement, the submitted program, and the candidate records,
 select the supplied input most likely to expose an error in the submission. Weigh each
 hypothesis against the statement, code and observations for that input. A structurally valid
 output leaves correctness open. Return only selected_candidate_id copied from the supplied list.""",
+    "differential": """Compare the designated target to the reference and the identified peer
+solutions. Find a behavioral difference in branches, equality, formulas, initialization, update order
+or complexity. Construct one legal input exposing it in the target. Peer agreement only suggests a
+hypothesis. Optionally provide one peer_id to run on the same bytes. Provide either literal input
+or deterministic Python input-generator code using arithmetic, loops and print (no I/O or imports).
+Only the judge executes the reference. Abstain with all fields null.""",
     "boundary": """Propose up to the supplied quota of distinct complete legal inputs.
 Explore equality, repeats, minimum size, branch transitions or transitions between cases.
 Give each its own short English algorithmic hypothesis. Abstain with an empty candidates array.""",
@@ -178,6 +185,8 @@ RESPONSE_SCHEMAS = {
                                       "diagnostic_id": _NULLABLE_STRING}),
     "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
                              "target": {"type": ["string", "null"], "enum": ["answer", "time_complexity", None]}}),
+    "differential": object_schema({"input": _NULLABLE_STRING, "generator_code": _NULLABLE_STRING,
+                                   "peer_id": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS}),
     "generate": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS}),
 }
 
@@ -268,6 +277,7 @@ class Agents:
         self.parser = parser
         self.histories = {}
         self.call_count = 0
+        self.retry_count = 0
 
     def _call(self, role, operation, kind, statement, iteration, artifacts, *, repair=False, context=None, allowed_ids=None, quota=None, bindings=None):
         if kind is not None and kind not in ("input", "output"):
@@ -276,7 +286,7 @@ class Agents:
         key = (role, kind, context.get("strategy"))
         initial = [{"role": "system", "content": SYSTEM[role] + "\n" + COMMON}]
         # Builds carry the specification and previous module explicitly.
-        stateless = operation in ("build", "round_feedback", "knowledge_profile", "knowledge_guided")
+        stateless = role in ("generator", "knowledge_generator") and "Local attempts" in artifacts or operation in ("build", "round_feedback", "knowledge_profile", "knowledge_guided")
         history = initial if stateless else self.histories.setdefault(key, initial)
         data = {"Problem statement": statement, **artifacts} if len(history) == 1 else artifacts
         schema = EXTRACT_TEMPLATE
@@ -307,6 +317,11 @@ class Agents:
                     instruction += "\n" + INPUT_REVIEW
             if operation in ("build", "review"):
                 instruction += "\n" + INTEGER_GRAMMAR
+        if role in ("generator", "knowledge_generator") and artifacts.get("Reference source") is not None:
+            instruction += ("\nИзучи эталон, чтобы понять ожидаемое поведение и существенные отличия "
+                            "целевого решения. Используй это понимание в рамках своей стратегии."
+                            "\nReturn one legal input to try. After a local observation, revise the input "
+                            "or abstain to finish this round. The judge checks the reference.")
         if context.get("parent_id"):
             instruction += "\nRepair only the supplied rejected draft to satisfy its exact rule. Preserve the diagnostic binding when present."
         if operation == "build":
@@ -353,6 +368,8 @@ class Agents:
         retry_reason = None
         max_tokens = request["max_tokens"]
         for attempt in range(1, attempts + 1):
+            if attempt > 1:
+                self.retry_count += 1
             content = prompt
             if validator_call:
                 metadata.update(code_revision=iteration, response_attempt=attempt, retry_reason=retry_reason)
@@ -464,12 +481,12 @@ class Agents:
 
     def generate(self, statement, source, previous, rule, iteration):
         draft = previous.get("input") if isinstance(previous, dict) else previous
-        artifacts = {"Submitted C++ source": source, "Previous input": draft, "Rejected input rule": rule}
+        artifacts = {"Submitted source": source, "Previous input": draft, "Rejected input rule": rule}
         return self._call("generator", "generate", None, statement, iteration, artifacts,
                           repair=rule is not None)
 
     def propose(self, operation, statement, source, context, evidence, quota, allowed_ids=None):
-        artifacts = {"Submitted C++ source": source, **evidence, "Candidate quota": quota}
+        artifacts = {"Submitted source": source, **evidence, "Candidate quota": quota}
         result = self._call("generator", operation, None, statement, context["round"], artifacts,
                             repair=operation == "generate" and bool(context.get("parent_id")),
                             context=context, allowed_ids=allowed_ids, quota=quota)
@@ -479,20 +496,20 @@ class Agents:
 
     def knowledge_profile(self, statement, source, taxonomy):
         return self._call("knowledge_profile", "knowledge_profile", None, statement, 0,
-                          {"Submitted C++ source": source, "Taxonomy": taxonomy})
+                          {"Submitted source": source, "Taxonomy": taxonomy})
 
     def knowledge_candidates(self, statement, source, context, artifacts, quota, bindings):
         return self._call("knowledge_generator", "knowledge_guided", None, statement, context["round"],
-                          {"Submitted C++ source": source, **artifacts, "Candidate quota": quota},
+                          {"Submitted source": source, **artifacts, "Candidate quota": quota},
                           context=context, quota=quota, bindings=bindings)["candidates"]
 
     def select(self, statement, source, cards):
         ids = [card["candidate_id"] for card in cards]
         return self._call("judge", "judge", None, statement, 0,
-                          {"Submitted C++ source": source, "Candidate records": cards},
+                          {"Submitted source": source, "Candidate records": cards},
                           allowed_ids=ids)["selected_candidate_id"]
 
     def round_feedback(self, statement, source, number, snapshot):
         return self._call("round_judge", "round_feedback", None, statement, number,
-                          {"Submitted C++ source": source, "Round observations": snapshot},
-                          context={"round": number}, allowed_ids=[r["candidate_id"] for r in snapshot["records"]])["comment"]
+                          {"Submitted source": source, "Round observations": snapshot},
+                          context={"round": number, **({"strategy": snapshot["strategy"]} if "strategy" in snapshot else {})}, allowed_ids=[r["candidate_id"] for r in snapshot["records"]])["comment"]

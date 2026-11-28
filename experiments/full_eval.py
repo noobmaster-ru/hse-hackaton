@@ -24,6 +24,8 @@ LEGACY_STRATEGIES = ("logic", "boundary", "compiler_guided", "stress")
 def experiment_config(profile, arm, knowledge_path):
     config = check_config(profile)
     flags = config["generation"]["strategies"]
+    config["modules"].update(input_validation=True, output_validation=True)
+    flags["differential"] = False
     if not all(config["modules"].values()):
         raise ValueError("Official-sample experiments require all pipeline modules")
     if arm == "full" and not all(flags[key] for key in LEGACY_STRATEGIES):
@@ -61,14 +63,15 @@ def collect_pair(pair, config, output, targets=None):
     started = time.monotonic()
     make_validator = partial(accepted_validator, official_samples=samples, review_enabled=False)
 
-    def run_submission(statement, source, profile, state):
+    def run_submission(statement, source, profile, state, *, language, **search_options):
         identity = {"knowledge_target": targets[task]} if targets is not None else {}
-        report = run(statement, source, profile, state, validator_factory=make_validator, **identity)
+        report = run(statement, source, profile, state, validator_factory=make_validator, language=language, **identity, **search_options)
         record.update(run_id=report["run_id"], status=report["status"])
         return report
 
     row = collect_entry(entry.statement, entry.submission, entry.reference, config, output / "state",
-                        pipeline_run=run_submission)
+                        pipeline_run=run_submission, submission_language=entry.submission_language,
+                        reference_language=entry.reference_language)
     write_jsonl(directory / "observation.jsonl", [row])
     record.update(finished_utc=utc(), elapsed_seconds=round(time.monotonic() - started, 3))
     save_json(directory / "result.json", record)

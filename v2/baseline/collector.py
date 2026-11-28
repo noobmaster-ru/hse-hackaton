@@ -12,8 +12,9 @@ import signal
 import time
 
 from ..cli import add_profile_arguments, load_profile
-from v2.dataset_io import load_manifest, write_jsonl
+from v2.dataset_io import INPUTS, load_manifest, write_jsonl
 from v2.contracts import statement_limits
+from v2.language import Language
 from v2.sandbox import Sandbox, SandboxUnavailable
 from v2.validators import save_json
 
@@ -31,10 +32,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def evaluate(directory, source, candidate, config, sandbox_factory, limits=None):
+def evaluate(directory, source, candidate, config, sandbox_factory, limits=None, *, language=Language.CPP):
     directory.mkdir(mode=0o700)
     try:
-        result = sandbox_factory(config).submit(source, candidate, limits or {}, directory)
+        result = sandbox_factory(config).submit(source, candidate, limits or {}, directory, language=language)
     except (SandboxUnavailable, OSError) as error:
         # A dispatch can fail after starting a process. Never repeat an uncertain job.
         result = {"status": "infrastructure_error", "execution_count": None,
@@ -61,7 +62,7 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
            "reference_output": None, "submission_output": None}
 
     # The reference and all evaluator state stay on this side of the boundary.
-    report = inference(entry.statement, entry.submission, config, state)
+    report = inference(entry.statement, entry.submission, config, state, language=entry.submission_language)
     run_dir = state / "runs" / report["run_id"]
     saved_report = json.loads((run_dir / "report.json").read_bytes())
     if saved_report != report:
@@ -72,7 +73,7 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
             "usage": report["usage"], "generation_seconds": report["generation_seconds"],
             "inference_report": os.path.relpath(run_dir / "report.json", directory),
             "source_sha256": {field: digest(value.encode()) if value is not None else None
-                              for field, value in vars(entry).items()},
+                              for field, value in vars(entry).items() if field in INPUTS},
             "evaluation_seconds": 0.0, "evaluation_status": "no_candidate"}
     if report["status"] == "candidate_generated":
         started = time.monotonic()
@@ -83,11 +84,13 @@ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=
         case.update(candidate_sha256=digest(candidate), evaluation_status="evaluated")
         evaluate_role = partial(evaluate, candidate=candidate, config=config,
                                 sandbox_factory=lambda _: sandbox, limits=limits)
-        row["submission_output"] = evaluate_role(directory / "submission", entry.submission)
+        row["submission_output"] = evaluate_role(directory / "submission", entry.submission,
+                                                 language=entry.submission_language)
         if entry.reference is None:
             case["evaluation_status"] = "missing_reference"
         else:
-            row["reference_output"] = evaluate_role(directory / "reference", entry.reference)
+            row["reference_output"] = evaluate_role(directory / "reference", entry.reference,
+                                                    language=entry.reference_language)
         case["evaluation_seconds"] = time.monotonic() - started
     write_jsonl(directory / "observation.jsonl", [row])
     save_json(directory / "case.json", case)

@@ -6,7 +6,7 @@ import math
 
 STRATEGIES = {"logic": "generate", "boundary": "boundary",
               "compiler_guided": "compiler_guided", "stress": "stress",
-              "knowledge_guided": "knowledge_guided"}
+              "knowledge_guided": "knowledge_guided", "differential": "differential"}
 PROFILES = ("gcc_warnings", "gcc_analyzer")
 ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare", "-Wsign-compare",
                     "-Wparentheses", "-Wmisleading-indentation"}
@@ -14,15 +14,15 @@ STREAMS = ("compiler.output", "compiler.stderr", "program.output", "program.stde
 
 
 def generation_config(value):
-    if not isinstance(value, dict) or set(value) != {"strategies", "max_rounds", "max_unique_inputs"}:
+    if not isinstance(value, dict) or set(value) - {"local_attempts"} != {"strategies", "max_rounds", "max_unique_inputs"}:
         raise ValueError("Invalid generation configuration")
     flags = value["strategies"]
-    supported = ({"logic", "boundary"}, set(STRATEGIES) - {"knowledge_guided"}, set(STRATEGIES))
-    if not isinstance(flags, dict) or set(flags) not in supported:
+    if not isinstance(flags, dict) or not {"logic", "boundary"} <= flags.keys() <= STRATEGIES.keys():
         raise ValueError("Unknown or missing strategy switches")
     if any(type(flag) is not bool for flag in flags.values()):
         raise ValueError("Strategy switches must be boolean")
-    for key in ("max_rounds", "max_unique_inputs"):
+    value = {"local_attempts": 2, **value}
+    for key in ("max_rounds", "max_unique_inputs", "local_attempts"):
         if type(value[key]) is not int or value[key] < 1:
             raise ValueError(f"Invalid generation budget {key}")
     return {**value, "strategies": {name: flags.get(name, False) for name in STRATEGIES}}
@@ -30,8 +30,8 @@ def generation_config(value):
 
 KNOWLEDGE_DEFAULTS = {
     "path": "knowledge", "usage_mode": "research", "retrieval_mode": "hybrid",
-    "top_k_patterns": 15, "patterns_per_round": 3, "cases_per_pattern": 1,
-    "recipes_per_pattern": 1, "max_context_bytes": 10000, "max_candidates_per_call": 3,
+    "top_k_patterns": 15, "patterns_per_round": 10, "cases_per_pattern": 1,
+    "recipes_per_pattern": 1, "max_context_bytes": 32768, "max_candidates_per_call": 3,
     "weights": {"algorithm": .35, "problem": .15, "data_structure": .15, "text": .35},
 }
 
@@ -53,6 +53,8 @@ def knowledge_config(overrides):
         value = settings[key]
         if type(value) is not int or not low <= value <= high:
             raise ValueError(f"Invalid Knowledge setting {key}")
+    if "patterns_per_round" not in overrides:
+        settings["patterns_per_round"] = min(settings["patterns_per_round"], settings["top_k_patterns"])
     if settings["patterns_per_round"] > settings["top_k_patterns"]:
         raise ValueError("patterns_per_round exceeds top_k_patterns")
     weights = settings["weights"]
@@ -170,7 +172,7 @@ def candidate_card(root, attempt):
     for key in ("target", "diagnostic_id"):
         if key in attempt:
             card[key] = attempt[key]
-    if attempt["strategy"] == "stress" and len(data) > 4096:
+    if "generator" in attempt and len(data) > 4096:
         card.update(input_representation="generated", generator_code=(root / attempt["generator"]).read_bytes().decode(),
                     excerpt_encoding="base64", head=base64.b64encode(data[:512]).decode(),
                     tail=base64.b64encode(data[-512:]).decode(), omitted_bytes=len(data) - 1024)

@@ -28,7 +28,7 @@ The deployment uses Langfuse 3.150.0 and its versioned public ingestion contract
 
 Deploy the Python modules and rebuilt sandbox image together. The monitor and client exchange `output_bytes` and `output_truncated`, and the job uses files named `input` and `output`. For a skipped generator call, find the `generator.proposal` event with status `malformed_response`; its reason, strategy, round and call ID identify the failed reply. The final `judge.selection` event lists the eligible candidates.
 
-Rebuild the sandbox before deploying a pipeline that uses the new phases.
+Rebuild the sandbox when deploying Python submission support. The client passes the Python language argument to the monitor during both compilation and execution.
 
 ```sh
 cd /root/hackathon_v2
@@ -36,15 +36,15 @@ docker build -t hackathon-v2-sandbox:2 sandbox
 V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 
-Open the private URL in `report.json` through the workstation forward above. The trace ID is the run ID. Start at `candidate.export` to get the selected candidate ID and byte hash. Find its `candidate.register` observation under the generating call or Stress materialization. Use the shared `call_id` to read the exact model messages, response schema, raw reply and local parse. Repairs include the rejected draft's ID. Under the candidate, inspect `input.check`, `sandbox.dispatch`, `sandbox.result` and, for normal output, `output.check`. The `judge.judge` generation contains the actual candidate cards and selected ID. The following `judge.selection` records every eligible ID. For Compiler-guided use the diagnostic ID to find the contributing profiles in `gcc.selection` and their original streams in `gcc.build`.
+Open the private URL in `report.json` through the workstation forward above. The trace ID is the run ID. Start at `candidate.export` to get the selected candidate ID and byte hash. Find its `candidate.register` observation under the generating call or Stress materialization. Use the shared `call_id` to read the exact model messages, response schema, raw reply and local parse. Repairs include the rejected draft's ID. Under the candidate, inspect `input.check`, `role.execute` and, for normal output, `output.check`. The `judge.judge` generation contains the actual candidate cards and selected ID. The following `judge.selection` records every eligible ID. For Compiler-guided use the diagnostic ID to find the contributing profiles in `gcc.selection` and their original streams in `gcc.build`.
 
-For local inspection use `.state/runs/<run_id>/events.jsonl` in file order. Round events give the snapshot, quota, calls and remaining budget. Large ingestion records carry an original observation ID, a one-based part number and a total. In part order, base64-decode each output, concatenate the bytes, then parse the resulting UTF-8 JSON envelope. The journal keeps the entire sanitized event. Check `report.trace.status` and `acknowledged_events` for delivery. A delivery failure records unconfirmed observation IDs and leaves the journal on disk.
+For local inspection use `.state/runs/<run_id>/events.jsonl` in file order. Round events identify the recipients and completed exchanges. Large ingestion records carry an original observation ID, a one-based part number and a total. In part order, base64-decode each output, concatenate the bytes, then parse the resulting UTF-8 JSON envelope. The journal keeps the entire sanitized event. Check `report.trace.status` and `acknowledged_events` for delivery. A delivery failure records unconfirmed observation IDs and leaves the journal on disk.
 
 After syncing the monitor and Python modules, rebuild the image and run the suite below. The warnings build uses GCC at `-O2`. The analyzer build uses `-O0 -fanalyzer`. Inspect `diagnostics.source_findings` for all merged submission warnings and `diagnostics.selected` for IDs supplied to Compiler-guided.
 
-Follow `sandbox.build` to `builds/submission/build.json`. Each executed attempt records the same build ID and binary digest, its own container ID, and `execute.docker_memory_bytes` from Docker inspection. Compare that value with `execute.limits.memory_mib`, which records the statement value, configured ceiling, applied value and source. The independent reference job has its own `reference/build.json` and execution report.
+Follow each draft's `result_path` and `sandbox.artifacts` to its execution and build evidence. The `role.execute` event identifies the program, container, role and input digest. The matching judge execution has its own streams. Compare the inspected cgroup memory with the effective limit and its recorded source.
 
-Inspect the `round_judge.round_feedback` generation and the following `round.feedback` event for each completed round. The next `round.start` and generator request contain the shared snapshot. The last round also records its comment. The report counts these calls in `feedback_calls` and final selections in `judge_calls`.
+Inspect `round_judge.round_feedback` and `round.feedback` for the addressed exchange. Search the next generator request for the same strategy and candidate ID. The report counts addressed feedback and final selection separately. To exercise grouped collection and container reuse, follow the role-search acceptance command in the project README.
 
 ## LLM connections
 

@@ -1,5 +1,6 @@
 """Offline collector adapter tests. All streams belong to separate fixture job directories."""
 
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -30,7 +31,7 @@ class DatasetRunTests(unittest.TestCase):
     def draft(self, input, reason, *, final=True):
         name = f"draft-{len(self.report['drafts'])}.input"
         (self.run_dir / name).write_bytes(input)
-        self.report["drafts"].append({"path": name, "hypothesis": reason,
+        self.report["drafts"].append({"candidate_id": f"draft-{len(self.report['drafts'])}", "path": name, "hypothesis": reason,
                                       "validation": {"status": "accept" if final else "reject"}})
         if final:
             self.report["artifacts"]["candidate"] = "candidate.input"
@@ -49,22 +50,24 @@ class DatasetRunTests(unittest.TestCase):
         (self.run_dir / "accepted.json").write_text(json.dumps({"spec": {**limits, "rules": []}}))
         self.report["validators"]["input"] = {"artifact": "accepted.json"}
 
-        def reference_job(source, input, supplied, workdir):
-            self.assertEqual((source, input, supplied), ("reference C++", final, limits))
-            self.assertEqual(workdir, self.run_dir / "reference")
-            (workdir / "program.output").write_bytes(b"\xffcorrect\n")
-            return {"status": "normal", "execution_count": 1, "artifacts": {"program.output": "program.output"}}
-
-        self.sandbox.submit.side_effect = reference_job
+        self.reference_result(final, b"\xffcorrect\n")
         row = self.collect()
-        self.pipeline.assert_called_once_with("Full statement.\r\n", "wrong C++", self.config, self.state)
-        self.factory.assert_called_once_with(self.config)
-        self.sandbox.submit.assert_called_once()
+        self.assertEqual(self.pipeline.call_args.kwargs["reference"], "reference C++")
+        self.factory.assert_not_called()
         self.assertEqual(row, {"statement": "Full statement.\r\n", "candidate_input": final.decode(),
                                "hypothesis": reason, "reference_output": b"\xffcorrect\n",
                                "submission_output": b"bad\r\n"})
-        saved = json.loads((self.run_dir / "reference" / "report.json").read_bytes())
-        self.assertEqual(saved["status"], "normal")
+    def reference_result(self, data, output):
+        final = self.report["drafts"][-1]
+        self.report["selected_candidate_id"] = final["candidate_id"] = "c0001"
+        final["artifacts"] = dict(self.report["artifacts"])
+        final["execution_count"] = self.report["execution_count"]
+        result = {"execution_count": int(output is not None), "artifacts": {},
+                  "input_sha256": hashlib.sha256(data).hexdigest()}
+        final["reference"] = result
+        if output is not None:
+            (self.run_dir / "judge.output").write_bytes(output)
+            result["artifacts"]["program.output"] = "judge.output"
 
     def test_only_exported_candidate_reaches_reference(self):
         self.draft(b"rejected input", "Irrelevant.", final=False)
@@ -106,25 +109,19 @@ class DatasetRunTests(unittest.TestCase):
         self.report["artifacts"]["program.output"] = "program.output"
         (self.run_dir / "program.output").write_bytes(b"")
 
-        def empty_reference(source, input, supplied, workdir):
-            self.assertEqual(supplied, {})
-            (workdir / "program.output").write_bytes(b"")
-            return {"status": "normal", "execution_count": 1, "artifacts": {"program.output": "program.output"}}
-
-        self.sandbox.submit.side_effect = empty_reference
+        self.reference_result(b"1", b"")
         row = self.collect()
         self.assertEqual((row["submission_output"], row["reference_output"]), (None, b""))
-        self.pipeline.assert_called_once()
-        self.sandbox.submit.assert_called_once()
+        self.factory.assert_not_called()
 
     def test_reference_compiler_failure_keeps_submission(self):
         self.draft(b"1", "Boundary.")
         self.report["artifacts"]["program.output"] = "program.output"
         (self.run_dir / "program.output").write_bytes(b"\x00")
-        self.sandbox.submit.return_value = {"status": "compile_error", "execution_count": 0, "artifacts": {}}
+        self.reference_result(b"1", None)
         row = self.collect()
         self.assertEqual((row["reference_output"], row["submission_output"]), (None, b"\x00"))
-        self.assertEqual(json.loads((self.run_dir / "reference/report.json").read_bytes())["status"], "compile_error")
+        self.factory.assert_not_called()
 
     def test_inconsistent_draft_pair_is_rejected(self):
         self.draft(b"original", "Original reason.")
@@ -136,9 +133,6 @@ class DatasetRunTests(unittest.TestCase):
     def test_runtime_failure_preserves_captured_prefix(self):
         self.draft(b"1", "Boundary.")
 
-        def bounded_reference(source, input, supplied, workdir):
-            (workdir / "program.output").write_bytes(b"prefix\xff")
-            return {"status": "local_limit", "execution_count": 1, "artifacts": {"program.output": "program.output"}}
-
-        self.sandbox.submit.side_effect = bounded_reference
+        self.reference_result(b"1", b"prefix\xff")
         self.assertEqual(self.collect()["reference_output"], b"prefix\xff")
+        self.factory.assert_not_called()

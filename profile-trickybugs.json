@@ -1,0 +1,65 @@
+{
+  "agent_mode": "multi_agent",
+  "provider": "openrouter",
+  "api_type": "openai_chat_completions",
+  "tool_calling": false,
+  "model": "qwen/qwen3-coder-next",
+  "prompt_version": "v1",
+  "model_settings": {
+    "temperature": 0,
+    "max_tokens": 8192,
+    "timeout_seconds": 150
+  },
+  "modules": {
+    "input_validation": false,
+    "output_validation": false,
+    "submission": true,
+    "validator_cache": true
+  },
+  "repairs": {
+    "validator": 3,
+    "input": 1,
+    "validator_response": 2
+  },
+  "validator_review": {
+    "max_tokens": 8192,
+    "retry_max_tokens": 16384
+  },
+  "sandbox": {
+    "image": "hackathon-v2-sandbox:trickybugs-2219",
+    "docker_timeout_seconds": 60,
+    "compile_seconds": 30,
+    "compile_memory_mib": 768,
+    "time_seconds": 5,
+    "memory_mib": 2048,
+    "validator_seconds": 3,
+    "validator_memory_mib": 128,
+    "pids": 32,
+    "output_bytes": 65536,
+    "executable_bytes": 16777216,
+    "generated_input_bytes": 1048576
+  },
+  "tracing": {
+    "enabled": true,
+    "base_url": "http://127.0.0.1:3137",
+    "timeout_seconds": 10
+  },
+  "generation": {
+    "strategies": {
+      "logic": true,
+      "boundary": true,
+      "compiler_guided": true,
+      "stress": true,
+      "knowledge_guided": true,
+      "differential": true
+    },
+    "max_rounds": 3,
+    "max_unique_inputs": 12,
+    "local_attempts": 2
+  },
+  "knowledge": {
+    "path": "knowledge_trickybugs",
+    "usage_mode": "research",
+    "retrieval_mode": "hybrid"
+  }
+}

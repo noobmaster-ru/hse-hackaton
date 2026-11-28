@@ -225,6 +225,21 @@ def check_stress(obj, statement):
         raise ResponseError("Unknown stress target")
 
 
+def check_differential(obj, statement):
+    exact(obj, "input", "generator_code", "peer_id", "hypothesis")
+    if all(value is None for value in obj.values()):
+        return
+    if (obj["input"] is None) == (obj["generator_code"] is None):
+        raise ResponseError("Choose one input or input generator")
+    if obj["input"] is None:
+        string(obj["generator_code"], "generator_code", max_bytes=16384)
+    else:
+        string(obj["input"], "input", empty=True)
+    if obj["peer_id"] is not None:
+        string(obj["peer_id"], "peer_id", max_bytes=256)
+    check_hypothesis(obj["hypothesis"])
+
+
 def check_judge(obj, statement):
     exact(obj, "selected_candidate_id")
     string(obj["selected_candidate_id"], "selected_candidate_id")
@@ -310,7 +325,7 @@ def response_object(text):
 def parse_response(text, operation, statement):
     checks = {"extract": check_extract, "extract_output": check_extract_output,
               "build": check_build, "review": check_review, "review_input": check_review,
-              "generate": check_generate, "boundary": check_boundary,
+              "differential": check_differential, "generate": check_generate, "boundary": check_boundary,
               "compiler_guided": check_compiler, "stress": check_stress, "judge": check_judge,
               "round_feedback": check_feedback, "knowledge_profile": check_knowledge_profile,
               "knowledge_guided": check_knowledge_candidates}

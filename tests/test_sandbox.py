@@ -111,6 +111,24 @@ class DockerSandboxTests(unittest.TestCase):
         self.assertIsNone(second["execution_count"])
         self.assertEqual((self.run_dir / "program.output").read_bytes(), b"  7\r\n\x00")
 
+    def test_python_compiles_once_and_runs_with_standard_library(self):
+        code = ("import sys\nfrom collections import deque\n"
+                "sys.stdout.buffer.write(deque([sys.stdin.buffer.read()]).pop())\n")
+        build = self.runner.compile_program(code, self.run_dir, language="py")
+        self.assertEqual(build.report["status"], "built", build.report)
+        for i, data in enumerate((b"first\r\n", b"second\x00")):
+            attempt = self.run_dir / str(i)
+            attempt.mkdir()
+            result = self.runner.execute_program(build, data, {}, attempt)
+            self.assertEqual(result["status"], "normal", result)
+            self.assertEqual((attempt / "program.output").read_bytes(), data)
+            self.assertEqual(result["execute"]["image_id"], result["compile"]["image_id"])
+
+    def test_python_syntax_error_starts_zero_executions(self):
+        result = self.runner.submit("if :", b"", {}, self.run_dir, language="py")
+        self.assertEqual((result["status"], result["execution_count"]), ("compile_error", 0))
+        self.assertIn(b"SyntaxError", (self.run_dir / "compiler.stderr").read_bytes())
+
     def test_diagnostic_profiles_on_real_gcc(self):
         from v2.generation import PROFILES, selected_diagnostics
         for source, expected in [("int f(int n){if(n==2)return 1;else if(n==2)return 2;return 3;}", 1),
@@ -181,7 +199,7 @@ class DockerSandboxTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "local_limit", result)
         self.assertEqual(result["breached_limit"], "output_bytes_per_stream")
-        self.assertEqual(result["execute"]["limits"]["time_seconds"]["value"], 2)
+        self.assertEqual(result["execute"]["limits"]["time_seconds"]["value"], 4)
         self.assertEqual((new_dir / "program.output").stat().st_size, 2048)
 
     def test_runtime_user_and_secret_boundary(self):

@@ -8,12 +8,15 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import selectors
 import signal
 import subprocess
 import tempfile
 import time
 import uuid
+
+from .language import Language
 
 
 _MIB = 1024 * 1024
@@ -120,11 +123,11 @@ def _effective(key, fallback, supplied, clause):
         not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0
     ):
         raise ValueError(f"Invalid statement {key}")
-    if value is not None and value <= fallback:
+    if value is not None:
         applied = _limit(value, "statement", supplied.get(clause))
     else:
         applied = _limit(fallback)
-    return dict(applied, statement=value, statement_clause=supplied.get(clause), configured_ceiling=fallback)
+    return dict(applied, statement=value, statement_clause=supplied.get(clause), profile_fallback=fallback)
 
 
 class Sandbox:
@@ -133,6 +136,25 @@ class Sandbox:
         self.image = self.settings["image"]
         self.control_timeout = self.settings["docker_timeout_seconds"]
         self._image_id = None
+        self.session = None
+
+    def _remove(self, container):
+        result = _cli(["rm", "--force", container], self.control_timeout)
+        if result.returncode and b"No such container" not in result.stderr:
+            raise SandboxUnavailable(f"Could not remove container {container}: {result.stderr[:512]!r}")
+
+    @contextmanager
+    def role_session(self, supplied):
+        """Restart one owned container with fresh PID namespace and tmpfs on each dispatch."""
+        with _job_directory("role") as mount:
+            self.session = {"name": "hackathon-v2-" + uuid.uuid4().hex, "mount": mount,
+                            "created": False, "limits": self._limits("execute", supplied)}
+            try:
+                yield self
+            finally:
+                session, self.session = self.session, None
+                if session["created"]:
+                    self._remove(session["name"])
 
     def validator_runtime_id(self):
         """Resolve once, after the caller has opened its run report."""
@@ -175,8 +197,22 @@ class Sandbox:
             "docker_timeout_seconds": _limit(self.control_timeout),
         }
 
-    def _phase(self, phase, job, limits):
+    def _phase(self, phase, job, limits, *, language=Language.CPP):
         container = "hackathon-v2-" + uuid.uuid4().hex
+        session = self.session if phase in ("execute", "materialize") else None
+        if session and session.get("unavailable"):
+            return {"phase": phase, "failure": "infrastructure_error", "detail": session["unavailable"]}, None, None, None
+        if session:
+            container = session["name"]
+            if phase == "materialize":
+                for key in ("memory_mib", "tmpfs_bytes"):
+                    limits[key] = session["limits"][key]
+            mount = session["mount"]
+            for old in mount.iterdir():
+                old.unlink()
+            for item in job.iterdir():
+                shutil.copy2(item, mount / item.name)
+            job = mount
         seconds = limits["time_seconds"]["value"]
         memory = math.ceil(limits["memory_mib"]["value"] * _MIB)
         cap = limits["output_bytes_per_stream"]["value"]
@@ -200,13 +236,25 @@ class Sandbox:
             "--ulimit", "nofile=128:128", "--ulimit", f"fsize={binary_cap}:{binary_cap}",
             "--tmpfs", f"/tmp:rw,nosuid,nodev,noexec,size={memory},mode=1777",
             "--mount", f"type=bind,src={job},dst=/job,readonly,bind-recursive=disabled",
-            image_id, phase, str(seconds), str(cap), str(binary_cap), str(output_cap),
         ]
+        monitor_args = [phase, str(seconds), str(cap), str(binary_cap), str(output_cap)]
+        if language == Language.PYTHON:
+            monitor_args.append(language.value)
+        if session:
+            _write(job, "args.json", json.dumps(monitor_args).encode())
+            command.extend(["--entrypoint", "/usr/bin/python3", image_id, "-IB", "-c",
+                            "import json,os; p='/usr/local/bin/monitor'; "
+                            "os.execv(p,[p,*json.load(open('/job/args.json'))])"])
+        else:
+            command.extend([image_id, *monitor_args])
         started = False
         try:
-            created = _cli(command, self.control_timeout)
-            if created.returncode:
-                raise MonitorError(created.stderr.decode(errors="replace")[:2048])
+            if not session or not session["created"]:
+                if session:
+                    session["created"] = True
+                created = _cli(command, self.control_timeout)
+                if created.returncode:
+                    raise MonitorError(created.stderr.decode(errors="replace")[:2048])
             # No retry after this transition, even if the client loses the response.
             started = True
             frame, diagnostics = _attach(container, seconds + self.control_timeout, output_cap + cap + (binary_cap if phase == "compile" else 0) + 4096)
@@ -243,11 +291,14 @@ class Sandbox:
             return metadata, None, None, None
         finally:
             try:
-                cleanup = _cli(["rm", "--force", container], self.control_timeout)
-                if cleanup.returncode and started:
-                    metadata["cleanup_error"] = cleanup.stderr.decode(errors="replace")[:2048]
-            except (OSError, subprocess.SubprocessError) as exc:
+                if not session or "failure" in metadata:
+                    self._remove(container)
+                    if session:
+                        session["created"] = False
+            except (SandboxUnavailable, OSError, subprocess.SubprocessError) as exc:
                 metadata["cleanup_error"] = str(exc)
+                if session:
+                    session["unavailable"] = str(exc)
 
     @staticmethod
     def _breach(observed):
@@ -349,12 +400,14 @@ class Sandbox:
             pass
         return result
 
-    def compile_program(self, source, workdir):
+    def compile_program(self, source, workdir, *, language=Language.CPP):
+        language = Language(language)
         result = {"status": "infrastructure_error", "artifacts": {}, "build_id": uuid.uuid4().hex,
-                  "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "binary_sha256": None}
+                  "language": language.value, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+                  "binary_sha256": None}
         with _job_directory("compile") as job:
-            _write(job, "main.cpp", source.encode("utf-8"))
-            compile_obs, out, err, binary = self._phase("compile", job, self._limits("compile"))
+            _write(job, f"main.{language.value}", source.encode("utf-8"))
+            compile_obs, out, err, binary = self._phase("compile", job, self._limits("compile"), language=language)
         result["compile"] = compile_obs
         self._streams(result, workdir, "compiler", out, err)
         if "failure" not in compile_obs:
@@ -379,13 +432,13 @@ class Sandbox:
             return False
         return True
 
-    def submit(self, source, input, limits, workdir):
+    def submit(self, source, input, limits, workdir, *, language=Language.CPP):
         """One-shot adapter for independent reference and baseline jobs."""
         workdir = Path(workdir)
         if not self._reserve(workdir):
             return {"status": "interrupted", "execution_count": None, "ordinary_builds": 0,
                     "reason": "job already dispatched"}
-        build = self.compile_program(source, workdir)
+        build = self.compile_program(source, workdir, language=language)
         return dict(self._execute(build, input, limits, workdir), ordinary_builds=1)
 
     def execute_program(self, build, input, limits, workdir):
@@ -400,9 +453,13 @@ class Sandbox:
         if build.binary is None:
             return result
         with _job_directory("execute") as job:
-            _write(job, "program", build.binary, 0o555)
+            language = Language(build.report["language"])
+            if language == Language.PYTHON:
+                _write(job, "program.pyc", build.binary)
+            else:
+                _write(job, "program", build.binary, 0o555)
             _write(job, "input", input)
-            exec_obs, out, err, _ = self._phase("execute", job, self._limits("execute", limits))
+            exec_obs, out, err, _ = self._phase("execute", job, self._limits("execute", limits), language=language)
         result["execute"] = exec_obs
         self._streams(result, workdir, "program", out, err)
         if "failure" in exec_obs:

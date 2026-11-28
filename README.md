@@ -1,12 +1,14 @@
 # hackathon_v2
 
-Explore multiple legal inputs for one programming problem and C++ submission, then export the input chosen by Qwen. The run records what the submitted program actually did. A normal exit with structurally valid output gives `semantic_unknown`. The official judge determines whether the proposed input exposes a wrong answer.
+Generate one countertest per contest submission. Each active strategy experiments on the target, receives its own judge feedback and contributes candidates to one final selection. Supply the reference to obtain observed comparisons during search.
 
 The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. See the [baseline results and recommendations](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md) and the [pipeline verification checklist](openspec/changes/first-pipeline/tasks.md) for completed and pending checks.
 
 The validator-only TrickyBugs50 experiment builds each input and output validator independently, records every model response attempt, and scores the accepted modules on held-out archive data and format controls. [Results](reports/validator-stability-20261126T151233Z/REPORT.md) · [Reproduction commands](reports/validator-stability-20261126T151233Z/REPRODUCE.md)
 
 The paired experiment on `fix/validator-builder-stability@3fe5c24` found 9 confirmed wrong answers in 50 tasks with the full no-review agent and 2 in 50 with the one-call baseline. Both methods returned 50 candidates. [Paired report, adjudications and reproduction commands](reports/trickybugs50-paired-20261126T182347Z-3fe5c24/REPORT.md)
+
+The live Problems50 report includes per-target inputs, both program outputs, generator hypotheses, addressed feedback and independent cross-target replays. [OpenRouter Coder Next analysis, 28 November](reports/problems50-openrouter-coder-next-20261128T071512Z/REPORT.md)
 
 ## Offline knowledge base
 
@@ -20,9 +22,11 @@ cd /root/hackathon_v2
 sh run.sh acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
 ```
 
-From Windows, use `wsl -- ssh root@work-server.example`. Replace the two arguments with the paths to your own UTF-8 files. The command prints one JSON object with the run ID, status, report, log, candidate path and trace URL or delivery error. A null candidate means there is no answer file. Each invocation starts a fresh run. The CLI returns 0 for completed dispositions (including a compile error) and 2 for an operational failure.
+To compare against a reference, run `sh run.sh statement.txt wrong.cpp --reference correct.py --comparison tokens`. Set the comparison rule from the task's checker. The two-file invocation remains available with reference evidence marked unavailable.
 
-The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Paths within a report are relative to that report. A hard interruption during Docker dispatch leaves an intermediate report marked `interrupted` with an unknown execution count. Check the report and journal for the last completed phase.
+From Windows, use `wsl -- ssh root@work-server.example`. Replace the two arguments with the paths to your own UTF-8 files. Both launchers select Python 3 for a submission ending in `.py` (case-insensitive). Other filenames use GNU C++17 for compatibility with existing datasets. The command prints one JSON object with the run ID, status, report, log, candidate path and trace URL or delivery error. A null candidate means there is no answer file. Each invocation starts a fresh run. The CLI returns 0 for completed dispositions (including a compile error) and 2 for an operational failure.
+
+The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Paths within a report are relative to that report. Before target dispatch the role writes its attempt record with an unknown execution count. The run report checkpoints completed rounds. Check the report and journal for the last completed phase.
 
 ### Select the LLM
 
@@ -46,7 +50,7 @@ sh run.sh --collect manifest.json observations.jsonl --llm openrouter-coder-next
 sh run_baseline.sh --collect manifest.json batch/observations.jsonl --llm openrouter-qwen36
 ```
 
-The report's `configuration` and the trace record the effective provider and model. Validator cache keys include both values. An existing OpenRouter Qwen 3.6 entry can still be reused with the same validator settings and sandbox image.
+The report's `configuration` and the trace record the effective provider and model. Validator cache keys include both values. Reuse also requires matching validator fingerprints, settings and sandbox image ID.
 
 ## Collect a dataset
 
@@ -56,7 +60,7 @@ Run the collector from `/root/hackathon_v2` on the work server.
 sh run.sh --collect manifest.json observations.jsonl
 ```
 
-The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifest directory. Supply a C++ reference compatible with the project's GNU C++17 sandbox.
+The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifest directory. The collector selects the toolchain independently from each program filename. For example, a row may pair a C++ submission with a `.py` reference.
 
 ```json
 [
@@ -68,7 +72,16 @@ The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifes
 ]
 ```
 
-The JSONL contains one row per entry, in order, with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The submission runs through the usual pipeline. The collector takes its recorded output and runs the reference in a separate sandbox on the exact final input. The row uses the selected attempt's original English hypothesis and its own captured output and execution count. Reports predating candidate IDs retain their final-draft interpretation. Reference diagnostics stay in the run's `reference/` directory.
+The JSONL contains one row per entry in manifest order with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The collector verifies the selected input against the draft and both execution hashes, then reads the two original streams.
+
+To compare related submissions, add `problem_id`, `target_id` and optionally `comparison` to each entry. Five entries with the same problem ID and five distinct target IDs produce five runs and five rows. Group members share the statement, reference and comparison rule. Only Differential receives the other four named submissions. Grouped output rows include both IDs.
+
+```json
+[
+  {"problem_id":"sum","target_id":"a","statement":"sum.txt","submission":"a.cpp","reference":"ref.py","comparison":"tokens"},
+  {"problem_id":"sum","target_id":"b","statement":"sum.txt","submission":"b.py","reference":"ref.py","comparison":"tokens"}
+]
+```
 
 JSON strings preserve whitespace, including CRLF and missing final newlines. A stream containing invalid UTF-8 becomes `{"encoding":"base64","data":"..."}`. A captured empty stream is `""` and unavailable data is `null`. An entry without a final candidate retains its statement and has four nulls. A missing reference leaves the submission observation available. The writer replaces the output file after the complete manifest succeeds. The `--config`, `--llm` and `--state` options also work in collection mode.
 
@@ -89,15 +102,17 @@ python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybug
   --output "$series" --image "$image" --workers 4
 ```
 
-The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All four generation strategies and the selection judge follow the regular pipeline. The collector runs the reference on the selected input. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
+The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All generation strategies and the selection judge follow the regular pipeline. The collector runs the reference on the selected input. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
 
 ### Knowledge-guided generation
 
+For the complete TrickyBugs-only research corpus, use `sh run.sh statement.txt submission.cpp --config profile-trickybugs.json`. Build its matching sandbox with `docker build -t hackathon-v2-sandbox:trickybugs-2219 sandbox`. The profile enables Knowledge with all 2,219 historical submissions eligible before target exclusions. [Corpus, evidence and rebuild instructions](knowledge_trickybugs/README.md)
+
 Set `generation.strategies.knowledge_guided` to `true` in a copy of the profile and supply `knowledge.path` for a schema-v1 snapshot. The default is off. Relative paths start at the repository root. Research snapshots require `knowledge.usage_mode=research`. Contest mode checks source and snapshot approval. For a single pair, pass the resulting profile to the ordinary entry point. [Runtime commands](#run-one-pair-on-the-work-server)
 
-The profiler reads the statement and the submitted program once when Knowledge first receives a slot. A malformed or empty profile falls back to a bounded lexical query. The retriever ranks eligible mathematical error patterns using query-tag coverage and Okapi BM25. The default weights are 0.35 for implementation algorithm, 0.15 for problem tags, 0.15 for data structure and 0.35 for text. Unspecified query groups drop out of the weighted mean. NFKC, case folding, identifier splitting and taxonomy aliases apply to search text. BM25 uses a separate document collection for each layer, with `k1=1.5` and `b=0.75`.
+The profiler reads the statement and the submitted program once before the first round. A malformed or empty profile falls back to a bounded lexical query. The retriever ranks eligible mathematical error patterns using query-tag coverage and Okapi BM25. The default weights are 0.35 for implementation algorithm, 0.15 for problem tags, 0.15 for data structure and 0.35 for text. Unspecified query groups drop out of the weighted mean. NFKC, case folding, identifier splitting and taxonomy aliases apply to search text. BM25 uses a separate document collection for each layer, with `k1=1.5` and `b=0.75`.
 
-The generator receives up to three fresh patterns from the top 15, with at most one linked case and one recipe per pattern. The complete serialized knowledge block fits in 10,000 UTF-8 bytes. Records carry evidence status, prerequisites and limitations. Each response supplies up to three concrete input strings within its round quota. The shared budget is still three rounds and 12 unique inputs. Repairs retain the original pattern and recipe. Each run records the search profile, ranking, bundle membership, timing and the origin of candidates in its private report. The updated role/contract fingerprint causes one cold build of earlier cached validators.
+Each Knowledge request includes the same top ten eligible patterns from the ranked list (or all available when fewer match). The generator selects applicable examples from the full list using the current source and earlier attempts. By default each pattern includes up to one linked case and one recipe, within a 32,768-byte UTF-8 knowledge budget. Explicit size and count limits can reduce this context. Records carry evidence status, prerequisites and limitations. Each local decision proposes one input and receives its own execution observation. Repairs retain the original pattern and recipe. Each run records the search profile, ranking, bundle membership, timing and the origin of candidates in its private report. The updated role/contract fingerprint causes one cold build of earlier cached validators.
 
 For dataset experiments the named arms use the same profile, validator review setting, candidate budget and sandbox. Use a fresh output directory for each arm. The single-call baseline has its own command below.
 
@@ -118,11 +133,11 @@ python3 -m v2.baseline.collector "$DATASET/manifest.json" "$SERIES/baseline/obse
   --image "$IMAGE" --workers 4
 ```
 
-Strict knowledge retrieval checks pre-extraction exclusion of the target. Known target IDs, aliases and hashes filter both historical cases and the patterns or recipes derived from them. The current snapshot documents pre-extraction exclusions for TrickyBugs50. Use `--split-mode exploratory` to measure this snapshot on TrickyBugs250 and report matched strata separately. The full-250 rate cannot establish performance on unseen tasks. Reference execution takes place offline after selection. [Snapshot and retrieval diagnostics](reports/knowledge-generator-v1/REPORT.md)
+Strict knowledge retrieval checks pre-extraction exclusion of the target. Known target IDs, aliases and hashes filter both historical cases and the patterns or recipes derived from them. The current snapshot documents pre-extraction exclusions for TrickyBugs50. Use `--split-mode exploratory` to measure this snapshot on TrickyBugs250 and report matched strata separately. The full-250 rate cannot establish performance on unseen tasks. In the full pipeline the judge executes the reference during search. [Snapshot and retrieval diagnostics](reports/knowledge-generator-v1/REPORT.md)
 
 ### Single-LLM baseline
 
-One fresh Logic Generator call receives the problem statement and submitted C++. It returns one candidate and a short hypothesis, or abstains. A provider error or malformed answer ends the pair immediately. The generator uses the same model, settings, generator instructions and response schema as the full pipeline. The one-shot request contains no round quota or previous observations. Each pair starts a fresh history. Model traces and exact candidate bytes are available under the separate state directory.
+One fresh Logic Generator call receives the problem statement and submitted source. It returns one candidate and a short hypothesis, or abstains. A provider error or malformed answer ends the pair immediately. The generator uses the same model, settings, generator instructions and response schema as the full pipeline. The one-shot request contains no round quota or previous observations. Each pair starts a fresh history. Model traces and exact candidate bytes are available under the separate state directory.
 
 Run from the experiment checkout on the Linux work server. The launcher loads the same protected provider and tracing credentials as the full run.
 
@@ -161,7 +176,7 @@ ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
 
 ## Profile and decisions
 
-`profile.json` configures the validator builder, evaluator, four generation strategies and the selection judge and application-owned dispatch. Each operation requests a strict JSON Schema. The local parser validates the response against the operation's contract and can recover a single complete JSON object surrounded by text. Ambiguous, incomplete or invalid responses produce `malformed_response`.
+`profile.json` configures the validator builder, evaluator, generation strategies and the selection judge and application-owned dispatch. Each operation requests a strict JSON Schema. The local parser validates the response against the operation's contract and can recover a single complete JSON object surrounded by text. Ambiguous, incomplete or invalid responses produce `malformed_response`.
 
 ### Building and accepting a validator
 
@@ -185,24 +200,25 @@ The worst case for a freshly built validator is `(1 + 2 × (1 + validator)) × (
 | Validator code repairs | 3 per validator after its initial version |
 | Validator response retries | 2 per extract, build or review operation (0 disables) |
 | Reviewer completion tokens | 8,192 initially, 16,384 on retry after truncation |
-| Rejected input repair budget | 1 per rejected original, using spare round quota |
-| Compiler | GNU C++17, -O2, 30 s, 768 MiB |
-| Submission and reference | 1 CPU, 5 s wall time and 2048 MiB local ceilings. Smaller statement limits apply. |
+| Rejected input repair budget | 1 additional repair request per role per round |
+| Build | GNU C++17 with `-O2` or Python 3 bytecode compilation, 30 s, 768 MiB |
+| Submission and reference | 1 CPU, statement wall time and memory per execution, with 5 s and 2048 MiB profile fallbacks. |
 | Validator | 3 s, 128 MiB per call |
 | Process and output caps | 32 processes per container, 65,536 bytes per stream. Stress generator output has a separate 1 MiB cap. |
 | Executable and file size cap | 16 MiB |
 | Tracing | One private Langfuse trace per run and a local events.jsonl |
 
-The sandbox reserves one job per accepted input in its own attempt directory before compilation. The first eligible input triggers one ordinary build per task and program role. Later attempts use the immutable binary from that build. A compile failure supplies compiler evidence to all eligible attempts and starts zero executions. Each execution uses a fresh container pinned to the build image. Its report records the build ID, binary SHA-256, statement and profile limits, and the Docker-inspected memory in bytes. Only the compiled binary and the exact accepted input enter its execution container. Docker control calls have a 60-second timeout independent of the statement's execution deadline. The report records limit sources and subprocess timing. Local wall time and cgroup memory include the overhead documented by the runner. A bounded stream records truncation when a cap trips. A disabled input check prevents execution. Disabling output checks leaves a normal execution semantically inconclusive. Cache and remote tracing can also be switched off.
+Each role compiles each program once. Its first execution or input materialization creates an isolated Docker container. Later jobs restart that container with a fresh process namespace and tmpfs, and a read-only mount containing the current job. Compilation and validator checks have independent technical limits. For Python the execution timer includes interpreter startup. Docker control, model and queue time are outside the measured program wall time. The report includes elapsed time, exit status, signal, output truncation, the applied time and memory values and their sources.
 
 | Status | Evidence |
 | --- | --- |
+| `output_mismatch` | Different outputs under the specified comparison rule |
 | `semantic_unknown` | Normal exit with accepted structural output, or with output checking explicitly skipped |
 | `structural_failure` | Actual output was rejected by the accepted output validator |
-| `runtime_error` / `contest_limit` | Observed process failure / enforced statement limit on accepted input |
+| `runtime_error` / `contest_limit` | Observed process failure / enforced statement limit on the observed input |
 | `local_limit` | A local cap tripped |
 | `no_candidate` / `input_rejected` | Empty pool with no proposed bytes / only rejected inputs |
-| `unexecuted` | Proposal available with the required input gate or submission stage disabled |
+| `unexecuted` | Proposal available with the submission stage disabled |
 | `compile_error` | Compiler diagnostic or compiler resource limit, zero program executions |
 | `validator_failure` | Validator crashed on a live check, its syntax check could not complete, or syntax or review repairs were exhausted |
 | `provider_error` / `malformed_response` | Transport/provider failure / invalid model response |
@@ -210,52 +226,22 @@ The sandbox reserves one job per accepted input in its own attempt directory bef
 
 ## Generation profile
 
-Every generator prompt includes a JSON example for its own response shape. Text candidates use `input`; `hypothesis` is one English sentence on one line, up to 400 characters. The schema and local parser enforce the length limit. Stress returns `generator_code`, `hypothesis` and `target` (`answer` or `time_complexity`). Compiler-guided copies a supplied `diagnostic_id`.
+The shipped profile enables Logic, Boundary, Compiler-guided, Stress and Differential. Knowledge is opt-in in `profile.json` and enabled in `profile-trickybugs.json`. Compiler-guided requires an applicable C++ branch/value diagnostic. Differential requires a reference and a peer. The report records reasons for skipped strategies.
 
-In the full pipeline a malformed generator proposal or repair records its reason in `generator.proposal` and uses no candidate slot. Collection continues within the round and input budgets. The judge receives all eligible candidates, including those collected before the failure. An empty pool yields `no_candidate` or `input_rejected` if all registered inputs were rejected.
-
-New runs write `candidate.input`, `program.output` and JSONL fields `candidate_input`, `submission_output`, `reference_output`. The collector reads the artifact paths in older reports, and baseline metrics also read legacy JSONL. The changed prompt/schema fingerprint invalidates earlier validator cache entries.
-
-The shipped profile contains this section.
-
-```json
-"generation": {
-  "strategies": {"logic": true, "boundary": true, "compiler_guided": true, "stress": true},
-  "max_rounds": 3,
-  "max_unique_inputs": 12
-}
-```
-
-Logic proposes one small input and a hypothesis. Boundary proposes up to three complete inputs with separate hypotheses. Compiler-guided runs the `gcc_warnings` and `gcc_analyzer` builds once. The warnings profile uses `-O2` and the analyzer uses `-O0 -fanalyzer`. The report merges source warnings across profiles. Five classes can inform a defined algorithmic hypothesis: `-Wduplicated-cond`, `-Wbool-compare`, `-Wsign-compare`, `-Wparentheses` and `-Wmisleading-indentation`. The model may abstain when the expression cannot affect a legal result. Other warnings, including memory-safety and undefined-behavior findings, are retained for source review. Raw streams stay in `diagnostics/`. Stress returns a deterministic Python data generator and an `answer` or `time_complexity` target. Its isolated materialization phase enforces `sandbox.generated_input_bytes` (default 1048576) on output. Logic, Boundary and Compiler-guided accept up to 65536 UTF-8 bytes per proposed input.
-
-After every completed round a separate judge comments on the observations. The next round shares the same frozen records and comments across strategies. Records include IDs, hypotheses, input and stdout previews (160 and 256 bytes), execution and validation outcomes and measured milliseconds. Missing, empty, capture-truncated and preview-shortened output remain distinguishable. The serialized snapshot fits in 32 KiB, retains the newest complete entries and reports omission counts. An unavailable comment leaves observations available. The last comment is recorded even when the budget is exhausted. Its quota is the remaining unique-input budget divided by remaining rounds, rounded up. Each available strategy gets one reserved slot. Extra Boundary variants and repairs use spare capacity. When capacity is scarce the starting strategy rotates. An abstention, failed generator or duplicate consumes no unique slot. Rejected inputs and distinct repairs do consume slots. Exact byte equality includes line endings and trailing whitespace. Search continues after successful jobs and observed failures until a budget ends. A profile without `generation` enables Logic and Boundary with the same budgets. A two-switch strategy map keeps those two switches and disables the other strategies.
-
-To disable just Stress, copy `profile.json`, change `generation.strategies.stress` to `false` and pass the copy with `--config`. The following command creates eight complete profiles from the shipped one, covering each strategy alone and each strategy individually disabled.
-
-```sh
-python3 - <<'PY'
-import json
-from pathlib import Path
-
-base = json.loads(Path('profile.json').read_bytes())
-for name in base['generation']['strategies']:
-    for mode in ('only', 'without'):
-        profile = {**base, 'generation': {**base['generation'], 'strategies': {
-            key: (key == name if mode == 'only' else key != name)
-            for key in base['generation']['strategies']}}}
-        Path(f'profile-{mode}-{name}.json').write_text(json.dumps(profile, indent=2) + '\n')
-PY
-sh run.sh --config profile-without-stress.json --state .state acceptance/1423B/statement.txt acceptance/1423B/submission.cpp
-```
-
-| Strategy | Individual profile | Profile with the other three enabled |
+| Parameter | Default | Scope |
 | --- | --- | --- |
-| Logic | `profile-only-logic.json` | `profile-without-logic.json` |
-| Boundary | `profile-only-boundary.json` | `profile-without-boundary.json` |
-| Compiler-guided | `profile-only-compiler_guided.json` | `profile-without-compiler_guided.json` |
-| Stress | `profile-only-stress.json` | `profile-without-stress.json` |
+| `modules.input_validation`, `modules.output_validation` | `false` each | Independent preparation, cache lookup and candidate checks |
+| `generation.max_rounds` | 3 | Exchanges per active strategy |
+| `generation.local_attempts` | 2 | Sequential local decisions per role per round |
+| `generation.max_unique_inputs` | 12 | Distinct byte sequences per role per target |
+| `generation.strategies.differential` | `true` in shipped profiles | Compare target and named peers |
+| `--comparison` or manifest `comparison` | `unknown` | Use `exact` for byte equality or `tokens` for whitespace-separated token equality |
 
-With all switches false the run records `no_candidate` and `all_strategies_disabled` before preparing validators. A nonempty eligible pool goes through one judge call, including a singleton. Each judge card contains the hypothesis and observations from its own attempt. A generated input over 4096 bytes is represented by its exact generator, byte count, SHA-256 and two base64-encoded 512-byte excerpts. The full bytes remain available to the validators, C++ and collector.
+Every generator receives the statement and labeled sources for the target and available reference on each request. Logic tests a mathematical assumption. Boundary tests branch transitions. Compiler-guided uses defined value or branch warnings from the two GCC profiles. Stress materializes an input family using the bounded Python interpreter. Knowledge binds hypotheses to retrieved patterns and recipes. Differential compares named implementations, can request one peer run on the same input, and can supply a restricted input-generator program. Peer agreement is hypothesis evidence.
+
+A thread per active strategy submits one local decision at a time. The next decision can revise the input using measured execution results or abstain. The judge checks the proposed bytes inside the search, caching a reference observation for repeat inputs within this target and its fixed execution settings. Every role gets an addressed exchange even for abstentions, duplicates, exhausted input budgets and the final round. With six applicable strategies, three rounds yield 18 exchanges and one separate selection.
+
+Each exchange carries candidate IDs, hypotheses, input and output previews, termination details, applied limits and the first difference under the chosen rule. Unspecified or special checkers leave distinct outputs unresolved. The final judge selects from confirmed differences when available and otherwise from the eligible proposals. `selected_comparison` describes the observation. `error_confirmation` is `conditional_on_input_validity` when a difference was observed with input validation disabled. Only the input validator supplies an acceptance decision.
 
 ### Find the chosen attempt
 
@@ -277,7 +263,7 @@ for d in r['drafts']:
 PY
 ```
 
-`attempts/<candidate_id>/result.json` contains the originating call, round, strategy, input decision, execution evidence and output check. The root-level program and compiler streams belong to the selected attempt. `completed_executions` counts known executions if a later dispatch was interrupted and the total is null. The report records `ordinary_builds`, `diagnostic_builds`, `python_jobs`, `submission_jobs`, `execution_count`, `feedback_calls` and final `judge_calls` separately. `builds/submission/build.json` identifies the shared compilation and compiler streams. Baseline and reference jobs record their own `build.json`. The updated role/schema fingerprint and rebuilt image give fresh validator cache identities. See the [trace walkthrough](deploy/README.md#follow-a-selected-attempt).
+Follow the draft's `result_path` into `roles/<strategy>/round-<round>/<step>/`. Target and judge executions record the input SHA-256. `roles/judge/<candidate_id>/execution.json` owns the reference observation. The root-level program and compiler streams belong to the selected target attempt. `report.exchanges` records individual judge replies. Counts for model calls, provider retries, local attempts, target dispatches, unique inputs, reference jobs and final selections are separate.
 
 ## Verification
 
@@ -287,5 +273,7 @@ V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 ```
 The [execution and round-feedback verification](reports/pipeline-20261127-42ef542f/REPORT.md) includes the Docker memory matrix, the archived `arc100_d` replay, GCC coverage on 50 historical tasks and a captured round-two request.
 
+
+Run `python3 acceptance/role-search/verify.py /tmp/role-search-acceptance` with a fresh output directory on Linux for the grouped CLI scenarios, TLE recovery, 18/12 exchanges, captured second-round requests and export checks. Pass `--image TAG` to use a separately built image. The acceptance transport returns deterministic responses and the programs execute in Docker.
 
 The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in [acceptance/1423B](acceptance/1423B/). See [first-pipeline in OpenSpec](openspec/changes/first-pipeline/) for the external scoring boundary, artifact interfaces and future offline calibration design.

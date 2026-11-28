@@ -12,7 +12,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 
 #### Scenario: A legal proposal produces well-formed output
 - **WHEN** the submission exits normally and its output passes the structural validator
-- **THEN** retain exact input and output for that attempt. If selected, export its bytes and semantic_unknown without replay.
+- **THEN** retain exact input and output for that attempt. If selected, export its bytes and comparison verdict without replay.
 
 #### Scenario: Input remains invalid or is absent
 - **WHEN** input repairs are exhausted or the generator returns no candidate
@@ -25,6 +25,11 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 #### Scenario: Structural rejection
 - **WHEN** normal output violates an explicit format rule
 - **THEN** retain the raw stream, rule and structural_failure.
+
+#### Scenario: Python submission
+
+- **WHEN** the submitted filename ends in `.py` (case-insensitive)
+- **THEN** compile it to Python 3 bytecode once, skip GCC diagnostics, and run each accepted input with the pinned interpreter under the ordinary execution limits. Report a syntax error as a failed build with zero executions.
 
 #### Scenario: Sandbox failures
 - **WHEN** compile, infrastructure, interruption, resource or runtime failure occurs
@@ -92,62 +97,71 @@ The system SHALL compile each newly constructed validator using the fixture sand
 
 ### Requirement: Bounded multi-strategy search and evidence-based selection
 
-A run SHALL prepare enabled validators once, then use the effective generation profile. The default enables Logic, Boundary, Compiler-guided and Stress with three rounds and twelve unique inputs. A missing generation section uses Logic and Boundary. A legacy two-flag map keeps both settings and disables the new strategies. Unknown names, nonboolean switches and nonpositive or noninteger budgets fail config validation.
+A run SHALL prepare only enabled validators. Each switch defaults to false. Execution SHALL proceed with either or both checks skipped. The report SHALL record input acceptance only after an actual enabled input check accepts.
 
-#### Scenario: All strategies disabled
+#### Scenario: Role-local decisions
 
-- **WHEN** all four generation strategies are disabled
-- **THEN** return `no_candidate` with `all_strategies_disabled` before any model or sandbox jobs. Write the report, journal and trace delivery result.
+- **WHEN** a strategy proposes a legal input for its hypothesis
+- **THEN** its controller SHALL run the target in the role's isolated container and return the captured output, disposition and timing before the next decision. The per-round local attempt budget defaults to two. The role MAY abstain. All generator requests SHALL include the statement, labeled target and available reference. Knowledge requests follow the same contract.
 
-#### Scenario: Budgeted rounds
+#### Scenario: Isolation and limits
 
-- **WHEN** the orchestrator starts a search round with unique input slots remaining
-- **THEN** each round SHALL reserve one slot for each available strategy within its quota, rotating when there are too few slots. Compute quota by ceiling division of remaining unique slots by remaining rounds. Original proposals precede repairs. Boundary may use up to three slots per call. Each repair uses the originating strategy, its rule and its remaining repair budget. Every strategy receives the same previous-round snapshot and its own private conversation. A duplicate links to the first exact-byte match and skips all validation and dispatch. Empty rounds count.
+- **WHEN** two strategies request execution
+- **THEN** allow overlap, allocate one lazy container per role and target, and retain each identity through subsequent requests. The judge owns a separate container. Enforce the statement memory and time limit for each program, using profile values when absent. Record the source. Time expiration terminates that invocation and allows subsequent jobs. Compile, Docker and provider deadlines have independent dispositions. Clean up owned containers on exit.
 
-#### Scenario: Optional preprocessing
+#### Scenario: Role eligibility
 
-- **WHEN** Compiler-guided or Stress is enabled
-- **THEN** collect both GCC profiles once per source, preserve raw output and merge source warnings with locations, notes, contributing profiles and stable IDs. Supply only defined branch/value warning classes to generators. Retain other source findings for review. Without an applicable warning, skip compiler-guided generation. Preserve source compile errors, diagnostic resource limits and infrastructure errors separately. A compiler-guided repair SHALL keep the diagnostic binding. Materialize each Stress script using the pinned sandbox with a distinct generated-input limit. Record generator code, image, streams and outcome. A failed script supplies no candidate. A Docker failure terminates the pipeline.
+- **WHEN** all strategies are disabled
+- **THEN** return no_candidate before model or sandbox work.
+- **WHEN** Compiler-guided has no eligible C++ diagnostic, Knowledge has no applicable bundle, or Differential lacks peers or a reference
+- **THEN** record its skip reason and use the remaining strategies to compute the expected exchanges.
 
-#### Scenario: Feedback after each completed round
+#### Scenario: Addressed exchanges and comparison
 
-- **WHEN** any generation round completes, including an empty or final round
-- **THEN** a separately traced judge operation SHALL receive the statement, source and bounded records from that round. Its short comment cites supplied IDs when available. Each next-round strategy and repair receives the same frozen prior records and successful comments. Start round one empty. Missing or malformed feedback leaves the observations and eligible pool available. Report omissions when the serialized feedback exceeds 32 KiB.
+- **WHEN** six strategies run for three rounds
+- **THEN** record 18 addressed replies and one separate selection on a nonempty pool. Two rounds yield 12 replies. Preserve early differences, empty submissions, duplicate ancestry and each role's execution budget independently. Each subsequent request receives its own previous reply and the observations it describes.
+- **WHEN** the judge checks a proposed candidate
+- **THEN** bind both observations to identical input bytes. Record IDs, hypothesis, output excerpts, first comparison difference, limits and termination details. Keep reference, infrastructure and target failures distinct. Leave ambiguous answers unresolved without a sufficient comparison rule.
 
-#### Scenario: One ordinary build for several eligible attempts
+#### Scenario: Comparing five implementations
 
-- **WHEN** the first input passes the required gate with execution enabled
-- **THEN** compile the submission once for this run, retain compiler evidence, and use the successful immutable binary in a fresh isolated container for each attempt. A failed build supplies its evidence to the final judge and starts zero program executions. Each execution records its build ID, binary digest and Docker-inspected memory. Count ordinary builds, diagnostic builds, executions, feedback calls and final selections separately.
+- **WHEN** five entries share a problem and identify distinct targets
+- **THEN** run ordinary selection five times. Differential receives the four named peers, target and reference. It may execute peer and target programs and restricted input-construction helpers. Only the judge executes the reference. A peer-only difference supplies no confirmation against the target.
 
-#### Scenario: Final candidate selection
+#### Scenario: Final selection
 
-- **WHEN** the orchestrator evaluates the pool for selection
-- **THEN** the judge SHALL receive every eligible candidate, its original hypothesis, exact input or generated representation, input disposition, observed compiler/program streams and structural check. For Stress over 4096 bytes use exact generator code, SHA-256, length and the first and last 512 bytes. A validated judge ID selects a single attempt. A missing required gate keeps the candidate unexecuted. A rejected input is ineligible. A nonempty pool requires exactly one final selection call, including a singleton. Invalid selection gives malformed_response. Empty pools distinguish no proposals from only rejected proposals.
-
-#### Scenario: Interrupted search or model failure
-
-- **WHEN** a search attempt is dispatched or an operational failure interrupts the search
-- **THEN** each attempt SHALL have a separate dispatch marker and checkpoint. Preserve exact per-attempt counts and completed observations, including an unknown count when execution is uncertain. Operational errors terminate with the CLI failure code and preserve accumulated evidence. Link generation calls, rounds, candidate IDs, checks, selection and export in one private trace. Large sanitized events SHALL be reassemblable from ordered parts.
+- **WHEN** search completes with eligible drafts
+- **THEN** call the judge once on the confirmed subset when available or the eligible pool otherwise. Export only the selected draft's bytes and streams. Report its observed comparison and degree of confirmation separately. For rejected-only or empty pools record the disposition without exporting a candidate.
 
 ### Requirement: Optional knowledge-guided generation
 
-The system SHALL support a disabled-by-default strategy that retrieves transferable algorithmic error mechanisms from an approved local snapshot. Each run SHALL use a single immutable snapshot identity, separate search state and the shared candidate budget.
+The system SHALL support a disabled-by-default strategy that retrieves transferable algorithmic error mechanisms from an approved local snapshot. Each run SHALL use a single immutable snapshot identity, separate search state and per-role budgets.
 
 #### Scenario: Disabled or unavailable knowledge
 
 - **WHEN** Knowledge is disabled or absent from a legacy profile
-- **THEN** preserve the original generator sequence, model requests and quotas and perform zero snapshot reads or profiling calls.
+- **THEN** perform zero snapshot reads or profiling calls.
 - **WHEN** an enabled strategy encounters an empty, ineligible or corrupt snapshot
 - **THEN** record the skip reason and allow other enabled strategies to proceed.
 
 #### Scenario: Ranked mechanism and bound repair
 
 - **WHEN** a run allocates its first Knowledge slot
-- **THEN** profile the target once, rank eligible patterns with local tag coverage and BM25, select only explicitly linked eligible cases and recipes, and send a bounded bundle to the generator. An invalid profile falls back to lexical retrieval.
+- **THEN** profile the target once, rank eligible patterns with local tag coverage and BM25, select only explicitly linked eligible cases and recipes, and send the top ten eligible cards together by default, subject to availability and the byte budget. Each subsequent Knowledge call presents the same cards and the model selects the applicable example for each proposed input. An invalid profile falls back to lexical retrieval.
 - **WHEN** a generator supplies an input
 - **THEN** validate quota and binding against IDs in that request, register it through ordinary exact-byte deduplication, validators, execution and selection, and keep a replacement tied to its original mechanism.
 
 #### Scenario: Split and evidence
 
 - **WHEN** target provenance overlaps a historical case
-- **THEN** exclude the case and contaminated aggregate patterns and recipes before constructing any bundle. Strict benchmark mode requires evidence of pre-extraction exclusion. Preserve evidence status and keep offline references, unpublished target witnesses and evaluating outputs outside inference.
+- **THEN** exclude the case and contaminated aggregate patterns and recipes before constructing any bundle. Strict benchmark mode requires evidence of pre-extraction exclusion. Preserve evidence status and keep unpublished benchmark witnesses outside inference and supply only current-run reference observations as feedback.
+
+### Requirement: TrickyBugs-only research retrieval
+
+The TrickyBugs research profile SHALL index all 2,219 historical cases in its pinned snapshot, apply target exclusions before scoring, and retain source attribution and root-cause status when a construction is inferred from archive features.
+
+#### Scenario: Source-linked test without a curated mechanism
+
+- **WHEN** an eligible historical case matches the current profile through derived input, code or statement features
+- **THEN** the generator may receive its case-linked hypothesis, bounded observation and construction under the normal round budget
+- **AND** the historical input, implementation and reference are excluded from the knowledge prompt

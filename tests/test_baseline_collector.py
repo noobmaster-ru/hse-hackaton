@@ -19,7 +19,7 @@ class BaselineCollectorTest(unittest.TestCase):
             def __init__(self, config):
                 pass
 
-            def submit(self, source, candidate, limits, directory):
+            def submit(self, source, candidate, limits, directory, *, language):
                 return {"status": "normal", "execution_count": 1,
                         "artifacts": {"program.output": "vanished"}}
 
@@ -38,9 +38,9 @@ class BaselineCollectorTest(unittest.TestCase):
             candidate = b"  0\r\n2 "
             (root / "statement").write_text("A contest problem\nTime Limit: 2 sec / Memory Limit: 976 MiB")
             (root / "submission").write_text("incorrect answer")
-            (root / "reference").write_text("private oracle text")
+            (root / "reference.py").write_text("private oracle text")
             manifest = root / "manifest.json"
-            common = {"statement": "statement", "submission": "submission", "reference": "reference"}
+            common = {"statement": "statement", "submission": "submission", "reference": "reference.py"}
             manifest.write_text(json.dumps([common, {**common, "reference": None}, common,
                                             {**common, "submission": "missing"}, common, common]))
             payload = {"input": candidate.decode(), "hypothesis": "The two terms are reversed."}
@@ -58,7 +58,8 @@ class BaselineCollectorTest(unittest.TestCase):
                 def __init__(self, profile):
                     test.assertEqual(profile, config)
 
-                def submit(self, source, data, limits, directory):
+                def submit(self, source, data, limits, directory, *, language):
+                    test.assertEqual(language, "py" if directory.name == "reference" else "cpp")
                     test.assertEqual(data, candidate)
                     test.assertEqual(limits, {"time_seconds": 2, "time_clause": "Time Limit: 2 sec",
                                               "memory_mib": 976, "memory_clause": "Memory Limit: 976 MiB"})

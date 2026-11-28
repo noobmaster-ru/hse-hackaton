@@ -75,8 +75,8 @@ def _text(record, fields):
 
 
 def _case_text(c):
-    return (_text(c["problem"], "summary tags input_structure constraints") + " " +
-            _text(c["bug"], "summary wrong_assumption mechanism generalization"))
+    return (_text(c["problem"], "summary tags input_structure constraints search_terms") + " " +
+            _text(c["bug"], "summary wrong_assumption mechanism generalization") + " " + c.get("archive_observation", ""))
 
 
 class _Index:
@@ -237,6 +237,9 @@ class KnowledgeIndex:
         if not s.patterns:
             warnings.append("no_approved_patterns")
         raw = index.pattern_bm.score(query)
+        case_scores = index.case_bm.score(query)
+        case_search = s.metadata.get("case_retrieval", False)
+        case_high = max((case_scores.get(i, 0) for i in cases), default=0) if case_search else 0
         high = max((raw.get(i, 0) for i in patterns), default=0.0)
         w = config["weights"]
         mode = config["retrieval_mode"]
@@ -245,6 +248,11 @@ class KnowledgeIndex:
             row = s.patterns[i]
             components = {g[:-5]: _overlap(pr[g], row[g]) for g in GROUPS[:3]}
             components["text"] = raw.get(i, 0) / high if high else 0.0
+            if case_high:
+                best_case = max(case_scores.get(cid, 0) for cid in row["case_ids"])
+                components["case_text"] = best_case / case_high
+                # Score either a mechanism match or a concrete historical case match.
+                components["text"] = max(components["text"], 0.85 * components["case_text"])
             contributions = [(w[g[:-5]], components[g[:-5]]) for g in GROUPS[:3] if pr[g] and mode != "bm25_only"]
             if query and mode != "tags_only":
                 contributions.append((w["text"], components["text"]))
@@ -253,8 +261,20 @@ class KnowledgeIndex:
                 ranking.append({"pattern_id": i, "score": score, "components": components,
                                 "bm25_raw": raw.get(i, 0.0)})
         ranking.sort(key=lambda item: (-item["score"], item["pattern_id"]))
+        if case_search:
+            # Keep the strongest concrete example of each proposed construction first.
+            seen = set()
+            first, repeated = [], []
+            for hit in ranking:
+                pid = hit["pattern_id"]
+                family = s.patterns[pid].get("transfer_family", pid)
+                if family in seen:
+                    repeated.append(hit)
+                else:
+                    first.append(hit)
+                    seen.add(family)
+            ranking = first + repeated
         ranking = ranking[:config["top_k_patterns"]]
-        case_scores = index.case_bm.score(query)
         recipe_scores = index.recipe_bm.score(query)
         for item in ranking:
             pat = s.patterns[item["pattern_id"]]

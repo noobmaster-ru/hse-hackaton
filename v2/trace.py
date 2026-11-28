@@ -5,6 +5,7 @@ import http.client
 import json
 import os
 import re
+from threading import Lock
 import time
 import uuid
 from datetime import datetime, timezone
@@ -87,10 +88,11 @@ class Trace:
         self.config = sanitize(config, self.secrets)
         self.confirmed = set()
         self.links = {}
+        self._journal_lock = Lock()
         self._append({"name": "run.open", "input": self.config, "timestamp": utc(self.started)})
 
     def _append(self, event):
-        with self.path.open("a", encoding="utf-8", newline="\n") as stream:
+        with self._journal_lock, self.path.open("a", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps({"run_id": self.run_id, **event}, ensure_ascii=False) + "\n")
 
     def event(self, name, inputs, outputs, *, started=None, kind="span", usage=None):

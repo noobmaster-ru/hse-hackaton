@@ -1,12 +1,11 @@
 """Collect one offline observation from a fresh countertest pipeline run."""
 
-import json
+import hashlib
 from pathlib import Path
 
+from .language import Language
 from .pipeline import run
-from .contracts import statement_limits
-from .sandbox import Sandbox, SandboxUnavailable
-from .validators import save_json
+from .sandbox import Sandbox
 
 
 def _read_artifact(directory, filename):
@@ -48,38 +47,27 @@ def _output(directory, result):
     return _read_artifact(directory, artifacts.get("program.output", artifacts.get("program.stdout")))
 
 
-def _reference_output(reference, candidate, report, directory, config, sandbox_factory, statement):
-    spec = None
-    input_validator = report["validators"].get("input")
-    if input_validator:
-        accepted = json.loads((directory / input_validator["artifact"]).read_bytes())
-        spec = accepted["spec"]
-    limits = statement_limits(statement, spec)
-
-    workdir = directory / "reference"
-    workdir.mkdir(mode=0o700)
-    image = (report.get("sandbox") or {}).get("compile", {}).get("image_id")
-    if image:
-        config = {**config, "sandbox": {**config["sandbox"], "image": image}}
-    try:
-        result = sandbox_factory(config).submit(reference, candidate, limits, workdir)
-    except (OSError, SandboxUnavailable) as error:
-        # The failure may follow dispatch. Keep any actual stream and never retry.
-        artifacts = {"program.output": "program.output"} if (workdir / "program.output").is_file() else {}
-        result = {"status": "infrastructure_error", "execution_count": None, "artifacts": artifacts,
-                  "error": {"type": type(error).__name__}}
-    save_json(workdir / "report.json", result)
-    return _output(workdir, result)
-
-
-def collect_entry(statement, submission, reference, config, state, *, pipeline_run=run, sandbox_factory=Sandbox):
-    """Run the submission through v2 once; only the collector sees the reference."""
+def collect_entry(statement, submission, reference, config, state, *, pipeline_run=run, sandbox_factory=Sandbox,
+                  submission_language=Language.CPP, reference_language=Language.CPP, problem_id=None, target_id=None, peers=None,
+                  comparison="unknown"):
+    """Publish the two streams associated with the selected input."""
     row = {"statement": statement, "candidate_input": None, "hypothesis": None,
            "reference_output": None, "submission_output": None}
+    if problem_id is not None:
+        row.update(problem_id=problem_id, target_id=target_id)
     if statement is None or submission is None:
         return row
 
-    report = pipeline_run(statement, submission, config, state)
+    options = {}
+    if reference is not None:
+        options.update(reference=reference, reference_language=reference_language)
+    if target_id is not None:
+        options.update(problem_id=problem_id, target_id=target_id, peers=peers)
+    if comparison != "unknown":
+        options["comparison"] = comparison
+    if sandbox_factory is not Sandbox:
+        options["sandbox_factory"] = sandbox_factory
+    report = pipeline_run(statement, submission, config, state, language=submission_language, **options)
     directory = Path(state) / "runs" / report["run_id"]
     candidate = _read_artifact(directory, report["artifacts"].get("candidate"))
     if candidate is None:
@@ -88,6 +76,12 @@ def collect_entry(statement, submission, reference, config, state, *, pipeline_r
     row["candidate_input"] = candidate.decode("utf-8")
     row["hypothesis"] = _final_hypothesis(report, directory, candidate)
     row["submission_output"] = _output(directory, report)
-    if reference is not None:
-        row["reference_output"] = _reference_output(reference, candidate, report, directory, config, sandbox_factory, statement)
+    if report.get("selected_candidate_id"):
+        selected = _selected(report)
+        digest = hashlib.sha256(candidate).hexdigest()
+        for observation in (selected.get("sandbox"), selected.get("reference")):
+            if observation and observation.get("input_sha256", digest) != digest:
+                raise ValueError("Selected input differs from execution observation")
+        if selected.get("reference"):
+            row["reference_output"] = _output(directory, selected["reference"])
     return row

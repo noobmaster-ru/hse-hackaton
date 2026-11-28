@@ -29,8 +29,7 @@ class KnowledgeStrategy:
             "canonical_id", "aliases", "title", "normalized_statement_hash", "source_hash", "strict_benchmark")}
         self.report = report
         self.ranking = None
-        self.presented = set()
-        self.bundles = {}
+        self.bundle = None
         self.index = None
         report.update(profile_status="not_requested", profiler_calls=0, generator_calls=0,
                       rounds=[], presented_patterns=[], used_patterns=[], outcomes=[])
@@ -76,36 +75,31 @@ class KnowledgeStrategy:
                         {k: self.report[k] for k in ("ranking_id", "ranking", "excluded_counts", "warnings",
                                                      "retrieval_seconds")})
 
-    def prepare(self, run, context, quota, parent):
-        """Build one bounded, stateless model request or record why this slot was skipped."""
+    def prepare_bundle(self, run):
         if self.report["status"] == "skipped":
-            return None
+            return
         try:
             self.rank(run)
-            if parent:
-                bundle = self.bundles[parent["bundle_id"]]
-            else:
-                bundle = self.index.bundle(self.ranking, self.presented, context["round"])
+            top = self.ranking["ranking"][:self.settings["patterns_per_round"]]
+            self.bundle = self.index.bundle({"ranking": top}, (), 1)
+            if not self.bundle["pattern_ids"]:
+                self.report.update(status="skipped", reason="no_applicable_bundle")
+            elif len(compact(self.bundle["data"]).encode()) > self.settings["max_context_bytes"]:
+                self.report.update(status="skipped", reason="oversized_bundle")
         except KnowledgeError as exc:
             self.report.update(status="skipped", reason=str(exc)[:512])
-            return None
+
+    def prepare(self, run, context, quota, parent):
+        """Bind this request to the run's immutable bundle and previous observations."""
+        bundle = self.bundle
         self.report["rounds"].append({**context, "quota": quota, **{k: bundle[k] for k in (
             "pattern_ids", "case_ids", "recipe_ids", "bytes", "truncated", "dropped")}})
         if "provenance" in bundle:
             self.report["rounds"][-1]["provenance"] = bundle["provenance"]
-        if not bundle["pattern_ids"]:
-            self.report["rounds"][-1]["status"] = "no_applicable_bundle"
-            return None
         data = compact(bundle["data"])
-        if len(data.encode()) > self.settings["max_context_bytes"]:
-            self.report.update(status="skipped", reason="Serialized bundle exceeds context cap")
-            self.report["rounds"][-1]["status"] = "oversized_bundle"
-            return None
         bundle_id = hashlib.sha256(data.encode()).hexdigest()
         context.update(bundle_id=bundle_id, ranking_id=self.report["ranking_id"])
-        self.bundles[bundle_id] = bundle
-        self.presented.update(bundle["pattern_ids"])
-        self.report["presented_patterns"] = sorted(self.presented)
+        self.report["presented_patterns"] = sorted(bundle["pattern_ids"])
         self.report["rounds"][-1].update(status="presented", bundle_id=bundle_id, bytes=len(data.encode()))
         bindings = {p: [None, *(r for r in bundle["recipe_ids"] if p in bundle["recipe_patterns"][r])]
                     for p in bundle["pattern_ids"]}

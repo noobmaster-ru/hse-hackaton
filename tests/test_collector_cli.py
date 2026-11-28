@@ -15,7 +15,7 @@ from v2.sandbox import Sandbox
 
 ROOT = Path(__file__).resolve().parents[1]
 STATEMENT = "Ввод: одно целое число от 0 до 9.\r\nВыведите это число.  \r\n"
-SUBMISSION = '#include <cstdio>\nint main() { std::puts("0"); }\n'
+SUBMISSION = 'print("0")\n'
 REFERENCE = """// Offline reference fixture
 #include <iostream>
 int main() { std::cout << std::cin.rdbuf(); }
@@ -37,18 +37,19 @@ class CollectorCliTests(unittest.TestCase):
             root = Path(temporary)
             inputs = root / "inputs"
             inputs.mkdir()
-            sources = {"statement.txt": STATEMENT, "wrong.cpp": SUBMISSION,
+            sources = {"statement.txt": STATEMENT, "wrong.py": SUBMISSION,
                        "other.cpp": "int main() {}", "reference.cpp": REFERENCE}
             for filename, value in sources.items():
                 (inputs / filename).write_bytes(value.encode("utf-8"))
             manifest = inputs / "manifest.json"
             entries = [{"statement": "statement.txt", "submission": name, "reference": "reference.cpp"}
-                       for name in ("wrong.cpp", "other.cpp")]
+                       for name in ("wrong.py", "other.cpp")]
             manifest.write_text(json.dumps(entries), encoding="utf-8")
             config = json.loads((ROOT / "profile.json").read_bytes())
+            config["modules"].update(input_validation=True, output_validation=True)
             config["tracing"]["enabled"] = False
             config["generation"] = {"strategies": {"logic": True, "boundary": False},
-                                    "max_rounds": 1, "max_unique_inputs": 2}
+                                    "max_rounds": 1, "max_unique_inputs": 2, "local_attempts": 1}
             profile = root / "profile.json"
             profile.write_text(json.dumps(config), encoding="utf-8")
             output = root / "result.jsonl"
@@ -74,9 +75,14 @@ class CollectorCliTests(unittest.TestCase):
             self.assertEqual(launched, [(hashlib.sha256(src.encode()).hexdigest(), ACCEPTED.encode())
                                         for src in (SUBMISSION, REFERENCE)])
             self.assertNotEqual(jobs.call_args_list[0].args[4], jobs.call_args_list[1].args[4])
+            self.assertEqual([c.args[1].report["language"] for c in jobs.call_args_list], ["py", "cpp"])
             self.assertEqual(calls.call_count, 11)
             for call in calls.call_args_list:
-                self.assertNotIn("Offline reference fixture", str(call.args[1]["messages"]))
+                request = call.args[1]
+                if request["response_format"]["json_schema"]["name"] == "generate":
+                    self.assertIn(REFERENCE, request["messages"][-1]["content"])
+                else:
+                    self.assertNotIn("Offline reference fixture", str(request["messages"]))
 
             lines = output.read_bytes().splitlines()
             self.assertEqual(len(lines), 2)

@@ -61,8 +61,11 @@ struct Capture {
     }
 };
 
-static void launch(const std::string& phase) {
-    if (phase == "compile") {
+static void launch(const std::string& phase, bool python) {
+    if (phase == "compile" && python) {
+        execl("/usr/bin/python3", "python3", "-IB", "-c",
+              "import py_compile; py_compile.compile('/job/main.py', cfile='/tmp/program', doraise=True)", nullptr);
+    } else if (phase == "compile") {
         execl("/usr/bin/g++", "g++", "-std=gnu++17", "-O2", "-pipe", "-DONLINE_JUDGE",
               "/job/main.cpp", "-o", "/tmp/program", nullptr);
     } else if (phase == "gcc_warnings" || phase == "gcc_analyzer") {
@@ -79,13 +82,16 @@ static void launch(const std::string& phase) {
         execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", "--input", nullptr);
     } else if (phase == "validator_syntax") {
         execl("/usr/bin/python3", "python3", "-IB", "/usr/local/lib/v2_validate.py", "--syntax-only", nullptr);
+    } else if (phase == "execute" && python) {
+        execl("/usr/bin/python3", "python3", "-IB", "/job/program.pyc", nullptr);
     } else if (phase == "execute") {
         execl("/job/program", "/job/program", nullptr);
     }
 }
 
 static int run(int argc, char** argv) {
-    if (argc != 6) throw std::runtime_error("expected phase, seconds, output bytes, executable bytes");
+    const bool python = argc == 7 && std::string(argv[6]) == "py";
+    if (argc != 6 && !python) throw std::runtime_error("invalid monitor arguments");
     const std::string phase = argv[1];
     const double seconds = std::stod(argv[2]);
     const size_t limit = std::stoul(argv[3]);
@@ -100,12 +106,11 @@ static int run(int argc, char** argv) {
     int out[2], err[2], startup[2];
     if (input < 0 || pipe2(out, O_CLOEXEC) || pipe2(err, O_CLOEXEC) || pipe2(startup, O_CLOEXEC))
         throw std::runtime_error("could not prepare input or output");
-    auto start = Clock::now();
     pid_t child = fork();
     if (child == 0) {
         setpgid(0, 0);
         if (dup2(input, 0) != -1 && dup2(out[1], 1) != -1 && dup2(err[1], 2) != -1)
-            launch(phase);
+            launch(phase, python);
         int failure = errno;
         (void)!write(startup[1], &failure, sizeof(failure));
         _exit(127);
@@ -115,6 +120,10 @@ static int run(int argc, char** argv) {
     if (fcntl(out[0], F_SETFL, O_NONBLOCK) < 0 || fcntl(err[0], F_SETFL, O_NONBLOCK) < 0)
         throw std::runtime_error("could not monitor output");
     Capture output_capture{out[0], "", false}, stderr_capture{err[0], "", false};
+    // The CLOEXEC pipe closes on successful exec. Container startup and fork are outside the wall limit.
+    struct pollfd ready{startup[0], POLLIN, 0};
+    if (poll(&ready, 1, 10000) <= 0) throw std::runtime_error("child startup deadline");
+    auto start = Clock::now();
     int status = 0;
     struct rusage usage{};
     bool timeout = false;

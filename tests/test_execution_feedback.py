@@ -44,6 +44,7 @@ def fixture_validators(kind, *args):
 
 def fixture_run(state):
     cfg = config(["boundary", "compiler_guided"], rounds=2, budget=4)
+    cfg["repairs"]["input"] = 0
     boundary = iter(["bad", "0\n"])
     signed = iter(["-1\n", "2\n"])
 
@@ -93,9 +94,10 @@ class DockerFeedbackTests(unittest.TestCase):
             clean = run(STATEMENT, "int main(){}", config(["compiler_guided"]), state,
                         agent_factory=agents, validator_factory=fixture_validators)
             self.assertEqual((clean["diagnostic_builds"], clean["ordinary_builds"], model.requests), (2, 0, []))
+            values = iter(("0", "1", "2"))
             model = Model({"boundary": lambda _: {"candidates": [
-                {"input": s, "hypothesis": "Check equality."} for s in ("0", "1", "2")]}})
-            failed = run(STATEMENT, "int main({}", config(["boundary"], 1, 3), state,
+                {"input": next(values), "hypothesis": "Check equality."}]}})
+            failed = run(STATEMENT, "int main({}", config(["boundary"], 3, 3), state,
                          agent_factory=agents, validator_factory=fixture_validators)
             self.assertEqual((failed["status"], failed["ordinary_builds"], failed["submission_jobs"],
                               failed["execution_count"]), ("compile_error", 1, 3, 0))
@@ -113,29 +115,29 @@ class DockerFeedbackTests(unittest.TestCase):
                 self.assertEqual(report["status"], "semantic_unknown", report.get("error"))
                 self.assertEqual([report[k] for k in ("ordinary_builds", "submission_jobs", "execution_count",
                                                        "diagnostic_builds", "feedback_calls", "judge_calls")],
-                                 [1, 3, 3, 2, 2, 1])
+                                 [2, 3, 3, 2, 4, 1])
                 first, *eligible = report["drafts"]
                 self.assertEqual(first["status"], "input_rejected")
                 self.assertNotIn("sandbox", first)
                 self.assertEqual(eligible[0]["diagnostic_id"], report["diagnostics"]["selected"][0]["diagnostic_id"])
                 builds = {a["sandbox"]["build_id"] for a in eligible}
-                self.assertEqual(len(builds), 1)
+                self.assertEqual(len(builds), 2)
                 self.assertFalse(builds & build_ids)
                 build_ids.update(builds)
                 self.assertEqual(len({a["sandbox"]["binary_sha256"] for a in eligible}), 1)
-                self.assertEqual(len({a["sandbox"]["execute"]["container"] for a in eligible}), 3)
-                self.assertEqual(report["rounds"][-1]["feedback"]["status"], "unavailable")
+                self.assertEqual(len({a["sandbox"]["execute"]["container"] for a in eligible}), 2)
+                self.assertEqual(report["exchanges"][-1]["feedback"]["status"], "unavailable")
                 previous = []
                 for name in ("boundary", "compiler_guided"):
                     one, two = [r for op, r in model.requests if op == name]
                     self.assertEqual(request_block(one, "Prior round feedback")["records"], [])
                     previous.append(request_block(two, "Prior round feedback"))
-                self.assertEqual(*previous)
-                std = previous[0]["records"][1]
+                self.assertNotEqual(*previous)
+                std = previous[1]["records"][0]
                 self.assertEqual((std["candidate_id"], std["execution_status"], std["status"], std["stdout"]["content"]),
                                  ("c0002", "normal", "semantic_unknown", "0\n"))
                 self.assertIsNotNone(std["elapsed_ms"])
-                self.assertEqual(previous[0]["comments"], [{"round": 1, "comment": COMMENT}])
+                self.assertEqual(previous[1]["feedback"]["comment"], COMMENT)
                 judge, = [r for op, r in model.requests if op == "judge"]
                 for card in request_block(judge, "Candidate records"):
                     self.assertIn("ordinary-build-evidence", card["streams"]["compiler.stderr"]["content"])
@@ -146,7 +148,7 @@ class DockerFeedbackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             build = runner.compile_program("int main(){}", root)
-            for supplied, expected in [(256, 256), (976, 976), (1024, 1024), (4096, 2048), (None, 2048)]:
+            for supplied, expected in [(256, 256), (976, 976), (1024, 1024), (4096, 4096), (None, 2048)]:
                 directory = root / str(supplied)
                 directory.mkdir()
                 statement = "" if supplied is None else f"Memory Limit: {supplied} MiB"
@@ -154,7 +156,7 @@ class DockerFeedbackTests(unittest.TestCase):
                 self.assertEqual(result["status"], "normal")
                 obs = result["execute"]
                 limit = obs["limits"]["memory_mib"]
-                self.assertEqual((limit["statement"], limit["configured_ceiling"], limit["value"]), (supplied, 2048, expected))
+                self.assertEqual((limit["statement"], limit["profile_fallback"], limit["value"]), (supplied, 2048, expected))
                 self.assertEqual(obs["docker_memory_bytes"], expected * 1024**2)
             archive = ROOT / "reports/trickybugs50-paired-20261126T182347Z-3fe5c24/controls/arc100_d.json"
             saved = json.loads(archive.read_bytes())

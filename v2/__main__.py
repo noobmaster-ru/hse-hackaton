@@ -8,6 +8,7 @@ import signal
 import sys
 
 from .cli import add_profile_arguments, dispatch_collection, load_profile
+from .language import Language
 from .pipeline import run
 
 
@@ -17,9 +18,11 @@ def interrupt(signum, frame):
 
 def main():
     root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="Propose one countertest for a C++ submission.")
+    parser = argparse.ArgumentParser(description="Propose one countertest for a C++ or Python submission.")
     parser.add_argument("statement", type=Path, help="UTF-8 problem statement")
-    parser.add_argument("source", type=Path, help="UTF-8 C++ source")
+    parser.add_argument("source", type=Path, help="UTF-8 C++ or Python source")
+    parser.add_argument("--reference", type=Path, help="reference source for in-search comparison")
+    parser.add_argument("--comparison", choices=("unknown", "exact", "tokens"), default="unknown")
     add_profile_arguments(parser)
     parser.add_argument("--state", type=Path, default=root / ".state")
     args = parser.parse_args()
@@ -29,7 +32,11 @@ def main():
         statement = args.statement.read_bytes().decode("utf-8")
         source = args.source.read_bytes().decode("utf-8")
         config = load_profile(args)
-        report = run(statement, source, config, args.state)
+        options = {"comparison": args.comparison} if args.comparison != "unknown" else {}
+        if args.reference:
+            options.update(reference=args.reference.read_bytes().decode("utf-8"),
+                           reference_language=Language.from_path(args.reference))
+        report = run(statement, source, config, args.state, language=Language.from_path(args.source), **options)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"Configuration or input error: {error}\n")
     directory = args.state.resolve() / "runs" / report["run_id"]

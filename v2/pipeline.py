@@ -1,4 +1,4 @@
-"""Trusted orchestration. Only the input gate can dispatch a submission."""
+"""Trusted orchestration for a single target and its contest reference."""
 
 import base64
 import hashlib
@@ -10,9 +10,10 @@ import uuid
 
 from .config import check_config
 from .contracts import statement_limits
-from .generation import (PROFILES, STRATEGIES, STREAMS, candidate_card, feedback_snapshot,
-                         round_record, source_diagnostics)
+from .generation import PROFILES, STRATEGIES, candidate_card, source_diagnostics
 from .roles import Agents, ProviderError, ResponseError, VALIDATOR_VERSION
+from .language import Language
+from .search import COMPARISONS, observation, search
 from .sandbox import Sandbox
 from .trace import Trace
 from .validators import StageFailure, accepted_validator, save_json
@@ -30,7 +31,9 @@ def stream_artifact(path):
 
 class Run:
     def __init__(self, statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
-                 *, validator_factory=accepted_validator, knowledge_target=None):
+                 *, validator_factory=accepted_validator, knowledge_target=None, language=Language.CPP,
+                 reference=None, reference_language=Language.CPP, target_id="target", problem_id=None,
+                 peers=None, comparison="unknown"):
         self.state = Path(state).resolve()
         run_id = uuid.uuid4().hex
         self.path = self.state / "runs" / run_id
@@ -38,10 +41,16 @@ class Run:
         self.config = config
         self.statement = statement
         self.source = source
+        self.reference = reference
+        self.reference_language = Language(reference_language)
+        self.target_id, self.peers, self.comparison = target_id, peers or {}, comparison
+        if target_id in self.peers or comparison not in COMPARISONS:
+            raise ValueError("Invalid target or comparison rule")
+        self.sandbox_factory = sandbox_factory
+        self.language = Language(language)
         self.trace = trace_factory(run_id, self.path, config)
         self.agents = agent_factory(config, self.trace)
         self.sandbox = sandbox_factory(config)
-        self.submission_build = None
         self.validators = {}
         self.validator_factory = validator_factory
         self.knowledge_target = knowledge_target
@@ -53,15 +62,16 @@ class Run:
                        "submission_jobs": 0, "execution_count": 0, "local_failure": False,
                        "stages": {}, "artifacts": {"log": "events.jsonl", "report": "report.json"},
                        "inputs": {}}
-        self.seen = {}
         self.diagnostics = []
-        self.call_number = 0
-        self.draft_number = 0
         self.report.update(eligible_candidate_ids=[], selected_candidate_id=None, selected_status=None, judge_calls=0,
                            ordinary_builds=0, diagnostic_builds=0, feedback_calls=0, python_jobs=0,
                            materializations=[], rounds=[], strategies={},
                            unique_inputs=0, completed_executions=0)
-        for name, value, filename in (("statement", statement, "statement.txt"), ("submission", source, "submission.cpp")):
+        self.report.update(target_id=target_id, problem_id=problem_id, comparison_rule=comparison, peer_ids=list(self.peers))
+        for name, value, filename in (("statement", statement, "statement.txt"), ("submission", source, f"submission.{self.language.value}"),
+                                      ("reference", reference, f"reference.{self.reference_language.value}")):
+            if value is None:
+                continue
             data = value.encode("utf-8")
             (self.path / filename).write_bytes(data)
             self.report["inputs"][name] = {"path": filename, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
@@ -75,6 +85,7 @@ class Run:
         self.checkpoint()
 
     def checkpoint(self):
+        self.report["provider_retries"] = getattr(self.agents, "retry_count", 0)
         self.report["model_calls"] = self.agents.call_count
         save_json(self.path / "report.json", self.report)
 
@@ -86,7 +97,7 @@ class Run:
             if not self.config["modules"][kind + "_validation"]:
                 continue
             name = kind + "_validator"
-            if kind == "output" and (not self.config["modules"]["submission"] or "input" not in self.validators):
+            if kind == "output" and not self.config["modules"]["submission"]:
                 self.stage(name, "skipped", reason="submission cannot run with these module switches")
                 self.stage("output_check", "skipped", reason="submission cannot run with these module switches")
                 continue
@@ -137,140 +148,7 @@ class Run:
             self.report["strategies"]["compiler_guided"].update(status="skipped", reason=reason)
         self.trace.event("gcc.selection", {"profiles": list(profiles)}, self.report["diagnostics"])
 
-    def observe(self, record, data, directory):
-        def event(name, inputs, outputs, started):
-            self.trace.event(name, {"candidate_id": record["candidate_id"], **inputs}, outputs, started=started)
-
-        if "input" not in self.validators:
-            record.update(status="unexecuted", validation={"status": "skipped", "reason": "disabled"},
-                          submission={"status": "skipped", "reason": "required input check disabled"})
-            return
-        started = time.time()
-        observed = self.sandbox.validate_input(self.validators["input"]["code"], data)
-        record["validation"] = observed
-        self.stage("input_check", observed["status"])
-        event("input.check", {"input": data, "sha256": record["sha256"]}, observed, started)
-        if observed["status"] == "reject":
-            record["status"] = "input_rejected"
-            record["submission"]["reason"] = "input rejected"
-            return
-        if observed["status"] != "accept":
-            record["status"] = "infrastructure_error" if observed["status"] == "infrastructure_error" else "validator_failure"
-            raise StageFailure(record["status"], f"Input check failed for {record['candidate_id']}")
-        if not self.config["modules"]["submission"]:
-            record.update(status="unexecuted", submission={"status": "skipped", "reason": "disabled"})
-            return
-        spec = self.validators["input"]["spec"]
-        limits = statement_limits(self.statement, spec)
-        job = self.report["submission_jobs"] + 1
-        self.stage("submission", "dispatching", candidate_id=record["candidate_id"])
-        record.update(status="interrupted", submission_jobs=1, execution_count=None, submission={"status": "dispatching"})
-        self.report.update(status="interrupted", execution_count=None, submission_jobs=job)
-        save_json(directory / "result.json", record)
-        self.checkpoint()
-        started = time.time()
-        event("sandbox.dispatch", {"input": record["path"], "sha256": record["sha256"], "statement_limits": limits},
-              {"job": job}, started)
-        if self.submission_build is None:
-            build_dir = self.path / "builds" / "submission"
-            build_dir.mkdir(parents=True)
-            self.report["ordinary_builds"] += 1
-            self.checkpoint()
-            self.submission_build = self.sandbox.compile_program(self.source, build_dir)
-            self.trace.event("sandbox.build", {"role": "submission"}, self.submission_build.report)
-        result = self.sandbox.execute_program(self.submission_build, data, limits, directory)
-        count = result["execution_count"]
-        if count is not None:
-            self.report["completed_executions"] += count
-        self.report.update(status="collecting", execution_count=None if count is None else self.report["completed_executions"])
-        record.update(sandbox=result, status=result["status"], execution_count=count, submission={"status": result["status"]})
-        self.stage("submission", result["status"])
-        streams = {}
-        for name in STREAMS:
-            path = (directory / result.get("artifacts", {}).get(name, name)).resolve()
-            if path.is_file():
-                record["artifacts"][name] = path.relative_to(self.path).as_posix()
-                streams[name] = stream_artifact(path)
-        event("sandbox.result", {"job": job}, {**result, "streams": streams}, started)
-        self.checkpoint()
-        if result["status"] in ("interrupted", "infrastructure_error"):
-            raise StageFailure(result["status"], f"Submission job {job}: {result['status']}")
-        if result["status"] != "normal":
-            record["output_check"]["reason"] = result["status"]
-            return
-        if "output" not in self.validators:
-            record.update(status="semantic_unknown", output_check={"status": "skipped", "reason": "disabled"})
-            return
-        started = time.time()
-        output = (directory / "program.output").read_bytes()
-        result = self.sandbox.validate(self.validators["output"]["code"], data, output)
-        record["output_check"] = result
-        self.stage("output_check", result["status"])
-        event("output.check", {"output": output, "input_sha256": record["sha256"]}, result, started)
-        record["status"] = {"accept": "semantic_unknown", "reject": "structural_failure",
-                            "infrastructure_error": "infrastructure_error", "crash": "validator_failure"}[result["status"]]
-        if record["status"] in ("infrastructure_error", "validator_failure"):
-            raise StageFailure(record["status"], f"Output check failed for {record['candidate_id']}")
-
-    def register(self, proposal, context):
-        self.draft_number += 1
-        origin = {**context, "draft_id": f"p{self.draft_number:04}", "hypothesis": proposal["hypothesis"]}
-        for field in ("diagnostic_id", "pattern_id", "recipe_id"):
-            if field in proposal:
-                origin[field] = proposal[field]
-        if "generator_code" in proposal:
-            directory = self.path / "generation" / origin["draft_id"]
-            directory.mkdir(parents=True)
-            started = time.time()
-            self.report["python_jobs"] += 1
-            self.checkpoint()
-            result, data = self.sandbox.materialize(proposal["generator_code"], directory)
-            origin.update(target=proposal["target"], generator=(directory / "generator.py").relative_to(self.path).as_posix())
-            result_path = directory / "result.json"
-            save_json(result_path, result)
-            self.report["materializations"].append({**origin, "status": result["status"],
-                                                   "result_path": result_path.relative_to(self.path).as_posix()})
-            streams = {k: stream_artifact(directory / v) for k, v in result["artifacts"].items()}
-            self.trace.event("stress.materialize", {**origin, "code": proposal["generator_code"]},
-                             {**result, "streams": streams}, started=started)
-            if result["status"] == "infrastructure_error":
-                raise StageFailure("infrastructure_error", "Stress materialization unavailable")
-            if data is None:
-                return None
-        else:
-            data = proposal["input"].encode()
-        origin.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
-        if data in self.seen:
-            if context["strategy"] == "knowledge_guided":
-                self.knowledge.record(origin, "duplicate", first_candidate_id=self.seen[data])
-            self.trace.event("candidate.duplicate", origin, {"first_candidate_id": self.seen[data]})
-            return None
-        cid = f"c{len(self.seen) + 1:04}"
-        self.seen[data] = cid
-        self.report["unique_inputs"] = len(self.seen)
-        directory = self.path / "attempts" / cid
-        directory.mkdir(parents=True)
-        (directory / "input").write_bytes(data)
-        record = {**origin, "candidate_id": cid, "path": f"attempts/{cid}/input",
-                  "result_path": f"attempts/{cid}/result.json", "execution_count": 0, "submission_jobs": 0,
-                  "submission": {"status": "skipped", "reason": "not dispatched"},
-                  "output_check": {"status": "skipped", "reason": "submission did not run"}, "artifacts": {}}
-        self.report["drafts"].append(record)
-        self.trace.event("candidate.register", origin, {"candidate_id": cid, "path": record["path"]})
-        try:
-            self.observe(record, data, directory)
-        finally:
-            if context["strategy"] == "knowledge_guided":
-                self.knowledge.record(origin, record.get("status", "interrupted"), candidate_id=cid,
-                                      repaired="parent_id" in context)
-            save_json(directory / "result.json", record)
-            self.checkpoint()
-        return record
-
-    def proposals(self, strategy, number, snapshot, quota, parent=None):
-        self.call_number += 1
-        context = {"round": number, "strategy": strategy, "call_id": f"g{self.call_number:04}"}
-        evidence = {"Prior round feedback": snapshot}
+    def ask(self, strategy, context, evidence, quota, parent=None):
         ids = None
         if strategy == "compiler_guided":
             diagnostics = self.diagnostics if parent is None else [
@@ -291,10 +169,9 @@ class Run:
                 self.trace.event("generator.proposal", {**context, "quota": quota},
                                  {"count": 0, "status": "skipped",
                                   "reason": self.knowledge.report.get("reason", "no_applicable_bundle")})
-                return []
+                return [], "no_applicable_bundle"
             knowledge_evidence, bindings = prepared
-            # Current observations already carry their actual submission stdout and provenance.
-            evidence.pop("Prior round feedback")
+            # Keep the addressed reply alongside the retrieved examples.
             evidence.update(knowledge_evidence)
         self.report["strategies"][strategy]["calls"] += 1
         try:
@@ -309,67 +186,10 @@ class Run:
                 self.knowledge.record(context, "malformed_response")
             self.trace.event("generator.proposal", {**context, "quota": quota},
                              {"count": 0, "status": "malformed_response", "reason": str(error)})
-            return []
+            return [], "malformed_response"
         self.trace.event("generator.proposal", {**context, "quota": quota},
                          {"count": len(drafts), "status": disposition})
-        return [record for draft in drafts if (record := self.register(draft, context)) is not None]
-
-    def collect(self, active):
-        cfg = self.config["generation"]
-        cursor = 0
-        records, comments = [], []
-        for number in range(1, cfg["max_rounds"] + 1):
-            remaining = cfg["max_unique_inputs"] - len(self.seen)
-            rounds_left = cfg["max_rounds"] - number + 1
-            quota = (remaining + rounds_left - 1) // rounds_left
-            ceiling = len(self.seen) + quota
-            snapshot = feedback_snapshot(records, comments)
-            first = len(self.report["drafts"])
-            order = active[cursor:] + active[:cursor]
-            info = {"round": number, "quota": quota, "remaining_before": remaining, "calls": []}
-            self.report["rounds"].append(info)
-            self.trace.event("round.start", info, {"order": order, "snapshot": snapshot})
-            rejects = []
-            for index, strategy in enumerate(order):
-                free = ceiling - len(self.seen)
-                if not free:
-                    break
-                capacity = max(1, free - len(order[index + 1:]))
-                slots = min(3, capacity) if strategy == "boundary" else 1
-                if strategy == "knowledge_guided":
-                    slots = min(self.config["knowledge"]["max_candidates_per_call"], capacity)
-                info["calls"].append(strategy)
-                originals = self.proposals(strategy, number, snapshot, slots)
-                rejects.extend(d for d in originals if d["status"] == "input_rejected")
-            if quota < len(active):
-                cursor = (cursor + len(info["calls"])) % len(active)
-            for original in rejects:
-                parent = original
-                for _ in range(self.config["repairs"]["input"]):
-                    if len(self.seen) >= ceiling:
-                        break
-                    repaired = self.proposals(parent["strategy"], number, snapshot, 1, parent)
-                    if not repaired or repaired[0]["status"] != "input_rejected":
-                        break
-                    parent = repaired[0]
-            info["remaining_after"] = cfg["max_unique_inputs"] - len(self.seen)
-            current = [round_record(self.path, d) for d in self.report["drafts"][first:]]
-            records.extend(current)
-            observations = feedback_snapshot(current, [])
-            self.report["feedback_calls"] += 1
-            self.checkpoint()
-            try:
-                comment = self.agents.round_feedback(self.statement, self.source, number, observations)
-                info["feedback"] = {"status": "ok", "comment": comment}
-                comments.append({"round": number, "comment": comment})
-            except (ProviderError, ResponseError) as exc:
-                info["feedback"] = {"status": "unavailable", "reason": str(exc)[:256]}
-            self.trace.event("round.feedback", {"round": number, "observations": observations}, info["feedback"])
-            self.trace.event("round.end", {"round": number}, info)
-            self.checkpoint()
-            if not info["remaining_after"]:
-                return "unique_input_budget"
-        return "max_rounds"
+        return drafts, disposition
 
     def process(self):
         flags = self.config["generation"]["strategies"]
@@ -382,33 +202,45 @@ class Run:
             self.stage("selection", "skipped", reason="empty pool")
             return "no_candidate"
         self.prepare()
+        self.limits = statement_limits(self.statement, self.validators.get("input", {}).get("spec"))
+        if flags["differential"] and (not self.peers or self.reference is None):
+            self.report["strategies"]["differential"].update(status="skipped", reason=(
+                "no_peer_submissions" if not self.peers else "missing_reference"))
         if flags["compiler_guided"]:
-            self.diagnostic_evidence()
+            if self.language == Language.CPP:
+                self.diagnostic_evidence()
+            else:
+                self.report["strategies"]["compiler_guided"].update(status="skipped", reason="requires_cpp")
         if flags["knowledge_guided"]:
             from .knowledge.strategy import KnowledgeStrategy
             self.report["knowledge"] = {}
             self.knowledge = KnowledgeStrategy(self.config["knowledge"], self.knowledge_target, self.report["knowledge"],
                                                self.statement, self.source)
+            self.knowledge.prepare_bundle(self)
             if self.knowledge.report["status"] == "skipped":
                 self.report["strategies"]["knowledge_guided"].update(status="skipped", reason=self.knowledge.report["reason"])
             self.trace.event("knowledge.snapshot", {"usage_mode": self.config["knowledge"]["usage_mode"]},
                              self.report["knowledge"].copy())
         active = [k for k, s in self.report["strategies"].items() if s["status"] == "enabled"]
         self.stage("generation", "started")
-        self.report["stop_reason"] = self.collect(active) if active else next(
+        self.report["stop_reason"] = search(self, active) if active else next(
             info["reason"] for name, info in self.report["strategies"].items() if flags[name])
         self.stage("generation", "completed", reason=self.report["stop_reason"])
-        pool = {d["candidate_id"]: d for d in self.report["drafts"] if d["status"] != "input_rejected"}
+        pool = {d["candidate_id"]: d for d in self.report["drafts"] if d["status"] not in ("input_rejected", "validator_failure")}
         self.report["eligible_candidate_ids"] = list(pool)
         if not pool:
             self.stage("selection", "skipped", reason="empty pool")
-            return "input_rejected" if self.seen else "no_candidate"
+            return self.report["drafts"][-1]["status"] if self.report["drafts"] else "no_candidate"
         self.stage("selection", "started")
-        cards = [candidate_card(self.path, d) for d in pool.values()]
+        confirmed = {cid: d for cid, d in pool.items() if d["comparison"]["verdict"] == "confirmed"}
+        selection = confirmed or pool
+        cards = [dict(candidate_card(self.path, d), comparison=d["comparison"],
+                      reference_result=observation(self.path, d["reference"]) if d["reference"] else None)
+                 for d in selection.values()]
         self.report["judge_calls"] = 1
         self.checkpoint()
         selected = self.agents.select(self.statement, self.source, cards)
-        if selected not in pool:
+        if selected not in selection:
             raise ResponseError("Judge selected an unknown candidate")
         record = pool[selected]
         self.trace.event("judge.selection", {"eligible_candidate_ids": list(pool)}, {"selected_candidate_id": selected})
@@ -416,13 +248,13 @@ class Run:
         selected_sandbox = record.get("sandbox")
         if selected_sandbox is not None:
             selected_sandbox = {**selected_sandbox, "artifacts": dict(record["artifacts"])}
-        self.report.update(selected_candidate_id=selected, selected_status=record["status"], priority=1,
+        self.report.update(error_confirmation=record["error_confirmation"], selected_comparison=record["comparison"], selected_candidate_id=selected, selected_status=record["status"], priority=1,
                            hypothesis=record["hypothesis"], sandbox=selected_sandbox,
                            validation={"input": record["validation"], "output": record["output_check"]})
-        for stage, observation in (("input_check", record["validation"]), ("submission", record["submission"]),
+        for stage, outcome in (("input_check", record["validation"]), ("submission", record["submission"]),
                                    ("output_check", record["output_check"])):
-            self.stage(stage, observation["status"], candidate_id=selected,
-                       **{k: observation[k] for k in ("reason", "rule") if k in observation})
+            self.stage(stage, outcome["status"], candidate_id=selected,
+                       **{k: outcome[k] for k in ("reason", "rule") if k in outcome})
         for name, path in record["artifacts"].items():
             shutil.copyfile(self.path / path, self.path / name)
             self.report["artifacts"][name] = name
@@ -455,7 +287,7 @@ class Run:
                 if info["status"] in ("started", "dispatching"):
                     self.stage(stage, status, detail=detail)
         self.report.update(status=status, finished_at=time.time(),
-                           local_failure=status in ("runtime_error", "contest_limit", "structural_failure"))
+                           local_failure=status in ("output_mismatch", "runtime_error", "contest_limit", "structural_failure"))
         self.trace.event("run.disposition", {"stages": self.report["stages"], "artifacts": self.report["artifacts"]},
                          {"status": status, "local_failure": self.report["local_failure"],
                           **{key: self.report[key] for key in ("execution_count", "submission_jobs", "python_jobs",
@@ -468,7 +300,11 @@ class Run:
 
 
 def run(statement, source, config, state, *, agent_factory=Agents, sandbox_factory=Sandbox, trace_factory=Trace,
-        validator_factory=accepted_validator, knowledge_target=None):
+        validator_factory=accepted_validator, knowledge_target=None, language=Language.CPP,
+        reference=None, reference_language=Language.CPP, target_id="target", problem_id=None,
+        peers=None, comparison="unknown"):
     config = check_config(config)
     return Run(statement, source, config, state, agent_factory, sandbox_factory, trace_factory,
-               validator_factory=validator_factory, knowledge_target=knowledge_target).finish()
+               validator_factory=validator_factory, knowledge_target=knowledge_target, language=language,
+               reference=reference, reference_language=reference_language, target_id=target_id, problem_id=problem_id,
+               peers=peers, comparison=comparison).finish()

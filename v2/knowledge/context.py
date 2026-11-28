@@ -72,7 +72,7 @@ def build_bundle(snapshot, settings, ranking, presented, round_number):
                 if kind == "recipes":
                     child = _pick(row, "id name preconditions construction_steps validity_constraints non_applicable_when verification_hint knowledge_status")
                 else:
-                    child = _pick(row, "id evidence_status")
+                    child = _pick(row, "id evidence_status archive_observation")
                     child.update(_pick(row["bug"], "root_cause_status generalization"))
                     if row["problem"]["summary"]:
                         child["problem_summary"] = row["problem"]["summary"]

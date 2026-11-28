@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 import tempfile
 
+from .language import Language
+
 
 INPUTS = ("statement", "submission", "reference")
 TEXT_FIELDS = ("statement", "candidate_input", "hypothesis")
@@ -18,6 +20,12 @@ class ManifestEntry:
     statement: str | None
     submission: str | None
     reference: str | None
+    submission_language: Language = Language.CPP
+    reference_language: Language = Language.CPP
+    problem_id: str | None = None
+    target_id: str | None = None
+    peers: dict | None = None
+    comparison: str = "unknown"
 
 
 def _guard_output(source, output):
@@ -49,6 +57,7 @@ def load_manifest(path, output):
         raise ValueError("Expected a JSON array of manifest entries")
 
     file_entries = []
+    groups = {}
     for index, entry in enumerate(entries, 1):
         if not isinstance(entry, dict):
             raise ValueError(f"Expected an object at manifest entry {index}")
@@ -61,19 +70,42 @@ def load_manifest(path, output):
                 raise ValueError(f"Expected a file path or null at manifest entry {index} {field}")
             files[field] = path.parent / value
             _guard_output(files[field], output)
-        file_entries.append(files)
+        group, target = entry.get("problem_id"), entry.get("target_id")
+        rule = entry.get("comparison", "unknown")
+        if rule not in ("unknown", "tokens", "exact"):
+            raise ValueError(f"Unknown comparison at entry {index}")
+        if group is not None or target is not None:
+            if not all(isinstance(v, str) and v.strip() and len(v.encode()) <= 256 for v in (group, target)):
+                raise ValueError("Grouped entries require both problem_id and target_id")
+            if any(k not in files for k in INPUTS):
+                raise ValueError("Grouped entries require statement, submission and reference")
+            identity = (files["statement"].resolve(), files["reference"].resolve(), rule)
+            common, members = groups.setdefault(group, (identity, {}))
+            if common != identity or target in members:
+                raise ValueError(f"Inconsistent group or repeated target in {group}")
+            members[target] = files["submission"]
+        file_entries.append((files, group, target, rule))
 
-    for index, files in enumerate(file_entries, 1):
-        yield ManifestEntry(**{
-            field: _read_source(files[field], index, field) if field in files else None
-            for field in INPUTS
-        })
+    for index, (files, group, target, rule) in enumerate(file_entries, 1):
+        sources = {field: _read_source(files[field], index, field) if field in files else None
+                   for field in INPUTS}
+        peers = {}
+        if group is not None:
+            for name, member in groups[group][1].items():
+                if name != target:
+                    source = _read_source(member, index, "peer")
+                    if source is None:
+                        raise ValueError(f"Missing peer source for {name}")
+                    peers[name] = {"source": source, "language": Language.from_path(member)}
+        yield ManifestEntry(**sources, problem_id=group, target_id=target, peers=peers, comparison=rule,
+                            submission_language=Language.from_path(files.get("submission", "")),
+                            reference_language=Language.from_path(files.get("reference", "")))
 
 
 def _encode_row(row):
-    if set(row) != {*TEXT_FIELDS, *STREAM_FIELDS}:
+    if set(row) not in ({*TEXT_FIELDS, *STREAM_FIELDS}, {*TEXT_FIELDS, *STREAM_FIELDS, "problem_id", "target_id"}):
         raise ValueError("Dataset rows must have exactly the five collector fields")
-    result = {}
+    result = {k: row[k] for k in ("problem_id", "target_id") if k in row}
     for field in TEXT_FIELDS:
         value = row[field]
         if value is not None and not isinstance(value, str):

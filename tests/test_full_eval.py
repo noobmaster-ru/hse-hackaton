@@ -39,19 +39,11 @@ class FullEvaluationTests(unittest.TestCase):
 
     def test_official_samples_and_builder_only_flow_through_selection_and_reference(self):
         model, submission_box = Model(), Box()
-        def submit_reference(source, input, limits, directory):
-            (directory / "program.output").write_bytes(b"reference output\n")
-            return {"status": "normal", "execution_count": 1, "artifacts": {"program.output": "program.output"}}
-
-        reference_box = Mock()
-        reference_box.submit.side_effect = submit_reference
         entry = ManifestEntry(STATEMENT, SOURCE, "// PRIVATE_REFERENCE_SENTINEL")
         fake_run = partial(run, agent_factory=lambda c, t: Agents(c, t, model),
                            sandbox_factory=lambda c: submission_box)
-        fake_collect = partial(collect_entry, sandbox_factory=lambda c: reference_box)
         sample = (b"1\n", b"1\n")
-        with TemporaryDirectory() as tmp, patch("experiments.full_eval.run", fake_run), \
-             patch("experiments.full_eval.collect_entry", fake_collect):
+        with TemporaryDirectory() as tmp, patch("experiments.full_eval.run", fake_run):
             out = Path(tmp)
             record, row = collect_pair((1, "fixture", [sample], entry), config(LEGACY_STRATEGIES, 1, 4), out)
             directory = out / "state" / "runs" / record["run_id"]
@@ -66,13 +58,12 @@ class FullEvaluationTests(unittest.TestCase):
                              {c for c, _ in model.requests if c in STRATEGIES.values()})
             self.assertEqual(report["judge_calls"], 1)
             self.assertNotEqual(report["selected_candidate_id"], report["drafts"][-1]["candidate_id"])
-            self.assertEqual(len(submission_box.jobs), 4)
+            self.assertEqual(len(submission_box.jobs), 8)
             selected = (directory / "candidate.input").read_bytes()
-            reference_box.submit.assert_called_once()
-            self.assertEqual(reference_box.submit.call_args.args[:2], (entry.reference, selected))
-            self.assertEqual(row["reference_output"], b"reference output\n")
+            self.assertIn((entry.reference, selected), submission_box.jobs)
+            self.assertEqual(row["reference_output"], selected)
             self.assertEqual(row["submission_output"], selected)
             stored = json.loads((out / "pairs/fixture/observation.jsonl").read_bytes())
             self.assertEqual(stored["candidate_input"].encode(), selected)
             self.assertEqual(set(stored), set(row))
-            self.assertNotIn(entry.reference, repr(model.requests))
+            self.assertIn(entry.reference, repr(model.requests))

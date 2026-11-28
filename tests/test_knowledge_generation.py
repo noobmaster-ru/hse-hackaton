@@ -36,7 +36,7 @@ class PatternIndex:
                 "warnings": [], "excluded_counts": {}}
 
     def bundle(self, ranking, presented, number):
-        ids = [p for p in self.pattern_ids if p not in presented][:1]
+        ids = [p for p in self.pattern_ids if p not in presented]
         recipes = [p.replace("P-", "R-") for p in ids]
         data = {"bundles": [{"pattern": {"id": p, "name": "Synthetic mathematical pattern"},
                              "recipes": [{"id": r}], "cases": []} for p, r in zip(ids, recipes)]}
@@ -95,9 +95,9 @@ class KnowledgeGenerationTests(unittest.TestCase):
                 check_config({**cfg, "knowledge": {key: invalid}})
         with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
             result = self.execute(cfg)
-        self.assertEqual(result["knowledge"]["profiler_calls"], 0)
+        self.assertEqual(result["knowledge"]["profiler_calls"], 1)
         self.assertEqual(result["execution_count"], 1)
-        self.assertEqual(self.requests("knowledge_guided"), [])
+        self.assertEqual(len(self.requests("knowledge_guided")), 1)
 
     def test_missing_snapshot_skips_only_enabled_knowledge(self):
         for names in (["knowledge_guided"], ["knowledge_guided", "logic"]):
@@ -122,23 +122,23 @@ class KnowledgeGenerationTests(unittest.TestCase):
 
     def test_stateless_rounds_quota_export_and_measured_stdout(self):
         cfg = config(["knowledge_guided"], 3, 6)
-        answers = iter([batch(candidate("7\r\n", recipe="R-count"), candidate("8")),
-                        batch(candidate("9\n", "P-order", "R-order"))])
+        answers = iter([batch(candidate("7\r\n", recipe="R-count")),
+                        batch(candidate("9\n", "P-order", "R-order")), batch()])
         target = {"canonical_id": "synthetic:counting", "strict_benchmark": True,
                   "reference": "TARGET_REFERENCE_MUST_STAY_OFFLINE"}
         with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
             result = self.execute(cfg, {"knowledge_guided": lambda _: next(answers)}, target)
         self.assertEqual(result["status"], "semantic_unknown", result.get("error"))
         self.assertEqual(result["knowledge"]["profiler_calls"], 1)
-        self.assertEqual(result["knowledge"]["generator_calls"], 2)
-        self.assertEqual([d["pattern_id"] for d in result["drafts"]], ["P-count", "P-count", "P-order"])
-        self.assertEqual([d["recipe_id"] for d in result["drafts"]], ["R-count", None, "R-order"])
+        self.assertEqual(result["knowledge"]["generator_calls"], 3)
+        self.assertEqual([d["pattern_id"] for d in result["drafts"]], ["P-count", "P-order"])
+        self.assertEqual([d["recipe_id"] for d in result["drafts"]], ["R-count", "R-order"])
         self.assertEqual(result["knowledge"]["used_patterns"], ["P-count", "P-order"])
-        self.assertEqual(result["unique_inputs"], 3)
-        self.assertEqual((self.directory / "candidate.input").read_bytes(), b"8")
+        self.assertEqual(result["unique_inputs"], 2)
+        self.assertEqual((self.directory / "candidate.input").read_bytes(), b"9\n")
         calls = self.requests("knowledge_guided")
-        self.assertEqual([len(c["messages"]) for c in calls], [2, 2])
-        self.assertEqual(calls[0]["response_format"]["json_schema"]["schema"]["properties"]["candidates"]["maxItems"], 2)
+        self.assertEqual([len(c["messages"]) for c in calls], [2, 2, 2])
+        self.assertEqual(calls[0]["response_format"]["json_schema"]["schema"]["properties"]["candidates"]["maxItems"], 1)
         second = calls[1]["messages"][-1]["content"]
         for key in ("c0001", '"stdout"', "semantic_unknown", r"7\r\n", "P-order"):
             self.assertIn(key, second)
@@ -150,6 +150,37 @@ class KnowledgeGenerationTests(unittest.TestCase):
                 self.assertNotIn("P-count", str(request))
             if op == "knowledge_profile":
                 self.assertNotIn("P-count", str(request))
+
+    def test_real_top_ten_are_in_every_request_and_last_card_can_be_selected(self):
+        cfg = config(["knowledge_guided"], 2, 2)
+        cfg["knowledge"] = {"path": "knowledge_trickybugs"}
+        expected = None
+
+        def choose_tenth(request):
+            nonlocal expected
+            prompt = request["messages"][-1]["content"]
+            start = prompt.index("Retrieved Knowledge bundles (")
+            data, _ = json.JSONDecoder().raw_decode(prompt[prompt.index("{", start):])
+            cards = data["bundles"]
+            ids = [card["pattern"]["id"] for card in cards]
+            self.assertEqual(len(set(ids)), 10)
+            self.assertTrue(all(card["cases"] and card["recipes"] for card in cards))
+            fields = request["response_format"]["json_schema"]["schema"]["properties"]["candidates"]["items"]["properties"]
+            self.assertEqual(fields["pattern_id"]["enum"], ids)
+            if expected is not None:
+                self.assertEqual(expected, ids)
+                return batch()
+            expected = ids
+            return batch(candidate("7", ids[-1], cards[-1]["recipes"][0]["id"]))
+
+        profile = {**PROFILE, "search_queries": ["integer division with remainder and a boundary comparison"]}
+        result = self.execute(cfg, {"knowledge_profile": lambda _: profile, "knowledge_guided": choose_tenth})
+        self.assertEqual(result["status"], "semantic_unknown", result.get("error"))
+        knowledge = result["knowledge"]
+        self.assertEqual(expected, [r["pattern_id"] for r in knowledge["ranking"][:10]])
+        self.assertEqual(knowledge["generator_calls"], 2)
+        self.assertEqual(knowledge["used_patterns"], [expected[-1]])
+        self.assertEqual(len({r["bundle_id"] for r in knowledge["rounds"]}), 1)
 
     def test_repair_binds_exact_parent_and_deduplicates(self):
         cfg = config(["knowledge_guided"], 1, 3)
@@ -168,17 +199,17 @@ class KnowledgeGenerationTests(unittest.TestCase):
                 self.assertEqual(result["drafts"][0]["bundle_id"], result["drafts"][1]["bundle_id"])
                 self.assertEqual(result["drafts"][1]["parent_id"], result["drafts"][0]["draft_id"])
             else:
-                self.assertEqual(result["knowledge"]["outcomes"][-1]["status"], "malformed_response")
+                self.assertIn("malformed_response", [o["status"] for o in result["knowledge"]["outcomes"]])
         cfg = config(["knowledge_guided", "logic"], 1, 2)
         with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
             result = self.execute(cfg, {"knowledge_guided": lambda _: batch(candidate("02\r\n"))})
-        self.assertEqual(result["submission_jobs"], 1)
+        self.assertEqual(result["submission_jobs"], 2)
         self.assertEqual(result["knowledge"]["outcomes"][-1]["first_candidate_id"], "c0001")
         self.assertEqual(result["drafts"][0]["strategy"], "logic")
 
     def test_profile_fallback_malformed_batch_and_exhaustion(self):
         cfg = config(["knowledge_guided"], 3, 3)
-        cases = [batch(candidate("2"), candidate("3")),
+        cases = [batch(*(candidate(str(n)) for n in range(4))),
                  batch(candidate("2", "P-absent")), batch(candidate("2", recipe="R-order")),
                  batch({**candidate("2"), "script": "unused"})]
         for malformed in cases:
@@ -188,7 +219,7 @@ class KnowledgeGenerationTests(unittest.TestCase):
                 self.assertEqual(result["status"], "no_candidate", result.get("error"))
                 self.assertEqual(result["knowledge"]["profile_status"], "raw_fallback")
                 self.assertEqual(result["knowledge"]["profiler_calls"], 1)
-                self.assertEqual(result["knowledge"]["generator_calls"], 2)
+                self.assertEqual(result["knowledge"]["generator_calls"], 3)
                 self.assertEqual(result["submission_jobs"], 0)
 
     def test_recoverable_errors_are_local_and_global_auth_is_fatal(self):

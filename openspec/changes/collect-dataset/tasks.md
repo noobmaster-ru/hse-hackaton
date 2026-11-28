@@ -11,3 +11,6 @@
 - [x] Verify the full benchmark on a deterministic fixture with official samples, zero reviewer requests, all four generation strategies, selection and reference execution on the selected bytes.
 
 - [x] Support both published TrickyBugs cohort sizes, verify source digests and public sample counts, and pass public target identities to optional Knowledge search. Record the split mode in experiment metadata.
+- [x] Dispatch each program by its own filename and verify mixed Python/C++ jobs on the same input.
+
+- [x] Verify grouped manifest identities, judge-owned reference streams and export hashes through both CLI entry points in the role-search Docker acceptance.

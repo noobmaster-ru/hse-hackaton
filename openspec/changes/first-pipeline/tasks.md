@@ -85,3 +85,18 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Reopen a validator cache entry written on the server before deployment. The legacy configuration hit the same artifact with zero model calls. Hashing the same identity with each of the three provider/model pairs gave three distinct keys.
 - [x] Pass all 126 tests on the work server with `V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v`. The server log is `/root/hackathon_experiments/llm-profiles-1795811471177/final-regression.log`.
 - [x] Verify the GitHub integration with the knowledge-guided strategy enabled in the test suite. All 147 tests passed with Docker. Both launchers and their collection modes displayed the three profiles, and the validator fingerprint matched the previous main revision. Server log: `/root/hackathon_experiments/llm-publication-1795812412121/regression.log`.
+
+## Python submissions
+
+- [x] Select Python by filename, skip GCC diagnostics, and verify bytecode reuse and syntax failures in Docker.
+
+- [x] Build and verify the TrickyBugs-only research profile with all 2,219 cases, source-linked hypothesis cards and target exclusions. [Verification](../../../reports/trickybugs-only/REPORT.md)
+
+- [x] Present the ten highest-ranked Knowledge cards together in each generation request and verify selection of the tenth card through the pipeline.
+
+## Role-local execution and reference comparison
+
+- [x] Verify 18 and 12 addressed exchanges for three-round and two-round profiles with six applicable strategies, including an actual second-round request.
+- [x] Verify role isolation, overlapping execution, recovery after a program timeout and reference execution by the judge in the Linux Docker acceptance.
+- [x] Verify five distinct grouped targets, original input bytes and differential peer provenance; run all 156 regression tests with the matching Linux image.
+- [x] Record live model results and independent control runs separately in the [Problems50 report](../../../reports/problems50-openrouter-coder-next-20261128T071512Z/REPORT.md).

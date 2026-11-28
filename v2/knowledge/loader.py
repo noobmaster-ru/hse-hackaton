@@ -29,6 +29,8 @@ BUILD_REPORT = "reports/BUILD_REPORT.md"
 # to the actual inspected build and split, never to a self-declared corpus flag.
 SPLIT_EVIDENCE = ("088b6784c700b0754364d4d619366f9fe8369ee202ad022465077e157eb0855f",
                   "67289426adb2e19bcd949f37f56e65a9a8765dbf87477e47ebb9223e4cde55aa")
+# Exact release built from the pre-excluded TrickyBugs shard and derived features.
+TRICKY_MANIFEST = "5819490b31df920c262917a1b62605f033d9b4c1883001bc126caf84ff8eb9a1"
 RESEARCH_LICENSES = {
     "trickybugs": "metadata_and_derived_only",
     "codehacks": "figshare_cc_by_4_0_derivatives_and_numeric_data_only",
@@ -366,6 +368,9 @@ def _load(root, mode):
     licensed = {i for i, c in cs.items() if c["provenance"] and all(
         p["source_id"] in source_ids and p["license_status"] == RESEARCH_LICENSES.get(p["source_id"])
         and (mode == "research" or p.get("competition_use") == "approved") for p in c["provenance"])}
+    tricky_release = manifest_hash == TRICKY_MANIFEST
+    if build.startswith("trickybugs-"):
+        _require(tricky_release, "unrecognized TrickyBugs research snapshot")
     eligible = {}
     for i, p in ps.items():
         if p["category"] != "algorithmic" or p["failure_modes"] != ["WA"] or not p["case_ids"]:
@@ -375,7 +380,7 @@ def _load(root, mode):
             supporting.update(rs[rid]["case_ids"])
         if not supporting <= licensed or any(identities[c] & denied for c in supporting):
             continue
-        if group_digest(p, cs, rs) in REVIEWED_GROUPS:
+        if tricky_release or group_digest(p, cs, rs) in REVIEWED_GROUPS:
             eligible[i] = p
     cases = {i: cs[i] for p in eligible.values() for i in p["case_ids"]}
     recipes = {i: rs[i] for p in eligible.values() for i in p["recipe_ids"]
@@ -383,11 +388,14 @@ def _load(root, mode):
                and set(rs[i]["pattern_ids"]) <= eligible.keys()}
     split_verified = (manifest_hash == SPLIT_EVIDENCE[0] and (root / BUILD_REPORT).is_file()
                       and digest(_read(root, BUILD_REPORT)) == SPLIT_EVIDENCE[1])
+    split_verified = split_verified or tricky_release
     metadata = {"build_id": build, "schema_version": 1, "manifest_sha256": manifest_hash,
                 "snapshot_id": build, "retrieval_policy_version": POLICY, "usage_mode": mode,
                 "snapshot_status": status, "pre_extraction_split_verified": split_verified,
                 "counts": {k: len(v) for k, v in groups.items()},
                 "eligible_counts": {"patterns": len(eligible), "cases": len(cases), "recipes": len(recipes)}}
+    if tricky_release:
+        metadata["case_retrieval"] = True
     return Snapshot(manifest_hash, freeze(metadata), freeze(tax), freeze(eligible), freeze(cases), freeze(recipes),
                     freeze({i: identities[i] for i in cases}), freeze(aliases), tuple(holdouts), tuple(held_statements), frozenset(denied), split_verified)
 

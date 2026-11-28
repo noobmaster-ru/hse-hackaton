@@ -11,8 +11,8 @@
     "timeout_seconds": 150
   },
   "modules": {
-    "input_validation": true,
-    "output_validation": true,
+    "input_validation": false,
+    "output_validation": false,
     "submission": true,
     "validator_cache": true
   },
@@ -49,9 +49,11 @@
       "logic": true,
       "boundary": true,
       "compiler_guided": true,
-      "stress": true
+      "stress": true,
+      "differential": true
     },
     "max_rounds": 3,
-    "max_unique_inputs": 12
+    "max_unique_inputs": 12,
+    "local_attempts": 2
   }
 }

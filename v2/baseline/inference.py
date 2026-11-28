@@ -1,10 +1,11 @@
-"""Generate one candidate using only the problem statement and the submitted C++."""
+"""Generate one candidate using only the problem statement and the submitted source."""
 import hashlib
 import json
 from pathlib import Path
 import time
 import uuid
 
+from ..language import Language
 from ..provider import ProviderError, ResponseError
 from ..roles import Agents, VALIDATOR_VERSION
 from ..trace import Trace
@@ -25,7 +26,7 @@ class InferenceTrace(Trace):
         super().event(name, inputs, outputs, **kwargs)
 
 
-def infer(statement, submission, config, state, *, transport=None):
+def infer(statement, submission, config, state, *, transport=None, language=Language.CPP):
     """Persist one inference before returning. Reference and execution data have no input slot."""
     run_id = uuid.uuid4().hex
     directory = Path(state) / "runs" / run_id
@@ -38,7 +39,7 @@ def infer(statement, submission, config, state, *, transport=None):
               "configuration": trace.config}
     try:
         for key, filename, value in (("statement", "statement.txt", statement),
-                                     ("submission", "submission.cpp", submission)):
+                                     ("submission", f"submission.{Language(language).value}", submission)):
             if value is not None:
                 (directory / filename).write_bytes(value.encode("utf-8"))
                 artifacts[key] = filename

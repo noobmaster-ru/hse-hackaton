@@ -26,7 +26,9 @@ def main(argv=None):
             raise ValueError("Output would replace the runtime configuration")
         config = load_profile(args)
         entries = load_manifest(args.manifest, args.output)
-        rows = (collect_entry(entry.statement, entry.submission, entry.reference, config, args.state)
+        rows = (collect_entry(entry.statement, entry.submission, entry.reference, config, args.state,
+                              submission_language=entry.submission_language, reference_language=entry.reference_language,
+                              problem_id=entry.problem_id, target_id=entry.target_id, peers=entry.peers, comparison=entry.comparison)
                 for entry in entries)
         write_jsonl(args.output, rows)
     except (OSError, ValueError, KeyError, TypeError) as error:
