@@ -80,7 +80,7 @@ class ResidualScheduling(unittest.TestCase):
             self.assertTrue(names.isdisjoint({"read_submission", "generate_family", "run_family"}))
 
     def test_exhausted_target_budget_offers_shared_generation(self):
-        from harness.agent import Profile
+        from harness.profile import Profile
         engine = self.tools.engine
         engine.shared = 1
         engine.target_counts.update(engine.target_limits)
@@ -93,7 +93,7 @@ class ResidualScheduling(unittest.TestCase):
         self.assertIn("screen_families", offers)
 
     def test_attempt_against_spent_budget_recovers_with_one_shared_screen(self):
-        from harness.agent import Profile
+        from harness.profile import Profile
         engine = self.tools.engine
         engine.shared = 1
         engine.target_counts.update(engine.target_limits)

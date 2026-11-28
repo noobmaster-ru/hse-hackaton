@@ -2,7 +2,7 @@ import json
 import unittest
 from types import SimpleNamespace
 
-from harness.agent import Profile
+from harness.profile import Profile
 from harness.generated import ExperimentTools
 from harness.history import hse_view, wire_size
 from harness.tools.experiments import experiment_tools
