@@ -1,7 +1,7 @@
 """Live two-turn native tool protocol check on a synthetic math exercise."""
 import secrets
 from .agent import run_agent
-from .generated import tool
+from .tools.experiments import function
 
 
 class Smoke:
@@ -14,8 +14,8 @@ class Smoke:
                         "call submit_sum using the two returned integers and the exact returned ticket. "
                         "Those are the only two required actions."}
         self.tools = [
-            tool("observe_pair", "Get the two integers and their ticket.", {}, []),
-            tool("submit_sum", "Confirm the observation by returning its ticket and the sum of the two integers.",
+            function("observe_pair", "Get the two integers and their ticket.", {}, []),
+            function("submit_sum", "Confirm the observation by returning its ticket and the sum of the two integers.",
                  {"ticket": {"type": "string"}, "value": {"type": "integer"}}, ["ticket", "value"])]
 
     def dispatch(self, name, args):
