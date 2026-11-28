@@ -14,12 +14,12 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 
 #### Scenario: The programs produce different outputs
 - **WHEN** both programs emit output
-- **THEN** the reference field contains its own sandbox output and the submission field contains the original pipeline output, with at most one execution for that input. Selection never dispatches the winning input a second time.
+- **THEN** both fields contain the independent judge streams for the selected digest. The collector reads the recorded artifacts.
 
 #### Scenario: Independent reference build and limits
 
 - **WHEN** the judge receives a candidate
-- **THEN** compile the reference using its own language and apply the same effective execution limits as the generator. Store the input digest and original streams before selection. The collector uses this observation for export.
+- **THEN** compile the reference using its own language and apply the same effective execution limits as the generator. Store the input digest and streams for screening and final execution. The collector uses the final observation for export.
 
 #### Scenario: Stream representation
 - **WHEN** a stream is missing, captured as zero bytes or contains invalid UTF-8
@@ -27,12 +27,17 @@ The collector SHALL emit exactly `statement`, `candidate_input`, `hypothesis`, `
 
 #### Scenario: Manifest order and isolation
 - **WHEN** a manifest contains several entries, including duplicates
-- **THEN** preserve their order, run each entry independently and supply the reference source to all generators.
+- **THEN** preserve their order, replay compatible earlier inputs on each new target and supply the reference source and current observations if generation is needed.
+
+#### Scenario: A second manifest entry reuses a witness
+
+- **WHEN** the first target contributed an input and the second target reproduces a failure on it after a process restart
+- **THEN** emit the second target's own independently observed streams and original hypothesis, retain manifest order, and report zero new generator calls for the second run.
 
 #### Scenario: A judge selects the middle of several attempts
 
 - **WHEN** the selected attempt differs from the last draft
-- **THEN** resolve the selected ID, verify its exact input against candidate.input, and read its original hypothesis, output artifact and own execution count. Retain all five fields and the distinction between missing, empty and binary streams. Legacy reports without selected_candidate_id use the final draft and top-level execution information.
+- **THEN** resolve the selected ID, verify its exact input against candidate.input, and read its original hypothesis and the final judge's output artifact and execution count. Retain all five fields and the distinction between missing, empty and binary streams. Legacy reports without selected_candidate_id use the final draft and top-level execution information.
 
 #### Scenario: Full TrickyBugs50 experiment with validator review disabled
 

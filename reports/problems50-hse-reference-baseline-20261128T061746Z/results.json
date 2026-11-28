@@ -1,0 +1,2411 @@
+{
+  "pairs": 50,
+  "http_requests": 87,
+  "http_429": 37,
+  "model_responses": 50,
+  "candidates": 48,
+  "initial_verdicts": {
+    "no_candidate": 38,
+    "correct_on_input": 11,
+    "invalid_input": 1
+  },
+  "verdicts": {
+    "correct_on_input": 42,
+    "invalid_input": 6,
+    "no_candidate": 2
+  },
+  "confirmed": [],
+  "cases": {
+    "1-1": [
+      {
+        "stage": "batch",
+        "run_id": "d36deeb433014038913d4fa3fc95bded",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7602, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7602, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "2ddc2325d96e46e598951f00eb45b906",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-9d2b5799-0439-4066-89ce-fe61f3aa9503",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1741,
+          "total_tokens": 1810,
+          "completion_tokens": 69
+        },
+        "trace_status": "delivered",
+        "input_sha256": "81882fd12b184ab805d6408454167c153606e1c163c962038e17b7c7c85fad4e",
+        "input_bytes": 9,
+        "input_preview": "1 2 2 2 1",
+        "hypothesis": "The submission incorrectly assumes that the number of flats per floor can be derived directly from K2 and the known position (P2, N2) using integer division, ignoring cases where multiple valid flat-per-floor counts exist and failing to consider all possible configurations.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0127745,
+          "output_preview": "-1 -1\n",
+          "output_bytes": 6
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0311997,
+          "output_preview": "-1 -1\n",
+          "output_bytes": 6
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "1-2": [
+      {
+        "stage": "batch",
+        "run_id": "4ddac9f6dd7b47e7bd5ac01b4bbde4d1",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-3ca60661-a2dc-403f-9076-579ea6d51045",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1873,
+          "total_tokens": 1929,
+          "completion_tokens": 56
+        },
+        "trace_status": "delivered",
+        "input_sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "input_bytes": 10,
+        "input_preview": "1 1 1 1 1\n",
+        "hypothesis": "The submission incorrectly assumes that z must be at least 1 and uses an arbitrary upper bound (300) for z, missing valid solutions where z > 300.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0180355,
+          "output_preview": "1 1\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0175061,
+          "output_preview": "1 1\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "1-3": [
+      {
+        "stage": "batch",
+        "run_id": "131fa56455cd493a986b3edf703d640b",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-d0f50708-f6b3-4c06-bbb6-a87c5001a434",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2112,
+          "total_tokens": 2181,
+          "completion_tokens": 69
+        },
+        "trace_status": "delivered",
+        "input_sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "input_bytes": 10,
+        "input_preview": "1 1 1 1 1\n",
+        "hypothesis": "The submission incorrectly handles the case when the known apartment K2 is on the first floor of the first entrance (P2=1, N2=1) by assuming a fixed number of apartments per floor instead of considering all possible values.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0214762,
+          "output_preview": "1 1\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0146449,
+          "output_preview": "1 1\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "1-4": [
+      {
+        "stage": "batch",
+        "run_id": "ad36280f1c1a421d957852829b713315",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7963, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7963, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "dd1dd4d0463545bcb998bc9d5ff23368",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-2158c880-8dc1-4f2b-88aa-1cfe6a652b19",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1849,
+          "total_tokens": 1950,
+          "completion_tokens": 101
+        },
+        "trace_status": "delivered",
+        "input_sha256": "9ffdcf738dd2f5b9507f02fc780f86859412390b244af30e25392b6c4aa6391a",
+        "input_bytes": 22,
+        "input_preview": "1000000 1000000 1 1 1\n",
+        "hypothesis": "The submission incorrectly assumes that the number of apartments per floor (x) must be at most max(K1,K2)+10000, and uses an inefficient loop that may miss valid x values or include invalid ones, leading to wrong P1/N1 counts when x is large but constrained by K2,P2,N2.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.299209,
+          "output_preview": "1 0\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 1.39713,
+          "output_preview": "1 0\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "1-5": [
+      {
+        "stage": "batch",
+        "run_id": "e5bc291ce5fd4b34a2b7ea2321a15f78",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7601, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7601, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "87e820dc84bf476ea1d03f614391b9fb",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-a8920ef4-ca6c-4104-8966-329e3a8937ff",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1745,
+          "total_tokens": 1836,
+          "completion_tokens": 91
+        },
+        "trace_status": "delivered",
+        "input_sha256": "b0c41899e9becdd91bf18bb20a863dca4926d6112f16d60b2b111ef99dcb0810",
+        "input_bytes": 10,
+        "input_preview": "2 2 1 1 2\n",
+        "hypothesis": "The submission incorrectly assumes that the number of apartments per floor (a) can be any integer from 1 to 10^6, but it fails to enforce that the known apartment K2 must be on floor N2 in entrance P2, leading to invalid solutions when M < N2 or when the computed floor for K1 exceeds M.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0172854,
+          "output_preview": "-1 -1\n",
+          "output_bytes": 6
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.236313,
+          "output_preview": "-1 -1\n",
+          "output_bytes": 6
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "2-1": [
+      {
+        "stage": "batch",
+        "run_id": "629a54c7b8294e1382aade12a6788df2",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4310, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4310, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "e501ea35fd3540189a0aa38ba1494f27",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-1994d0ed-8d60-40aa-b9c6-6c22a0db7561",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 896,
+          "total_tokens": 940,
+          "completion_tokens": 44
+        },
+        "trace_status": "delivered",
+        "input_sha256": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5",
+        "input_bytes": 4,
+        "input_preview": "2 4\n",
+        "hypothesis": "The submission's loop condition and update logic incorrectly handle cases where the smaller number divides the larger exactly, causing an infinite loop or wrong output.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00548987,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "runtime_error",
+          "exit_status": null,
+          "signal": 8,
+          "wall_seconds": 0.244893,
+          "output_preview": "",
+          "output_bytes": 0
+        },
+        "verdict": "invalid_input",
+        "detail": "ожидалось 2 строк ввода, получено 1"
+      }
+    ],
+    "2-2": [
+      {
+        "stage": "batch",
+        "run_id": "30d03fbe967b43fca2b7d70f837122c5",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4539, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4539, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "561d44e011874adeaf49a0f93352a215",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-93152aa2-6ffc-4b62-903a-449a52d1ed5f",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 939,
+          "total_tokens": 984,
+          "completion_tokens": 45
+        },
+        "trace_status": "delivered",
+        "input_sha256": "1ff1273ff0843500f56e865a8db4eef6b86f93e801c74545141fe0de19fff83e",
+        "input_bytes": 4,
+        "input_preview": "4 2\n",
+        "hypothesis": "The submission's loop condition and variable updates are inverted, causing it to return the smaller number instead of the GCD when the smaller number divides the larger one.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00259848,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00238511,
+          "output_preview": "4",
+          "output_bytes": 1
+        },
+        "verdict": "invalid_input",
+        "detail": "ожидалось 2 строк ввода, получено 1"
+      }
+    ],
+    "2-3": [
+      {
+        "stage": "batch",
+        "run_id": "b41881394110473a84f5c435308f9131",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4247, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4247, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "d122c3152c314bfe8d7e4da54c937770",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-7fe7a2e7-ec0e-4c53-8442-bb8507346b7c",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 870,
+          "total_tokens": 918,
+          "completion_tokens": 48
+        },
+        "trace_status": "delivered",
+        "input_sha256": "228b64f640f3e532cc151559e4ba6c4ebda7c12ae48bb30ee1738efb060ddaba",
+        "input_bytes": 6,
+        "input_preview": "12\n14\n",
+        "hypothesis": "The submission incorrectly swaps variables in the loop, causing it to output the wrong GCD when the initial larger number is not divisible by the smaller one.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00229983,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00532318,
+          "output_preview": "2",
+          "output_bytes": 1
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "2-4": [
+      {
+        "stage": "batch",
+        "run_id": "a94977653ae643399297ee387e9be10e",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4212, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4212, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "80e63a640c52498d935205b0d99ec837",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-3ccaade7-380b-4fac-98a1-8633c46df45c",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 862,
+          "total_tokens": 924,
+          "completion_tokens": 62
+        },
+        "trace_status": "delivered",
+        "input_sha256": "aebe29bb1252201385cc92ddf5dbd8c682d2ca4885f42322ed684c07404f5ae8",
+        "input_bytes": 13,
+        "input_preview": "1000000000\n1\n",
+        "hypothesis": "The subtraction-based Euclidean algorithm may overflow or loop indefinitely for large inputs where one number is much larger than the other, and the submission fails to handle cases where a or b becomes zero during subtraction.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00167392,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.763485,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "2-5": [
+      {
+        "stage": "batch",
+        "run_id": "4b80996e2a114592a329401029a8b454",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4418, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4418, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f71a38f3903d4f0280f90214dcd2d93e",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-81d08910-44a7-49a6-9961-53f0371d7399",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 913,
+          "total_tokens": 978,
+          "completion_tokens": 65
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4a9a8c8029ce67640ee5b34386cab357fe3ba233ddf705a320ce45df5792d56e",
+        "input_bytes": 21,
+        "input_preview": "1000000000\n999999999\n",
+        "hypothesis": "The submission uses a brute-force divisor search up to min(A,B) instead of Euclidean algorithm, causing incorrect or inefficient behavior for large inputs like 10^9.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00222876,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 1.96053,
+          "output_preview": "1",
+          "output_bytes": 1
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "3-1": [
+      {
+        "stage": "batch",
+        "run_id": "0f6df14229634fc89b062dbb28f20444",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=17823, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=17823, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "859b22bc441d43bcb553d66401695262",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-7e01fa34-b08b-4ade-b338-c979c6cd7454",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 4197,
+          "total_tokens": 4262,
+          "completion_tokens": 65
+        },
+        "trace_status": "delivered",
+        "input_sha256": "8a93ef124e8ce4879266e72b909c5f057c793d5cf070bc527611aaae59445b32",
+        "input_bytes": 17,
+        "input_preview": "3\nab\nac\nad\n2\n3 2\n",
+        "hypothesis": "The submission incorrectly computes the Alt-key transitions by only checking files within a limited range (i < n-1) instead of all files, causing it to miss valid shorter Alt paths that wrap around the list.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0021335,
+          "output_preview": "1\nup\n1\nup\n",
+          "output_bytes": 10
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00170334,
+          "output_preview": "1\nup\n1\nup\n",
+          "output_bytes": 10
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "3-2": [
+      {
+        "stage": "batch",
+        "run_id": "112059b6b790443b84d7ea0f305a303c",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=19622, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=19622, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "2f73a3b6b76d41cd8a074c750ddd1123",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-00f11860-7326-470d-af62-19d1b17688d0",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 4648,
+          "total_tokens": 4716,
+          "completion_tokens": 68
+        },
+        "trace_status": "delivered",
+        "input_sha256": "112913f53ba3981c89e51254ec891e7d32d3b02eefc2bec00d9b408f68f087bd",
+        "input_bytes": 20,
+        "input_preview": "3\nab\nabc\nabcd\n2\n2 3\n",
+        "hypothesis": "The submission incorrectly computes the Alt-key shortcut cost by using the maximum prefix length among intermediate files instead of the longest common prefix with the target file, causing it to overestimate the required keystrokes for some inputs.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00218177,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00162127,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "3-3": [
+      {
+        "stage": "batch",
+        "run_id": "e97ce836c7b24976b2adfa6cb5d619e1",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=17231, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=17231, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "b450a3f0f1804bd5ad69d3fc1dd84c62",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-6b30bd8e-0b44-421d-a516-8071588c6ecb",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 3990,
+          "total_tokens": 4058,
+          "completion_tokens": 68
+        },
+        "trace_status": "delivered",
+        "input_sha256": "112913f53ba3981c89e51254ec891e7d32d3b02eefc2bec00d9b408f68f087bd",
+        "input_bytes": 20,
+        "input_preview": "3\nab\nabc\nabcd\n2\n2 3\n",
+        "hypothesis": "The submission incorrectly computes the Alt shortcut cost by using the current target file's name prefix length instead of the minimal prefix length needed from the source file to reach the target, causing suboptimal paths when multiple files share prefixes.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00198357,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00236671,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "3-4": [
+      {
+        "stage": "batch",
+        "run_id": "d05e19e9819640aeba8bf8a5bd4173a6",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=20258, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=20258, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f7a517de631649668846ae6b4e3ef424",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-3426ca4b-5aaa-4117-baa5-254acda1ea1b",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 4809,
+          "total_tokens": 4882,
+          "completion_tokens": 73
+        },
+        "trace_status": "delivered",
+        "input_sha256": "112913f53ba3981c89e51254ec891e7d32d3b02eefc2bec00d9b408f68f087bd",
+        "input_bytes": 20,
+        "input_preview": "3\nab\nabc\nabcd\n2\n2 3\n",
+        "hypothesis": "The submission incorrectly computes the minimum Alt-based path cost by using a flawed max_prefixes table that does not correctly capture the longest common prefix with the target file in the circular order, causing it to overestimate the Alt cost and miss optimal Alt shortcuts.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00481091,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00218305,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "3-5": [
+      {
+        "stage": "batch",
+        "run_id": "8eda25230fb048ef8b9bcbf4f51e3798",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=16988, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=16988, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f0fd582b5da341c78fc51fc12c504dbb",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-bfe2aa16-6dad-408e-a50a-9f6a5f4233aa",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 4213,
+          "total_tokens": 4277,
+          "completion_tokens": 64
+        },
+        "trace_status": "delivered",
+        "input_sha256": "112913f53ba3981c89e51254ec891e7d32d3b02eefc2bec00d9b408f68f087bd",
+        "input_bytes": 20,
+        "input_preview": "3\nab\nabc\nabcd\n2\n2 3\n",
+        "hypothesis": "The submission incorrectly computes the Alt+letters transition weight by using the full prefix length instead of the minimal prefix needed to uniquely identify the target file, causing suboptimal paths when multiple files share a prefix.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00271485,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00209157,
+          "output_preview": "1\ndown\n1\ndown\n",
+          "output_bytes": 14
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "4-1": [
+      {
+        "stage": "batch",
+        "run_id": "57459028b3a8445999403afc6f07c637",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4901, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4901, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "ce96d0a4e7004c7992dab6cf8225cabb",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-06622c45-fc17-4880-bdd7-6b4437a14d17",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1072,
+          "total_tokens": 1133,
+          "completion_tokens": 61
+        },
+        "trace_status": "delivered",
+        "input_sha256": "8c45a64ce7cb425ad9b55544cdd3632abe291cae219d67fd931d87797407d2b5",
+        "input_bytes": 17,
+        "input_preview": "2 50\n25 25\n30 30\n",
+        "hypothesis": "The submission fails to consider keeping the current best value when no new item is added, causing it to miss optimal solutions where skipping an item yields a higher cost.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0157027,
+          "output_preview": "60\n",
+          "output_bytes": 3
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.016978,
+          "output_preview": "60\n",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "4-2": [
+      {
+        "stage": "batch",
+        "run_id": "5551e85096994bc3a693ed18e1bf1bf3",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4805, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4805, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "02978a36f9a34059b9fa4cf10720deae",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-d402f8b5-3eca-489a-895c-cc5817ed8668",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1056,
+          "total_tokens": 1122,
+          "completion_tokens": 66
+        },
+        "trace_status": "delivered",
+        "input_sha256": "517092f27bd2d308e99e947c1c94cc1fa458842bae21068b317b9a9be319b174",
+        "input_bytes": 16,
+        "input_preview": "2 50\n51 1\n100 1\n",
+        "hypothesis": "The submission fails to initialize the DP array with -infinity (or -1) to distinguish unreachable states, causing it to incorrectly use zero-cost states to build invalid combinations when items are skipped.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.01586,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.016337,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "4-3": [
+      {
+        "stage": "batch",
+        "run_id": "ea1f9a2a222e4f738f9f0fd2467abd62",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4878, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4878, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "e4ba429585e04561b94d479a2e5c0520",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-50a75497-4036-4ca2-9e86-04d1a0aafa35",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1096,
+          "total_tokens": 1144,
+          "completion_tokens": 48
+        },
+        "trace_status": "delivered",
+        "input_sha256": "786205210ceca1a0007be9f53294c878013772caec22f6c129b7149d7efbdf9e",
+        "input_bytes": 8,
+        "input_preview": "1 0\n1\n1\n",
+        "hypothesis": "The submission initializes dp[0][0]=1 instead of 0, causing incorrect base case and potentially wrong maximum cost calculation when no items are selected.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0223416,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0244485,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "verdict": "invalid_input",
+        "detail": "нарушены ограничения N или M"
+      }
+    ],
+    "4-4": [
+      {
+        "stage": "batch",
+        "run_id": "394a8ea9fdca4a3fb7a75e5b3da81501",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5123, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5123, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "9042fc55cd374c848f2247b89cd605f8",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-2a66da50-2f7e-40e1-954e-fde72edf0ed9",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1140,
+          "total_tokens": 1214,
+          "completion_tokens": 74
+        },
+        "trace_status": "delivered",
+        "input_sha256": "bea54103770018006dc1bf28907e02645f981cc085ceba4a65af4eee597e62a0",
+        "input_bytes": 17,
+        "input_preview": "2 50\n45 44\n51 41\n",
+        "hypothesis": "The submission fails to correctly initialize the DP table for the first item, causing it to miss the case where only the first item is selected if its weight exceeds the capacity of the second item's weight in a two-item scenario.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0170157,
+          "output_preview": "51\n",
+          "output_bytes": 3
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0168109,
+          "output_preview": "51\n",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "4-5": [
+      {
+        "stage": "batch",
+        "run_id": "3dee7809d2664381b57ca0fba4d41deb",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=4867, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=4867, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "846bb94031924b0799e149bbe572a201",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-6a62f981-88c5-472c-be08-25904b20a378",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1077,
+          "total_tokens": 1147,
+          "completion_tokens": 70
+        },
+        "trace_status": "delivered",
+        "input_sha256": "fe638ec5b9b291efb5a80cc4ad3270eebf33a1aa0b112366231cab00e8f89e90",
+        "input_bytes": 7,
+        "input_preview": "0 10\n\n\n",
+        "hypothesis": "The submission fails when the optimal solution uses zero items (i.e., all dp values remain -1 except dp[0]=0), because it prints max(dp[1:]) which ignores dp[0] and may return -1 instead of 0.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0194278,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0193899,
+          "output_preview": "-1\n",
+          "output_bytes": 3
+        },
+        "verdict": "invalid_input",
+        "detail": "ожидалось 3 строк ввода, получено 1"
+      }
+    ],
+    "5-1": [
+      {
+        "stage": "batch",
+        "run_id": "a83ab7d480ee429d9c19db660de36d9a",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7818, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7818, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "563a5aeab34f4d3f8139c21fdb0488df",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-69d89e06-1723-4e60-82e6-cf406defb183",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1737,
+          "total_tokens": 1835,
+          "completion_tokens": 98
+        },
+        "trace_status": "delivered",
+        "input_sha256": "f61e2b98507b3a060b7d56080decc132efbd458d2961b87c4e1e365466cea662",
+        "input_bytes": 21,
+        "input_preview": "2\n23 0 1 0\n0 0 23 59\n",
+        "hypothesis": "The submission incorrectly handles the transition across midnight by using 'ose' (close) events at time f for overnight intervals, but fails to account for the fact that the interval [st, 1440) and [0, f) should be treated as two separate intervals, leading to incorrect balance tracking during the wrap-around period.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0154483,
+          "output_preview": "119\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0180193,
+          "output_preview": "119\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "5-2": [
+      {
+        "stage": "batch",
+        "run_id": "2b858211fdd14f79b9967f0032ed0868",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7797, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7797, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "fe5d71ce5a19444da82fe828bc9cc766",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-c741d2eb-db6e-48b6-b480-2e4e62de7153",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1767,
+          "total_tokens": 1879,
+          "completion_tokens": 112
+        },
+        "trace_status": "delivered",
+        "input_sha256": "79052406aaff71d30a409225d8b30525a859ad9b9c3531d5b1a083bb468e2097",
+        "input_bytes": 22,
+        "input_preview": "2\n14 0 14 0\n14 0 14 0\n",
+        "hypothesis": "The submission incorrectly handles intervals that start and end at the same time (e.g., 14:00 to 14:00) by treating them as 24-hour intervals, but the problem states that when opening and closing times are equal, the kassa works round-the-clock only if both hour and minute match exactly, and the submission's logic for this case is flawed.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0161161,
+          "output_preview": "1440\n",
+          "output_bytes": 5
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0140714,
+          "output_preview": "1440\n",
+          "output_bytes": 5
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "5-3": [
+      {
+        "stage": "batch",
+        "run_id": "c231b1a462ff46bca996b5358d468668",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-8eae23e7-c813-488a-9290-af64eaf2c421",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1786,
+          "total_tokens": 1860,
+          "completion_tokens": 74
+        },
+        "trace_status": "delivered",
+        "input_sha256": "c5988f00878a26fae8097b7ac5392846c96bdcede78837bff723477d34fc84ee",
+        "input_bytes": 20,
+        "input_preview": "2\n0 0 0 0\n10 0 11 0\n",
+        "hypothesis": "The submission incorrectly handles the case where some kiosks are open 24/7 by using a global count variable that gets modified during the sweep, causing incorrect interval length calculations when some kiosks are always open.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.014427,
+          "output_preview": "60\n",
+          "output_bytes": 3
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0184115,
+          "output_preview": "60\n",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "5-4": [
+      {
+        "stage": "batch",
+        "run_id": "3c15d551df0d4caeb3b1afedaf07fa6e",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-e34ab647-88ef-4c3a-8d6b-25f05c5544ba",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2067,
+          "total_tokens": 2138,
+          "completion_tokens": 71
+        },
+        "trace_status": "delivered",
+        "input_sha256": "a9dd4694c925a8d9e606afccd860013355fdeb75ec2ae9d34c73431abc746051",
+        "input_bytes": 21,
+        "input_preview": "2\n0 0 12 0\n12 0 24 0\n",
+        "hypothesis": "The submission incorrectly handles the case where some intervals wrap around midnight by splitting them into two separate intervals, but then fails to properly compute the intersection of all intervals when both wrapped and non-wrapped intervals exist.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0249782,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.018649,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "verdict": "invalid_input",
+        "detail": "недопустимое время"
+      }
+    ],
+    "5-5": [
+      {
+        "stage": "batch",
+        "run_id": "a5a6f782a0b04ea0b11a6de228ef627e",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-defb08b8-9eef-4417-9c23-6522eda54bf1",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1728,
+          "total_tokens": 1804,
+          "completion_tokens": 76
+        },
+        "trace_status": "delivered",
+        "input_sha256": "f61e2b98507b3a060b7d56080decc132efbd458d2961b87c4e1e365466cea662",
+        "input_bytes": 21,
+        "input_preview": "2\n23 0 1 0\n0 0 23 59\n",
+        "hypothesis": "The submission incorrectly handles overlapping intervals that wrap around midnight by using a sweep-line with events sorted by time only, which fails when intervals wrap and the start time is after end time, causing incorrect counting of simultaneous open intervals across midnight.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0188674,
+          "output_preview": "119\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0174556,
+          "output_preview": "119\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "6-1": [
+      {
+        "stage": "batch",
+        "run_id": "df2e6bcb250e4e61bcd3ada588c0015a",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-cf74c781-7434-453d-9dc0-fc29ce9cb559",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1635,
+          "total_tokens": 1804,
+          "completion_tokens": 169
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4beebcb6bed26a6cc2374128e10522ec306f979b0e603c25eda4cce778c99eda",
+        "input_bytes": 124,
+        "input_preview": "3\n1 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100\n",
+        "hypothesis": "The submission incorrectly handles cases where a cheaper per-second rate exists for a larger card, but using it exclusively is suboptimal compared to a mix of smaller cards.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0169926,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.019147,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "6-2": [
+      {
+        "stage": "batch",
+        "run_id": "1076719f193f4d9aaab2db62fb0df08c",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5587, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5587, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "814527b7c5c94d40a7df38bd3a7eab3a",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-1eca7de2-9c31-497a-8c26-dce995d066a3",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1255,
+          "total_tokens": 1358,
+          "completion_tokens": 103
+        },
+        "trace_status": "delivered",
+        "input_sha256": "7ba3e68d98900964953989aacb80be034f1f692f807f79db1598eaf354c1d885",
+        "input_bytes": 64,
+        "input_preview": "3\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n",
+        "hypothesis": "The submission incorrectly uses the sorted list index as the time duration instead of the original index, causing wrong time values in the DP transition.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0137859,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0169452,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "6-3": [
+      {
+        "stage": "batch",
+        "run_id": "9039fe6889214fcb9c293edefd450e7c",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5755, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5755, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "98daba6c5dac48fd98f67fb7d6170a2d",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-3e1d4186-4141-4a61-8e70-4926d5a121e2",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1311,
+          "total_tokens": 1375,
+          "completion_tokens": 64
+        },
+        "trace_status": "delivered",
+        "input_sha256": "722b07ec6e8fe11b7922de365fbb94cfd9c67c1813d50483c2676f1af3f4c109",
+        "input_bytes": 17,
+        "input_preview": "3\n1 1 1000000000\n",
+        "hypothesis": "The submission uses a greedy strategy based on cost-per-second ratio, which fails when a more expensive card provides significantly better value in aggregate due to integer rounding and cumulative coverage constraints.",
+        "reference": {
+          "status": "runtime_error",
+          "exit_status": 1,
+          "signal": null,
+          "wall_seconds": 0.0168203,
+          "output_preview": "",
+          "output_bytes": 0
+        },
+        "submission": {
+          "status": "runtime_error",
+          "exit_status": 1,
+          "signal": null,
+          "wall_seconds": 0.0145477,
+          "output_preview": "",
+          "output_bytes": 0
+        },
+        "verdict": "invalid_input",
+        "detail": "ожидалось 31 чисел в строке, получено 3"
+      }
+    ],
+    "6-4": [
+      {
+        "stage": "batch",
+        "run_id": "c7ec8f6c125f4970838dd12933520243",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5581, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5581, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f5220eea096145438752ed80b5233ee5",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-c553f978-84cb-4c13-99e2-6103a8b5fbeb",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1244,
+          "total_tokens": 1360,
+          "completion_tokens": 116
+        },
+        "trace_status": "delivered",
+        "input_sha256": "7ba3e68d98900964953989aacb80be034f1f692f807f79db1598eaf354c1d885",
+        "input_bytes": 64,
+        "input_preview": "3\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n",
+        "hypothesis": "The submission incorrectly uses floating-point division (2**i / costsec) to compute a ratio, leading to precision errors for large values, and the recursive greedy approach does not guarantee the optimal solution.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0143384,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0144492,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "6-5": [
+      {
+        "stage": "batch",
+        "run_id": "f70a80ea2cb8482f8b9f255045171931",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-6d5b8fe3-0636-43e4-a355-71d8d8bada8a",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1353,
+          "total_tokens": 1457,
+          "completion_tokens": 104
+        },
+        "trace_status": "delivered",
+        "input_sha256": "7ba3e68d98900964953989aacb80be034f1f692f807f79db1598eaf354c1d885",
+        "input_bytes": 64,
+        "input_preview": "3\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n",
+        "hypothesis": "The greedy selection of the best ratio per iteration ignores that cheaper cards may allow better overall coverage when combined, leading to suboptimal cost.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0190246,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0160609,
+          "output_preview": "3\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "7-1": [
+      {
+        "stage": "batch",
+        "run_id": "a9052907de34460483524284358130ab",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7919, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7919, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f467e694be1d40a89297772cac0ca78f",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-66ce7ef1-a7fa-49c9-9838-cc90efa3f047",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1751,
+          "total_tokens": 1796,
+          "completion_tokens": 45
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4740e7dbe2cb3352dc899730445fa3e91373b2016d5d3c467de8f63cc6c4939f",
+        "input_bytes": 8,
+        "input_preview": "3\n2 2 2\n",
+        "hypothesis": "The submission incorrectly handles draws by assigning 1 point to both teams even when one team has 0 remaining points, violating the point totals.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0144775,
+          "output_preview": "0 1 1\n1 0 1\n1 1 0\n",
+          "output_bytes": 18
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00174646,
+          "output_preview": "0 1 1 \n1 0 1 \n1 1 0 \n",
+          "output_bytes": 21
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "7-2": [
+      {
+        "stage": "batch",
+        "run_id": "0c09a150d6a340db85f9072c8c50ffaa",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=8518, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=8518, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "adf7d91011df45868a6b5373398b7e86",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-1a9cbcee-f4d3-43d3-8aec-e63e7345f925",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1924,
+          "total_tokens": 1967,
+          "completion_tokens": 43
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4740e7dbe2cb3352dc899730445fa3e91373b2016d5d3c467de8f63cc6c4939f",
+        "input_bytes": 8,
+        "input_preview": "3\n2 2 2\n",
+        "hypothesis": "The submission incorrectly handles tie-breaking when assigning draw results, leading to invalid point totals for some teams in edge cases with equal scores.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0142867,
+          "output_preview": "0 1 1\n1 0 1\n1 1 0\n",
+          "output_bytes": 18
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00234062,
+          "output_preview": "0 1 1 \n1 0 1 \n1 1 0 \n",
+          "output_bytes": 21
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "7-3": [
+      {
+        "stage": "batch",
+        "run_id": "0626b2b23a53406ca39bd953ecdf71ac",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=8397, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=8397, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "9445198b9a0a4bf5974a1beb11df5dc8",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-bb73d7a3-d8ed-456a-a198-1c3aaadfbdf1",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1979,
+          "total_tokens": 2037,
+          "completion_tokens": 58
+        },
+        "trace_status": "delivered",
+        "input_sha256": "d11131a9ea7fb5e2359f862236a68874a6e50facb33287f6d9813dad9a9cfb72",
+        "input_bytes": 8,
+        "input_preview": "3\n4 2 0\n",
+        "hypothesis": "The submission incorrectly assigns wins to the current team against all remaining teams after handling losses and draws, ignoring that some of those teams may have already been assigned results against each other, leading to inconsistent point totals.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0147167,
+          "output_preview": "0 2 2\n0 0 2\n0 0 0\n",
+          "output_bytes": 18
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00177369,
+          "output_preview": "0 2 2 \n0 0 2 \n0 0 0 \n",
+          "output_bytes": 21
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "7-4": [
+      {
+        "stage": "batch",
+        "run_id": "1a0931af0f76426da79a871f47b11d84",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7822, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7822, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "bfe52b7d473c4b35b29ccd97e47cf0ba",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-70a71149-4301-4776-8f8e-5f317d9bb8f6",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1771,
+          "total_tokens": 1821,
+          "completion_tokens": 50
+        },
+        "trace_status": "delivered",
+        "input_sha256": "d11131a9ea7fb5e2359f862236a68874a6e50facb33287f6d9813dad9a9cfb72",
+        "input_bytes": 8,
+        "input_preview": "3\n4 2 0\n",
+        "hypothesis": "The submission incorrectly handles the case where a team needs exactly 2 points from remaining games but the algorithm assigns 1 point first, causing a mismatch in score adjustments.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.015533,
+          "output_preview": "0 2 2\n0 0 2\n0 0 0\n",
+          "output_bytes": 18
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00292022,
+          "output_preview": "0 2 2 \n0 0 2 \n0 0 0 \n",
+          "output_bytes": 21
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "7-5": [
+      {
+        "stage": "batch",
+        "run_id": "f7b1f27f13ba4bc19cc2935146c9bd4d",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=8201, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=8201, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "e6e4347021da4346a8c7e7780b697c69",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-07c9bf0a-d28b-4f77-973e-1c9acf4ce66c",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1794,
+          "total_tokens": 1897,
+          "completion_tokens": 103
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4740e7dbe2cb3352dc899730445fa3e91373b2016d5d3c467de8f63cc6c4939f",
+        "input_bytes": 8,
+        "input_preview": "3\n2 2 2\n",
+        "hypothesis": "The submission incorrectly handles draws by assigning 1 point to both teams when it should only assign 1 point total (0.5 each in real hockey, but here 1 point total is split as 1-1 for draw), but the algorithm subtracts 1 from both teams' remaining points for a draw, which is correct, yet the logic for when to assign draws vs wins is flawed in the order of processing.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0174524,
+          "output_preview": "0 1 1\n1 0 1\n1 1 0\n",
+          "output_bytes": 18
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00888565,
+          "output_preview": "0 1 1 \n1 0 1 \n1 1 0 \n",
+          "output_bytes": 21
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "8-1": [
+      {
+        "stage": "batch",
+        "run_id": "8124d52795084b82aededf37d3496a18",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=8202, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=8202, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "34f37c09e433418c87ef978a215a8394",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-95aa8e89-f6e6-405b-9d8b-8b2ab73e0aa0",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1964,
+          "total_tokens": 2029,
+          "completion_tokens": 65
+        },
+        "trace_status": "delivered",
+        "input_sha256": "34ebb1fed885cb6271227a8e7caac49933fc844a5fecadd4d149295f56a73352",
+        "input_bytes": 20,
+        "input_preview": "2 3\n1 2\n1 2\n1 2\n1 2\n",
+        "hypothesis": "The submission incorrectly uses an adjacency matrix instead of adjacency lists, causing O(N^2) memory and time, and may miscount edges due to duplicate edge handling in the input.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00211304,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00184564,
+          "output_preview": "0\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "8-2": [
+      {
+        "stage": "batch",
+        "run_id": "936b5a50ff454dfea5f53ec01b303558",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7881, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7881, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "11b64105a10a4a0c854d733f7a5497d4",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-d3367c48-e40c-4547-8da1-47ba098a1fff",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1903,
+          "total_tokens": 1980,
+          "completion_tokens": 77
+        },
+        "trace_status": "delivered",
+        "input_sha256": "fd797ae8c81f09c57b52ea12531fd3d24d28756e58163d0b0a4622c7e8b1eaea",
+        "input_bytes": 28,
+        "input_preview": "4 5\n1 2\n1 3\n2 3\n2 4\n3 4\n1 4\n",
+        "hypothesis": "The submission incorrectly subtracts edge counts only along one shortest path tree instead of all edges that lie on any shortest path, causing overcounting of 'extra' edges when multiple shortest paths share edges.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00410176,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0027621,
+          "output_preview": "1\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "8-3": [
+      {
+        "stage": "batch",
+        "run_id": "370b3b168dba4f6f8663212a23c0969e",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=8128, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=8128, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "f62411d3848e4a3c860f07c490d43884",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-7633e295-06f1-449e-bfdb-ba4a535c3ff9",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2005,
+          "total_tokens": 2068,
+          "completion_tokens": 63
+        },
+        "trace_status": "delivered",
+        "input_sha256": "831a2173d710c7a84fdb7b666d38443ffb0bca32dbbc616e074e5d7dae689537",
+        "input_bytes": 20,
+        "input_preview": "3 3\n1 2\n2 3\n1 3\n1 3\n",
+        "hypothesis": "The submission incorrectly counts edges by checking both directions independently and may double-count edges that lie on a shortest path in either direction, leading to an undercount of extra edges.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00223459,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00437955,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "8-4": [
+      {
+        "stage": "batch",
+        "run_id": "d21615b5687f4705ae0cc5de9c979722",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-5542a651-f5d4-4e7b-b74f-a12fe7415dd1",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2514,
+          "total_tokens": 2582,
+          "completion_tokens": 68
+        },
+        "trace_status": "delivered",
+        "input_sha256": "831a2173d710c7a84fdb7b666d38443ffb0bca32dbbc616e074e5d7dae689537",
+        "input_bytes": 20,
+        "input_preview": "3 3\n1 2\n2 3\n1 3\n1 3\n",
+        "hypothesis": "The submission incorrectly counts edges by checking only one direction (from->to) and not considering the reverse direction (to->from), causing it to miss valid shortest-path edges in undirected graphs.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00265175,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00256374,
+          "output_preview": "2",
+          "output_bytes": 1
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "8-5": [
+      {
+        "stage": "batch",
+        "run_id": "952238ef5a0141e99f4166c2e66700c2",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-d4c85994-eee6-4200-a5e7-8117753224ea",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1911,
+          "total_tokens": 2019,
+          "completion_tokens": 108
+        },
+        "trace_status": "delivered",
+        "input_sha256": "831a2173d710c7a84fdb7b666d38443ffb0bca32dbbc616e074e5d7dae689537",
+        "input_bytes": 20,
+        "input_preview": "3 3\n1 2\n2 3\n1 3\n1 3\n",
+        "hypothesis": "The submission incorrectly marks edges as used during backward BFS without ensuring they lie on a shortest path, because it marks an edge when dist[to.first] == dist[p] - 1 but does not verify that dist[to.first] + dist[p] == dist[t] (i.e., the edge may be on a shortest path from t but not on any shortest path from s to t).",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0019468,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00184835,
+          "output_preview": "2\n",
+          "output_bytes": 2
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "9-1": [
+      {
+        "stage": "batch",
+        "run_id": "b7a10ee1745a4b0d88b1e6e357d680b0",
+        "inference_status": "malformed_response",
+        "http_429": false,
+        "provider_id": "chatcmpl-503bec5c-7bcb-4b6d-9edc-828b13552a16",
+        "finish_reason": "length",
+        "error": "Model response incomplete (finish_reason='length')",
+        "usage": {
+          "prompt_tokens": 1110,
+          "total_tokens": 9302,
+          "completion_tokens": 8192
+        },
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "Model response incomplete (finish_reason='length')"
+      }
+    ],
+    "9-2": [
+      {
+        "stage": "batch",
+        "run_id": "995f5531b475401e8c5473adf3eae266",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5467, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5467, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "ca4f16c5f9dd49d2b860dbf2dbdb87d2",
+        "inference_status": "malformed_response",
+        "http_429": false,
+        "provider_id": "chatcmpl-35749148-cd2a-435f-a8e7-e15ce66d2b62",
+        "finish_reason": "length",
+        "error": "Model response incomplete (finish_reason='length')",
+        "usage": {
+          "prompt_tokens": 1254,
+          "total_tokens": 9446,
+          "completion_tokens": 8192
+        },
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "Model response incomplete (finish_reason='length')"
+      }
+    ],
+    "9-3": [
+      {
+        "stage": "batch",
+        "run_id": "f3c2093079594530afe3216f9b267869",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5335, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5335, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "9862aa37b20742acb67d3714eab275c6",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-a38a6e40-b227-4952-bb76-0a40f043308a",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1191,
+          "total_tokens": 1275,
+          "completion_tokens": 84
+        },
+        "trace_status": "delivered",
+        "input_sha256": "56760e6570bfa7bc88991584fc946e991802b82d4b337aecafebca1d0b1d3511",
+        "input_bytes": 11,
+        "input_preview": "2\n1\n100001\n",
+        "hypothesis": "The submission uses modulo 100000 hashing which causes collisions: two different numbers with the same modulo can be incorrectly identified as equal, e.g., 100001 and 1 both have remainder 1 mod 100000, but only 1 is Fibonacci.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0594456,
+          "output_preview": "Yes\nNo\n",
+          "output_bytes": 7
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 1.7194,
+          "output_preview": "Yes\nNo\n",
+          "output_bytes": 7
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "9-4": [
+      {
+        "stage": "batch",
+        "run_id": "89c849016d5f45c499ec7b8a9e4e19a7",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=5447, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=5447, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "d1f759e2cd164e41974cf8a477cb9531",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-9b5917c3-bb52-444d-82f7-2705529eb743",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1300,
+          "total_tokens": 1472,
+          "completion_tokens": 172
+        },
+        "trace_status": "delivered",
+        "input_sha256": "2269f99642ef288994e81771eb37f41157796998ad03bc0cd7008d704647bc87",
+        "input_bytes": 104,
+        "input_preview": "1\n10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+        "hypothesis": "The submission incorrectly computes modular representations of large numbers by assuming (10^100)^q * 10^r ≡ 10^(100q+r) mod p, which fails due to modular exponentiation non-linearity when exponents exceed modulus.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0409694,
+          "output_preview": "No\n",
+          "output_bytes": 3
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0229995,
+          "output_preview": "No\n",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "9-5": [
+      {
+        "stage": "batch",
+        "run_id": "a5226f7315614a33b78b98fb3eb0ab01",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-75dda972-4451-4a4b-94cf-9373053d0b68",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1196,
+          "total_tokens": 1305,
+          "completion_tokens": 109
+        },
+        "trace_status": "delivered",
+        "input_sha256": "c42f217c3ae8185723c98988c56ba790f492e0606513b8d4229aae6e4de68e71",
+        "input_bytes": 26,
+        "input_preview": "2\n12586269025\n12586269026\n",
+        "hypothesis": "The submission incorrectly converts numbers from string to integer using a flawed digit-reversal method that produces wrong values for numbers with leading zeros in their string representation, but since inputs have no leading zeros, the real issue is that it builds Fibonacci numbers only up to the maximum input value, missing cases where a large Fibonacci number exceeds the max input but smaller斐",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0439437,
+          "output_preview": "Yes\nNo\n",
+          "output_bytes": 7
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0194617,
+          "output_preview": "Yes\nNo\n",
+          "output_bytes": 7
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "10-1": [
+      {
+        "stage": "batch",
+        "run_id": "06da24fd01414b9ea3baecf55b0de683",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-88081c27-acdc-4df5-9a04-479e20bf804e",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2064,
+          "total_tokens": 2140,
+          "completion_tokens": 76
+        },
+        "trace_status": "delivered",
+        "input_sha256": "baf57aa99b4fe698c09339d68945572c7d7320dbb44b672876fc9558591ffc3b",
+        "input_bytes": 22,
+        "input_preview": "4 2 2\n0 0\n4 0\n4 4\n0 4\n",
+        "hypothesis": "The submission incorrectly assumes the polygon is convex and uses angular sorting around the first vertex, failing for non-convex polygons where the point lies inside but outside the angular sector formed by the first vertex's neighbors.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00287559,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00205862,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "10-2": [
+      {
+        "stage": "batch",
+        "run_id": "977a8bfa4636481994a69717b7ec1a82",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-f5dc7c9d-3652-4d5f-a58c-89931e7bf23b",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1648,
+          "total_tokens": 1719,
+          "completion_tokens": 71
+        },
+        "trace_status": "delivered",
+        "input_sha256": "a4e65d249509e989f5951bc830479c999adbcebbd2be48133cf3d0eabc28eb31",
+        "input_bytes": 19,
+        "input_preview": "3 1 1\n1 1\n10 2\n2 8\n",
+        "hypothesis": "The submission incorrectly handles the case when the point lies exactly on a polygon edge by not checking for colinearity and segment containment, instead relying solely on the ray-casting parity logic which may misclassify boundary points.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00269179,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00258005,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "10-3": [
+      {
+        "stage": "batch",
+        "run_id": "4e84287e5a2e493ea386c5457d8951b9",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=6375, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=6375, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "10bf0a9ffcb44c9c957d99def3afde9c",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-bcc6fb53-d603-4bce-b539-5eab4239bbe1",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1566,
+          "total_tokens": 1634,
+          "completion_tokens": 68
+        },
+        "trace_status": "delivered",
+        "input_sha256": "096adbb102fe9ae9b67bacb4c64afa3ad40d6b8bcdcb8a495649f7b7ff018d1d",
+        "input_bytes": 18,
+        "input_preview": "3 2 2\n1 1\n3 1\n2 3\n",
+        "hypothesis": "The submission incorrectly handles points lying exactly on an edge by returning YES too early without checking if the point is on the boundary, and also uses integer division which may cause incorrect intersection counting due to truncation.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00395817,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00220438,
+          "output_preview": "YES",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "10-4": [
+      {
+        "stage": "batch",
+        "run_id": "44dce21e6ded4a3a9eaaf9506401a525",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=7893, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=7893, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "3924467bf861423a838060ac3ada9d20",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-95d5aa50-13db-47a7-9cde-8a3052466a47",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 2107,
+          "total_tokens": 2174,
+          "completion_tokens": 67
+        },
+        "trace_status": "delivered",
+        "input_sha256": "4fd896bee462ab309f453eab844d866ab23ddd2aa46d62adedeecb755e4a713e",
+        "input_bytes": 26,
+        "input_preview": "4 0 0\n-1 -1\n1 -1\n1 1\n-1 1\n",
+        "hypothesis": "The ray-casting algorithm incorrectly counts intersections when the ray is horizontal and passes through a vertex, causing parity errors due to double-counting or missing intersections at vertex crossings.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00408773,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0054497,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ],
+    "10-5": [
+      {
+        "stage": "batch",
+        "run_id": "4c98b93228444622acd324cf1d99bcca",
+        "inference_status": "provider_error",
+        "http_429": true,
+        "provider_id": null,
+        "finish_reason": null,
+        "error": "HSE returned HTTP 429, request_bytes=6500, max_tokens=8192",
+        "usage": null,
+        "trace_status": "delivered",
+        "verdict": "no_candidate",
+        "detail": "HSE returned HTTP 429, request_bytes=6500, max_tokens=8192"
+      },
+      {
+        "stage": "recovery-1",
+        "run_id": "46932332dcfe4a75b49d0f2747c24538",
+        "inference_status": "candidate_generated",
+        "http_429": false,
+        "provider_id": "chatcmpl-c7d891ab-1b78-4ede-b32a-b315b9a71519",
+        "finish_reason": "stop",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1587,
+          "total_tokens": 1646,
+          "completion_tokens": 59
+        },
+        "trace_status": "delivered",
+        "input_sha256": "db186d041baadac4589590c75c114315df296660809707b6da3d0466128a599a",
+        "input_bytes": 18,
+        "input_preview": "3 2 2\n0 0\n4 0\n2 4\n",
+        "hypothesis": "The submission incorrectly handles points lying exactly on an edge by only checking horizontal edges, missing non-horizontal edge cases where the point lies on the edge.",
+        "reference": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.0017986,
+          "output_preview": "YES\n",
+          "output_bytes": 4
+        },
+        "submission": {
+          "status": "normal",
+          "exit_status": 0,
+          "signal": null,
+          "wall_seconds": 0.00223246,
+          "output_preview": "YES",
+          "output_bytes": 3
+        },
+        "verdict": "correct_on_input",
+        "detail": "Ответы удовлетворяют критериям задачи"
+      }
+    ]
+  }
+}

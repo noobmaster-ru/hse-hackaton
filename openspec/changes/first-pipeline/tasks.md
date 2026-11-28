@@ -100,3 +100,10 @@ See [open questions after TrickyBugs50](open-issues.md) for the remaining sandbo
 - [x] Verify role isolation, overlapping execution, recovery after a program timeout and reference execution by the judge in the Linux Docker acceptance.
 - [x] Verify five distinct grouped targets, original input bytes and differential peer provenance; run all 156 regression tests with the matching Linux image.
 - [x] Record live model results and independent control runs separately in the [Problems50 report](../../../reports/problems50-openrouter-coder-next-20261128T071512Z/REPORT.md).
+
+## Problem corpus, input series and independent verification
+
+- [x] Persist exact input bytes and all hypothesis events with compatible problem identity and target-specific evidence.
+- [x] Replay confirmed inputs, other saved inputs and pending recipes before generator or profiler calls. Verify restart, exhaustion and matches that fail on another target.
+- [x] Exercise seeded input series, generator revision, selection by saved ID and one screening execution per digest across concurrent strategies.
+- [x] Repeat enabled checks and both programs independently, preserve mismatches that disappear as unconfirmed and verify conditional confirmation in the grouped Docker fixture.

@@ -147,7 +147,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(r["priority"], 1)
         self.assertEqual((directory / "candidate.input").read_bytes(), GOOD.encode())
         self.assertEqual((directory / "program.output").read_bytes(), b"837291\r\n")
-        self.assertEqual((len(box.jobs), box.launches), (1, 1))
+        self.assertEqual((len(box.jobs), box.launches), (2, 2))
         self.assertGreater(len(box.validation_calls), box.launches)
         for messages in model.calls:
             if not any(role in messages[0]["content"] for role in ("You build", "You review")):
@@ -170,8 +170,8 @@ class PipelineTests(unittest.TestCase):
     def test_repair_before_dispatch(self):
         r, path, model, box = exercise(self.state, ("-1", GOOD))
         self.assertEqual([d["validation"]["status"] for d in r["drafts"]], ["reject", "accept"])
-        self.assertEqual(box.jobs, [(SOURCE, GOOD.encode())])
-        self.assertEqual(box.launches, 1)
+        self.assertEqual(box.jobs, [(SOURCE, GOOD.encode())] * 2)
+        self.assertEqual(box.launches, 2)
         self.assertEqual((path / r["drafts"][0]["path"]).read_bytes(), b"-1")
         self.assertIn(STATEMENT, model.calls[-1][-1]["content"])
         self.assertEqual((path / "candidate.input").read_bytes(), GOOD.encode())
@@ -186,7 +186,7 @@ class PipelineTests(unittest.TestCase):
             with self.subTest(outcome=outcome):
                 r, _, _, box = exercise(self.state, disposition=outcome, output=b"!")
                 self.assertEqual((r["status"], r["local_failure"]), (verdict, evidence))
-                self.assertEqual((len(box.jobs), box.launches), (1, launches))
+                self.assertEqual((len(box.jobs), box.launches), (2, 2 * launches))
                 if outcome == "normal":
                     self.assertEqual(r["validation"]["output"]["rule"], STATEMENT)
                 if outcome == "interrupted":
@@ -202,7 +202,7 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(first["run_id"], second["run_id"])
         self.assertEqual(model_calls, 3)
         self.assertEqual(submitted_source, "second source")
-        self.assertEqual(second["execution_count"], 1)
+        self.assertEqual(second["execution_count"], 2)
         self.assertTrue(all(v["cache"]["status"] == "hit" for v in second["validators"].values()))
 
     def test_validator_repair_and_exhaustion(self):
@@ -271,7 +271,7 @@ class PipelineTests(unittest.TestCase):
     def test_skipped_checks(self):
         r, _, _, box = exercise(self.state, switches={"input_validation": False})
         self.assertEqual(r["status"], "semantic_unknown")
-        self.assertEqual(len(box.jobs), 1)
+        self.assertEqual(len(box.jobs), 2)
         self.assertEqual(r["validation"]["output"]["status"], "accept")
         self.assertEqual(r["stages"]["input_check"]["reason"], "disabled")
         r, _, _, _ = exercise(self.state, switches={"output_validation": False}, output=b"bad")
@@ -293,7 +293,7 @@ class PipelineTests(unittest.TestCase):
     def test_fixed_output_controls_are_independent_of_answer_values(self):
         report, directory, model, box = exercise(self.state, output=b"0\n")
         self.assertEqual(report["status"], "semantic_unknown")
-        self.assertEqual((len(box.jobs), model.review_calls), (1, 2))
+        self.assertEqual((len(box.jobs), model.review_calls), (2, 2))
         output = json.loads((directory/"output-validator.json").read_bytes())
         self.assertEqual(output["checks"]["official_samples"], "not_available")
         controls = [case for case in output["fixtures"] if case["category"] == "single_integer_grammar"]
@@ -334,7 +334,7 @@ class PipelineTests(unittest.TestCase):
         builds = [messages[-1]["content"] for messages in model.calls if messages[-1]["content"].startswith("Write")]
         self.assertNotIn(finding, builds[0])
         self.assertIn(finding, builds[1])
-        self.assertEqual(len(box.jobs), 1)
+        self.assertEqual(len(box.jobs), 2)
 
     def test_reviewer_exhaustion_preserves_failed_attempts_and_caches_nothing(self):
         original = ScriptedTransport.complete

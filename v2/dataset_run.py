@@ -21,7 +21,11 @@ def _selected(report):
     matches = [d for d in report["drafts"] if d["candidate_id"] == report["selected_candidate_id"]]
     if len(matches) != 1:
         raise ValueError("Exported candidate lacks a unique selected attempt")
-    return matches[0]
+    draft = matches[0]
+    check = draft.get("final_check")
+    if check and (check["sha256"] != draft["sha256"] or check["candidate_id"] != draft["candidate_id"]):
+        raise ValueError("Final judge evidence belongs to another input")
+    return {**draft, **check} if check else draft
 
 
 def _final_hypothesis(report, directory, candidate):

@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description="Propose one countertest for a C++ or Python submission.")
     parser.add_argument("statement", type=Path, help="UTF-8 problem statement")
     parser.add_argument("source", type=Path, help="UTF-8 C++ or Python source")
+    parser.add_argument("--problem-id", help="shared problem identifier used by grouped manifests")
+    parser.add_argument("--target-id", help="label for this submission in the problem history")
     parser.add_argument("--reference", type=Path, help="reference source for in-search comparison")
     parser.add_argument("--comparison", choices=("unknown", "exact", "tokens"), default="unknown")
     add_profile_arguments(parser)
@@ -33,6 +35,10 @@ def main():
         source = args.source.read_bytes().decode("utf-8")
         config = load_profile(args)
         options = {"comparison": args.comparison} if args.comparison != "unknown" else {}
+        if args.problem_id is not None:
+            options["problem_id"] = args.problem_id
+        if args.target_id is not None:
+            options["target_id"] = args.target_id
         if args.reference:
             options.update(reference=args.reference.read_bytes().decode("utf-8"),
                            reference_language=Language.from_path(args.reference))

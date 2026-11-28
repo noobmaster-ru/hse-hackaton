@@ -104,7 +104,7 @@ solutions. Find a behavioral difference in branches, equality, formulas, initial
 or complexity. Construct one legal input exposing it in the target. Peer agreement only suggests a
 hypothesis. Optionally provide one peer_id to run on the same bytes. Provide either literal input
 or deterministic Python input-generator code using arithmetic, loops and print (no I/O or imports).
-Only the judge executes the reference. Abstain with all fields null.""",
+The controller runs the available reference on every proposed input. Abstain with all fields null.""",
     "boundary": """Propose up to the supplied quota of distinct complete legal inputs.
 Explore equality, repeats, minimum size, branch transitions or transitions between cases.
 Give each its own short English algorithmic hypothesis. Abstain with an empty candidates array.""",
@@ -180,7 +180,7 @@ RESPONSE_SCHEMAS = {
     "judge": object_schema({"selected_candidate_id": _STRING}),
     "round_feedback": object_schema({"comment": {**_STRING, "maxLength": 400}}),
     "boundary": object_schema({"candidates": {"type": "array", "maxItems": 3, "items":
-                                             object_schema({"input": _STRING, "hypothesis": _HYPOTHESIS})}}),
+                                             object_schema({"input": _NULLABLE_STRING, "hypothesis": _HYPOTHESIS})}}),
     "compiler_guided": object_schema({"input": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
                                       "diagnostic_id": _NULLABLE_STRING}),
     "stress": object_schema({"generator_code": _NULLABLE_STRING, "hypothesis": _NULLABLE_HYPOTHESIS,
@@ -191,11 +191,19 @@ RESPONSE_SCHEMAS = {
 }
 
 
+for series_role in ("stress", "differential"):
+    props = RESPONSE_SCHEMAS[series_role]["properties"]
+    RESPONSE_SCHEMAS[series_role] = object_schema({**props, "case_count": {"type": ["integer", "null"]},
+                                                  "seed": {"type": ["integer", "null"]},
+                                                  "selected_candidate_id": _NULLABLE_STRING})
+GENERATOR_EXAMPLES["stress"].update(case_count=1, seed=0, selected_candidate_id=None)
+
+
 def knowledge_schema(bindings, quota):
     allowed_recipes = sorted({recipe for recipes in bindings.values() for recipe in recipes if recipe is not None})
     if any(None in recipes for recipes in bindings.values()):
         allowed_recipes.append(None)
-    candidate = object_schema({"input": _STRING, "hypothesis": _HYPOTHESIS,
+    candidate = object_schema({"input": _NULLABLE_STRING, "hypothesis": _HYPOTHESIS,
                                "pattern_id": {"type": "string", "enum": list(bindings)},
                                "recipe_id": {"type": ["string", "null"], "enum": allowed_recipes}})
     return object_schema({"candidates": {"type": "array", "maxItems": quota, "items": candidate}})
@@ -321,7 +329,21 @@ class Agents:
             instruction += ("\nИзучи эталон, чтобы понять ожидаемое поведение и существенные отличия "
                             "целевого решения. Используй это понимание в рамках своей стратегии."
                             "\nReturn one legal input to try. After a local observation, revise the input "
-                            "or abstain to finish this round. The judge checks the reference.")
+                            "or abstain to finish this round. Your next decision receives the reference result and comparison.")
+        if role in ("generator", "knowledge_generator"):
+            instruction += ("\nНе повторяй контрпримеры из предыдущих итераций для текущего решения. "
+                            "Учитывай попытки всех стратегий. Если продолжаешь прежнюю гипотезу, укажи, "
+                            "какое условие осталось непроверенным, и сгенерируй вход, который проверяет "
+                            "именно его. Если новых осмысленных вариантов нет, заверши попытку.")
+        if operation in ("stress", "differential"):
+            instruction += ("\nWrite generate_input.py as generator_code. Each invocation prints ONE complete input. "
+                            "Set case_count to the number of cases and seed to an integer. The controller supplies "
+                            "case_index (zero-based), case_count and seed. Enumerate a small domain, construct "
+                            "boundaries or use random.Random(seed + case_index). Use null parameters without code. "
+                            "To send a saved difference for final verification, copy its ID to selected_candidate_id with all other fields null. Otherwise set that field to null. After a matching series, explain the untested condition in your next hypothesis.")
+        if role in ("generator", "knowledge_generator") and context.get("strategy"):
+            instruction += ("\nFor a hypothesis without bytes or a recipe, return its text with null input "
+                            "or generator_code as applicable. Retain required strategy bindings.")
         if context.get("parent_id"):
             instruction += "\nRepair only the supplied rejected draft to satisfy its exact rule. Preserve the diagnostic binding when present."
         if operation == "build":
@@ -426,6 +448,8 @@ class Agents:
                     check_knowledge_candidates(value, statement)
                 elif contract == "knowledge_profile":
                     check_knowledge_profile(value, statement)
+            if contract == "generate" and "strategy" not in metadata and value["input"] is None and value["hypothesis"] is not None:
+                raise ResponseError("One-shot inference requires an input for its hypothesis")
             if contract == "round_feedback":
                 cited = set(re.findall(r"\bc\d+\b", value["comment"]))
                 if (allowed_ids and not cited) or cited.difference(allowed_ids):
@@ -492,7 +516,7 @@ class Agents:
                             context=context, allowed_ids=allowed_ids, quota=quota)
         if operation == "boundary":
             return result["candidates"]
-        return [] if result["hypothesis"] is None else [result]
+        return [result] if result["hypothesis"] is not None or result.get("selected_candidate_id") else []
 
     def knowledge_profile(self, statement, source, taxonomy):
         return self._call("knowledge_profile", "knowledge_profile", None, statement, 0,

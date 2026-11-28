@@ -32,7 +32,7 @@ INPUT_VALIDATOR = """def validate_input(input):
 
 class CollectorCliTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("V2_DOCKER_TESTS") == "1", "requires the v2 Docker sandbox")
-    def test_repair_and_abstention_in_manifest_order(self):
+    def test_repair_and_cache_confirmation_in_manifest_order(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             inputs = root / "inputs"
@@ -42,10 +42,11 @@ class CollectorCliTests(unittest.TestCase):
             for filename, value in sources.items():
                 (inputs / filename).write_bytes(value.encode("utf-8"))
             manifest = inputs / "manifest.json"
-            entries = [{"statement": "statement.txt", "submission": name, "reference": "reference.cpp"}
+            entries = [{"statement": "statement.txt", "submission": name, "reference": "reference.cpp", "comparison": "tokens"}
                        for name in ("wrong.py", "other.cpp")]
             manifest.write_text(json.dumps(entries), encoding="utf-8")
             config = json.loads((ROOT / "profile.json").read_bytes())
+            config["sandbox"]["image"] = os.environ.get("V2_TEST_IMAGE", config["sandbox"]["image"])
             config["modules"].update(input_validation=True, output_validation=True)
             config["tracing"]["enabled"] = False
             config["generation"] = {"strategies": {"logic": True, "boundary": False},
@@ -58,8 +59,7 @@ class CollectorCliTests(unittest.TestCase):
                              dict(SPEC, form="single_integer"), {"findings": []},
                              {"input": "-1", "hypothesis": "The rejected input exercises a sign assumption."},
                              {"input": ACCEPTED, "hypothesis": REASON},
-                             {"selected_candidate_id": "c0002"},
-                             {"input": None, "hypothesis": None}])
+                             {"selected_candidate_id": "c0002"}])
             def complete(transport, request):
                 if request["response_format"]["json_schema"]["name"] == "round_feedback":
                     return Reply(json.dumps({"comment": "c0002 ran. Which boundary changes the answer?"
@@ -73,10 +73,10 @@ class CollectorCliTests(unittest.TestCase):
             self.assertEqual(status, 0)
             launched = [(call.args[1].report["source_sha256"], call.args[2]) for call in jobs.call_args_list]
             self.assertEqual(launched, [(hashlib.sha256(src.encode()).hexdigest(), ACCEPTED.encode())
-                                        for src in (SUBMISSION, REFERENCE)])
+                                        for src in (SUBMISSION, REFERENCE) * 2 + (sources["other.cpp"], REFERENCE) * 2])
             self.assertNotEqual(jobs.call_args_list[0].args[4], jobs.call_args_list[1].args[4])
-            self.assertEqual([c.args[1].report["language"] for c in jobs.call_args_list], ["py", "cpp"])
-            self.assertEqual(calls.call_count, 11)
+            self.assertEqual([c.args[1].report["language"] for c in jobs.call_args_list], ["py", "cpp"] * 2 + ["cpp"] * 4)
+            self.assertEqual(calls.call_count, 9)
             for call in calls.call_args_list:
                 request = call.args[1]
                 if request["response_format"]["json_schema"]["name"] == "generate":
@@ -89,6 +89,6 @@ class CollectorCliTests(unittest.TestCase):
             self.assertEqual([json.loads(line) for line in lines], [
                 {"statement": STATEMENT, "candidate_input": ACCEPTED, "hypothesis": REASON,
                  "reference_output": ACCEPTED, "submission_output": "0\n"},
-                {"statement": STATEMENT, "candidate_input": None, "hypothesis": None,
-                 "reference_output": None, "submission_output": None},
+                {"statement": STATEMENT, "candidate_input": ACCEPTED, "hypothesis": REASON,
+                 "reference_output": ACCEPTED, "submission_output": ""},
             ])

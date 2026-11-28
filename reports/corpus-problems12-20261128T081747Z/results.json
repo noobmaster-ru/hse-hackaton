@@ -1,0 +1,260 @@
+[
+  {
+    "target_id": "1-1",
+    "run_id": "90f3032c308944ad991ba49f55150018",
+    "status": "no_candidate",
+    "stop_reason": "max_rounds",
+    "generator_calls": 10,
+    "model_calls": 22,
+    "cache_inputs": 3,
+    "new_unique_inputs": 0,
+    "duplicates": 6,
+    "reference_jobs": 3,
+    "judge_calls": 0,
+    "judge_checks": [],
+    "hypotheses_path": "problems/ce1e08168f4b17cfe95f00e32185d689a7f6c3d60130f7f3a18d1cc788fcb576/hypotheses.jsonl",
+    "rounds": 3,
+    "generator_prompts_with_full_reference": 10,
+    "generator_prompts_with_recorded_match": 10,
+    "differential_errors": {
+      "Model response incomplete (finish_reason='length')": 1,
+      "Choose one input or input generator": 2
+    },
+    "idea_only": 1,
+    "stress_case_counts": [
+      1,
+      1
+    ],
+    "observations": [
+      {
+        "input": "1 1 1 1 1\n",
+        "sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "target": "1 1\n",
+        "reference": "1 1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "3 2 2 2 1\n",
+        "sha256": "1b2256f70f542f469a1231db9b76b55cada5607021abeec28cdf6416c5216914",
+        "target": "-1 -1\n",
+        "reference": "-1 -1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "2 1 1 1 1\n",
+        "sha256": "312305f2448caf184436442f48472bd2cae61cbd16f5620be17770e759e7f94a",
+        "target": "0 1\n",
+        "reference": "0 1\n",
+        "verdict": "match"
+      }
+    ],
+    "round_one_logic_feedback": "Candidate c0001 outputs '1 1' for input '1 1 1 1 1', but expected '0 1' since entrance is ambiguous while floor=1 is certain. Given K2=1, M=1, how many flats per floor F≥1 satisfy the constraints, and does the formula for P1 depend on whether F divides K1 exactly?",
+    "http_429_paced": 1
+  },
+  {
+    "target_id": "1-2",
+    "run_id": "90ef11b4bdcc4863b21062e2ca1040cc",
+    "status": "no_candidate",
+    "stop_reason": "max_rounds",
+    "generator_calls": 9,
+    "model_calls": 21,
+    "cache_inputs": 3,
+    "new_unique_inputs": 0,
+    "duplicates": 6,
+    "reference_jobs": 3,
+    "judge_calls": 0,
+    "judge_checks": [],
+    "hypotheses_path": "problems/ce1e08168f4b17cfe95f00e32185d689a7f6c3d60130f7f3a18d1cc788fcb576/hypotheses.jsonl",
+    "rounds": 3,
+    "generator_prompts_with_full_reference": 9,
+    "generator_prompts_with_recorded_match": 9,
+    "differential_errors": {
+      "Choose one input or input generator": 1,
+      "Invalid series parameter case_count": 2
+    },
+    "idea_only": 0,
+    "stress_case_counts": [
+      1,
+      1
+    ],
+    "observations": [
+      {
+        "input": "1 1 1 1 1\n",
+        "sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "target": "1 1\n",
+        "reference": "1 1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "3 2 2 2 1\n",
+        "sha256": "1b2256f70f542f469a1231db9b76b55cada5607021abeec28cdf6416c5216914",
+        "target": "-1 -1\n",
+        "reference": "-1 -1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "2 1 1 1 1\n",
+        "sha256": "312305f2448caf184436442f48472bd2cae61cbd16f5620be17770e759e7f94a",
+        "target": "0 1\n",
+        "reference": "0 1\n",
+        "verdict": "match"
+      }
+    ],
+    "round_one_logic_feedback": "Candidate c0001 outputs '1 1' for input '1 1 1 1 1', but expected '0 1' since entrance is ambiguous while floor=1 is certain. Given K2=1, P2=1, N2=1, M=1, any z≥1 satisfies constraints, so P1 is undetermined. For input '2 1 1 1 1', must P1 be 1 and N1 be 2 if z=1, or could P1 be 2 with N1=1 if z=2?",
+    "http_429_paced": 1
+  },
+  {
+    "target_id": "1-3",
+    "run_id": "a62ecc851a7f4f49bea2baf39ad5e069",
+    "status": "no_candidate",
+    "stop_reason": "max_rounds",
+    "generator_calls": 9,
+    "model_calls": 21,
+    "cache_inputs": 3,
+    "new_unique_inputs": 0,
+    "duplicates": 6,
+    "reference_jobs": 3,
+    "judge_calls": 0,
+    "judge_checks": [],
+    "hypotheses_path": "problems/ce1e08168f4b17cfe95f00e32185d689a7f6c3d60130f7f3a18d1cc788fcb576/hypotheses.jsonl",
+    "rounds": 3,
+    "generator_prompts_with_full_reference": 9,
+    "generator_prompts_with_recorded_match": 9,
+    "differential_errors": {
+      "Choose one input or input generator": 3
+    },
+    "idea_only": 0,
+    "stress_case_counts": [
+      1,
+      1
+    ],
+    "observations": [
+      {
+        "input": "1 1 1 1 1\n",
+        "sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "target": "1 1\n",
+        "reference": "1 1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "3 2 2 2 1\n",
+        "sha256": "1b2256f70f542f469a1231db9b76b55cada5607021abeec28cdf6416c5216914",
+        "target": "-1 -1\n",
+        "reference": "-1 -1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "2 1 1 1 1\n",
+        "sha256": "312305f2448caf184436442f48472bd2cae61cbd16f5620be17770e759e7f94a",
+        "target": "0 1\n",
+        "reference": "0 1\n",
+        "verdict": "match"
+      }
+    ],
+    "round_one_logic_feedback": "Candidate c0003 with input '2 1 1 1 1' outputs '0 1' (correct), while c0001 with '1 1 1 1 1' outputs '1 1' (incorrect per hypothesis). Given M=1, K2=1, P2=1, N2=1, is the entrance ambiguous for K1=3 when the flat count per floor could be ≥3?",
+    "http_429_paced": 0
+  },
+  {
+    "target_id": "1-4",
+    "run_id": "f554c426a1004ffa8b2b0287e1c3d596",
+    "status": "no_candidate",
+    "stop_reason": "max_rounds",
+    "generator_calls": 9,
+    "model_calls": 21,
+    "cache_inputs": 3,
+    "new_unique_inputs": 0,
+    "duplicates": 6,
+    "reference_jobs": 3,
+    "judge_calls": 0,
+    "judge_checks": [],
+    "hypotheses_path": "problems/ce1e08168f4b17cfe95f00e32185d689a7f6c3d60130f7f3a18d1cc788fcb576/hypotheses.jsonl",
+    "rounds": 3,
+    "generator_prompts_with_full_reference": 9,
+    "generator_prompts_with_recorded_match": 9,
+    "differential_errors": {
+      "Choose one input or input generator": 1,
+      "Invalid series parameter case_count": 2
+    },
+    "idea_only": 0,
+    "stress_case_counts": [
+      1,
+      1
+    ],
+    "observations": [
+      {
+        "input": "1 1 1 1 1\n",
+        "sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "target": "1 1\n",
+        "reference": "1 1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "3 2 2 2 1\n",
+        "sha256": "1b2256f70f542f469a1231db9b76b55cada5607021abeec28cdf6416c5216914",
+        "target": "-1 -1\n",
+        "reference": "-1 -1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "2 1 1 1 1\n",
+        "sha256": "312305f2448caf184436442f48472bd2cae61cbd16f5620be17770e759e7f94a",
+        "target": "0 1\n",
+        "reference": "0 1\n",
+        "verdict": "match"
+      }
+    ],
+    "round_one_logic_feedback": "Candidate c0003 with input '2 1 1 1 1' outputs '0 1', matching expected behavior. Given M=1, K2=1, P2=1, N2=1, the flat count per floor F must be ≥1; for K1=2, entrance is ambiguous but floor=1 is certain. If K1=3, M=1, K2=2, P2=1, N2=1, is the entrance uniquely determined or ambiguous, and which branch of the formula determines it?",
+    "http_429_paced": 0
+  },
+  {
+    "target_id": "1-5",
+    "run_id": "ab8d7f2929fa4e16af951ee0dd4e7377",
+    "status": "no_candidate",
+    "stop_reason": "max_rounds",
+    "generator_calls": 9,
+    "model_calls": 21,
+    "cache_inputs": 3,
+    "new_unique_inputs": 0,
+    "duplicates": 6,
+    "reference_jobs": 3,
+    "judge_calls": 0,
+    "judge_checks": [],
+    "hypotheses_path": "problems/ce1e08168f4b17cfe95f00e32185d689a7f6c3d60130f7f3a18d1cc788fcb576/hypotheses.jsonl",
+    "rounds": 3,
+    "generator_prompts_with_full_reference": 9,
+    "generator_prompts_with_recorded_match": 9,
+    "differential_errors": {
+      "Invalid series parameter case_count": 3
+    },
+    "idea_only": 0,
+    "stress_case_counts": [
+      1,
+      1
+    ],
+    "observations": [
+      {
+        "input": "1 1 1 1 1\n",
+        "sha256": "81ac97519fe1658107f6a114120997c11a93e37cee4ee4c0b706479d8ec5eb5f",
+        "target": "1 1\n",
+        "reference": "1 1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "3 2 2 2 1\n",
+        "sha256": "1b2256f70f542f469a1231db9b76b55cada5607021abeec28cdf6416c5216914",
+        "target": "-1 -1\n",
+        "reference": "-1 -1\n",
+        "verdict": "match"
+      },
+      {
+        "input": "2 1 1 1 1\n",
+        "sha256": "312305f2448caf184436442f48472bd2cae61cbd16f5620be17770e759e7f94a",
+        "target": "0 1\n",
+        "reference": "0 1\n",
+        "verdict": "match"
+      }
+    ],
+    "round_one_logic_feedback": "Candidate c0003 with input '2 1 1 1 1' outputs '0 1', matching expected behavior. Given M=1, K2=1, P2=1, N2=1, the floor count per floor F must satisfy F≥1; for K1=2, entrance is ambiguous (F=1 or F=2 both work) but floor is certain (N1=1). For K1=3, M=1, K2=2, P2=1, N2=1, is the entrance uniquely determined when F=2?",
+    "http_429_paced": 1
+  }
+]

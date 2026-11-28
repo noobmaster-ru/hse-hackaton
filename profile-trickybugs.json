@@ -55,6 +55,10 @@
     },
     "max_rounds": 3,
     "max_unique_inputs": 12,
+    "batch_size": 12,
+    "batch_bytes": 1048576,
+    "batch_seconds": 60,
+    "duplicate_attempts": 2,
     "local_attempts": 2
   },
   "knowledge": {

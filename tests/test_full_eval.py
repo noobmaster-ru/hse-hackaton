@@ -58,7 +58,7 @@ class FullEvaluationTests(unittest.TestCase):
                              {c for c, _ in model.requests if c in STRATEGIES.values()})
             self.assertEqual(report["judge_calls"], 1)
             self.assertNotEqual(report["selected_candidate_id"], report["drafts"][-1]["candidate_id"])
-            self.assertEqual(len(submission_box.jobs), 8)
+            self.assertEqual(len(submission_box.jobs), 10)
             selected = (directory / "candidate.input").read_bytes()
             self.assertIn((entry.reference, selected), submission_box.jobs)
             self.assertEqual(row["reference_output"], selected)

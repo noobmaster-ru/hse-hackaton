@@ -33,7 +33,7 @@ class SandboxIdentityTests(unittest.TestCase):
 class DockerSandboxTests(unittest.TestCase):
     def setUp(self):
         self.profile = {"sandbox": {
-            "image": "hackathon-v2-sandbox:2", "compile_seconds": 30,
+            "image": os.environ.get("V2_TEST_IMAGE", "hackathon-v2-sandbox:2"), "compile_seconds": 30,
             "compile_memory_mib": 768, "time_seconds": 2, "memory_mib": 128,
             "validator_seconds": 3, "validator_memory_mib": 64,
             "docker_timeout_seconds": 60,

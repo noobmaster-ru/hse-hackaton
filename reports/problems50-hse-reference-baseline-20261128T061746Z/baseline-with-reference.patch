@@ -1,0 +1,129 @@
+--- a/v2/roles.py
++++ b/v2/roles.py
+@@ -313,6 +313,10 @@
+             instruction += ("\nThis example shows the response format. Implement the checks from the specification.\n"
+                             + json.dumps({"code": f"def {entrypoint}:\n    return None\n"})
+                             + '\nEnd the Python source with a newline. Close the JSON object after the closing quote.')
++        if operation == "generate" and "Reference source" in data:
++            instruction += ("\nCompare the submitted implementation with the reference implementation. "
++                            "Choose a legal input where the submission fails and the reference succeeds. "
++                            "Follow the statement when deciding whether different outputs are both valid.")
+         if operation in GENERATOR_EXAMPLES:
+             example = GENERATOR_EXAMPLES[operation]
+             if operation == "compiler_guided" and allowed_ids:
+@@ -462,9 +466,11 @@
+         return self._call("evaluator", "review", kind, statement, iteration,
+                           {"Extracted specification": spec, "Validator source": code})
+ 
+-    def generate(self, statement, source, previous, rule, iteration):
++    def generate(self, statement, source, previous, rule, iteration, *, reference=None):
+         draft = previous.get("input") if isinstance(previous, dict) else previous
+         artifacts = {"Submitted source": source, "Previous input": draft, "Rejected input rule": rule}
++        if reference is not None:
++            artifacts["Reference source"] = reference
+         return self._call("generator", "generate", None, statement, iteration, artifacts,
+                           repair=rule is not None)
+ 
+--- a/v2/baseline/inference.py
++++ b/v2/baseline/inference.py
+@@ -1,4 +1,4 @@
+-"""Generate one candidate using only the problem statement and the submitted source."""
++"""Generate one candidate from the statement, submitted source, and reference source."""
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -26,12 +26,12 @@
+         super().event(name, inputs, outputs, **kwargs)
+ 
+ 
+-def infer(statement, submission, config, state, *, transport=None, language=Language.CPP):
+-    """Persist one inference before returning. Reference and execution data have no input slot."""
++def infer(statement, submission, config, state, *, reference=None, transport=None, language=Language.CPP):
++    """Persist one inference before evaluation starts."""
+     run_id = uuid.uuid4().hex
+     directory = Path(state) / "runs" / run_id
+     directory.mkdir(mode=0o700, parents=True)
+-    trace = InferenceTrace(run_id, directory, {**config, "experiment": "single_llm_baseline"})
++    trace = InferenceTrace(run_id, directory, {**config, "experiment": "single_llm_baseline_with_reference"})
+     agents = Agents(config, trace, transport=transport)
+     artifacts = {"report": "report.json", "log": "events.jsonl"}
+     report = {"run_id": run_id, "status": "missing_input", "hypothesis": None,
+@@ -43,10 +43,11 @@
+             if value is not None:
+                 (directory / filename).write_bytes(value.encode("utf-8"))
+                 artifacts[key] = filename
+-        if statement is not None and submission is not None:
++        if statement is not None and submission is not None and reference is not None:
+             start = time.monotonic()
+             try:
+-                draft = agents.generate(statement, submission, previous=None, rule=None, iteration=0)
++                draft = agents.generate(statement, submission, previous=None, rule=None, iteration=0,
++                                        reference=reference)
+             finally:
+                 report["generation_seconds"] = time.monotonic() - start
+             report["status"] = "no_candidate"
+--- a/v2/baseline/collector.py
++++ b/v2/baseline/collector.py
+@@ -7,13 +7,13 @@
+ import hashlib
+ import json
+ import os
++import re
+ from pathlib import Path
+ import signal
+ import time
+ 
+ from ..cli import add_profile_arguments, load_profile
+ from v2.dataset_io import INPUTS, load_manifest, write_jsonl
+-from v2.contracts import statement_limits
+ from v2.language import Language
+ from v2.sandbox import Sandbox, SandboxUnavailable
+ from v2.validators import save_json
+@@ -54,6 +54,16 @@
+     return data
+ 
+ 
++def contest_limits(statement):
++    header = statement.splitlines()[0]
++    match = re.fullmatch(r"Лимиты первого этапа: ([0-9]+(?:,[0-9]+)?) секунды CPU, ([0-9]+) МиБ памяти\.",
++                         header)
++    if match is None:
++        raise ValueError(f"Unrecognized first-stage limits: {header}")
++    return {"time_seconds": float(match[1].replace(",", ".")), "memory_mib": int(match[2]),
++            "time_clause": f"{match[1]} секунды CPU", "memory_clause": f"{match[2]} МиБ памяти"}
++
++
+ def collect_case(job, *, config, state, cases, inference=infer, sandbox_factory=Sandbox):
+     index, task, entry = job
+     directory = cases / f"{index:04d}"
+@@ -61,8 +71,8 @@
+     row = {"statement": entry.statement, "candidate_input": None, "hypothesis": None,
+            "reference_output": None, "submission_output": None}
+ 
+-    # The reference and all evaluator state stay on this side of the boundary.
+-    report = inference(entry.statement, entry.submission, config, state, language=entry.submission_language)
++    report = inference(entry.statement, entry.submission, config, state, reference=entry.reference,
++                       language=entry.submission_language)
+     run_dir = state / "runs" / report["run_id"]
+     saved_report = json.loads((run_dir / "report.json").read_bytes())
+     if saved_report != report:
+@@ -79,7 +89,7 @@
+         started = time.monotonic()
+         candidate = (run_dir / report["artifacts"]["candidate"]).read_bytes()
+         row.update(candidate_input=candidate.decode("utf-8"), hypothesis=report["hypothesis"])
+-        limits = statement_limits(entry.statement)
++        limits = contest_limits(entry.statement)
+         sandbox = sandbox_factory(config)
+         case.update(candidate_sha256=digest(candidate), evaluation_status="evaluated")
+         evaluate_role = partial(evaluate, candidate=candidate, config=config,
+@@ -113,6 +123,10 @@
+         raise ValueError("The output name is reserved for batch evidence")
+     source_manifest = manifest.read_bytes()
+     entries = list(load_manifest(manifest, output))
++    for entry in entries:
++        if any(getattr(entry, field) is None for field in INPUTS):
++            raise ValueError("Every experiment pair requires statement, submission and reference")
++        contest_limits(entry.statement)
+     declared = json.loads(source_manifest.decode("utf-8-sig"))
+     jobs = [(i, Path(fields.get("statement") or "").parent.name or f"row-{i}", entry)
+             for i, (fields, entry) in enumerate(zip(declared, entries, strict=True), 1)]

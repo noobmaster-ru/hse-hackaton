@@ -1,6 +1,6 @@
 # hackathon_v2
 
-Generate one countertest per contest submission. Each active strategy experiments on the target, receives its own judge feedback and contributes candidates to one final selection. Supply the reference to obtain observed comparisons during search.
+Find one countertest for a contest submission. The pipeline tries stored inputs for the same problem first. With a reference and a specified comparison rule, it exports a counterexample when the independent judge reproduces the failure.
 
 The TrickyBugs50 baseline produced one confirmed wrong answer across 50 tasks. See the [baseline results and recommendations](reports/trickybugs50-20261124T212259Z-ykm09fx_/README.md) and the [pipeline verification checklist](openspec/changes/first-pipeline/tasks.md) for completed and pending checks.
 
@@ -26,7 +26,9 @@ To compare against a reference, run `sh run.sh statement.txt wrong.cpp --referen
 
 From Windows, use `wsl -- ssh root@work-server.example`. Replace the two arguments with the paths to your own UTF-8 files. Both launchers select Python 3 for a submission ending in `.py` (case-insensitive). Other filenames use GNU C++17 for compatibility with existing datasets. The command prints one JSON object with the run ID, status, report, log, candidate path and trace URL or delivery error. A null candidate means there is no answer file. Each invocation starts a fresh run. The CLI returns 0 for completed dispositions (including a compile error) and 2 for an operational failure.
 
-The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Paths within a report are relative to that report. Before target dispatch the role writes its attempt record with an unknown execution count. The run report checkpoints completed rounds. Check the report and journal for the last completed phase.
+Use the optional single-pair flags `--problem-id` and `--target-id` to share the same identities as a grouped manifest.
+
+The default state directory is `.state` in the project. Use `--state DIRECTORY` or `--config PROFILE` to override the locations. Each `.state/runs/<run_id>/report.json` points to the exact input files, validator artifacts, draft files and applicable compiler and program streams. Run artifact paths are relative to the run directory. The shared hypotheses path is relative to the state directory. Before target dispatch the role writes its attempt record with an unknown execution count. The run report checkpoints completed rounds. Check the report and journal for the last completed phase.
 
 ### Select the LLM
 
@@ -72,7 +74,7 @@ The manifest is a UTF-8 JSON array. Relative paths are resolved from the manifes
 ]
 ```
 
-The JSONL contains one row per entry in manifest order with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The collector verifies the selected input against the draft and both execution hashes, then reads the two original streams.
+The JSONL contains one row per entry in manifest order with `statement`, `candidate_input`, `hypothesis`, `reference_output` and `submission_output`. The collector verifies the selected input against the draft and both execution hashes, then reads the streams from the independent final check.
 
 To compare related submissions, add `problem_id`, `target_id` and optionally `comparison` to each entry. Five entries with the same problem ID and five distinct target IDs produce five runs and five rows. Group members share the statement, reference and comparison rule. Only Differential receives the other four named submissions. Grouped output rows include both IDs.
 
@@ -102,7 +104,7 @@ python3 -m experiments.full_eval --dataset /root/hackathon_v2/datasets/trickybug
   --output "$series" --image "$image" --workers 4
 ```
 
-The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All generation strategies and the selection judge follow the regular pipeline. The collector runs the reference on the selected input. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
+The experiment verifies the hashes of all 50 statements and both C++ sources per task. A fresh cache holds validators built with the public examples from each statement, syntax checks and deterministic checks. All generation strategies and the selection judge follow the regular pipeline. The collector reads the reference stream from the final judge run. Each completed task writes its observation and run ID under `pairs/<task>/`. The final `observations.jsonl` follows manifest order. `metadata.json` records source, dataset and image identities, and `completion.json` records per-task timings and the output digest.
 
 ### Knowledge-guided generation
 
@@ -217,7 +219,7 @@ Each role compiles each program once. Its first execution or input materializati
 | `structural_failure` | Actual output was rejected by the accepted output validator |
 | `runtime_error` / `contest_limit` | Observed process failure / enforced statement limit on the observed input |
 | `local_limit` | A local cap tripped |
-| `no_candidate` / `input_rejected` | Empty pool with no proposed bytes / only rejected inputs |
+| `no_candidate` / `input_rejected` | No verified selection under the configured comparison / only rejected inputs |
 | `unexecuted` | Proposal available with the submission stage disabled |
 | `compile_error` | Compiler diagnostic or compiler resource limit, zero program executions |
 | `validator_failure` | Validator crashed on a live check, its syntax check could not complete, or syntax or review repairs were exhausted |
@@ -234,14 +236,30 @@ The shipped profile enables Logic, Boundary, Compiler-guided, Stress and Differe
 | `generation.max_rounds` | 3 | Exchanges per active strategy |
 | `generation.local_attempts` | 2 | Sequential local decisions per role per round |
 | `generation.max_unique_inputs` | 12 | Distinct byte sequences per role per target |
+| `generation.batch_size` | 12 | Maximum generator indices per series |
+| `generation.batch_bytes` | 1,048,576 | Total materialized bytes per series, including repeats |
+| `generation.batch_seconds` | 60 | Series deadline for starting cases and materializing bytes. Dispatched contest jobs retain their own limits. |
+| `generation.duplicate_attempts` | 2 | Consecutive duplicate-only proposals before stopping a role for this target |
 | `generation.strategies.differential` | `true` in shipped profiles | Compare target and named peers |
 | `--comparison` or manifest `comparison` | `unknown` | Use `exact` for byte equality or `tokens` for whitespace-separated token equality |
 
 Every generator receives the statement and labeled sources for the target and available reference on each request. Logic tests a mathematical assumption. Boundary tests branch transitions. Compiler-guided uses defined value or branch warnings from the two GCC profiles. Stress materializes an input family using the bounded Python interpreter. Knowledge binds hypotheses to retrieved patterns and recipes. Differential compares named implementations, can request one peer run on the same input, and can supply a restricted input-generator program. Peer agreement is hypothesis evidence.
 
-A thread per active strategy submits one local decision at a time. The next decision can revise the input using measured execution results or abstain. The judge checks the proposed bytes inside the search, caching a reference observation for repeat inputs within this target and its fixed execution settings. Every role gets an addressed exchange even for abstentions, duplicates, exhausted input budgets and the final round. With six applicable strategies, three rounds yield 18 exchanges and one separate selection.
+### Reuse inputs between solutions
 
-Each exchange carries candidate IDs, hypotheses, input and output previews, termination details, applied limits and the first difference under the chosen rule. Unspecified or special checkers leave distinct outputs unresolved. The final judge selects from confirmed differences when available and otherwise from the eligible proposals. `selected_comparison` describes the observation. `error_confirmation` is `conditional_on_input_validity` when a difference was observed with input validation disabled. Only the input validator supplies an acceptance decision.
+Keep the same `--state` directory for the group. The collection lives at `<state>/problems/<key>/hypotheses.jsonl`. The key includes the optional problem ID, exact statement and reference hashes, reference language and comparison rule. The statement identifies an ungrouped problem. A target's ID, language and source hash identify its observations inside the collection.
+
+The JSONL links each hypothesis to its strategy, original target, round, call and recipe. Join events by `hypothesis_id`. Input events link `inputs/<sha256>` relative to the collection and a result file relative to state. Attempts include ideas without bytes, generator failures, rejected inputs, matches and duplicates. Judge events link the independent verdict. Keep the run directories with the journal for access to the execution streams.
+
+Before GCC diagnostics, Knowledge profiling or generator calls, the new target tries previous judge-confirmed inputs from other targets, then other saved inputs and unfinished recipe members. It runs its own enabled input checks and comparison. A confirmed replay ends the search. A match stays in the collection for subsequent targets. Generators receive a bounded history of current-target observations across strategies and the problem's earlier hypotheses.
+
+### Generate and adjudicate a series
+
+Stress and Differential can return Python source in `generator_code`, with integer `case_count` and `seed`. The controller saves `generate_input.py` and runs it in the restricted materializer once per index. The variables `case_index` (starting at zero), `case_count` and `seed` are supplied. Each invocation prints one complete input with its original whitespace. For instance, `print(case_index + 1)` enumerates positive integers for a problem that permits them. A sampled family can use `import random` and `random.Random(seed + case_index)`. The materialization artifacts contain the effective program, parameters, limits and output.
+
+All strategies can request a reference observation by proposing an input. One worker claims each SHA-256 before dispatch. Other workers receive its result, including matches and failures. Each program reads the same saved bytes through stdin under its own language runtime. The series summary lists received cases, duplicates, matching IDs, differences and termination reasons. Stress or Differential can nominate a saved difference using `selected_candidate_id` with the remaining fields null, or propose a revised series describing the untested condition.
+
+At the end of a round, the judge checks nominated differences, or the selection model chooses a saved candidate ID. A separate judge runner reads the stored bytes, checks the hash, repeats enabled validation and independently executes the target and available reference. A final mismatch, qualifying runtime failure or contest limit with a successful reference can confirm the candidate. When the final check disagrees, search continues within the remaining budget. With an exact or token rule and an available reference, exhaustion produces `no_candidate`. Without a reference or with an unknown checker, the pipeline can still return a proposal with the measured level of evidence. Disabled input validation gives `conditional_on_input_validity` on a reproduced difference.
 
 ### Find the chosen attempt
 
@@ -263,7 +281,7 @@ for d in r['drafts']:
 PY
 ```
 
-Follow the draft's `result_path` into `roles/<strategy>/round-<round>/<step>/`. Target and judge executions record the input SHA-256. `roles/judge/<candidate_id>/execution.json` owns the reference observation. The root-level program and compiler streams belong to the selected target attempt. `report.exchanges` records individual judge replies. Counts for model calls, provider retries, local attempts, target dispatches, unique inputs, reference jobs and final selections are separate.
+In `report.json`, `selected_source` identifies cache replay or generation. `cache_inputs`, `new_unique_inputs` and `duplicates` count distinct replayed inputs, distinct generated inputs and repeated proposals during search. `generator_calls` counts strategy decisions, including nominations. `judge_calls` counts model selections and `judge_checks` lists independent sandbox checks. `submission_jobs` and `reference_jobs` include final verification. The selected draft links its screening result and independent `final_check`. The exported streams belong to the final check under `roles/judge/<candidate_id>/`.
 
 ## Verification
 
@@ -274,6 +292,6 @@ V2_DOCKER_TESTS=1 python3 -m unittest discover -s tests -v
 The [execution and round-feedback verification](reports/pipeline-20261127-42ef542f/REPORT.md) includes the Docker memory matrix, the archived `arc100_d` replay, GCC coverage on 50 historical tasks and a captured round-two request.
 
 
-Run `python3 acceptance/role-search/verify.py /tmp/role-search-acceptance` with a fresh output directory on Linux for the grouped CLI scenarios, TLE recovery, 18/12 exchanges, captured second-round requests and export checks. Pass `--image TAG` to use a separately built image. The acceptance transport returns deterministic responses and the programs execute in Docker.
+Run `python3 acceptance/role-search/verify.py /tmp/role-search-acceptance` with a fresh output directory on Linux for grouped cache replay, batch generation, TLE recovery, captured second-round requests and independent export checks. For a separately built image, set `V2_TEST_IMAGE=TAG` for unittest and pass `--image TAG` to the acceptance script. The acceptance transport returns deterministic responses and the programs execute in Docker.
 
 The repeatable suite uses model doubles, a second process for persistent cache reuse, and live Docker tests for subprocess and resource observations. The public live pair and provenance are in [acceptance/1423B](acceptance/1423B/). See [first-pipeline in OpenSpec](openspec/changes/first-pipeline/) for the external scoring boundary, artifact interfaces and future offline calibration design.

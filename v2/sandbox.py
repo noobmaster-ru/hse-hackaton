@@ -219,7 +219,8 @@ class Sandbox:
         binary_cap = limits["executable_bytes"]["value"]
         output_cap = self.settings.get("generated_input_bytes", _MIB) if phase == "materialize" else cap
         if phase == "materialize":
-            limits["generated_input_bytes"] = _limit(output_cap)
+            limits.setdefault("generated_input_bytes", _limit(output_cap))
+            output_cap = limits["generated_input_bytes"]["value"]
         metadata = {"phase": phase, "container": container, "image": self.image, "limits": limits}
         try:
             image_id = self.validator_runtime_id()
@@ -332,11 +333,16 @@ class Sandbox:
             result["status"] = "compile_error"
         return result
 
-    def materialize(self, code, workdir):
+    def materialize(self, code, workdir, *, remaining_seconds=None, remaining_bytes=None):
+        limits = self._limits("validator")
+        if remaining_seconds is not None and remaining_seconds < limits["time_seconds"]["value"]:
+            limits["time_seconds"] = _limit(remaining_seconds, "batch_budget")
+        if remaining_bytes is not None and remaining_bytes < self.settings.get("generated_input_bytes", _MIB):
+            limits["generated_input_bytes"] = _limit(remaining_bytes, "batch_budget")
         (workdir / "generator.py").write_bytes(code.encode())
         with _job_directory("materialize") as job:
             _write(job, "generator.py", code.encode())
-            observed, out, err, _ = self._phase("materialize", job, self._limits("validator"))
+            observed, out, err, _ = self._phase("materialize", job, limits)
         result = {"status": "ok", "observation": observed, "artifacts": {}}
         self._streams(result, workdir, "generator", out, err)
         if "failure" in observed:

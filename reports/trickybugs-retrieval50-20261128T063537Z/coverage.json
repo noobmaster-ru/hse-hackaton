@@ -1,0 +1,1285 @@
+{
+  "tasks": [
+    {
+      "task": 1,
+      "live": {
+        "3": 0,
+        "9": 2,
+        "15": 4
+      },
+      "local": {
+        "3": 2,
+        "9": 5,
+        "15": 5
+      }
+    },
+    {
+      "task": 2,
+      "live": {
+        "3": 1,
+        "9": 2,
+        "15": 3
+      },
+      "local": {
+        "3": 0,
+        "9": 2,
+        "15": 3
+      }
+    },
+    {
+      "task": 3,
+      "live": {
+        "3": 1,
+        "9": 3,
+        "15": 5
+      },
+      "local": {
+        "3": 0,
+        "9": 2,
+        "15": 2
+      }
+    },
+    {
+      "task": 4,
+      "live": {
+        "3": 1,
+        "9": 2,
+        "15": 4
+      },
+      "local": {
+        "3": 1,
+        "9": 1,
+        "15": 1
+      }
+    },
+    {
+      "task": 5,
+      "live": {
+        "3": 3,
+        "9": 4,
+        "15": 5
+      },
+      "local": {
+        "3": 0,
+        "9": 0,
+        "15": 2
+      }
+    },
+    {
+      "task": 6,
+      "live": {
+        "3": 0,
+        "9": 2,
+        "15": 4
+      },
+      "local": {
+        "3": 1,
+        "9": 1,
+        "15": 2
+      }
+    },
+    {
+      "task": 7,
+      "live": {
+        "3": 0,
+        "9": 3,
+        "15": 4
+      },
+      "local": {
+        "3": 0,
+        "9": 0,
+        "15": 1
+      }
+    },
+    {
+      "task": 8,
+      "live": {
+        "3": 3,
+        "9": 4,
+        "15": 4
+      },
+      "local": {
+        "3": 0,
+        "9": 1,
+        "15": 3
+      }
+    },
+    {
+      "task": 9,
+      "live": {
+        "3": 1,
+        "9": 2,
+        "15": 4
+      },
+      "local": {
+        "3": 1,
+        "9": 3,
+        "15": 3
+      }
+    },
+    {
+      "task": 10,
+      "live": {
+        "3": 0,
+        "9": 1,
+        "15": 1
+      },
+      "local": {
+        "3": 0,
+        "9": 0,
+        "15": 1
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "1-1",
+      "task": 1,
+      "live": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-agc038_c-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 9,
+        "matches": [
+          {
+            "rank": 9,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строка 11. Взять номер квартиры, кратный числу этажей до наблюдаемого этажа, и его соседа."
+    },
+    {
+      "pair": "1-2",
+      "task": 1,
+      "live": {
+        "first_rank": 7,
+        "matches": [
+          {
+            "rank": 7,
+            "pattern": "P-tb-abc162_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 20–23. Менять остаток номера квартиры по размеру подъезда при тех же известных данных."
+    },
+    {
+      "pair": "1-3",
+      "task": 1,
+      "live": {
+        "first_rank": 12,
+        "matches": [
+          {
+            "rank": 12,
+            "pattern": "P-tb-abc057_c-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 5,
+        "matches": [
+          {
+            "rank": 5,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 24–30. Проверить частное на точном кратном и соседнем номере квартиры."
+    },
+    {
+      "pair": "1-4",
+      "task": 1,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 4, 8–14. Сравнить одинаковые номера квартир и проверить округление на границе подъезда."
+    },
+    {
+      "pair": "1-5",
+      "task": 1,
+      "live": {
+        "first_rank": 15,
+        "matches": [
+          {
+            "rank": 15,
+            "pattern": "P-tb-abc162_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 3,
+        "matches": [
+          {
+            "rank": 3,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 6–8. Проверить формулу ceil при точном делении на число квартир на этаже."
+    },
+    {
+      "pair": "2-1",
+      "task": 2,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": 13,
+        "matches": [
+          {
+            "rank": 13,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 14–20. Кратные положительные числа обращают внутренний остаток в ноль."
+    },
+    {
+      "pair": "2-2",
+      "task": 2,
+      "live": {
+        "first_rank": 10,
+        "matches": [
+          {
+            "rank": 10,
+            "pattern": "P-tb-arc062_d-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 9,
+        "matches": [
+          {
+            "rank": 9,
+            "pattern": "P-tb-abc131_d-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "criterion": "Строки 20–27. Подать делитель и кратное в двух порядках, проверить переход по остатку."
+    },
+    {
+      "pair": "2-3",
+      "task": 2,
+      "live": {
+        "first_rank": 7,
+        "matches": [
+          {
+            "rank": 7,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 8,
+            "pattern": "P-tb-arc062_d-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          },
+          {
+            "rank": 14,
+            "pattern": "P-tb-abc162_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-arc095_c-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          }
+        ]
+      },
+      "criterion": "Строки 10–20. Проверить равные аргументы, точную делимость и симметрию перестановки."
+    },
+    {
+      "pair": "2-4",
+      "task": 2,
+      "live": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-tb-abc142_d-f5458f845807",
+            "family": "large integer",
+            "name": "Exact arithmetic on large integers"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строка 8. Произведение двух допустимых int в условии цикла может выйти за пределы int."
+    },
+    {
+      "pair": "2-5",
+      "task": 2,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 18–19. При равных аргументах максимальный делитель встречается на последней итерации."
+    },
+    {
+      "pair": "3-1",
+      "task": 3,
+      "live": {
+        "first_rank": 4,
+        "matches": [
+          {
+            "rank": 4,
+            "pattern": "P-tb-arc081_c-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Хеши префиксов и циклы со строгой границей в строках 33, 77 и 83. Изменить последний символ имени или положение файла."
+    },
+    {
+      "pair": "3-2",
+      "task": 3,
+      "live": {
+        "first_rank": 11,
+        "matches": [
+          {
+            "rank": 11,
+            "pattern": "P-tb-abc177_b-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 96, 152–153. Использовать имена с одинаковым префиксом вплоть до последнего символа."
+    },
+    {
+      "pair": "3-3",
+      "task": 3,
+      "live": {
+        "first_rank": 14,
+        "matches": [
+          {
+            "rank": 14,
+            "pattern": "P-tb-abc177_b-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 7,
+        "matches": [
+          {
+            "rank": 7,
+            "pattern": "P-tb-abc175_f-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "criterion": "Строки 49–50 и 81. Поставить различающий символ в конце имени и проверить длину команды."
+    },
+    {
+      "pair": "3-4",
+      "task": 3,
+      "live": {
+        "first_rank": 1,
+        "matches": [
+          {
+            "rank": 1,
+            "pattern": "P-tb-arc081_c-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 71 и 156–166. Изменить последний символ общего префикса на границе циклического списка."
+    },
+    {
+      "pair": "3-5",
+      "task": 3,
+      "live": {
+        "first_rank": 7,
+        "matches": [
+          {
+            "rank": 7,
+            "pattern": "P-tb-abc138_e-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 4,
+        "matches": [
+          {
+            "rank": 4,
+            "pattern": "P-tb-abc175_f-98c1eb4ee934",
+            "family": "word",
+            "name": "String boundary or repeated character"
+          }
+        ]
+      },
+      "criterion": "Строки 80 и 106. Проверить выбор длины префикса при различии только на последней букве."
+    },
+    {
+      "pair": "4-1",
+      "task": 4,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 12–15. Два предмета одинаковой массы дают разные стоимости в одной достижимой ячейке."
+    },
+    {
+      "pair": "4-2",
+      "task": 4,
+      "live": {
+        "first_rank": 1,
+        "matches": [
+          {
+            "rank": 1,
+            "pattern": "P-truncated-knapsack-frontier",
+            "family": "truncated-knapsack-frontier",
+            "name": "Compressed knapsack extraction truncates reachable excess weights"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-truncated-knapsack-frontier",
+            "family": "truncated-knapsack-frontier",
+            "name": "Compressed knapsack extraction truncates reachable excess weights"
+          }
+        ]
+      },
+      "criterion": "Строки 5–8. Индекс предмета ограничивает перебор весов. Дорогой предмет поставить последним."
+    },
+    {
+      "pair": "4-3",
+      "task": 4,
+      "live": {
+        "first_rank": 4,
+        "matches": [
+          {
+            "rank": 4,
+            "pattern": "P-tb-agc017_a-09df68f6d02f",
+            "family": "initial value",
+            "name": "Initialization at the smallest size"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 5 и 11. Первый переход с точным заполнением использует dp[0][0], равное единице."
+    },
+    {
+      "pair": "4-4",
+      "task": 4,
+      "live": {
+        "first_rank": 11,
+        "matches": [
+          {
+            "rank": 11,
+            "pattern": "P-tb-abc054_d-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 9 и 13–15. Сравнить вес, равный вместимости, с весом на единицу больше."
+    },
+    {
+      "pair": "4-5",
+      "task": 4,
+      "live": {
+        "first_rank": 14,
+        "matches": [
+          {
+            "rank": 14,
+            "pattern": "P-tb-abc128_d-f9a554554474",
+            "family": "aggregation",
+            "name": "Selection of the extremum"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строка 12. При всех предметах тяжелее рюкзака максимум должен учитывать пустой набор."
+    },
+    {
+      "pair": "5-1",
+      "task": 5,
+      "live": {
+        "first_rank": 3,
+        "matches": [
+          {
+            "rank": 3,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 10,
+            "pattern": "P-tb-abc174_e-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Ветвление по времени открытия и закрытия. Равные времена задают круглосуточную работу."
+    },
+    {
+      "pair": "5-2",
+      "task": 5,
+      "live": {
+        "first_rank": 12,
+        "matches": [
+          {
+            "rank": 12,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 13,
+            "pattern": "P-tb-abc099_c-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 5–12. Проверить равные часы при равных и разных минутах."
+    },
+    {
+      "pair": "5-3",
+      "task": 5,
+      "live": {
+        "first_rank": 5,
+        "matches": [
+          {
+            "rank": 5,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 8,
+            "pattern": "P-tb-abc174_e-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 15,
+        "matches": [
+          {
+            "rank": 15,
+            "pattern": "P-tb-abc135_b-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "criterion": "Строки 7–16. Проверить равные часы с закрытием раньше открытия по минутам."
+    },
+    {
+      "pair": "5-4",
+      "task": 5,
+      "live": {
+        "first_rank": 3,
+        "matches": [
+          {
+            "rank": 3,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 11,
+            "pattern": "P-tb-abc174_e-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 14,
+        "matches": [
+          {
+            "rank": 14,
+            "pattern": "P-tb-abc054_b-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "criterion": "Строки 6, 17–24. Совпадающие границы интервалов, касание и переход через полночь."
+    },
+    {
+      "pair": "5-5",
+      "task": 5,
+      "live": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          },
+          {
+            "rank": 10,
+            "pattern": "P-tb-abc174_e-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 7–17. Изменить закрытие на минуту относительно открытия в обе стороны."
+    },
+    {
+      "pair": "6-1",
+      "task": 6,
+      "live": {
+        "first_rank": 5,
+        "matches": [
+          {
+            "rank": 5,
+            "pattern": "P-tb-agc003_c-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 14–17 и 39–43. Проверить стоимость для спроса k*d и k*d+1 секунд."
+    },
+    {
+      "pair": "6-2",
+      "task": 6,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": 15,
+        "matches": [
+          {
+            "rank": 15,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 3 и 11. Проверить начальную покупку при точной кратности и покрытии остатка."
+    },
+    {
+      "pair": "6-3",
+      "task": 6,
+      "live": {
+        "first_rank": 10,
+        "matches": [
+          {
+            "rank": 10,
+            "pattern": "P-tb-abc161_b-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 12–21. Оставить остаток после дешёвой карточки и проверить выгодную покупку с запасом."
+    },
+    {
+      "pair": "6-4",
+      "task": 6,
+      "live": {
+        "first_rank": 10,
+        "matches": [
+          {
+            "rank": 10,
+            "pattern": "P-tb-arc068_a-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 3,
+        "matches": [
+          {
+            "rank": 3,
+            "pattern": "P-tb-abc174_e-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 6–9. Число покупок определяется через вещественный коэффициент и деление нацело."
+    },
+    {
+      "pair": "6-5",
+      "task": 6,
+      "live": {
+        "first_rank": 5,
+        "matches": [
+          {
+            "rank": 5,
+            "pattern": "P-tb-arc068_a-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 13–23. Сравнить округление количества карточек вниз и вверх, включая близкую удельную цену."
+    },
+    {
+      "pair": "7-1",
+      "task": 7,
+      "live": {
+        "first_rank": 9,
+        "matches": [
+          {
+            "rank": 9,
+            "pattern": "P-tb-agc004_f-09df68f6d02f",
+            "family": "initial value",
+            "name": "Initialization at the smallest size"
+          },
+          {
+            "rank": 15,
+            "pattern": "P-tb-agc017_a-f9194e73f9e9",
+            "family": "zero",
+            "name": "Zero as a valid value or initial state"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 40–46. Построить достижимый протокол турнира с командой без очков."
+    },
+    {
+      "pair": "7-2",
+      "task": 7,
+      "live": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-agc004_f-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 29 и 42–44. Дать нескольким командам поровну очков и проверить суммы строк."
+    },
+    {
+      "pair": "7-3",
+      "task": 7,
+      "live": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-agc050_d-c4b256ab688c",
+            "family": "equal fields",
+            "name": "Equality at a decision boundary"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 13 и 38. Задать достижимую ничью по очкам около порога счётчика, добавить команду с нулём."
+    },
+    {
+      "pair": "7-4",
+      "task": 7,
+      "live": {
+        "first_rank": 15,
+        "matches": [
+          {
+            "rank": 15,
+            "pattern": "P-tb-abc061_d-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 23–28. Проверить остаток очков, равный нулю или максимуму по оставшимся матчам."
+    },
+    {
+      "pair": "7-5",
+      "task": 7,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": 15,
+        "matches": [
+          {
+            "rank": 15,
+            "pattern": "P-tb-arc058_a-f9194e73f9e9",
+            "family": "zero",
+            "name": "Zero as a valid value or initial state"
+          }
+        ]
+      },
+      "criterion": "Строки 24 и 32. Равные минимальные очки и команда с нулём в достижимой таблице."
+    },
+    {
+      "pair": "8-1",
+      "task": 8,
+      "live": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-tb-arc065_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          },
+          {
+            "rank": 7,
+            "pattern": "P-tb-agc043_c-66f5bc63709e",
+            "family": "duplicate records",
+            "name": "Multiplicity of repeated records"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 54–61. Повторить или развернуть ребро одного из кратчайших путей."
+    },
+    {
+      "pair": "8-2",
+      "task": 8,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 13 и 66–67. Добавить разрешённое кратное ребро при хранении соседей во множестве."
+    },
+    {
+      "pair": "8-3",
+      "task": 8,
+      "live": {
+        "first_rank": 5,
+        "matches": [
+          {
+            "rank": 5,
+            "pattern": "P-tb-arc065_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 14,
+        "matches": [
+          {
+            "rank": 14,
+            "pattern": "P-tb-abc131_d-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "criterion": "Строки 54–64. Проверить кратные рёбра и обе ориентации ребра при сравнении двух расстояний."
+    },
+    {
+      "pair": "8-4",
+      "task": 8,
+      "live": {
+        "first_rank": 3,
+        "matches": [
+          {
+            "rank": 3,
+            "pattern": "P-tb-abc075_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          },
+          {
+            "rank": 7,
+            "pattern": "P-tb-agc043_c-66f5bc63709e",
+            "family": "duplicate records",
+            "name": "Multiplicity of repeated records"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 13,
+        "matches": [
+          {
+            "rank": 13,
+            "pattern": "P-tb-abc075_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "criterion": "Строка 164. Развернуть запись ребра или добавить параллельное на кратчайшем пути."
+    },
+    {
+      "pair": "8-5",
+      "task": 8,
+      "live": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-tb-arc065_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          },
+          {
+            "rank": 15,
+            "pattern": "P-tb-agc043_c-66f5bc63709e",
+            "family": "duplicate records",
+            "name": "Multiplicity of repeated records"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 9,
+        "matches": [
+          {
+            "rank": 9,
+            "pattern": "P-tb-abc075_c-d1ac4f7c5f14",
+            "family": "paired fields",
+            "name": "Order or symmetry of paired fields"
+          }
+        ]
+      },
+      "criterion": "Строки 61, 75 и 85. Проверить подсчёт идентификаторов рёбер на двух параллельных переходах."
+    },
+    {
+      "pair": "9-1",
+      "task": 9,
+      "live": {
+        "first_rank": 6,
+        "matches": [
+          {
+            "rank": 6,
+            "pattern": "P-tb-abc142_d-f5458f845807",
+            "family": "large integer",
+            "name": "Exact arithmetic on large integers"
+          },
+          {
+            "rank": 10,
+            "pattern": "P-tb-abc110_d-e48a630dcdd1",
+            "family": "numeric precision",
+            "name": "Conversion or intermediate precision"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 7,
+        "matches": [
+          {
+            "rank": 7,
+            "pattern": "P-tb-agc025_f-f5458f845807",
+            "family": "large integer",
+            "name": "Exact arithmetic on large integers"
+          }
+        ]
+      },
+      "criterion": "Строка 5. Большое число вне последовательности может пройти проверку целочисленности sqrt."
+    },
+    {
+      "pair": "9-2",
+      "task": 9,
+      "live": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-modulo-before-representability",
+            "family": "modulo-before-representability",
+            "name": "A modular reduction loses nonnegative combination feasibility"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 2,
+        "matches": [
+          {
+            "rank": 2,
+            "pattern": "P-modulo-before-representability",
+            "family": "modulo-before-representability",
+            "name": "A modular reduction loses nonnegative combination feasibility"
+          }
+        ]
+      },
+      "criterion": "Строки 16–23. Член последовательности и постороннее число в одном классе вычетов."
+    },
+    {
+      "pair": "9-3",
+      "task": 9,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 20–24. Пара с одним остатком проверяет точное сравнение внутри корзины; корректная реализация может пройти."
+    },
+    {
+      "pair": "9-4",
+      "task": 9,
+      "live": {
+        "first_rank": 14,
+        "matches": [
+          {
+            "rank": 14,
+            "pattern": "P-modulo-before-representability",
+            "family": "modulo-before-representability",
+            "name": "A modular reduction loses nonnegative combination feasibility"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": 4,
+        "matches": [
+          {
+            "rank": 4,
+            "pattern": "P-modulo-before-representability",
+            "family": "modulo-before-representability",
+            "name": "A modular reduction loses nonnegative combination feasibility"
+          }
+        ]
+      },
+      "criterion": "Строки 23–28. Построить ложное совпадение сразу по двум модулям."
+    },
+    {
+      "pair": "9-5",
+      "task": 9,
+      "live": {
+        "first_rank": 12,
+        "matches": [
+          {
+            "rank": 12,
+            "pattern": "P-tb-abc142_d-09df68f6d02f",
+            "family": "initial value",
+            "name": "Initialization at the smallest size"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 12 и 18. Чтобы проверить последнюю итерацию, сделать максимумом запроса точное число Фибоначчи."
+    },
+    {
+      "pair": "10-1",
+      "task": 10,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 114, 119 и 126. Сравнить знак векторного произведения на ребре и по обе стороны."
+    },
+    {
+      "pair": "10-2",
+      "task": 10,
+      "live": {
+        "first_rank": 9,
+        "matches": [
+          {
+            "rank": 9,
+            "pattern": "P-tb-abc080_b-49e1df592aaa",
+            "family": "comparison boundary",
+            "name": "Comparison at equality"
+          }
+        ]
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 56–58. Луч через вершину и точка около пересечения проверяют выбор строгого сравнения."
+    },
+    {
+      "pair": "10-3",
+      "task": 10,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": 10,
+        "matches": [
+          {
+            "rank": 10,
+            "pattern": "P-tb-arc085_a-5a3da45f359b",
+            "family": "integer division",
+            "name": "Division and remainder at a multiple"
+          }
+        ]
+      },
+      "criterion": "Строки 18–21. Точка около наклонной стороны проверяет прямоугольник ребра и усечение абсциссы пересечения."
+    },
+    {
+      "pair": "10-4",
+      "task": 10,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 37–38 и 46–58. Равенство координат на границе отрезка и соседняя внешняя точка."
+    },
+    {
+      "pair": "10-5",
+      "task": 10,
+      "live": {
+        "first_rank": null,
+        "matches": []
+      },
+      "local": {
+        "first_rank": null,
+        "matches": []
+      },
+      "criterion": "Строки 31–45. Горизонтальная сторона, луч через вершину и целочисленная точка рядом с наклонным ребром."
+    }
+  ]
+}

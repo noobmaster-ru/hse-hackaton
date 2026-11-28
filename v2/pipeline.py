@@ -9,11 +9,12 @@ import time
 import uuid
 
 from .config import check_config
+from .corpus import ProblemCorpus
 from .contracts import statement_limits
-from .generation import PROFILES, STRATEGIES, candidate_card, source_diagnostics
+from .generation import PROFILES, STRATEGIES, source_diagnostics
 from .roles import Agents, ProviderError, ResponseError, VALIDATOR_VERSION
 from .language import Language
-from .search import COMPARISONS, observation, search
+from .search import COMPARISONS, Search, eligible
 from .sandbox import Sandbox
 from .trace import Trace
 from .validators import StageFailure, accepted_validator, save_json
@@ -85,6 +86,7 @@ class Run:
         self.checkpoint()
 
     def checkpoint(self):
+        self.report["generator_calls"] = sum(s["calls"] for s in self.report["strategies"].values())
         self.report["provider_retries"] = getattr(self.agents, "retry_count", 0)
         self.report["model_calls"] = self.agents.call_count
         save_json(self.path / "report.json", self.report)
@@ -160,7 +162,7 @@ class Run:
         if parent:
             context["parent_id"] = parent["draft_id"]
             evidence["Rejected input rule"] = parent["validation"]["rule"]
-            key = "Rejected generator code" if strategy == "stress" else "Rejected input"
+            key = "Rejected generator code" if "generator" in parent else "Rejected input"
             evidence[key] = (self.path / parent.get("generator", parent["path"])).read_bytes().decode()
             evidence["Original hypothesis"] = parent["hypothesis"]
         if strategy == "knowledge_guided":
@@ -196,54 +198,29 @@ class Run:
         self.report["strategies"] = {k: {"status": "enabled", "calls": 0} if v else
                                      {"status": "skipped", "reason": "disabled", "calls": 0} for k, v in flags.items()}
         self.trace.event("strategies.configured", flags, self.report["strategies"])
-        if not any(flags.values()):
+        corpus = ProblemCorpus(self)
+        if not any(flags.values()) and not corpus.log.stat().st_size:
             self.report["stop_reason"] = "all_strategies_disabled"
             self.stage("generation", "skipped", reason="all_strategies_disabled")
             self.stage("selection", "skipped", reason="empty pool")
             return "no_candidate"
         self.prepare()
         self.limits = statement_limits(self.statement, self.validators.get("input", {}).get("spec"))
-        if flags["differential"] and (not self.peers or self.reference is None):
-            self.report["strategies"]["differential"].update(status="skipped", reason=(
-                "no_peer_submissions" if not self.peers else "missing_reference"))
-        if flags["compiler_guided"]:
-            if self.language == Language.CPP:
-                self.diagnostic_evidence()
-            else:
-                self.report["strategies"]["compiler_guided"].update(status="skipped", reason="requires_cpp")
-        if flags["knowledge_guided"]:
-            from .knowledge.strategy import KnowledgeStrategy
-            self.report["knowledge"] = {}
-            self.knowledge = KnowledgeStrategy(self.config["knowledge"], self.knowledge_target, self.report["knowledge"],
-                                               self.statement, self.source)
-            self.knowledge.prepare_bundle(self)
-            if self.knowledge.report["status"] == "skipped":
-                self.report["strategies"]["knowledge_guided"].update(status="skipped", reason=self.knowledge.report["reason"])
-            self.trace.event("knowledge.snapshot", {"usage_mode": self.config["knowledge"]["usage_mode"]},
-                             self.report["knowledge"].copy())
-        active = [k for k, s in self.report["strategies"].items() if s["status"] == "enabled"]
+        search = Search(self, corpus)
         self.stage("generation", "started")
-        self.report["stop_reason"] = search(self, active) if active else next(
-            info["reason"] for name, info in self.report["strategies"].items() if flags[name])
+        self.report["stop_reason"] = search.search()
         self.stage("generation", "completed", reason=self.report["stop_reason"])
-        pool = {d["candidate_id"]: d for d in self.report["drafts"] if d["status"] not in ("input_rejected", "validator_failure")}
-        self.report["eligible_candidate_ids"] = list(pool)
-        if not pool:
-            self.stage("selection", "skipped", reason="empty pool")
-            return self.report["drafts"][-1]["status"] if self.report["drafts"] else "no_candidate"
-        self.stage("selection", "started")
-        confirmed = {cid: d for cid, d in pool.items() if d["comparison"]["verdict"] == "confirmed"}
-        selection = confirmed or pool
-        cards = [dict(candidate_card(self.path, d), comparison=d["comparison"],
-                      reference_result=observation(self.path, d["reference"]) if d["reference"] else None)
-                 for d in selection.values()]
-        self.report["judge_calls"] = 1
-        self.checkpoint()
-        selected = self.agents.select(self.statement, self.source, cards)
-        if selected not in selection:
-            raise ResponseError("Judge selected an unknown candidate")
-        record = pool[selected]
-        self.trace.event("judge.selection", {"eligible_candidate_ids": list(pool)}, {"selected_candidate_id": selected})
+        drafts = self.report["drafts"]
+        self.report["eligible_candidate_ids"] = [d["candidate_id"] for d in drafts if eligible(d)]
+        selected = self.report["selected_candidate_id"]
+        if selected is None:
+            self.stage("selection", "skipped", reason="no verified selection")
+            if drafts and not self.report["eligible_candidate_ids"]:
+                return drafts[-1]["status"]
+            return "no_candidate"
+        proposal = next(d for d in drafts if d["candidate_id"] == selected)
+        record = {**proposal, **self.report["final_check"]}
+        self.trace.event("judge.selection", {"eligible_candidate_ids": self.report["eligible_candidate_ids"]}, {"selected_candidate_id": selected})
         self.stage("selection", "completed", selected_candidate_id=selected)
         selected_sandbox = record.get("sandbox")
         if selected_sandbox is not None:
@@ -265,6 +242,28 @@ class Run:
         self.trace.event("candidate.export", {"candidate_id": selected, "from": record["path"]},
                          {"path": "candidate.input", "sha256": record["sha256"], "bytes": record["bytes"]})
         return record["status"]
+
+    def prepare_strategies(self):
+        flags = self.config["generation"]["strategies"]
+        if flags["differential"] and (not self.peers or self.reference is None):
+            self.report["strategies"]["differential"].update(status="skipped", reason=(
+                "no_peer_submissions" if not self.peers else "missing_reference"))
+        if flags["compiler_guided"]:
+            if self.language == Language.CPP:
+                self.diagnostic_evidence()
+            else:
+                self.report["strategies"]["compiler_guided"].update(status="skipped", reason="requires_cpp")
+        if flags["knowledge_guided"]:
+            from .knowledge.strategy import KnowledgeStrategy
+            self.report["knowledge"] = {}
+            self.knowledge = KnowledgeStrategy(self.config["knowledge"], self.knowledge_target, self.report["knowledge"],
+                                               self.statement, self.source)
+            self.knowledge.prepare_bundle(self)
+            if self.knowledge.report["status"] == "skipped":
+                self.report["strategies"]["knowledge_guided"].update(status="skipped", reason=self.knowledge.report["reason"])
+            self.trace.event("knowledge.snapshot", {"usage_mode": self.config["knowledge"]["usage_mode"]},
+                             self.report["knowledge"].copy())
+        return [name for name, strategy in self.report["strategies"].items() if strategy["status"] == "enabled"]
 
     def finish(self):
         try:

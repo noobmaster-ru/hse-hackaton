@@ -14,3 +14,5 @@
 - [x] Dispatch each program by its own filename and verify mixed Python/C++ jobs on the same input.
 
 - [x] Verify grouped manifest identities, judge-owned reference streams and export hashes through both CLI entry points in the role-search Docker acceptance.
+
+- [x] Verify cross-target cache reuse with zero generator calls and publish the independently verified streams for each selected candidate. Retain legacy report support.

@@ -30,16 +30,16 @@ class JudgeEvidenceTests(unittest.TestCase):
 
     def test_duplicate_and_exhaustion_keep_individual_exchanges(self):
         with TemporaryDirectory() as tmp:
-            cfg = config(["logic", "boundary"], rounds=3, budget=1)
+            cfg = config(["logic"], rounds=3, budget=1)
             cfg["modules"].update(input_validation=False, output_validation=False)
             replies = iter(("2", "3", "2"))
             model = Model({"generate": lambda _: {"hypothesis": "Check equality.", "input": next(replies)},
                            "boundary": lambda _: {"candidates": [{"hypothesis": "Check the limit.", "input": "2"}]}})
             report = run(STATEMENT, SOURCE, cfg, tmp, reference="ref",
                          agent_factory=lambda c,t: Agents(c,t,model), sandbox_factory=lambda _: Box())
-            self.assertEqual((report["feedback_calls"], report["judge_calls"], report["reference_jobs"]), (6, 1, 1))
-            self.assertEqual(report["exchanges"][2]["local_trials"][0]["status"], "unique_input_budget")
-            self.assertEqual(report["exchanges"][4]["records"][0]["duplicate_of"], "c0001")
+            self.assertEqual((report["feedback_calls"], report["judge_calls"], report["reference_jobs"]), (3, 1, 2))
+            self.assertEqual(report["exchanges"][1]["local_trials"][0]["status"], "unique_input_budget")
+            self.assertEqual(report["exchanges"][2]["local_trials"][0]["duplicates"], 1)
             self.assertEqual(report["validation"]["input"]["status"], "skipped")
             self.assertEqual(report["selected_comparison"]["verdict"], "match")
             self.assertFalse((Path(tmp) / "cache").exists())

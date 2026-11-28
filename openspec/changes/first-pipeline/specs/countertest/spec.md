@@ -12,7 +12,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 
 #### Scenario: A legal proposal produces well-formed output
 - **WHEN** the submission exits normally and its output passes the structural validator
-- **THEN** retain exact input and output for that attempt. If selected, export its bytes and comparison verdict without replay.
+- **THEN** retain exact input and output for that attempt. If selected, repeat the enabled checks and executions on the saved bytes and export the final verdict.
 
 #### Scenario: Input remains invalid or is absent
 - **WHEN** input repairs are exhausted or the generator returns no candidate
@@ -20,7 +20,7 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 
 #### Scenario: Repair before first execution
 - **WHEN** a rejected draft is replaced with a passing draft
-- **THEN** log both drafts, execute once and export only the accepted draft.
+- **THEN** log both drafts and dispatch only the accepted bytes for screening and independent selection.
 
 #### Scenario: Structural rejection
 - **WHEN** normal output violates an explicit format rule
@@ -33,11 +33,11 @@ The system SHALL isolate builder, evaluator, strategy and judge histories using 
 
 #### Scenario: Sandbox failures
 - **WHEN** compile, infrastructure, interruption, resource or runtime failure occurs
-- **THEN** preserve the phase, limits and evidence and never replay the program.
+- **THEN** preserve the observed phase, limits and evidence. Record independent judge execution separately.
 
 #### Scenario: Separate validator evidence and persistent reuse
 - **WHEN** two processes receive the same statement and different sources
-- **THEN** reuse accepted validators using their versioned identity, generate anew, and exclude all submission-specific data from every validator model request.
+- **THEN** reuse accepted validators using their versioned identity, replay the compatible problem corpus before generation, and exclude all submission-specific data from every validator model request.
 
 #### Scenario: Independent execution before review
 - **WHEN** a candidate module compiles
@@ -111,7 +111,7 @@ A run SHALL prepare only enabled validators. Each switch defaults to false. Exec
 
 #### Scenario: Role eligibility
 
-- **WHEN** all strategies are disabled
+- **WHEN** all strategies are disabled and the problem corpus is empty
 - **THEN** return no_candidate before model or sandbox work.
 - **WHEN** Compiler-guided has no eligible C++ diagnostic, Knowledge has no applicable bundle, or Differential lacks peers or a reference
 - **THEN** record its skip reason and use the remaining strategies to compute the expected exchanges.
@@ -119,19 +119,42 @@ A run SHALL prepare only enabled validators. Each switch defaults to false. Exec
 #### Scenario: Addressed exchanges and comparison
 
 - **WHEN** six strategies run for three rounds
-- **THEN** record 18 addressed replies and one separate selection on a nonempty pool. Two rounds yield 12 replies. Preserve early differences, empty submissions, duplicate ancestry and each role's execution budget independently. Each subsequent request receives its own previous reply and the observations it describes.
+- **THEN** record one addressed exchange per active role and completed round. Stop when the judge verifies a counterexample. Preserve early differences, empty submissions, duplicate ancestry and each role's execution budget independently. Each subsequent request receives its own previous reply and the observations it describes.
 - **WHEN** the judge checks a proposed candidate
 - **THEN** bind both observations to identical input bytes. Record IDs, hypothesis, output excerpts, first comparison difference, limits and termination details. Keep reference, infrastructure and target failures distinct. Leave ambiguous answers unresolved without a sufficient comparison rule.
 
 #### Scenario: Comparing five implementations
 
 - **WHEN** five entries share a problem and identify distinct targets
-- **THEN** run ordinary selection five times. Differential receives the four named peers, target and reference. It may execute peer and target programs and restricted input-construction helpers. Only the judge executes the reference. A peer-only difference supplies no confirmation against the target.
+- **THEN** check the shared corpus at the start of each target run. Differential receives the four named peers, target and reference. It may execute peer and target programs and restricted input-construction helpers. Each search strategy can obtain a reference execution and the final judge repeats it independently. A peer-only difference supplies no confirmation against the target.
 
 #### Scenario: Final selection
 
 - **WHEN** search completes with eligible drafts
-- **THEN** call the judge once on the confirmed subset when available or the eligible pool otherwise. Export only the selected draft's bytes and streams. Report its observed comparison and degree of confirmation separately. For rejected-only or empty pools record the disposition without exporting a candidate.
+- **THEN** select saved differences by ID and independently verify them. Export the saved bytes and final execution streams from the first reproduced failure. If the reference or comparison rule is unavailable, the judge may select an unconfirmed proposal. Report its observed comparison and degree of confirmation separately. For rejected-only or empty pools record the disposition without exporting a candidate.
+
+### Requirement: Persistent hypotheses across compatible targets
+
+The system SHALL key a persistent collection by problem ID when supplied, statement bytes, reference identity and comparison rule. Target identity SHALL scope observations. Every proposed hypothesis SHALL be journaled with strategy, target, iteration, input digests, recipes and result links as applicable.
+
+#### Scenario: Restart between targets
+
+- **WHEN** a different target starts under the same state directory
+- **THEN** check inputs confirmed on another target first, check remaining saved admissible inputs and materialize outstanding recipe members within limits. Any reproduced witness ends the run with zero generator calls.
+- **WHEN** replay yields matches
+- **THEN** retain the observations for the current target and supply them and prior ideas to generation. Preserve the inputs for subsequent targets.
+
+#### Scenario: Bounded input series and duplicates
+
+- **WHEN** a strategy supplies a seeded or enumerated recipe
+- **THEN** retain its code and parameters, materialize each member once, enforce case, byte and time budgets, and pass identical bytes to target and reference. Report duplicate count, matching IDs, differences and termination reasons before the next decision.
+- **WHEN** multiple hypotheses or parallel roles produce the same bytes
+- **THEN** a single search execution owns the target observation, every hypothesis keeps a link, and repeated duplicate-only generation stops at the configured budget.
+
+#### Scenario: Difference disappears during final verification
+
+- **WHEN** a generator nominates a saved ID or the selection model chooses a difference
+- **THEN** validate the exact bytes independently and repeat both executions. Record the failed verification and continue the search if the difference disappears. A failed generator, rejected input or failed reference cannot confirm a target error. A reproduced failure with disabled input validation carries conditional confirmation.
 
 ### Requirement: Optional knowledge-guided generation
 

@@ -57,8 +57,8 @@ def fixture_run(state):
 
     def feedback(request):
         records = request_block(request, "Round observations")["records"]
-        if any(r["candidate_id"] == "c0002" for r in records):
-            return {"comment": COMMENT}
+        if records and records[0]["input"].get("content") == "-1\n":
+            return {"comment": COMMENT.replace("c0002", records[0]["candidate_id"])}
         raise ProviderError("fixture feedback unavailable")
 
     model = Model({"boundary": lambda _: {"candidates": [{"input": next(boundary), "hypothesis": "Check the boundary."}]},
@@ -100,7 +100,7 @@ class DockerFeedbackTests(unittest.TestCase):
             failed = run(STATEMENT, "int main({}", config(["boundary"], 3, 3), state,
                          agent_factory=agents, validator_factory=fixture_validators)
             self.assertEqual((failed["status"], failed["ordinary_builds"], failed["submission_jobs"],
-                              failed["execution_count"]), ("compile_error", 1, 3, 0))
+                              failed["execution_count"]), ("compile_error", 1, 4, 0))
             for d in failed["drafts"]:
                 self.assertIsNone(d["sandbox"]["binary_sha256"])
             request, = [r for op, r in model.requests if op == "judge"]
@@ -109,14 +109,15 @@ class DockerFeedbackTests(unittest.TestCase):
 
     def test_parallel_runs_reuse_build_within_role_and_share_round_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(fixture_run, [tmp, tmp]))
+            results = list(pool.map(fixture_run, [Path(tmp) / "one", Path(tmp) / "two"]))
             build_ids = set()
             for report, model in results:
                 self.assertEqual(report["status"], "semantic_unknown", report.get("error"))
                 self.assertEqual([report[k] for k in ("ordinary_builds", "submission_jobs", "execution_count",
                                                        "diagnostic_builds", "feedback_calls", "judge_calls")],
-                                 [2, 3, 3, 2, 4, 1])
-                first, *eligible = report["drafts"]
+                                 [2, 4, 4, 2, 4, 1])
+                first, = [d for d in report["drafts"] if d["status"] == "input_rejected"]
+                eligible = [d for d in report["drafts"] if d is not first]
                 self.assertEqual(first["status"], "input_rejected")
                 self.assertNotIn("sandbox", first)
                 self.assertEqual(eligible[0]["diagnostic_id"], report["diagnostics"]["selected"][0]["diagnostic_id"])
@@ -135,9 +136,9 @@ class DockerFeedbackTests(unittest.TestCase):
                 self.assertNotEqual(*previous)
                 std = previous[1]["records"][0]
                 self.assertEqual((std["candidate_id"], std["execution_status"], std["status"], std["stdout"]["content"]),
-                                 ("c0002", "normal", "semantic_unknown", "0\n"))
+                                 (eligible[0]["candidate_id"], "normal", "semantic_unknown", "0\n"))
                 self.assertIsNotNone(std["elapsed_ms"])
-                self.assertEqual(previous[1]["feedback"]["comment"], COMMENT)
+                self.assertEqual(previous[1]["feedback"]["comment"], COMMENT.replace("c0002", std["candidate_id"]))
                 judge, = [r for op, r in model.requests if op == "judge"]
                 for card in request_block(judge, "Candidate records"):
                     self.assertIn("ordinary-build-evidence", card["streams"]["compiler.stderr"]["content"])

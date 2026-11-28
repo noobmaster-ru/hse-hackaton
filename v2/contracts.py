@@ -146,7 +146,8 @@ def check_generate(obj, statement):
     exact(obj, "input", "hypothesis")
     if obj["input"] is None and obj["hypothesis"] is None:
         return
-    string(obj["input"], "input", empty=True)
+    if obj["input"] is not None:
+        string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
 
 
@@ -166,7 +167,7 @@ def check_boundary(obj, statement):
         raise ResponseError("Expected up to three candidates")
     for candidate in batch:
         check_generate(candidate, statement)
-        if candidate["input"] is None:
+        if candidate["hypothesis"] is None:
             raise ResponseError("Boundary abstains with an empty array")
 
 
@@ -196,7 +197,8 @@ def check_knowledge_candidates(obj, statement):
     seen = set()
     for item in batch:
         exact(item, "input", "hypothesis", "pattern_id", "recipe_id")
-        string(item["input"], "input", empty=True)
+        if item["input"] is not None:
+            string(item["input"], "input", empty=True)
         check_hypothesis(item["hypothesis"])
         string(item["pattern_id"], "pattern_id", max_bytes=256)
         if item["recipe_id"] is not None:
@@ -210,30 +212,55 @@ def check_compiler(obj, statement):
     exact(obj, "input", "hypothesis", "diagnostic_id")
     if all(value is None for value in obj.values()):
         return
-    string(obj["input"], "input", empty=True)
+    if obj["input"] is not None:
+        string(obj["input"], "input", empty=True)
     check_hypothesis(obj["hypothesis"])
     string(obj["diagnostic_id"], "diagnostic_id")
 
 
+SERIES_FIELDS = ("case_count", "seed", "selected_candidate_id")
+
+
+def check_series_parameters(obj):
+    if not isinstance(obj, dict):
+        raise ResponseError("Expected generator object")
+    if obj.get("selected_candidate_id") is not None:
+        string(obj["selected_candidate_id"], "selected_candidate_id", max_bytes=128)
+        if any(v is not None for k, v in obj.items() if k != "selected_candidate_id"):
+            raise ResponseError("Select a saved candidate without supplying new generation fields")
+    for key in ("case_count", "seed"):
+        value = obj.get(key)
+        if value is None:
+            continue
+        if type(value) is not int or abs(value) > 2**53 or obj.get("generator_code") is None:
+            raise ResponseError("Invalid series parameter " + key)
+        if key == "case_count" and value < 1:
+            raise ResponseError("Expected a positive case count")
+
+
 def check_stress(obj, statement):
-    exact(obj, "generator_code", "hypothesis", "target")
-    if all(value is None for value in obj.values()):
+    check_series_parameters(obj)
+    exact({k: v for k, v in obj.items() if k not in SERIES_FIELDS}, "generator_code", "hypothesis", "target")
+    if all(value is None for value in obj.values()) or obj.get("selected_candidate_id") is not None:
+        return
+    check_hypothesis(obj["hypothesis"])
+    if obj["generator_code"] is None and obj["target"] in (None, "answer", "time_complexity"):
         return
     string(obj["generator_code"], "generator_code", max_bytes=16384)
-    check_hypothesis(obj["hypothesis"])
     if obj["target"] not in ("answer", "time_complexity"):
         raise ResponseError("Unknown stress target")
 
 
 def check_differential(obj, statement):
-    exact(obj, "input", "generator_code", "peer_id", "hypothesis")
-    if all(value is None for value in obj.values()):
+    check_series_parameters(obj)
+    exact({k: v for k, v in obj.items() if k not in SERIES_FIELDS}, "input", "generator_code", "peer_id", "hypothesis")
+    if all(value is None for value in obj.values()) or obj.get("selected_candidate_id") is not None:
         return
-    if (obj["input"] is None) == (obj["generator_code"] is None):
+    if obj["input"] is not None and obj["generator_code"] is not None:
         raise ResponseError("Choose one input or input generator")
-    if obj["input"] is None:
+    if obj["generator_code"] is not None:
         string(obj["generator_code"], "generator_code", max_bytes=16384)
-    else:
+    elif obj["input"] is not None:
         string(obj["input"], "input", empty=True)
     if obj["peer_id"] is not None:
         string(obj["peer_id"], "peer_id", max_bytes=256)

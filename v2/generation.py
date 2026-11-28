@@ -13,16 +13,21 @@ ALLOWED_WARNINGS = {"-Wduplicated-cond", "-Wbool-compare", "-Wsign-compare",
 STREAMS = ("compiler.output", "compiler.stderr", "program.output", "program.stderr")
 
 
+SEARCH_DEFAULTS = {"local_attempts": 2, "batch_size": 12, "batch_bytes": 1048576, "batch_seconds": 60,
+                   "duplicate_attempts": 2}
+
+
 def generation_config(value):
-    if not isinstance(value, dict) or set(value) - {"local_attempts"} != {"strategies", "max_rounds", "max_unique_inputs"}:
+    required = {"strategies", "max_rounds", "max_unique_inputs"}
+    if not isinstance(value, dict) or set(value) - SEARCH_DEFAULTS.keys() != required:
         raise ValueError("Invalid generation configuration")
     flags = value["strategies"]
     if not isinstance(flags, dict) or not {"logic", "boundary"} <= flags.keys() <= STRATEGIES.keys():
         raise ValueError("Unknown or missing strategy switches")
     if any(type(flag) is not bool for flag in flags.values()):
         raise ValueError("Strategy switches must be boolean")
-    value = {"local_attempts": 2, **value}
-    for key in ("max_rounds", "max_unique_inputs", "local_attempts"):
+    value = {**SEARCH_DEFAULTS, **value}
+    for key in ("max_rounds", "max_unique_inputs", *SEARCH_DEFAULTS):
         if type(value[key]) is not int or value[key] < 1:
             raise ValueError(f"Invalid generation budget {key}")
     return {**value, "strategies": {name: flags.get(name, False) for name in STRATEGIES}}

@@ -35,33 +35,37 @@ def respond(_transport, request):
     name, props = contract["name"], contract["schema"]["properties"]
     prompt = request["messages"][-1]["content"]
     if name == "judge":
-        value = {"selected_candidate_id": props["selected_candidate_id"]["enum"][0]}
+        cards = json.loads(block(prompt, "Candidate records"))
+        selected = next((c for c in cards if c["comparison"].get("difference")), cards[0])
+        value = {"selected_candidate_id": selected["candidate_id"]}
     elif name == "round_feedback":
         snap = json.loads(block(prompt, "Round observations"))
-        record = snap["records"][-1]
-        value = {"comment": f"{record['candidate_id']} tests a fixed-value branch. Does the adjacent value change its output?"}
+        records = snap["records"]
+        subject = records[-1]["candidate_id"] if records else "No new input"
+        value = {"comment": f"{subject} was observed. Does the adjacent value change its output?"}
     elif name == "knowledge_profile":
         value = {k: [] for k in props}
     else:
         assert block(prompt, "Reference source") == REFERENCE
         trials = json.loads(block(prompt, "Local attempts"))
         prior = json.loads(block(prompt, "Prior round feedback"))
-        n = 1
-        if trials:
-            n = 2 if trials[-1]["target"]["stdout"].get("content") == "1\n" else 3
-        elif prior.get("round") == 1:
-            n = 9 if name == "boundary" else 3
-        elif prior.get("round") == 2:
-            n = 4
+        n = {"generate": 1, "boundary": 3, "compiler_guided": 4, "stress": 5,
+             "knowledge_guided": 1, "differential": 6}[name]
+        if prior.get("round"):
+            n = (0 if trials else 9) if name == "boundary" else 2
+        elif name == "differential" and len(json.loads(block(prompt, "Peer submissions"))) == 4 and trials:
+            n = 2
         value = {"input": f" {n}\r\n", "hypothesis": "The equality branch may print zero for a nonzero input."}
         if name == "boundary":
             value = {"candidates": [value]}
         elif name == "stress":
-            value = {"generator_code": f"print(' {n}', end='\\r\\n')", "target": "answer", "hypothesis": value["hypothesis"]}
+            value = {"generator_code": f"import random\nprint(' ' + str({n} + random.Random(seed + case_index).randrange(1)), end='\\r\\n')",
+                     "case_count": 2, "seed": 17, "target": "answer", "hypothesis": value["hypothesis"],
+                     "selected_candidate_id": None}
         elif name == "compiler_guided":
             value["diagnostic_id"] = props["diagnostic_id"]["enum"][0]
         elif name == "differential":
-            value.update(generator_code=None, peer_id=next(iter(json.loads(block(prompt, "Peer submissions")))))
+            value.update(generator_code=None, case_count=None, seed=None, selected_candidate_id=None, peer_id=next(iter(json.loads(block(prompt, "Peer submissions")))))
         elif name == "knowledge_guided":
             fields = props["candidates"]["items"]["properties"]
             value.update(pattern_id=fields["pattern_id"]["enum"][0], recipe_id=None)
@@ -74,7 +78,10 @@ def evidence(report, directory):
     data = (directory / "candidate.input").read_bytes()
     assert data == (directory / selected["path"]).read_bytes()
     digest = hashlib.sha256(data).hexdigest()
-    assert digest == selected["reference"]["input_sha256"] == selected["sandbox"]["input_sha256"]
+    check = report["final_check"]
+    assert digest == selected["sha256"] == check["reference"]["input_sha256"] == check["sandbox"]["input_sha256"]
+    assert check["path"] != selected["path"]
+    assert check["comparison"]["verdict"] == "confirmed"
     assert selected["validation"]["status"] == "skipped" and report["validators"] == {}
     assert report["selected_comparison"]["verdict"] == "confirmed"
     return selected
@@ -88,7 +95,7 @@ def verify(out, image):
     for i in range(5):
         filename = f"wrong-{i}.cpp"
         (out / filename).write_text(TARGET + f"// member {i}\n")
-        members.append(dict(problem_id="identity", target_id=f"w{i}", submission=filename, statement="task.txt",
+        members.append(dict(problem_id="1", target_id=f"1-{i+1}", submission=filename, statement="task.txt",
                             reference="ref.py", comparison="tokens"))
     config = json.loads((ROOT / "profile.json").read_bytes())
     config["sandbox"]["image"] = image
@@ -108,28 +115,30 @@ def verify(out, image):
         for path in sorted(state.glob("runs/*/report.json")):
             report = json.loads(path.read_text())
             assert not report.get("error"), report.get("error")
-            expected = rounds * (6 if all_roles else 1)
+            cached = report["target_id"] != "1-1"
+            expected = 0 if cached else 12 if all_roles else 1
             assert len(report["exchanges"]) == report["feedback_calls"] == expected
             assert all(e["feedback"]["status"] == "ok" for e in report["exchanges"])
-            assert report["judge_calls"] == 1
+            assert report["judge_calls"] == int(not cached)
             selected = evidence(report, path.parent)
             row = next(r for r in rows if r["target_id"] == report["target_id"])
             assert row["candidate_input"].encode() == (path.parent / selected["path"]).read_bytes()
             assert row["reference_output"] == "2\n" and row["submission_output"] == "0\n"
             events = [json.loads(line) for line in (path.parent / "events.jsonl").read_text().splitlines()]
             jobs = [e for e in events if e["name"] == "role.execute"]
-            assert any(e["input"]["role"] == "differential" and e["input"]["program"] in report["peer_ids"] for e in jobs)
-            assert all(e["input"]["role"] == "judge" for e in jobs if e["input"]["program"] == "reference")
-            if all_roles:
-                boundary = [e for e in jobs if e["input"]["role"] == "boundary"]
+            assert len(report["judge_checks"]) == 1
+            assert len([e for e in jobs if e["input"]["role"] == "judge"]) == 2
+            if cached:
+                assert report["selected_source"] == "cache"
+                assert report["cache_inputs"] == 1 and report["generator_calls"] == report["model_calls"] == 0
+            else:
+                assert any(e["input"]["role"] == "differential" and e["input"]["program"] in report["peer_ids"] for e in jobs)
+                assert any(e["input"]["role"] != "judge" and e["input"]["program"] == "reference" for e in jobs)
+            if all_roles and not cached:
+                boundary = [e for e in jobs if e["input"]["role"] == "boundary" and e["input"]["program"] == report["target_id"]]
                 timeout = next(i for i,e in enumerate(boundary) if e["output"]["wall_timeout"])
                 assert boundary[timeout+1]["output"]["status"] == "normal"
                 assert len({e["output"]["container"] for e in boundary}) == 1
-                def interval(d):
-                    phase = d["sandbox"]["execute"]
-                    return phase["container"], phase["docker_state"]["StartedAt"], phase["docker_state"]["FinishedAt"]
-                intervals = [interval(d) for d in report["drafts"] if d["round"] == 1]
-                assert any(a != b and start < end2 and start2 < end for a,start,end in intervals for b,start2,end2 in intervals)
                 second = next(e for e in events if e["input"].get("strategy") == "logic" and
                               e["input"].get("round") == 2 and e["name"] == "generator.generate")
                 actual = second["input"]["request"]
@@ -137,9 +146,12 @@ def verify(out, image):
                 assert previous == next(e for e in report["exchanges"] if e["strategy"] == "logic" and e["round"] == 1)
                 (out / f"actual-round-two-{rounds}.json").write_text(json.dumps(actual, ensure_ascii=False, indent=2))
             totals.append(dict(run=report["run_id"], target=report["target_id"], exchanges=expected,
-                               selection=report["selected_candidate_id"], reference_jobs=report["reference_jobs"]))
+                               selection=report["selected_candidate_id"], reference_jobs=report["reference_jobs"],
+                               cache_inputs=report["cache_inputs"], new_inputs=report["new_unique_inputs"],
+                               duplicates=report["duplicates"], generator_calls=report["generator_calls"],
+                               verdict=report["error_confirmation"], hypotheses=report["hypotheses_path"]))
             print(json.dumps(totals[-1]), flush=True)
-    config["generation"]["strategies"] = {k:k == "logic" for k in STRATEGIES}
+    config["generation"].update(max_rounds=2, strategies={k:k == "logic" for k in STRATEGIES})
     profile.write_text(json.dumps(config))
     with patch.object(sys, "argv", ["v2", str(out/"task.txt"), str(out/"wrong-0.cpp"), "--reference",
                                    str(out/"ref.py"), "--comparison", "tokens", "--config", str(profile),

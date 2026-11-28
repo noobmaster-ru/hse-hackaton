@@ -59,12 +59,14 @@ class KnowledgeGenerationTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.state = Path(directory.name)
+        self.problem_number = 0
 
     def execute(self, cfg, overrides=None, target=None, parser=None):
         self.model = Model({"knowledge_profile": lambda _: PROFILE,
                             "knowledge_guided": lambda _: batch(), **(overrides or {})})
         self.box = Box()
-        result = run(STATEMENT, SOURCE, cfg, self.state,
+        self.problem_number += 1
+        result = run(STATEMENT, SOURCE, cfg, self.state, problem_id=str(self.problem_number),
                      agent_factory=lambda c, t: Agents(c, t, self.model, parser),
                      sandbox_factory=lambda _: self.box, knowledge_target=target)
         self.directory = self.state / "runs" / result["run_id"]
@@ -96,7 +98,7 @@ class KnowledgeGenerationTests(unittest.TestCase):
         with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
             result = self.execute(cfg)
         self.assertEqual(result["knowledge"]["profiler_calls"], 1)
-        self.assertEqual(result["execution_count"], 1)
+        self.assertEqual(result["execution_count"], 2)
         self.assertEqual(len(self.requests("knowledge_guided")), 1)
 
     def test_missing_snapshot_skips_only_enabled_knowledge(self):
@@ -189,7 +191,7 @@ class KnowledgeGenerationTests(unittest.TestCase):
             answers = iter([batch(candidate("12", recipe="R-count")), batch(candidate("7", recipe=recipe))])
             with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
                 result = self.execute(cfg, {"knowledge_guided": lambda _: next(answers)})
-            self.assertEqual(result["submission_jobs"], expected_jobs)
+            self.assertEqual(result["submission_jobs"], 2 * expected_jobs)
             repair = self.requests("knowledge_guided")[1]
             self.assertIn("Rejected input rule", repair["messages"][1]["content"])
             self.assertIn("Original hypothesis", repair["messages"][1]["content"])
@@ -204,8 +206,8 @@ class KnowledgeGenerationTests(unittest.TestCase):
         with patch("v2.knowledge.strategy.KnowledgeIndex", PatternIndex):
             result = self.execute(cfg, {"knowledge_guided": lambda _: batch(candidate("02\r\n"))})
         self.assertEqual(result["submission_jobs"], 2)
-        self.assertEqual(result["knowledge"]["outcomes"][-1]["first_candidate_id"], "c0001")
-        self.assertEqual(result["drafts"][0]["strategy"], "logic")
+        self.assertEqual(result["duplicates"], 1)
+        self.assertEqual(result["unique_inputs"], 1)
 
     def test_profile_fallback_malformed_batch_and_exhaustion(self):
         cfg = config(["knowledge_guided"], 3, 3)
@@ -244,7 +246,7 @@ class KnowledgeGenerationTests(unittest.TestCase):
                     {**PROFILE, "problem_tags": ["one\ntwo"]}, {**PROFILE, "search_queries": ["x" * 201]}):
             with self.assertRaises(ResponseError):
                 parse(json.dumps(bad), "knowledge_profile", STATEMENT)
-        for entries in ([candidate("7"), candidate("7")], [candidate(None)],
+        for entries in ([candidate("7"), candidate("7")], [candidate(123)],
                         [{**candidate("7"), "hypothesis": "Many\nlines."}],
                         [candidate("é" * 32769)], [candidate("7")] * 4):
             with self.assertRaises(ResponseError):
