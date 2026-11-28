@@ -1,0 +1,1 @@
+Supply a compact, deterministic generator using only the mathematical data and the advertised signature. Exercise a family with a parameter that changes an algorithmic property. Emit canonical inputs respecting global size and structure limits.

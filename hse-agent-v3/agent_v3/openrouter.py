@@ -37,6 +37,7 @@ class Reply:
     envelope: dict | None = None
     http_status: int = 200
     retry_after: str | None = None
+    tool_calls: list | None = None
 
 
 class TunnelConnection(http.client.HTTPSConnection):
@@ -134,8 +135,11 @@ class OpenRouter:
             counts = {k: v for k, v in usage.items() if k in
                       ("prompt_tokens", "completion_tokens", "total_tokens") and type(v) is int}
             request_id = envelope.get("id") or request_id
+            calls = message.get("tool_calls")
+            if calls is not None and not isinstance(calls, list):
+                raise ProviderError("Malformed OpenRouter tool_calls array", response=safe_envelope, **error_meta)
             return Reply(text, counts, request_id if isinstance(request_id, str) else None,
-                         reason, bool(message.get("tool_calls")), safe_envelope, response.status, retry_after)
+                         reason, bool(calls), safe_envelope, response.status, retry_after, calls)
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise ProviderError(f"Malformed {self.name} completion envelope", **error_meta,
                                 response=safe_envelope) from None

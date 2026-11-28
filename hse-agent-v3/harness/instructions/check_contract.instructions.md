@@ -1,0 +1,1 @@
+Check the expected answer grammar, all input promises, and official examples. Use independent positive and negative controls. When multiple different outputs can be correct, accept at least two valid constructions and reject an invalid one.

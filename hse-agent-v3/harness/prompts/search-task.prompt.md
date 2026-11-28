@@ -1,0 +1,1 @@
+Find one valid, reproducible semantic or resource discrepancy per open submission. Begin with the task data and use available tools to gather evidence. Inspect the observation before choosing another family or a focused experiment. For a synthetic protocol test follow its supplied tool task.

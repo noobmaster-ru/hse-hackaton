@@ -1,0 +1,1 @@
+Choose an advertised family, concrete parameters and a count that fits the reported budget. Start with 16–32 shared canonical instances if available. Follow an observed match with a new branch, size regime or control; preserve every input promise.

@@ -1,0 +1,1 @@
+Design the checker from the statement. Keep a typed input validator and semantic output checker with independent controls. Declare any assumption about an underspecified result. Only qualified, frozen contracts may score witnesses.
