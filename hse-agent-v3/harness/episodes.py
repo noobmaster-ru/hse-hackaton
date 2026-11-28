@@ -84,6 +84,7 @@ class ProgressTracker:
         self.hard = []
         self.soft = {}
         self.verify_stall = []
+        self.invalid_turns = []
         self.search_turns = 0
 
     def resource_signals(self, fact):
@@ -128,7 +129,7 @@ class ProgressTracker:
                 growth = self.resource_signals(fact)
                 signals.update(growth)
                 reasons["resource_growth"] += len(growth)
-            elif name == "verify_candidates":
+            elif name == "verify_candidates" and status != "invalid_request":
                 verify = True
                 for row in fact["verification"]:
                     target = row.get("target")
@@ -162,11 +163,19 @@ class ProgressTracker:
             self.verify_stall.append(call)
         else:
             self.verify_stall.clear()
+        if actions and all(f["status"] == "invalid_request" and not f["tested"] for f in actions):
+            self.invalid_turns.append(call)
+        else:
+            self.invalid_turns.clear()
         self.soft = {target: window for target, window in self.soft.items() if target in open_targets}
         self.turns.append({"call_id": call, "actions": actions, "new_inputs": sum(f["tested"] for f in actions),
                            "candidate_targets": sorted(searched), "attempted_targets": sorted(checked),
                            "signals": dict(+reasons), "signal_targets": sorted(signals)})
-        if not self.search_turns or len(self.turns) < self.config["min_episode_turns"] or closed:
+        if len(self.turns) < self.config["min_episode_turns"] or closed:
+            return None
+        if len(self.invalid_turns) >= self.config["hard_turns"]:
+            return self.trigger("invalid_tool_arguments", open_targets, self.invalid_turns)
+        if not self.search_turns:
             return None
         if len(self.hard) >= self.config["hard_turns"]:
             return self.trigger("hard_stagnation", open_targets, self.hard)

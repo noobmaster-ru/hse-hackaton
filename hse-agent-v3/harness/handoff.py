@@ -311,6 +311,7 @@ class EpisodeMemory:
                 if "candidate_id" in outcome: refs[outcome["candidate_id"]]={alias}
 
         rows, programs = [], {}
+        first_tool_ref = {}
         for number in range(first_call,last_call+1):
             path=self.files.root/"agent/calls"/f"{number:03}"
             if not (path/"metadata.json").is_file(): continue
@@ -325,6 +326,16 @@ class EpisodeMemory:
                 record=read(artifact)
                 relative=str(artifact.relative_to(self.files.root))
                 result=record["result"]
+                native_id = record.get("tool_call_id")
+                if record.get("replayed"):
+                    action = {"tool": record["name"], "ref": relative, "status": "replayed",
+                              "cached_status": result["status"], "replayed": True, "tested": 0}
+                    if native_id in first_tool_ref:
+                        action["replay_of"] = first_tool_ref[native_id]
+                    row["actions"].append(action)
+                    continue
+                if native_id:
+                    first_tool_ref.setdefault(native_id, relative)
                 try:
                     parsed=json.loads(record["arguments"])
                 except (ValueError,TypeError,RecursionError):parsed=None
@@ -333,7 +344,6 @@ class EpisodeMemory:
                 for field in ("tested","duplicates","reference_issues","requested","returned","known_inputs_skipped","repeat_of_call"):
                     if field in result:a[field]=result[field]
                 if "error" in result:a["error"]=excerpt(str(result["error"]),512)
-                if record.get("replayed"):a["replayed"]=True
                 if a["tool"]=="run_generator":
                     code=args.get("python_code")
                     if isinstance(code,str):

@@ -368,6 +368,13 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                 reason = "wall_budget"
                 break
             if trigger is not None and not grace:
+                if trigger["reason"] == "invalid_tool_arguments" and memory.entries:
+                    previous_episode = memory.entries[-1]
+                    if (previous_episode["trigger"]["reason"] == trigger["reason"]
+                            and not any(turn["new_inputs"] or turn["signals"] for turn in tracker.turns)):
+                        reason = "repeated_invalid_tool_arguments"
+                        transitions.append({"decision": "stopped", "reason": reason, "trigger": trigger})
+                        break
                 unavailable = restart_blocker()
                 if unavailable:
                     skip(unavailable)
@@ -483,7 +490,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                             trigger = None
                     else:
                         trigger = detected
-                        if trigger and after["pending_count"] and "verify_candidates" in offered and not restart_blocker():
+                        if (trigger and after["pending_count"] and "verify_candidates" in offered
+                                and (trigger["reason"] == "invalid_tool_arguments" or not restart_blocker())):
                             grace = True
                             stats["pending_verification_graces"] += 1
                             transitions.append({"decision": "verify_first", "at_call": number, "trigger": trigger})

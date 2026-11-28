@@ -144,6 +144,32 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(initial["episode_memory"]["episodes"],[])
         self.assertEqual(initial["completed_episode"]["facts"],[])
 
+    def test_replayed_search_and_verification_report_only_the_original_execution(self):
+        files = self.tools.files
+        search = {"name": "test_input", "tool_call_id": "draw", "arguments": '{"stdin":"ab"}',
+                  "result": {"status": "ok", "tested": 1, "duplicates": 0}}
+        verify = {"name": "verify_candidates", "tool_call_id": "inspect", "arguments": "{}",
+                  "result": {"status": "ok", "results": [{"target": "variant-1", "status": "semantic_match"}]}}
+        for number, action in enumerate((search, verify, search, verify), 1):
+            folder = f"agent/calls/{number:03}"
+            files.json(f"{folder}/metadata.json", {"status": "received", "request_kind": "search"})
+            files.json(f"{folder}/tool-01.json", {**action, "replayed": number > 2})
+        boundary = dict(episode_id=1, transcript=self.transcript, trigger=self.trigger, state=self.state,
+                        first_call=1, last_call=4)
+        summary = json.loads(self.memory.summary_messages(**boundary)[1]["content"])["completed_episode"]
+        self.close(first=1, last=4, error="malformed_response")
+        restarted = self.memory.restart_messages(state=self.state, trigger=self.trigger)
+        for provider in ("hse", "openrouter"):
+            wire, _ = request_view(restarted, self.state, provider)
+            episode = json.loads(wire[1]["content"])["episode_memory"]["episodes"][0]
+            for view in (summary, episode):
+                actions = [turn["actions"][0] for turn in view["facts"]]
+                self.assertEqual([a["status"] for a in actions], ["ok", "ok", "replayed", "replayed"])
+                self.assertEqual(sum(a.get("tested", 0) for a in actions), 1)
+                self.assertEqual(sum(len(a.get("checks", [])) for a in actions), 1)
+                self.assertEqual(actions[2]["replay_of"], actions[0]["ref"])
+                self.assertEqual(actions[3]["replay_of"], actions[1]["ref"])
+
     def test_schema_scope_truncation_tools_and_transport_fallback(self):
         invalids=[
             (Reply('{"hypotheses":',{},finish_reason="length"),None),

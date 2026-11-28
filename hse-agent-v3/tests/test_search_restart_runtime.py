@@ -91,6 +91,17 @@ class TrackerTests(unittest.TestCase):
             act["samples"]["a"]["cpu"]["ratio"]=r
             self.assertFalse(self.tracker.resource_signals(act))
 
+    def test_valid_action_breaks_the_invalid_argument_streak_in_a_multi_tool_turn(self):
+        self.assertIsNone(self.turn(1, tested=0, status="invalid_request"))
+        self.assertIsNone(self.turn(2, tested=0, status="invalid_request"))
+        valid = {"tool": "test_input", "status": "ok", "tested": 1, "tested_targets": ["a"],
+                 "samples": {}, "candidates": {}, "verification": [], "replayed": False}
+        self.assertIsNone(self.turn(3, tested=0, status="invalid_request", other=valid))
+        self.assertIsNone(self.turn(4, tested=0, status="invalid_request"))
+        reason = self.turn(5, tested=0, status="invalid_request")
+        self.assertEqual((reason["reason"], reason["window"], reason["hard_turns"]),
+                         ("invalid_tool_arguments", [4, 5], 0))
+
 
 class RestartTests(unittest.TestCase):
     def run_session(self, root, replies, *, budget=30, policy=None, extra=None):
@@ -100,6 +111,47 @@ class RestartTests(unittest.TestCase):
             stats=run_agent(tools,provider=provider,max_calls=budget,restart_config=POLICY if policy is None else policy,
                             model_config={"max_wall_seconds":15,"request_interval_seconds":0,**(extra or {})})
             return stats,engine,provider.requests
+
+    def test_bad_arguments_after_valid_input_restart_and_preserve_diagnostics(self):
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            replies = [search("first", "aa\n"), answer(call("bad1", "test_input", {})),
+                       answer(call("bad2", "test_input", {})), summary_reply(),
+                       search("repaired", "bb\n"), final()]
+            stats, engine, requests = self.run_session(root, replies)
+            self.assertEqual((stats["argument_errors"], stats["restarts"], engine.report()["unique_inputs"]),
+                             (2, 1, 2))
+            journal = json.loads((root / "agent/hypotheses.json").read_bytes())["episodes"][0]
+            self.assertEqual(journal["trigger"]["reason"], "invalid_tool_arguments")
+            self.assertEqual(journal["trigger"]["window"], [2, 3])
+            self.assertEqual(journal["facts"][-1]["actions"][0]["status"], "invalid_request")
+            self.assertIn("episode_memory", json.loads(requests[4]["messages"][1]["content"]))
+
+    def test_technical_restart_before_first_case_is_bounded_and_ignores_transport(self):
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            invalid = [answer(call(f"invalid{i}", "test_input", {})) for i in range(6)]
+            replies = [invalid[0], ProviderError("busy", http_status=429, retry_after="0"),
+                       *invalid[1:3], summary_reply(), *invalid[3:]]
+            stats, engine, _ = self.run_session(root, replies)
+            self.assertEqual((stats["llm_calls"], stats["summary_calls"], stats["provider_errors"]), (8, 1, 1))
+            self.assertEqual((stats["stop_reason"], engine.report()["unique_inputs"]),
+                             ("repeated_invalid_tool_arguments", 0))
+            journal = json.loads((root / "agent/hypotheses.json").read_bytes())["episodes"][0]
+            self.assertEqual(journal["trigger"]["search_turns"], 0)
+            self.assertEqual(journal["trigger"]["window"], [1, 3, 4])
+
+    def test_repeated_invalid_tools_still_allow_pending_verification_after_summary_cap(self):
+        with tempfile.TemporaryDirectory() as path:
+            invalid = [answer(call(f"bad{i}", "test_input", {})) for i in range(6)]
+            replies = [search("candidate", "ab\n"), *invalid[:3], summary_reply(), *invalid[3:],
+                       answer(call("check", "verify_candidates", {"python_code": CHECKER})), final()]
+            stats, engine, requests = self.run_session(Path(path), replies, budget=10)
+            self.assertEqual((stats["summary_calls"], stats["pending_verification_graces"]), (1, 2))
+            self.assertEqual(requests[8]["tool_choice"]["function"]["name"], "verify_candidates")
+            verified = json.loads((Path(path) / "agent/calls/009/tool-01.json").read_bytes())
+            self.assertEqual(verified["result"]["results"][0]["status"], "semantic_match")
+            self.assertEqual(engine.report()["locally_verified_pairs"], 0)
 
     def test_two_restarts_fresh_wire_task_wide_facts_and_episode_scoped_native_id(self):
         for provider,model in (("openrouter","qwen/qwen3-coder-next"),("hse","Qwen/Qwen3-Coder-Next")):
