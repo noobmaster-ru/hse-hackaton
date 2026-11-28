@@ -34,3 +34,19 @@ class SizeControls(unittest.TestCase):
             # A path from end to end uses every edge. Antipodal vertices of
             # an even cycle admit two shortest paths covering the entire cycle.
             self.assertEqual(c.expected(case),(0,),meta)
+
+    def test_grouped_names_hold_size_and_itinerary_fixed(self):
+        from acceptance.scale_controls import name_series
+        from harness.contracts import contract_for
+        contract = contract_for("3")
+        controls = iter(name_series())
+        for meta, raw in controls:
+            grouped_meta, grouped_raw = next(controls)
+            names, targets = contract.parse(raw)
+            grouped, route = contract.parse(grouped_raw)
+            self.assertEqual(meta["files"], len(grouped))
+            self.assertEqual(targets, route)
+            self.assertEqual(len(raw), len(grouped_raw))
+            half = grouped_meta["stem_length"]
+            self.assertEqual([n[half:] for n in names], [n[half:] for n in grouped])
+            self.assertEqual(len(set(n[:half] for n in grouped)), 16)

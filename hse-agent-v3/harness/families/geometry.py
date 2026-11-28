@@ -56,7 +56,29 @@ def decode(case, raw):
     return answer
 
 
+def lattice_sliver(rng, i, scale):
+    # AB=(2q+1,2q-1). The adjacent integer queries on its two sides
+    # have signed determinants +1 and -1. Both lie between its endpoints.
+    q = rng.randint(4, min(9980, 5 + scale * scale))
+    width = rng.randint(2, 5)
+    end = (2*q + 1, 2*q - 1)
+    vertices = [(0, 0), end, (end[0] - width, end[1] + width), (-width, width)]
+    query = ((q+1, q), (q, q-1), (end[0]-1, end[1]), (end[0]+1, end[1]))[i % 4]
+
+    # Also vary the direction of crossing and traversal while staying within
+    # the coordinate bounds. The second pair lies on an endpoint's row.
+    sx, sy = rng.choice((-1, 1)), rng.choice((-1, 1))
+    dx, dy = rng.randint(-10, 10), rng.randint(-10, 10)
+    def transform(point):
+        return (sx * (point[0]-q) + dx, sy * (point[1]-q) + dy)
+    if rng.randrange(2):
+        vertices.reverse()
+    return encode((4, *transform(query)), *(transform(vertex) for vertex in vertices))
+
+
 def build(family, rng, i, scale):
+    if family == "lattice_slivers":
+        return lattice_sliver(rng, i, scale)
     a, b = rng.randint(4, 6 + scale), rng.randint(4, 6 + scale)
     if family == "vertex_neighborhoods":
         # A rotated square has no horizontal sides. The five query positions
@@ -82,8 +104,9 @@ def build(family, rng, i, scale):
 
 
 POLYGON = Contract("Point in polygon", "YES or NO; boundary-only results are inconclusive",
-    {"translated_triangles": "Triangles, both orientations, query rows through vertices and off the boundary.",
+    {"lattice_slivers": "Strict integer-lattice controls in groups of four: either side of a sloped edge at determinant one, then inside/outside controls on an endpoint row. Scale increases the coordinate span.",
+     "translated_triangles": "Triangles, both orientations, query rows through vertices and off the boundary.",
      "vertex_neighborhoods": "Compare boundary vertices and sloped edges to strict interior/exterior controls on translated simple polygons. Boundary verdict is inconclusive.",
      "concave_shapes": "Simple concave polygons with translated coordinates and rotated or reversed traversal."},
     parse, build, decode, oracle,
-    ((b"3 1 1\n0 0\n5 0\n0 5\n", b"YES\n", b"NO"),), group_sizes={"vertex_neighborhoods": 5})
+    ((b"3 1 1\n0 0\n5 0\n0 5\n", b"YES\n", b"NO"),), group_sizes={"vertex_neighborhoods": 5, "lattice_slivers": 4})

@@ -44,7 +44,18 @@ def name_series():
         names = sorted(labels)
         rng.shuffle(names)
         targets = [rng.randint(1, n) for _ in range(10)]
-        yield {"files": n, "name_length": width, "seed": 1597}, encode((n,), *((s,) for s in names), (10,), targets)
+        def catalog(words):
+            return encode((n,), *((s,) for s in words), (len(targets),), targets)
+
+        params = {"files": n, "name_length": width, "seed": 1597}
+        yield {**params, "shape": "independent_names"}, catalog(names)
+        # Compare namespaces at identical byte count, order and itinerary.
+        # Each of the 16 groups uses the stem of its own representative.
+        stem_length = width // 2
+        grouped = [names[j % 16][:stem_length] + word[stem_length:] for j, word in enumerate(names)]
+        if len(set(grouped)) != n:
+            raise ValueError("generated duplicate grouped names")
+        yield {**params, "shape": "grouped_names", "groups": 16, "stem_length": stem_length}, catalog(grouped)
 
 
 class SizeStudy:
@@ -144,11 +155,11 @@ def main():
         if task.statement != (live_inputs / "statement.md").read_bytes():
             p.error("statement differs from the live trial")
         trace = Trace(f"{live['run_id']}-scale-{pid}",base,cfg)
-        cases = name_series() if pid=="3" else sparse_series()
+        cases = list(name_series() if pid=="3" else sparse_series())
         agent = {}
         allowance = (args.max_model_calls - batch["llm_calls"]) // (len(grouped) - len(batch["tasks"]))
         with ExperimentEngine(task,cfg,files,trace,contract=contract,deadline=time.monotonic()+180,
-                              max_shared=8,max_target=0) as engine:
+                              max_shared=len(cases),max_target=0) as engine:
             study = SizeStudy(engine, cases, files, trace, live["tasks"][pid])
             if allowance:
                 # Picking from a finite menu needs only a short response. Leave

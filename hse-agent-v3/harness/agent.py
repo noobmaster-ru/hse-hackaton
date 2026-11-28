@@ -63,6 +63,13 @@ class Profile:
         self.messages = [{"role": "system", "content": rules + "\n" + role},
                          {"role": "user", "content": prompt + "\n" + json.dumps(engine.context, ensure_ascii=False)}]
 
+    def request_tools(self, provider):
+        # The shared screen includes checker qualification. The first action can
+        # therefore test an entire family before the first round-trip ends.
+        if provider == "hse" and len(self.messages) == 2 and "screen_families" in self.names:
+            return [tool for tool in self.tools if tool["function"]["name"] == "screen_families"]
+        return self.tools
+
     def dispatch(self, engine, name, args):
         if name not in self.names:
             raise ValueError("unknown tool: " + name)
@@ -90,7 +97,24 @@ def validate_turn(reply):
     return calls
 
 
-def execute_turn(engine, profile, calls, text, number, parent, cache, stats, deadline):
+def provider_failure(exc):
+    status = exc.http_status
+    body = exc.response if isinstance(exc.response, dict) else {}
+    detail = body.get("error", body)
+    if status == 429:
+        if isinstance(detail, dict) and "insufficient_quota" in (detail.get("code"), detail.get("type")):
+            return "insufficient_quota"
+        return "rate_limit"
+    if status is None:
+        return "transport_error"
+    if status == 408:
+        return "request_timeout"
+    if status >= 500:
+        return "service_error"
+    return "provider_error"
+
+
+def execute_turn(engine, profile, calls, text, number, parent, cache, stats, deadline, offered):
     profile.messages.append({"role": "assistant", "content": text, "tool_calls": calls})
     successes = 0
     for index, call in enumerate(calls, 1):
@@ -100,6 +124,8 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
         record = {"call_id": number, "tool_call_id": cid, "name": name}
         started = time.time()
         try:
+            if name not in offered:
+                raise ValueError("tool not offered in this request: " + name)
             args = arguments(raw)
             fingerprint = json.dumps([name, args], sort_keys=True, ensure_ascii=True)
             if cid in cache:
@@ -143,7 +169,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     profile = Profile(engine)
     engine.files.json("agent/profile.json", {"sha256": profile.versions, "tools": profile.tools})
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
-             "provider_errors": 0, "protocol_errors": 0, "tool_errors": 0, "token_usage": {}}
+             "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0, "token_usage": {}}
     for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
         stats["token_usage"][field] = {"known_sum": 0, "unknown_calls": 0}
     parent = engine.trace.event("harness_started", {}, stats)
@@ -170,8 +196,15 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             number = stats["llm_calls"] + 1
             messages, history = (hse_view(profile.messages, profile.tool_artifacts)
                                  if adapter.provider == "hse" else (list(profile.messages), None))
-            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
-                       **adapter.request_options(), "tools": profile.tools, "tool_choice": "auto",
+            tools = profile.request_tools(adapter.provider)
+            offered = {tool["function"]["name"] for tool in tools}
+            max_tokens = cfg["max_tokens"]
+            # A catalog selection needs only short arguments. Generated programs
+            # and explicit candidate inputs retain the configured response limit.
+            if adapter.provider == "hse" and not offered.intersection({"run_family", "generate_family", "register_contract"}):
+                max_tokens = min(512, max_tokens)
+            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": max_tokens,
+                       **adapter.request_options(), "tools": tools, "tool_choice": "auto",
                        "messages": messages}
             # Configuration credentials never enter the sandbox or model context.
             if sanitize(request, environment_secrets()) != request:
@@ -199,13 +232,21 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 engine.files.json(folder / "response.json", reply.envelope)
             except ProviderError as exc:
                 stats["provider_errors"] += 1
-                meta.update(status="provider_error", request_id=exc.request_id, http_status=exc.http_status,
+                cause = provider_failure(exc)
+                counts = stats["provider_failure_counts"]
+                counts[cause] = counts.get(cause, 0) + 1
+                stats["last_provider_error"] = {"kind": cause, "http_status": exc.http_status,
+                                                "retry_after": exc.retry_after, "call_id": number}
+                meta.update(status="provider_error", failure_kind=cause, request_id=exc.request_id, http_status=exc.http_status,
                             error=str(exc), retry_after=exc.retry_after)
                 if exc.response is not None:
                     engine.files.json(folder / "response.json", exc.response)
-                temporary = exc.http_status is None or exc.http_status in (408, 429) or exc.http_status >= 500
+                temporary = cause in ("transport_error", "request_timeout", "rate_limit", "service_error")
+                if adapter.provider != "hse" and cause == "insufficient_quota":
+                    # Keep the legacy OpenRouter retry policy.
+                    temporary = True
                 if not temporary or retries >= cfg["retry_limit"]:
-                    reason = "provider_error"
+                    reason = cause if adapter.provider == "hse" else "provider_error"
                     break
                 retries += 1
                 retry_of = retry_of or number
@@ -226,7 +267,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 calls = validate_turn(reply)
                 if sanitize([calls, reply.text], environment_secrets()) != [calls, reply.text]:
                     raise ValueError("sensitive model response")
-                successful = execute_turn(engine, profile, calls, reply.text, number, event, cache, stats, deadline)
+                successful = execute_turn(engine, profile, calls, reply.text, number, event, cache, stats, deadline, offered)
             except ValueError as exc:
                 stats["protocol_errors"] += 1
                 engine.trace.event("tool_protocol_error", {"call_id": number}, {"error": str(exc)}, parent_id=event)

@@ -1,6 +1,9 @@
 """Read aggregate observations from explicitly selected earlier runs of the same sources."""
+from hashlib import sha256
 import json
 import re
+
+from .dataset import KNOWN_STATEMENTS
 
 
 def prior_coverage(roots, task):
@@ -18,12 +21,22 @@ def prior_coverage(roots, task):
             if result.get("unique_inputs", 0) == 0:
                 continue
             raise ValueError(f"Missing original inputs for task {task.problem_id}")
-        files = {"statement.md": task.statement, "reference." + task.reference.language: task.reference.source}
+        files = {"reference." + task.reference.language: task.reference.source}
         for sid in available:
             prog = task.submissions[sid]
             files[f"{sid}.{prog.language}"] = prog.source
         if any((directory / "input" / name).read_bytes() != expected for name, expected in files.items()):
             raise ValueError(f"Previous run does not match task {task.problem_id} and its submissions")
+        old = (directory / "input/statement.md").read_bytes()
+        if old != task.statement:
+            old_hash = sha256(old).hexdigest()
+            if task.contract_id is None or KNOWN_STATEMENTS.get(old_hash) != task.contract_id:
+                raise ValueError(f"Previous run does not match task {task.problem_id} and its submissions")
+            # A reviewed semantic checker can apply to multiple revisions. CPU
+            # measurements and search verdicts still belong to their own revision.
+            stages.append({"status": "previous_statement_revision_skipped", "previous_sha256": old_hash,
+                           "current_sha256": sha256(task.statement).hexdigest()})
+            continue
         families = {}
         for report in sorted(directory.glob("families/*/result.json")):
             spec = json.loads((report.parent / "request.json").read_bytes())

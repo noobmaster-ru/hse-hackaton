@@ -94,7 +94,65 @@ def optimal_routes(case):
     return tuple(costs)
 
 
+PAIR_SWEEP_FILES = 12
+PAIRS_PER_ROUTE = 4
+# A group holds one base order and one metamorphic control per route.
+PAIR_SWEEP_CASES = 2 * PAIR_SWEEP_FILES**2 // PAIRS_PER_ROUTE
+
+
+def rotated_pair_sweep(rng, index, scale):
+    """Enumerate directed legs, then replay them in an isomorphic circular list."""
+    letters = rng.sample("abcdefghijklmnopqrstuvwxyz", 6)
+    names = []
+    # A complete filename can block a shorter prefix or require a longer one.
+    stem = letters[3] * min(4, 1 + scale // 30)
+    for root in letters[:3]:
+        branch = root + stem
+        names.extend((root, branch, branch + letters[4], branch + letters[5]))
+    rng.shuffle(names)
+    size = len(names)
+    block = index % PAIR_SWEEP_CASES // 2
+    targets = []
+    for pair in range(block * PAIRS_PER_ROUTE, (block + 1) * PAIRS_PER_ROUTE):
+        start = pair % size
+        # Interleave offsets so even short runs include near and distant legs.
+        offset = (pair // size + 5 * start) % size
+        targets.extend((start, (start + offset) % size))
+    if index % 2:
+        cut = rng.randrange(1, size)
+        names = names[cut:] + names[:cut]
+        targets = [(t - cut) % size for t in targets]
+        # A bijection preserves every prefix relation.
+        shift = rng.randrange(1, 26)
+        alphabet = "abcdefghijklmnopqrstuvwxyz"
+        translation = str.maketrans(alphabet, alphabet[shift:] + alphabet[:shift])
+        names = [name.translate(translation) for name in names]
+    return encode((size,), *((name,) for name in names), (len(targets),), (t + 1 for t in targets))
+
+
+def prefix_cost_crossover(rng, index, scale):
+    """Hold the circular catalog fixed while the price of a useful Alt crosses arrow distance."""
+    n = min(64, 12 + 2 * scale)
+    distance = n // 2
+    alphabet = rng.sample("abcdefghijklmnopqrstuvwxyz", 26)
+    suffixes = [base + extension for base in alphabet[:-1]
+                for extension in ("", "a", "ab")][:n - 1]
+    rng.shuffle(suffixes)
+    # This destination has its own first suffix letter, also after inserting
+    # it between other names. Its direct Alt shortcut is always available.
+    suffixes.insert(distance, alphabet[-1])
+    shared_length = distance - 3 + index % 3
+    stem = alphabet[0] * shared_length
+    names = [stem + suffix for suffix in suffixes]
+    targets = (distance + 1, distance + 1, 1)
+    return encode((n,), *((name,) for name in names), (len(targets),), targets)
+
+
 def manager_family(family, rng, i, scale):
+    if family == "prefix_cost_crossover":
+        return prefix_cost_crossover(rng, i, scale)
+    if family == "rotated_pair_sweep":
+        return rotated_pair_sweep(rng, i, scale)
     if family == "prefix_catalogs":
         # Use unique base-26 codes for distinct browsing groups. A group's
         # short name can also be the whole prefix of other files in the group.
@@ -134,10 +192,15 @@ FILE_CONTROL = b"4\na\nb\nc\nd\n1\n3\n"
 MANAGER = Contract("File manager", "replay each block; match minimal cost for each target",
     {"short_names": "Circular navigation between independent short names, including repeated targets.",
      "prefix_catalogs": "Browse grouped or shuffled catalogs of nested filenames; scale 1..100 grows from 12 to 1000 files, with wraparound and repeated visits.",
+     "prefix_cost_crossover": "Three controls with the same ordered nested catalog and itinerary. Lengthen their shared stem by one letter per control so the direct Alt cost moves below, equal to and above arrow distance. Scale varies file count from 14 to 64.",
+     "rotated_pair_sweep": "Test directed moves in a 12-file catalog with nested prefixes. "
+                           "72 inputs cover all 144 ordered pairs and corresponding rotated and renamed controls. "
+                           "Scale varies shared stem length; keep scale and seed fixed for a complete sweep.",
      "shared_prefixes": "Groups with overlapping nonempty prefixes, varying name lengths and cursor wraparound."},
     manager_input, manager_family, replay, optimal_routes,
     ((FILE_CONTROL, b"2\nup\nup\n", b"2\nup\ndown\n"),
-     (FILE_CONTROL, b"2\nAlt\nc\n", b"1\ndown\n")))
+     (FILE_CONTROL, b"2\nAlt\nc\n", b"1\ndown\n")),
+    group_sizes={"rotated_pair_sweep": PAIR_SWEEP_CASES, "prefix_cost_crossover": 3})
 
 
 def scores_input(raw):

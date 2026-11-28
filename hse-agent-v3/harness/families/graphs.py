@@ -1,5 +1,6 @@
 """Multigraphs with explicit edge multiplicity and independent BFS distances."""
 from collections import deque
+from itertools import combinations, permutations, product
 
 from .common import Contract, encode, integers, numbers, require, rows
 
@@ -43,7 +44,29 @@ def oracle(case):
     return (sum(ds[a] + 1 + dt[b] != length and ds[b] + 1 + dt[a] != length for a, b in edges),)
 
 
+# On three labelled vertices the graph is connected exactly when at least
+# two of its three possible undirected pairs occur.
+TRIANGLE_PAIRS = tuple(combinations((1, 2, 3), 2))
+CONNECTED_TRIPLES = tuple(
+    counts for counts in product(range(3), repeat=3) if counts.count(0) <= 1
+)
+TERMINALS = tuple(permutations((1, 2, 3), 2))
+TINY_PERIOD = len(CONNECTED_TRIPLES) * len(TERMINALS)
+
+
+def tiny_graph(rng, i):
+    # The same group seed supplies the offset for the whole block. 37 is
+    # coprime to 120, so every topology and ordered terminal pair occurs once.
+    position = (rng.randrange(TINY_PERIOD) + 37 * i) % TINY_PERIOD
+    graph, terminals = divmod(position, len(TERMINALS))
+    edges = [pair for pair, count in zip(TRIANGLE_PAIRS, CONNECTED_TRIPLES[graph])
+             for _ in range(count)]
+    return encode((3, len(edges)), *edges, TERMINALS[terminals])
+
+
 def make(family, rng, i, scale):
+    if family == "tiny_multigraphs":
+        return tiny_graph(rng, i)
     if family == "cycles_and_spokes":
         # A ring gives two directions; the hub adds alternate two-edge routes.
         # Parallel edges and an off-route leaf vary the answer independently.
@@ -82,8 +105,9 @@ def make(family, rng, i, scale):
 
 
 GRAPH = Contract("Unused edges", "one integer count; parallel edges counted individually",
-    {"parallel_paths": "Extend a connected chain with parallel edges and shortcuts, permuting labels and edge order.",
+    {"tiny_multigraphs": "Exhaustive in a block of 120: all 20 connected 3-vertex labelled multigraphs with multiplicities 0..2 and all six ordered distinct terminal pairs. Select count=120 for the whole domain; a shorter prefix is a sample.",
+     "parallel_paths": "Extend a connected chain with parallel edges and shortcuts, permuting labels and edge order.",
      "cycles_and_spokes": "Ring with optional hub shortcuts, alternate shortest paths, parallel edges and a leaf. Terminals may be opposite or off the cycle.",
      "trees_and_branches": "Random trees with independently selected endpoints and off-path branches."},
     parse, make, integers(), oracle,
-    ((b"3 3\n1 2\n1 2\n2 3\n1 3\n", b"0", b"1"),))
+    ((b"3 3\n1 2\n1 2\n2 3\n1 3\n", b"0", b"1"),), group_sizes={"tiny_multigraphs": TINY_PERIOD})

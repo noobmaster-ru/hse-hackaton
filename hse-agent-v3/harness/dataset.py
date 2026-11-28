@@ -13,6 +13,9 @@ from agent_v3.trace import environment_secrets
 KNOWN_STATEMENTS = {
     "a29657f6dacb5d3a33e0d3cdc45bf3ebd2ea1e4c17375d4288c34a0f0afc50cb": "1",
     "0b6786afc24eba52caaf4cb1970e7133ef9731e1a25ed6a134c376ea7669a72a": "2",
+    # Revised Euclid statement. Only the CPU limit changed (2 s to 1.5 s);
+    # execution limits are still parsed from the actual file on every load.
+    "6f6b2f52695c2370d57d246b758b021dba0c8c84470162d82405b9933c5401f8": "2",
     "fc74c187321bb4ebe91324e5f650bf33ccdbec73249db4f8e274c69e5d916396": "3",
     "4516173f6115730d9943110547894b76ed39b67169a07d46e36704842a328f11": "4",
     "1d4ea6ac4bd0dd10ae12e80413e56e6a79421ff725bb7316502305412915e81c": "5",
