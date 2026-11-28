@@ -36,6 +36,8 @@ def configuration(path, *, harness=False, llm=None):
     merge(defaults, supplied)
     if defaults["output_comparison"] not in {"tokens", "lines"}:
         raise ValueError("output_comparison must be 'tokens' or 'lines'")
+    if defaults["restart"]["min_remaining_calls"] < 3:
+        raise ValueError("restart.min_remaining_calls must reserve one summary and at least two search requests")
     model = defaults["model"]
     if llm is not None:
         if not harness or llm not in LLM_PROFILES:

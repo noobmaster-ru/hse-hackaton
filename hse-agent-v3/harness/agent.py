@@ -9,7 +9,9 @@ from harness.runtime.providers import select_transport
 from harness.runtime.sandbox import Failure
 from harness.runtime.trace import environment_secrets, sanitize, utc
 from .arguments import validate
+from .episodes import ProgressTracker, action_facts
 from .history import request_view, wire_size
+from .handoff import EpisodeMemory, HandoffContextError
 from .profile import initial_messages
 
 
@@ -73,21 +75,27 @@ def provider_failure(exc):
     return "provider_error"
 
 
-def session_state(engine, remaining_calls, deadline):
+def session_state(engine, remaining_calls, deadline, *, include_checker=False):
     state = {**engine.feedback()["state"], "remaining_physical_requests": remaining_calls,
              "remaining_task_seconds": max(0, round(deadline - time.monotonic(), 1))}
+    if include_checker:
+        core = getattr(engine, "engine", None)
+        state["checker_sha256"] = getattr(core, "checker_sha256", None)
+        state["checker_frozen"] = any(row["status"] == "verified" for row in getattr(core, "solutions", {}).values())
     if remaining_calls == 1 and state["pending_count"]:
         state["reminder"] = "Final physical request. Use verify_candidates for the pending open targets now."
     return state
 
 
-def execute_turn(engine, messages, calls, text, number, parent, cache, stats, deadline, offered):
+def execute_turn(engine, messages, calls, text, number, parent, cache, stats, deadline, offered, episode, track):
+    actions = []
     messages.append({"role": "assistant", "content": text, "tool_calls": calls})
     for index, call in enumerate(calls, 1):
         cid, fn = call["id"], call["function"]
         name, raw = fn["name"], fn["arguments"]
         stats["tool_calls"] += 1
-        record = {"call_id": number, "tool_call_id": cid, "name": name}
+        record = {"call_id": number, "tool_call_id": cid, "name": name, "episode_id": episode}
+        case_count = len(getattr(getattr(engine, "engine", None), "cases", {})) if track else 0
         artifact = Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json"
         started = time.time()
         fingerprint = (name, raw)
@@ -114,44 +122,238 @@ def execute_turn(engine, messages, calls, text, number, parent, cache, stats, de
                     result = engine.dispatch(name, args)
         except (ValueError, RecursionError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
+        except BaseException as exc:
+            # The partial operation can have saved evidence. Close the archived
+            # native group without inventing results for interrupted or later calls.
+            reason = "cancelled" if isinstance(exc, KeyboardInterrupt) else getattr(exc, "status", "interrupted")
+            for offset, unfinished in enumerate(calls[index-1:]):
+                messages.append({"role": "tool", "tool_call_id": unfinished["id"], "content": json.dumps(
+                    {"status": "interrupted" if offset == 0 else "skipped", "reason": reason})})
+            raise
         cache.setdefault(cid, (fingerprint, result))
         if result.get("status") == "invalid_request":
             stats["argument_errors"] += 1
         if "error" in result:
             stats["tool_errors"] += 1
         # A cached operation replays the observation; its session state is always live.
-        result = {**result, "state": session_state(engine, stats["max_calls"] - number, deadline)}
+        result = {**result, "state": session_state(engine, stats["max_calls"] - number, deadline, include_checker=track)}
         result = sanitize(result, environment_secrets())
         engine.files.json(artifact, {**record, "arguments": raw, "result": result})
         engine.trace.event("tool_completed", record, result, started=started, parent_id=parent)
         messages.append({"role": "tool", "tool_call_id": cid,
                          "content": json.dumps(result, ensure_ascii=False, allow_nan=False)})
+        if track:
+            actions.append(action_facts(engine, name, raw, result, case_count))
+    return actions
 
 
-def run_agent(engine, *, max_calls, provider=None, model_config=None):
-    """Run a bounded session; the engine owns execution, semantics and confirmed witnesses."""
+class PhysicalRequests:
+    """One task-wide clock, accounting ledger and backoff for both request kinds."""
+
+    def __init__(self, engine, adapter, provider, config, stats, deadline, parent):
+        self.engine, self.adapter, self.provider = engine, adapter, provider
+        self.config, self.stats, self.deadline, self.parent = config, stats, deadline, parent
+        self.earliest = time.monotonic()
+        self.first_search = {}
+
+    def ask(self, kind, episode, make, *, reserve=0, summary_limit=0):
+        stats, cfg = self.stats, self.config
+        retry_of = None
+        last_number = last_event = None
+        retries = 0
+        while stats["llm_calls"] + reserve < stats["max_calls"]:
+            if kind == "episode_summary" and stats["summary_calls"] >= summary_limit:
+                return None, last_number, "summary_overhead", last_event
+            delay = min(self.deadline, self.earliest) - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            if time.monotonic() >= self.deadline:
+                return None, last_number, "wall_budget", last_event
+            number = stats["llm_calls"] + 1
+            try:
+                messages, options, history = make(number)
+            except HandoffContextError as exc:
+                cause = "context_budget" if str(exc).startswith("context_budget") else "handoff_context_error"
+                stats["last_handoff_diagnostic"] = sanitize(str(exc), environment_secrets())
+                return None, last_number, cause, last_event
+            if time.monotonic() >= self.deadline:
+                return None, last_number, "wall_budget", last_event
+            request = {"model": self.adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
+                       **self.adapter.request_options(), **options, "messages": messages}
+            if sanitize(request, environment_secrets()) != request:
+                return None, last_number, "sensitive_context", last_event
+            folder = Path("agent/calls") / f"{number:03}"
+            self.engine.files.json(folder / "request.json", request)
+            now = time.time()
+            size = wire_size(request)
+            meta = {"call_id": number, "episode_id": episode, "request_kind": kind, "retry_of": retry_of,
+                    "started_at": utc(now), "status": "started", "provider": self.provider.name,
+                    "model": self.adapter.model, "usage": None, "request_bytes": size}
+            if history is not None:
+                meta["history"] = history
+            if isinstance(options.get("tool_choice"), dict):
+                meta["forced_tool"] = options["tool_choice"]["function"]["name"]
+            if number == 1:
+                stats.update(initial_request_bytes=size, initial_context_bytes=wire_size(messages))
+            first_search = kind == "search" and episode not in self.first_search
+            if first_search:
+                meta["first_search_in_episode"] = True
+            trace = self.engine.trace
+            event = trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=self.parent)
+            self.engine.files.json(folder / "metadata.json", meta)
+            last_number, last_event = number, event
+            if first_search:
+                self.first_search[episode] = number
+                stats["fresh_search_episodes"] += int(episode > 1)
+                stats["restarts"] = stats["fresh_search_episodes"]
+            stats["llm_calls"] = number
+            stats["summary_calls" if kind == "episode_summary" else "search_calls"] += 1
+            records = stats["request_kinds"][kind]
+            records["request_bytes"] += size
+            self.earliest = time.monotonic() + cfg["request_interval_seconds"]
+            try:
+                timeout = min(cfg["timeout_seconds"], max(.001, self.deadline - time.monotonic()))
+                reply = timed_request(self.provider, request, timeout)
+                meta.update(status="received", request_id=reply.request_id, finish_reason=reply.finish_reason,
+                            http_status=reply.http_status, usage=reply.usage or None, retry_after=reply.retry_after)
+                self.engine.files.json(folder / "response.json", reply.envelope)
+                if number == 1:
+                    stats["initial_prompt_tokens"] = reply.usage.get("prompt_tokens")
+                cost = (reply.envelope or {}).get("usage") or {}
+                if type(cost.get("cost")) in (float, int):
+                    records["known_cost"] += cost["cost"]
+                    records["calls_with_cost"] += 1
+                return reply, number, None, event
+            except ProviderError as exc:
+                cause = provider_failure(exc)
+                stats["provider_errors"] += 1
+                counts = stats["provider_failure_counts"]
+                counts[cause] = counts.get(cause, 0) + 1
+                stats["last_provider_error"] = {"kind": cause, "http_status": exc.http_status,
+                                                "retry_after": exc.retry_after, "call_id": number}
+                meta.update(status="provider_error", failure_kind=cause, request_id=exc.request_id, http_status=exc.http_status,
+                            error=str(exc), retry_after=exc.retry_after)
+                if exc.response is not None:
+                    self.engine.files.json(folder / "response.json", exc.response)
+                temporary = cause in ("transport_error", "request_timeout", "rate_limit", "service_error")
+                if temporary:
+                    self.earliest = max(self.earliest, time.monotonic() + retry_delay(exc.retry_after))
+                retry_limit = cfg["retry_limit"] if kind == "search" else min(1, cfg["retry_limit"])
+                budget = (number + reserve < stats["max_calls"] and
+                          (kind == "search" or stats["summary_calls"] < summary_limit))
+                if temporary and retries < retry_limit and budget:
+                    retries += 1
+                    retry_of = retry_of or number
+                    continue
+                if time.monotonic() >= self.deadline:
+                    cause = "wall_budget"
+                elif temporary and retries < retry_limit and number == stats["max_calls"] and kind == "search":
+                    cause = "llm_call_budget"
+                return None, number, cause, event
+            except KeyboardInterrupt:
+                meta["status"] = "cancelled"
+                raise
+            finally:
+                meta.update(finished_at=utc(time.time()), duration_seconds=time.time() - now)
+                for key, total in stats["token_usage"].items():
+                    n = (meta["usage"] or {}).get(key)
+                    for counter in (total, records["token_usage"][key]):
+                        if n is None:
+                            counter["unknown_calls"] += 1
+                        else:
+                            counter["known_sum"] += n
+                self.engine.files.json(folder / "metadata.json", meta)
+                trace.event("llm_request_completed", meta, {"artifact": str(folder)}, started=now,
+                            kind="generation", usage=meta["usage"], parent_id=event)
+        return None, last_number, "llm_call_budget", last_event
+
+
+def token_counters():
+    return {k: {"known_sum": 0, "unknown_calls": 0} for k in ("prompt_tokens", "completion_tokens", "total_tokens")}
+
+
+def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_config=None):
+    """Run one task. A restart replaces only the provider view and its native ID namespace."""
     if type(max_calls) is not int or max_calls < 0:
         raise ValueError("expected a nonnegative physical request budget")
     cfg = {"provider": "openrouter", "model": MODEL, "timeout_seconds": 120, "retry_limit": 2,
            "temperature": .3, "max_tokens": 4096, "request_interval_seconds": 2, "max_wall_seconds": 600,
            **(model_config or {})}
+    policy = {"enabled": False, "hard_turns": 3, "soft_turns": 7, "min_episode_turns": 4,
+              "min_remaining_calls": 3, "min_remaining_seconds": 15, "max_context_bytes": 262144,
+              **(restart_config or {})}
     adapter = select_transport(cfg)
+    provider = adapter if provider is None else provider
     started = time.monotonic()
     deadline = min(started + cfg["max_wall_seconds"], getattr(engine, "deadline", float("inf")))
-    provider = provider if provider is not None else adapter
-    transcript = initial_messages(engine.context, session_state(engine, max_calls, deadline))
-    tools = engine.tools
-    offered = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
+    def state():
+        return session_state(engine, max_calls - stats["llm_calls"], deadline, include_checker=policy["enabled"])
+
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
              "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0,
-             "argument_errors": 0, "finish_reminders": 0, "initial_context_bytes": wire_size(transcript), "token_usage": {}}
-    for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
-        stats["token_usage"][field] = {"known_sum": 0, "unknown_calls": 0}
+             "argument_errors": 0, "finish_reminders": 0, "token_usage": token_counters(),
+             "summary_calls": 0, "search_calls": 0, "restarts": 0, "fresh_search_episodes": 0, "restart_attempts": 0,
+             "restart_contexts_prepared": 0, "restart_skips": {}, "summary_fallbacks": 0,
+             "fallback_reasons": {}, "pending_verification_graces": 0, "request_kinds": {k: {
+                 "request_bytes": 0, "known_cost": 0, "calls_with_cost": 0, "token_usage": token_counters()}
+                 for k in ("search", "episode_summary")}}
+    transcript = initial_messages(engine.context, state())
+    stats["initial_context_bytes"] = wire_size(transcript)
+    tools = engine.tools
+    offered = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
     parent = engine.trace.event("harness_started", {}, stats)
-    retry_of = None
-    retries = 0
-    earliest = started
-    cache = {}
+    transport = PhysicalRequests(engine, adapter, provider, cfg, stats, deadline, parent)
+    memory = EpisodeMemory(engine, max_context_bytes=policy["max_context_bytes"]) if policy["enabled"] else None
+    tracker = ProgressTracker(policy) if memory else None
+    if memory:
+        engine.files.json("agent/hypotheses.json", {"episodes": []})
+    summary_limit = max(1, max_calls // 10)
+    stats["summary_call_limit"] = summary_limit if memory else 0
+    cache, previous = {}, []
+    episode, last_search = 1, None
+    trigger = None
+    grace = False
+    disabled_reason = None
+    transitions = []
+
+    def archive(status):
+        engine.files.json("agent/messages.json", previous + transcript)
+        if memory:
+            folder = Path("agent/episodes") / f"{episode:03}"
+            engine.files.json(folder / "messages.json", transcript)
+            engine.files.json(folder / "progress.json", tracker.turns)
+            engine.files.json(folder / "episode.json", {"episode_id": episode, "status": status,
+                "first_search_call": transport.first_search.get(episode), "last_search_call": last_search,
+                "trigger": trigger, "transitions": transitions, "state": state()})
+
+    def restart_blocker():
+        live = state()
+        if disabled_reason:
+            return disabled_reason
+        if engine.complete or live.get("remaining_cases", 1) <= 0:
+            return "no_search_capacity"
+        if live["remaining_physical_requests"] < max(3, policy["min_remaining_calls"]):
+            return "call_reserve"
+        if deadline - max(time.monotonic(), transport.earliest) < policy["min_remaining_seconds"]:
+            return "wall_reserve"
+        if stats["summary_calls"] >= summary_limit or stats["restart_attempts"] >= summary_limit:
+            return "summary_overhead"
+        return None
+
+    def skip(cause):
+        counts = stats["restart_skips"]
+        counts[cause] = counts.get(cause, 0) + 1
+        transitions.append({"decision": "skipped", "reason": cause, "at_call": stats["llm_calls"], "trigger": trigger})
+
+    def search_request(number):
+        live = state()
+        messages, history = request_view(transcript, live, adapter.provider)
+        choice = "auto"
+        if (live["pending_count"] and "verify_candidates" in offered
+                and (number == max_calls or grace or history["last_search_without_progress"])):
+            choice = {"type": "function", "function": {"name": "verify_candidates"}}
+        return messages, {"tools": tools, "tool_choice": choice}, history
+
     reason = "cancelled"
     try:
         if isinstance(provider, ChatCompletions) and max_calls and not engine.complete:
@@ -162,95 +364,100 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 reason = "provider_error"
                 return stats
         while not engine.complete and stats["llm_calls"] < max_calls:
-            delay = min(deadline, earliest) - time.monotonic()
-            if delay > 0:
-                time.sleep(delay)
             if time.monotonic() >= deadline:
                 reason = "wall_budget"
                 break
-            number = stats["llm_calls"] + 1
-            # At request construction the remaining allowance includes this physical attempt.
-            state = session_state(engine, max_calls - stats["llm_calls"], deadline)
-            messages, history = request_view(transcript, state, adapter.provider)
-            choice = "auto"
-            if (state["pending_count"] and "verify_candidates" in offered
-                    and (number == max_calls or history["last_search_without_progress"])):
-                choice = {"type": "function", "function": {"name": "verify_candidates"}}
-            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
-                       **adapter.request_options(), "tools": tools, "tool_choice": choice,
-                       "messages": messages}
-            # Configuration credentials never enter the sandbox or model context.
-            if sanitize(request, environment_secrets()) != request:
-                reason = "sensitive_context"
-                break
-            folder = Path("agent/calls") / f"{number:03}"
-            engine.files.json(folder / "request.json", request)
-            now = time.time()
-            meta = {"call_id": number, "retry_of": retry_of, "started_at": utc(now), "status": "started",
-                    "model": adapter.model, "provider": provider.name, "usage": None}
-            meta["request_bytes"] = wire_size(request)
-            if number == 1:
-                stats["initial_request_bytes"] = meta["request_bytes"]
-                stats["initial_context_bytes"] = wire_size(messages)
-            if history is not None:
-                meta["history"] = history
-            event = engine.trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=parent)
-            engine.files.json(folder / "metadata.json", meta)
-            stats["llm_calls"] = number
-            earliest = time.monotonic() + cfg["request_interval_seconds"]
-            reply = None
-            try:
-                timeout = min(cfg["timeout_seconds"], max(.001, deadline - time.monotonic()))
-                reply = timed_request(provider, request, timeout)
-                retries = 0
-                retry_of = None
-                meta.update(status="received", request_id=reply.request_id, finish_reason=reply.finish_reason,
-                            http_status=reply.http_status, usage=reply.usage or None, retry_after=reply.retry_after)
-                engine.files.json(folder / "response.json", reply.envelope)
-                if number == 1:
-                    stats["initial_prompt_tokens"] = reply.usage.get("prompt_tokens")
-            except ProviderError as exc:
-                stats["provider_errors"] += 1
-                cause = provider_failure(exc)
-                counts = stats["provider_failure_counts"]
-                counts[cause] = counts.get(cause, 0) + 1
-                stats["last_provider_error"] = {"kind": cause, "http_status": exc.http_status,
-                                                "retry_after": exc.retry_after, "call_id": number}
-                meta.update(status="provider_error", failure_kind=cause, request_id=exc.request_id, http_status=exc.http_status,
-                            error=str(exc), retry_after=exc.retry_after)
-                if exc.response is not None:
-                    engine.files.json(folder / "response.json", exc.response)
-                temporary = cause in ("transport_error", "request_timeout", "rate_limit", "service_error")
-                if not temporary or retries >= cfg["retry_limit"]:
-                    reason = "wall_budget" if time.monotonic() >= deadline else cause
-                    break
-                retries += 1
-                retry_of = retry_of or number
-                earliest = max(earliest, time.monotonic() + retry_delay(exc.retry_after))
-                continue
-            finally:
-                meta.update(finished_at=utc(time.time()), duration_seconds=time.time() - now)
-                for key, count in stats["token_usage"].items():
-                    n = (meta["usage"] or {}).get(key)
-                    if n is None:
-                        count["unknown_calls"] += 1
+            if trigger is not None and not grace:
+                unavailable = restart_blocker()
+                if unavailable:
+                    skip(unavailable)
+                    trigger = None
+                else:
+                    stats["restart_attempts"] += 1
+                    boundary = {"episode_id": episode, "transcript": transcript, "trigger": trigger,
+                                "first_call": transport.first_search[episode], "last_call": last_search}
+                    def summary_request(_):
+                        return memory.summary_messages(**boundary, state=state()), {}, None
+                    before_summary = stats["llm_calls"]
+                    try:
+                        reply, summary_call, error, _ = transport.ask("episode_summary", episode, summary_request,
+                            reserve=2, summary_limit=summary_limit)
+                    except KeyboardInterrupt:
+                        attempted = stats["llm_calls"] if stats["llm_calls"] > before_summary else None
+                        transitions.append({"decision": "stopped", "reason": "cancelled", "summary_call": attempted})
+                        raise
+                    if reply is not None and sanitize([reply.tool_calls, reply.text], environment_secrets()) != [reply.tool_calls, reply.text]:
+                        reply, error = None, "sensitive_response"
+                    try:
+                        entry = memory.record(**boundary, state=state(), summary_call=summary_call, reply=reply, error=error)
+                    except HandoffContextError as exc:
+                        stats["last_handoff_diagnostic"] = sanitize(str(exc), environment_secrets())
+                        if error in ("insufficient_quota", "wall_budget"):
+                            reason = error
+                            break
+                        disabled_reason = "handoff_unavailable"
+                        skip(disabled_reason)
+                        trigger = None
+                        continue
+                    if entry["fallback"]:
+                        stats["summary_fallbacks"] += 1
+                        counts = stats["fallback_reasons"]
+                        cause = entry.get("fallback_reason") or "unspecified"
+                        counts[cause] = counts.get(cause, 0) + 1
+                    if error in ("insufficient_quota", "wall_budget"):
+                        transitions.append({"decision": "stopped", "reason": error, "summary_call": summary_call})
+                        reason = error
+                        break
+                    try:
+                        fresh = memory.restart_messages(state=state(), trigger=trigger)
+                    except HandoffContextError as exc:
+                        stats["last_handoff_diagnostic"] = sanitize(str(exc), environment_secrets())
+                        disabled_reason = "restart_context_budget" if str(exc).startswith("context_budget") else "handoff_unavailable"
+                        skip(disabled_reason)
+                        trigger = None
                     else:
-                        count["known_sum"] += n
-                engine.files.json(folder / "metadata.json", meta)
-                engine.trace.event("llm_request_completed", meta, {"artifact": str(folder)}, started=now,
-                                   kind="generation", usage=meta["usage"], parent_id=event)
+                        if deadline - max(time.monotonic(), transport.earliest) < policy["min_remaining_seconds"]:
+                            skip("wall_reserve_after_summary")
+                            trigger = None
+                        else:
+                            transitions.append({"decision": "prepared", "summary_call": summary_call,
+                                                "fallback": entry["fallback"], "next_episode": episode + 1})
+                            archive("closed_for_restart")
+                            previous.extend(transcript)
+                            transcript = fresh
+                            episode += 1
+                            cache, transitions = {}, []
+                            tracker.reset()
+                            stats["restart_contexts_prepared"] += 1
+                            trigger, last_search = None, None
+            before = state()
+            reply, number, failure, event = transport.ask("search", episode, search_request)
+            if number is not None:
+                last_search = number
+            if failure:
+                if (failure == "context_budget" and tracker and tracker.search_turns and not restart_blocker()
+                        and not grace):
+                    trigger = tracker.trigger("context_budget", before.get("open_targets", []), [number])
+                    continue
+                reason = failure
+                break
+            was_grace = grace
             try:
-                wire_size([reply.tool_calls, reply.text])  # Reject non-encodable native text before storing it.
+                wire_size([reply.tool_calls, reply.text])
                 if sanitize([reply.tool_calls, reply.text], environment_secrets()) != [reply.tool_calls, reply.text]:
                     raise ValueError("sensitive model response")
                 if reply.finish_reason == "stop" and not reply.tool_calls and reply.text and reply.text.strip():
                     transcript.append({"role": "assistant", "content": reply.text})
-                    if state["pending_count"] and number < max_calls and not stats["finish_reminders"]:
+                    if was_grace:
+                        grace = False
+                        archive("active")
+                        continue
+                    if before["pending_count"] and number < max_calls and not stats["finish_reminders"]:
                         stats["finish_reminders"] += 1
                         transcript.append({"role": "user", "content":
                             "Open targets have pending candidates. Check the current state and use "
                             "verify_candidates before finishing if the evidence permits."})
-                        engine.files.json("agent/messages.json", transcript)
+                        archive("active")
                         continue
                     reason = "model_finished"
                     break
@@ -259,9 +466,28 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 stats["protocol_errors"] += 1
                 engine.trace.event("tool_protocol_error", {"call_id": number}, {"error": str(exc)}, parent_id=event)
                 transcript.append({"role": "user", "content": str(exc) + ". Use one complete native function call."})
+                if was_grace:
+                    grace = False
             else:
-                execute_turn(engine, transcript, calls, reply.text, number, event, cache, stats, deadline, offered)
-            engine.files.json("agent/messages.json", transcript)
+                actions = execute_turn(engine, transcript, calls, reply.text, number, event, cache, stats,
+                                       deadline, offered, episode, tracker is not None)
+                if tracker:
+                    after = state()
+                    all_open = getattr(getattr(engine, "engine", None), "open_targets", after.get("open_targets", []))
+                    detected = tracker.observe(number, actions, before, after, all_open)
+                    if was_grace:
+                        grace = False
+                        outcomes = tracker.turns[-1]["signals"]
+                        if outcomes.get("newly_verified") or not after["pending_count"] and outcomes:
+                            transitions.append({"decision": "resolved_by_verification", "at_call": number})
+                            trigger = None
+                    else:
+                        trigger = detected
+                        if trigger and after["pending_count"] and "verify_candidates" in offered and not restart_blocker():
+                            grace = True
+                            stats["pending_verification_graces"] += 1
+                            transitions.append({"decision": "verify_first", "at_call": number, "trigger": trigger})
+            archive("active")
         else:
             if engine.complete:
                 reason = getattr(engine, "stop_reason", "complete")
@@ -279,7 +505,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
         stats["diagnostic"] = sanitize(str(exc), environment_secrets())
         raise
     finally:
-        engine.files.json("agent/messages.json", transcript)
+        archive(reason)
         stats.update(stop_reason=reason, wall_time_seconds=time.monotonic() - started)
         engine.files.json("agent/summary.json", stats)
         engine.trace.event("harness_finished", {}, stats, parent_id=parent)

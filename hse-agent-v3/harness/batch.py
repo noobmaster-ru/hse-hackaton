@@ -22,7 +22,7 @@ from .smoke import smoke
 BUDGETS = ("max_calls", "max_cases_per_task", "task_seconds")
 BATCH_STOPS = {"cancelled", "insufficient_quota"}
 OPEN_STOPS = {"case_budget", "llm_call_budget", "wall_budget", "model_finished", "context_budget", "insufficient_quota"}
-FORMAT = "minimal-harness/3"
+FORMAT = "minimal-harness/4"
 
 
 def fingerprint():
@@ -48,7 +48,7 @@ def search(task, cfg, files, trace, allowance, args):
         with engine:
             tools = ExperimentTools(engine, cfg, deadline)
             with tools.helpers:
-                agent = run_agent(tools, max_calls=allowance,
+                agent = run_agent(tools, max_calls=allowance, restart_config=cfg["restart"],
                                   model_config={**cfg["model"], "max_wall_seconds": max(0, deadline - time.monotonic())})
         reason = agent["stop_reason"]
     except KeyboardInterrupt:
@@ -91,7 +91,9 @@ def save_summary(files, batch):
     for item in batch["tasks"].values():
         totals.update(item.get("counts", {}))
         agent = item.get("agent", {})
-        for key in ("argument_errors", "protocol_errors", "tool_errors", "provider_errors"):
+        for key in ("argument_errors", "protocol_errors", "tool_errors", "provider_errors",
+                    "search_calls", "summary_calls", "restarts", "fresh_search_episodes",
+                    "summary_fallbacks", "pending_verification_graces"):
             agent_totals[key] += agent.get(key, 0)
     batch["execution_counts"] = dict(totals)
     batch["agent_counts"] = dict(agent_totals)

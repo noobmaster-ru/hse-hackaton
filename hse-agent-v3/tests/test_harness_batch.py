@@ -55,6 +55,21 @@ class BatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "output_comparison"):
             configuration(override)
 
+    def test_restart_profile_can_be_disabled_without_changing_the_quota(self):
+        from harness.runtime.config import ROOT, configuration
+        defaults = configuration(ROOT / "config.json")
+        override = self.root / "settings.json"
+        override.write_text(json.dumps({"restart": {"enabled": False}}))
+        off = configuration(override)
+        self.assertFalse(off["restart"]["enabled"])
+        self.assertEqual(off["model"], defaults["model"])
+        self.assertGreaterEqual(defaults["restart"]["min_remaining_calls"], 3)
+        for invalid in ({"min_remaining_calls": 2}, {"hard_turns": True}, {"max_context_bytes": 0}):
+            with self.subTest(invalid=invalid):
+                override.write_text(json.dumps({"restart": invalid}))
+                with self.assertRaises(ValueError):
+                    configuration(override)
+
     def test_fair_global_limit(self):
         data, allowances = self.simulate("llm_call_budget")
         self.assertEqual(allowances, [2, 3])

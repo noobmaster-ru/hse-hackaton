@@ -1,5 +1,14 @@
 {
   "output_comparison": "tokens",
+  "restart": {
+    "enabled": true,
+    "hard_turns": 3,
+    "soft_turns": 7,
+    "min_episode_turns": 4,
+    "min_remaining_calls": 3,
+    "min_remaining_seconds": 15,
+    "max_context_bytes": 262144
+  },
   "model": {
     "provider": "openrouter",
     "model": "qwen/qwen3-coder-next",

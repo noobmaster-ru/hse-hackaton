@@ -49,7 +49,11 @@ def model_call(folder, origin, names):
            "invalid model call path")
     envelope = record(folder, f"agent/calls/{number:03}/response.json")
     choice = envelope["choices"][0]
-    finish = record(folder, f"agent/calls/{number:03}/metadata.json")["finish_reason"]
+    meta = record(folder, f"agent/calls/{number:03}/metadata.json")
+    ensure(meta.get("request_kind") == "search", "witness must originate in a search tool call")
+    if "episode_id" in origin:
+        ensure(origin["episode_id"] == meta["episode_id"], "episode provenance mismatch")
+    finish = meta["finish_reason"]
     ensure(finish in ("tool_calls", "stop") and choice.get("finish_reason", finish) == finish,
            "incomplete model response")
     native = [row["function"] for row in choice["message"]["tool_calls"] if row["id"] == origin["tool_call_id"]]
