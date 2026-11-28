@@ -1,5 +1,6 @@
 """Offline audit of saved witnesses from one finished run on an identical dataset revision."""
 import argparse
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,9 +12,8 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness.batch import FORMAT, fingerprint
 from harness.dataset import TaskSet
-from harness.engine import ExperimentEngine, FINDINGS
-from harness.execution import classify, perform, prepare
-from harness.generated import ExperimentTools, GeneratedContract, PROTOCOL_VERSION
+from harness.engine import ExperimentEngine
+from harness.generated import make_checker
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import configuration
 from harness.runtime.sandbox import Docker, Failure
@@ -57,41 +57,6 @@ def model_call(folder, origin, names):
     return json.loads(call["arguments"])
 
 
-def verify_generators(folder):
-    root = folder / "generators"
-    ensure(not root.is_symlink(), "invalid generator directory")
-    if not root.exists():
-        return
-    for directory in root.iterdir():
-        name = directory.name
-        ensure(re.fullmatch(r"gen-[0-9a-f]{16}", name), "invalid generator ID")
-        manifest = record(folder, f"generators/{name}/manifest.json")
-        source = artifact(folder, f"generators/{name}/source.py")
-        checksum = digest(source)
-        ensure(manifest["protocol_version"] == PROTOCOL_VERSION and name == "gen-" + checksum[:16]
-               and manifest["generator_id"] == name and manifest["sha256"] == checksum, "generator hash mismatch")
-        args = model_call(folder, manifest["origin"], {"generate_family"})
-        ensure(args["source"].encode() == source, "generator source and model response differ")
-
-
-def contract_snapshot(folder, result):
-    data = artifact(folder, "contract/frozen.json")
-    ensure(digest(data) == result["frozen_sha256"], "contract manifest hash mismatch")
-    frozen = json.loads(data)
-    ensure(frozen["protocol_version"] == PROTOCOL_VERSION, "contract protocol mismatch")
-    source = artifact(folder, frozen["source"])
-    controls = artifact(folder, frozen["controls"])
-    qualification = artifact(folder, frozen["qualification"])
-    ensure(digest(source) == frozen["sha256"] and digest(controls) == frozen["controls_sha256"]
-           and digest(qualification) == frozen["qualification_sha256"], "contract integrity mismatch")
-    ensure(json.loads(qualification)["ok"] is True, "contract was not qualified")
-    registration = model_call(folder, frozen["origin"], {"register_contract"})
-    model_call(folder, frozen["qualification_origin"], {"check_contract"})
-    args = {"source": source.decode(), "controls": json.loads(controls)}
-    ensure(registration == args, "model registration and snapshot differ")
-    return args
-
-
 def verify_revision(task, folder, identity):
     ensure(task.identity() == identity == record(folder, "task.json"), "revision_mismatch: task identity")
     ensure(task.statement == artifact(folder, "input/statement.md"), "revision_mismatch: saved statement")
@@ -103,50 +68,66 @@ def witness(folder, sid, row, repetitions):
     case = row["case_id"]
     ensure(isinstance(case, str) and re.fullmatch(r"case-[0-9]+", case), "invalid case ID")
     expected = row["failure_type"]
-    ensure(expected in FINDINGS, "unknown verdict")
+    ensure(expected in {"wrong_answer", "runtime_error", "memory_limit", "time_limit"}, "unknown verdict")
+    candidate_id = row["candidate_id"]
+    ensure(re.fullmatch(r"candidate-[0-9]+", candidate_id), "invalid candidate ID")
     data = artifact(folder, f"solutions/{sid}/final_counterexample.in")
+    raw = record(folder, f"candidates/{candidate_id}.json")
+    ensure((raw["candidate_id"], raw["case_id"], raw["target"], raw["failure_type"]) ==
+           (candidate_id, case, sid, expected), "raw candidate mismatch")
     obs = f"observations/{case}"
     origin = record(folder, f"{obs}/origin.json")
-    model_call(folder, origin["call_origin"], {"generate_family", "screen_families", "run_family", "shrink_case"})
-    ensure(artifact(folder, f"{obs}/input.txt") == data and origin["sha256"] == digest(data),
+    call_origin = origin["call_origin"]
+    params = model_call(folder, call_origin, {"test_input", "run_generator"})
+    ensure(artifact(folder, f"{obs}/input.txt") == data and origin["sha256"] == raw["sha256"] == digest(data),
            "saved input differs from observed input")
-    ensure(record(folder, f"{obs}/{sid}/comparison.json")["status"] == expected, "different search verdict")
-    base = f"verification/{sid}/{case}"
-    saved = record(folder, f"{base}/summary.json")
-    n = 3 if expected == "time_limit" else repetitions
-    ensure(saved["verified"] is True and saved["expected"] == expected and saved["observed"] == [expected] * n,
-           "incomplete fresh verification")
-    box = record(folder, f"{base}/build/environment.json")["container_id"]
+    if "stdin" in params:
+        ensure(params["stdin"].encode() == data, "model input differs from observed input")
+    else:
+        manifest_path = call_origin["generator_manifest"]
+        ensure(re.fullmatch(r"helpers/[a-f0-9]+/manifest.json", manifest_path), "invalid generator path")
+        manifest = record(folder, manifest_path)
+        directory = Path(manifest_path).parent
+        source = artifact(folder, directory / "source.py")
+        ensure(source == params["python_code"].encode() and digest(source) == manifest["sha256"],
+               "generator source mismatch")
+        ensure(manifest["parameters"] == {key: params[key] for key in ("seed", "count")}, "generator arguments mismatch")
+        ensure(model_call(folder, manifest["origin"], {"run_generator"}) == params, "generator provenance mismatch")
+        generated = record(folder, directory / "1/stdout")
+        index = call_origin["generator_index"]
+        ensure(type(index) is int and 0 <= index < len(generated) and generated[index].encode() == data,
+               "generator output differs from observed input")
+
+    comparison = record(folder, f"{obs}/{sid}/comparison.json")
+    ensure(comparison["candidate_id"] == candidate_id and comparison["failure_type"] == expected,
+           "search class mismatch")
+    summary = row["verification"]
+    ensure(re.fullmatch(rf"verification/{candidate_id}/attempt-[0-9]+/summary.json", summary), "invalid verification path")
+    base = Path(summary).parent
+    saved = record(folder, summary)
+    n = max(3, repetitions) if expected == "time_limit" else repetitions
+    ensure(saved["verified"] is True and saved["status"] == row["evidence_status"] ==
+           "locally_verified_under_generated_check" and saved["expected"] == expected and
+           saved["observed"] == [expected] * n and saved["input_sha256"] == digest(data) and
+           saved["candidate_id"] == candidate_id and saved["target"] == sid, "verification record mismatch")
+    source = artifact(folder, f"{base}/checker.py")
+    check_call = model_call(folder, saved["origin"], {"verify_candidate"})
+    ensure(check_call == {"candidate_id": candidate_id, "python_code": source.decode()} and
+           saved["checker_sha256"] == digest(source), "checker source mismatch")
+    ensure(artifact(folder, f"{base}/input.in") == data, "verification input mismatch")
+    box = record(folder, f"{base}/build/environment.json")
     for who in ("reference", sid):
-        ensure(box != record(folder, f"build/{who}/environment.json")["container_id"], "reused search container")
+        search_box = record(folder, f"build/{who}/environment.json")
+        ensure(box["container_id"] != search_box["container_id"] and box["image_id"] == search_box["image_id"],
+               "verification environment mismatch")
     for i in range(1, n + 1):
-        ensure(artifact(folder, f"{base}/{i}/input.txt") == data, "different verification input")
-        ensure(record(folder, f"{base}/{i}/comparison.json")["status"] == expected, "different verification verdict")
+        ensure(artifact(folder, f"{base}/{i}/input.txt") == data, "repetition input mismatch")
+        ensure(record(folder, f"{base}/{i}/comparison.json")["status"] == expected, "verification class mismatch")
         ref = record(folder, f"{base}/{i}/reference/execution.json")
         sub = record(folder, f"{base}/{i}/submission/execution.json")
-        ensure(ref["container_id"] == sub["container_id"] == box and ref["status"] == "success", "invalid verification")
-    return data, expected, n
-
-
-def replay_one(engine, sid, data, expected, repetitions, factory):
-    files = engine.files
-    base = Path("replays") / sid
-    files.bytes(base / "input.in", data)
-    seen = []
-    engine.contract.validate(data)
-    with factory(engine.config["sandbox"], engine.task.limits, engine.deadline) as box:
-        files.json(base / "environment.json", box.metadata)
-        programs = {"reference": engine.task.reference, "submission": engine.task.submissions[sid]}
-        for role, program in programs.items():
-            prepare(box, role, program, files, base / "build" / role)
-        for n in range(1, repetitions + 1):
-            dest = base / str(n)
-            ref, sub = [perform(box, "run", role, prog, data, files, dest / role) for role, prog in programs.items()]
-            decision = classify(engine.contract, data, ref, sub)
-            files.json(dest / "comparison.json", decision)
-            seen.append(decision["status"])
-    return {"input_sha256": digest(data), "expected": expected, "observed": seen,
-            "status": "reproduced" if seen == [expected] * repetitions else "unconfirmed"}
+        ensure(ref["container_id"] == sub["container_id"] == box["container_id"] and ref["status"] == "success",
+               "invalid verification execution")
+    return data, expected, source.decode(), box["image_id"]
 
 
 def audit(run, dataset, out, *, factory=Docker):
@@ -181,30 +162,28 @@ def audit(run, dataset, out, *, factory=Docker):
             selected = {sid: info["solutions"][sid] for sid in task.submissions if info["solutions"][sid]["status"] == "verified"}
             if not selected:
                 continue
-            args = contract_snapshot(folder, info)
-            verify_generators(folder)
-            # The recorded image ID is content addressed, unlike a mutable image tag.
-            image_id = record(folder, "build/reference/environment.json")["image_id"]
-            ensure(re.fullmatch(r"sha256:[a-f0-9]{64}", image_id), "invalid sandbox image identity")
-            settings = {**cfg, "sandbox": {**cfg["sandbox"], "image": image_id}}
             subfiles = Artifacts(out / pid)
             subfiles.root.mkdir()
-            deadline = time.monotonic() + live["budgets"]["task_seconds"]
             trace = Trace("audit-" + pid, subfiles.root, {})
-            contract = GeneratedContract()
-            with ExperimentEngine(task, settings, subfiles, trace, contract=contract, factory=factory, deadline=deadline) as engine:
-                tools = ExperimentTools(engine, settings, contract, deadline, factory=factory)
-                with tools.helpers:
-                    ensure(tools.dispatch("register_contract", args).get("registered"), "replay registration failed")
-                    ensure(tools.dispatch("check_contract", {}).get("ok"), "replay qualification inconclusive")
-                    for sid, row in selected.items():
-                        data, expected, n = witness(folder, sid, row, cfg["verification"]["repetitions"])
-                        report["tasks"][pid][sid] = replay_one(engine, sid, data, expected, n, factory)
+            for sid, row in selected.items():
+                data, expected, source, image_id = witness(folder, sid, row, cfg["verification"]["repetitions"])
+                ensure(re.fullmatch(r"sha256:[a-f0-9]{64}", image_id), "invalid sandbox image identity")
+                settings = {**cfg, "sandbox": {**cfg["sandbox"], "image": image_id}}
+                deadline = time.monotonic() + live["budgets"]["task_seconds"]
+                engine = ExperimentEngine(task, settings, subfiles, trace, factory=factory, deadline=deadline)
+                with ExitStack() as stack:
+                    checker = make_checker(stack, source, settings=settings["sandbox"], files=subfiles, deadline=deadline,
+                                           factory=factory, require_comparator=expected == "wrong_answer")
+                    result = engine.replay(data, sid, expected, checker, Path("replays") / sid)
+                verified = result["status"] == "locally_verified_under_generated_check"
+                report["tasks"][pid][sid] = {"expected": expected, "observed": result["observed"],
+                                              "input_sha256": digest(data),
+                                              "status": "reproduced" if verified else "unconfirmed"}
             trace.finish("audit")
         statuses = [row["status"] for group in report["tasks"].values() for row in group.values()]
         report["status"] = ("no_witnesses" if not statuses else "reproduced" if all(s == "reproduced" for s in statuses)
                             else "unconfirmed")
-    except (ValueError, OSError, KeyError, TypeError, RuntimeError, Failure, subprocess.SubprocessError) as exc:
+    except (ValueError, OSError, KeyError, IndexError, TypeError, RuntimeError, Failure, subprocess.SubprocessError) as exc:
         report.update(status="audit_error", diagnostic=str(exc))
         raise
     finally:
@@ -219,7 +198,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = audit(args.run, args.dataset, args.out)
-    except (ValueError, OSError, KeyError, TypeError, RuntimeError, Failure, subprocess.SubprocessError) as exc:
+    except (ValueError, OSError, KeyError, IndexError, TypeError, RuntimeError, Failure, subprocess.SubprocessError) as exc:
         parser.exit(1, f"audit failed: {exc}\n")
     print(json.dumps(result, ensure_ascii=False))
     return int(result["status"] == "unconfirmed")

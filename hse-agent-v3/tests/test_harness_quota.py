@@ -49,11 +49,11 @@ class HseRequestPolicy(unittest.TestCase):
         provider = QueueProvider(answer(call("first", "probe", {})), answer(call("second", "probe", {})))
         summary = run_agent(self.engine, max_calls=2, provider=provider, model_config=self.cfg)
         self.assertEqual(summary["stop_reason"], "complete")
-        self.assertEqual([r["tool_choice"] for r in provider.requests], ["required", "required"])
+        self.assertEqual([r["tool_choice"] for r in provider.requests], ["auto", "auto"])
         self.assertEqual([r["max_tokens"] for r in provider.requests], [4096, 4096])
 
     def test_unadvertised_tool_is_not_executed(self):
-        provider = QueueProvider(answer(call("invented", "read_submission", {})))
+        provider = QueueProvider(answer(call("invented", "invented_tool", {})))
         summary = run_agent(self.engine, max_calls=1, provider=provider, model_config=self.cfg)
         self.assertEqual(summary["tool_errors"], 1)
         self.assertEqual(self.engine.calls, [])

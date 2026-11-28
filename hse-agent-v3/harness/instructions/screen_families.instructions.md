@@ -1,1 +1,0 @@
-Run a shared batch of generators already registered in this session. Select their IDs or omit the list to run all of them. Use the observations, verdict counts and resource measurements to choose a follow-up.

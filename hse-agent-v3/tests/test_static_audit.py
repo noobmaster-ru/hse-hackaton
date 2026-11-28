@@ -9,7 +9,8 @@ from harness.runtime.config import ROOT
 RETIRED = re.compile(
     r"\b(?:KNOWN_STATEMENTS|CONTRACTS|contract_for|contract_id|CATALOG_TOOLS|catalog_only|catalog_tasks|"
     r"untested_catalog_families|default_first_screen_families|prior_coverage|previous_coverage|COHORT|"
-    r"cover_catalog|semantic_sweeps|scale_controls|revalidate_revision|On known problems)\b|"
+    r"cover_catalog|semantic_sweeps|scale_controls|revalidate_revision|GeneratedContract|register_contract|"
+    r"load_skill|screen_families|On known problems)\b|"
     r"--(?:catalog-tasks|previous-run)\b"
 )
 HASH_LITERAL = re.compile(r"(?<![a-zA-Z0-9])[a-fA-F0-9]{64}(?![a-zA-Z0-9])")
@@ -41,7 +42,7 @@ def opaque_key(node):
 
 
 def fixed_values(node):
-    """A None target represents a shared run and is part of the tool protocol."""
+    """Collect literal strings and integers used to select a route."""
     if isinstance(node, ast.Constant):
         return {node.value} if type(node.value) in (str, int) else set()
     if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
@@ -51,7 +52,8 @@ def fixed_values(node):
 
 class StaticAudit(unittest.TestCase):
     def test_active_files_and_model_profile_have_no_retired_entry_points_or_pinned_data(self):
-        for path in production_files():
+        fixtures = [p for p in (ROOT / "tests/fixtures").iterdir() if p.is_file()]
+        for path in [*production_files(), *fixtures]:
             with self.subTest(file=path.relative_to(ROOT)):
                 source = path.read_text()
                 self.assertNotRegex(str(path.relative_to(ROOT)) + "\n" + source, RETIRED)
@@ -60,7 +62,7 @@ class StaticAudit(unittest.TestCase):
                     source = re.sub(r"(?m)^FROM [^\s@]+@sha256:[a-f0-9]{64}$", "", source)
                 self.assertNotRegex(source, HASH_LITERAL)
                 self.assertFalse(path.parent == ROOT / "harness/families" and path.stem in REMOVED_MODULES)
-                if path != SMOKE:
+                if path not in (SMOKE, ROOT / "tests/fixtures/transport.py"):
                     self.assertNotRegex(source, r"\b(?:observe_pair|submit_sum)\b")
                     self.assertNotRegex(source, r"(?i)\b(?:expected_inputs|expected_outputs|known_inputs|known_outputs)\b")
 
@@ -97,8 +99,8 @@ class StaticAudit(unittest.TestCase):
                 for op, right in zip(node.ops, node.comparators):
                     for key, value in ((left, right), (right, left)):
                         if opaque_key(key) and fixed_values(value):
-                            # This role key separates the reference row from submissions in verdict counts.
-                            role_filter = (path == ROOT / "harness/engine.py" and isinstance(op, ast.NotEq)
+                            # The reserved reference directory must never collide with a submission artifact.
+                            role_filter = (path == ROOT / "harness/engine.py" and isinstance(op, ast.Eq)
                                            and isinstance(key, ast.Name) and key.id == "sid"
                                            and isinstance(value, ast.Constant) and value.value == "reference")
                             self.assertTrue(role_filter, f"literal identity comparison at {path}:{node.lineno}")

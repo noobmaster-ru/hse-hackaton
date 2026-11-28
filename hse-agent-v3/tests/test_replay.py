@@ -46,10 +46,10 @@ class ReplayTests(unittest.TestCase):
     def replay(self, output_name):
         # A future change must not turn audit into another model call or generator run.
         with patch("harness.agent.timed_request", side_effect=AssertionError("unexpected model request")), \
-             patch.object(ExperimentTools, "generate_family", side_effect=AssertionError("unexpected generation")):
+             patch.object(ExperimentEngine, "test_inputs", side_effect=AssertionError("unexpected generation")):
             return audit(self.run, self.dataset, self.root / output_name, factory=FixtureBox)
 
-    def test_exact_saved_contract_and_witness(self):
+    def test_exact_saved_checker_and_witness(self):
         result = self.replay("reproduced")
         self.assertEqual((result["status"], result["model_calls"]), ("reproduced", 0))
         replayed = result["tasks"]["p"]
@@ -57,7 +57,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(replayed["p-bad"]["observed"], ["wrong_answer"])
         original = (self.evidence / "solutions/p-bad/final_counterexample.in").read_bytes()
         self.assertEqual((self.root / "reproduced/p/replays/p-bad/input.in").read_bytes(), original)
-        self.assertFalse((self.root / "reproduced/p/families").exists())
+        self.assertFalse((self.root / "reproduced/p/observations").exists())
 
     def test_changed_statement_sources_or_limits_refuse_replay(self):
         for i, (name, edited) in enumerate((("statement.md", STATEMENT.replace("Read", "Accept").encode()),
@@ -75,21 +75,23 @@ class ReplayTests(unittest.TestCase):
                     file.write_bytes(original)
 
     def test_tampered_artifacts_rejected(self):
-        frozen = self.evidence / "contract/frozen.json"
-        manifest = json.loads(frozen.read_bytes())
-        generator, = (self.evidence / "generators").iterdir()
-        for i, (path, replacements) in enumerate((
-            (self.evidence / manifest["source"], b"# substitute"),
-            (generator / "source.py", b"# substitute generator"),
-            (self.evidence / manifest["controls"], b"[]"),
-            (self.evidence / manifest["qualification"], b'{"ok":true}'),
-            (frozen, json.dumps(dict(manifest, sha256="0" * 64)).encode()),
+        row = self.info["tasks"]["p"]["solutions"]["p-bad"]
+        summary = self.evidence / row["verification"]
+        manifest = json.loads(summary.read_bytes())
+        candidate = json.loads((self.evidence / f"candidates/{row['candidate_id']}.json").read_bytes())
+        generator = (self.evidence / candidate["call_origin"]["generator_manifest"]).parent
+        for i, (path, replacement) in enumerate((
+            (self.evidence / manifest["checker"], b"# substituted checker"),
+            (generator / "source.py", b"# substituted generator"),
+            (generator / "1/stdout", b'["altered"]'),
+            (summary, json.dumps({**manifest, "verified": False}).encode()),
             (self.evidence / "input/p-bad.py", b"unrecorded source"),
-            (self.evidence / "solutions/p-bad/final_counterexample.in", b"new-input\n"),
+            (self.evidence / row["artifact"], b"changed-input\n"),
+            (summary.parent / "1/input.txt", b"changed-replay\n"),
         )):
             with self.subTest(artifact=path.name, index=i):
                 original = path.read_bytes()
-                path.write_bytes(replacements)
+                path.write_bytes(replacement)
                 try:
                     with self.assertRaisesRegex(ValueError, "mismatch|differs"):
                         self.replay(f"tampered-{i}")

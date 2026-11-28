@@ -8,8 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from harness.agent import run_agent
-from harness.profile import Profile
-from tests.fixtures.session import STATEMENT, new_session, scripted_session
+from tests.fixtures.session import CORRECT, GENERATOR, REFERENCE, SUBMISSION, STATEMENT, new_session, scripted_session
 from tests.test_harness_agent import QueueProvider, answer, call
 
 
@@ -18,21 +17,26 @@ class SessionIsolation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
             root = Path(tmp)
             statements = [STATEMENT, STATEMENT, STATEMENT.replace("Print", "Output"),
-                          "Выведите число различных букв в слове.\nTime limit: 1 s\nMemory limit: 64 MiB\n",
-                          "Print the reversed word.\nTime limit: 1 s\nMemory limit: 64 MiB\n"]
+                          "Выведите самую частую букву.\nTime limit: 1 s\nMemory limit: 64 MiB\n"]
             for index, statement in enumerate(statements):
-                engine, tools = new_session(root / str(index), stack, str(index), ("a", "b"), statement)
-                profile = Profile(tools)
-                schemas = profile.request_tools(tools)
-                self.assertEqual({t["function"]["name"] for t in schemas}, {"register_contract", "load_skill"})
+                engine, tools = new_session(root / str(index), stack, str(index), ("hiddenA", "hiddenB"), statement)
+                action = (call("first", "run_generator", {"python_code": GENERATOR, "seed": 1, "count": 1}) if index == 0
+                          else call("first", "test_input", {"stdin": "ab\n"}))
+                provider = QueueProvider(answer(action))
+                result = run_agent(tools, max_calls=1, provider=provider, model_config={"request_interval_seconds": 0})
+                self.assertEqual(result["tool_errors"], 0)
+                req = provider.requests[0]
                 if index == 0:
-                    first = schemas
-                else:
-                    self.assertEqual(schemas, first)
-                self.assertFalse(engine.checked)
-                self.assertFalse(engine.cases)
-                self.assertEqual(tools.stage, "PREPARE")
-                self.assertNotIn("source", engine.context)
+                    first_tools = req["tools"]
+                self.assertEqual(req["tools"], first_tools)
+                self.assertEqual(len(req["messages"]), 2)
+                context = json.loads(req["messages"][1]["content"])
+                self.assertEqual(context["statement"], statement)
+                self.assertEqual(context["reference"]["source"], REFERENCE.decode())
+                self.assertCountEqual([v["source"] for v in context["submissions"].values()],
+                                      [CORRECT.decode(), SUBMISSION.decode()])
+                self.assertNotIn("hiddenA", json.dumps(req))
+                self.assertEqual(len(engine.cases), 1)
 
     def test_search_never_opens_adjacent_run_or_report(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -52,22 +56,7 @@ class SessionIsolation(unittest.TestCase):
 
             with patch("io.open", side_effect=guard), patch("builtins.open", side_effect=guard):
                 _, _, provider, stats = scripted_session(root / "runs/fresh")
-            self.assertEqual(stats["tool_errors"], 0)
+            self.assertEqual(stats["tool_errors"], 1)
             outgoing = json.dumps(provider.requests)
-            self.assertNotIn("PRIVATE-MARKER-CONTENT", outgoing)
-            self.assertNotIn("prior-MARKER-FILENAME", outgoing)
-            self.assertNotIn("old-session", outgoing)
-
-    def test_prior_generator_id_cannot_be_used_in_new_session(self):
-        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
-            root = Path(tmp)
-            _, _, _, stats = scripted_session(root / "A")
-            self.assertEqual(stats["tool_errors"], 0)
-            registered = json.loads((root / "A/agent/calls/003/tool-01.json").read_bytes())["result"]["generator_id"]
-            _, tools = new_session(root / "B", stack)
-            provider = QueueProvider(answer(call("reuse", "run_family", {"family": registered})))
-            result = run_agent(tools, max_calls=1, provider=provider, model_config={"request_interval_seconds": 0})
-            self.assertEqual(result["tool_errors"], 1)
-            self.assertEqual(result["stop_reason"], "unqualified_contract")
-            self.assertNotIn(registered, json.dumps(provider.requests[0]))
-            self.assertFalse(tools.engine.cases)
+            for marker in ("PRIVATE-MARKER-CONTENT", "prior-MARKER-FILENAME", "old-session"):
+                self.assertNotIn(marker, outgoing)

@@ -78,10 +78,10 @@ else:
         (task / "statement.md").write_bytes(STATEMENT)
         delay = "import time\ntime.sleep(5)\n" if slow else ""
         (task / "letters-correct.py").write_text(delay + "print(input().count('x'))\n")
-        (task / "letters-consistent.py").write_text("print(sum(c == 'x' for c in input()))\n")
+        (task / "letters-consistent.py").write_text("print(format(sum(c == 'x' for c in input()), '+d'))\n")
         (task / "letters-variant.cpp").write_text(
             '#include <iostream>\n#include <string>\nint main() { std::string s; std::cin >> s; '
-            "std::cout << (s.find('x') != std::string::npos); }\n")
+            "std::cout << (s.find('x') != std::string::npos) << std::endl; }\n")
         return [sys.executable, "-I", str(ROOT / "tests/fixtures/semantic_cli.py"),
                 "--dataset", "dataset", "--runs-dir", "runs", "--llm", "hse-coder-next",
                 "--max-calls", "5", "--config", str(ROOT / "tests/fixtures/fast.json")]
@@ -99,11 +99,12 @@ else:
                 self.assertEqual((batch["status"], batch["planned_pairs"], batch["llm_calls"]),
                                  ("inconclusive", 2, 5))
                 item = batch["tasks"]["letters"]
-                self.assertEqual((item["shared_tested"], item["submission_executions"]), (2, 6))
-                self.assertEqual(item["solutions"]["letters-consistent"]["matches"], 3)
+                self.assertEqual((item["unique_inputs"], item["reference_executions"], item["submission_executions"]), (2, 2, 4))
+                self.assertEqual((item["raw_candidate_pairs"], item["locally_verified_pairs"]), (2, 1))
+                self.assertEqual(item["solutions"]["letters-consistent"]["status"], "inconclusive")
                 row = item["solutions"]["letters-variant"]
                 self.assertEqual((row["evidence_status"], row["failure_type"]),
-                                 ("locally_verified_under_generated_contract", "wrong_answer"))
+                                 ("locally_verified_under_generated_check", "wrong_answer"))
                 task = report.parent / "tasks/letters"
                 self.assertEqual((task / row["artifact"]).read_bytes(), b"xx\n")
                 verification = task / row["verification"]
@@ -112,7 +113,7 @@ else:
                 self.assertEqual(len({json.loads(p.read_bytes())["container_id"] for p in builds}), 4)
                 self.assertEqual(len(list(verification.parent.glob("build/*/execution.json"))), 2)
                 first = json.loads((task / "agent/calls/001/request.json").read_bytes())
-                self.assertEqual({tool["function"]["name"] for tool in first["tools"]}, {"register_contract", "load_skill"})
+                self.assertEqual({tool["function"]["name"] for tool in first["tools"]}, {"test_input", "run_generator", "verify_candidate"})
             self.assertNotEqual(*reports)
             self.assertTrue(all(p.exists() for p in reports))
 
@@ -133,7 +134,7 @@ else:
                 while not list(base.glob("runs/*/tasks/letters/build/reference/execution.json")):
                     if proc.poll() is not None or time.monotonic() > deadline:
                         proc.kill()
-                        self.fail("CLI never reached contract execution")
+                        self.fail("CLI never reached reference execution")
                     time.sleep(.01)
                 proc.terminate()
                 output, _ = proc.communicate(timeout=20)

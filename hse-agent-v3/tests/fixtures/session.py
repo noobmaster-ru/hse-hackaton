@@ -1,4 +1,4 @@
-"""Deterministic native calls and a sandbox double for one synthetic word-counting task."""
+"""Offline native calls and a sandbox double for a synthetic constructive task."""
 from contextlib import ExitStack
 from itertools import count
 import inspect
@@ -8,49 +8,46 @@ from pathlib import Path
 from harness.agent import run_agent
 from harness.dataset import Program, TaskSet
 from harness.engine import ExperimentEngine
-from harness.generated import ExperimentTools, GeneratedContract
+from harness.generated import ExperimentTools
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import ROOT, configuration
 from harness.runtime.limits import limit
+from harness.runtime.openrouter import Reply
 from harness.runtime.sandbox import Execution
 from harness.runtime.trace import Trace
 from tests.test_harness_agent import QueueProvider, answer, call
 
 
-STATEMENT = ("Read one nonempty word of lowercase ASCII letters, at most 50 letters. "
-             "Print the number of distinct letters as a decimal integer.\n"
-             "Time limit: 1 s\nMemory limit: 64 MiB\n")
-REFERENCE = b"print(len(set(input().strip())))\n"
-SUBMISSION = b"print(len(input().strip()))\n"
-CORRECT = b"print(len(frozenset(input().strip())))\n"
+STATEMENT = ("Read one lowercase ASCII word of 1 to 50 letters, followed by a newline. "
+             "Print any letter occurring with maximum frequency.\nTime limit: 1 s\nMemory limit: 64 MiB\n")
+REFERENCE = b"w = input()\nprint(max(sorted(set(w)), key=w.count))\n"
+SUBMISSION = b"print(input()[0])\n"
+CORRECT = b"w = input()\nprint(max(sorted(set(w), reverse=True), key=w.count))\n"
 
 
-def contract(mode, stdin, ref, out):
-    words = stdin.split()
-    if mode == "valid":
-        return (len(words) == 1 and 1 <= len(words[0]) <= 50
-                and all("a" <= ch <= "z" for ch in words[0]))
-    expected = len(set(words[0]))
-    ref_tokens = ref.split()
-    if len(ref_tokens) != 1 or not ref_tokens[0].isascii() or not ref_tokens[0].isdigit() or int(ref_tokens[0]) != expected:
-        return {"status": "inconclusive", "detail": "incorrect reference count"}
-    tokens = out.split()
-    correct = len(tokens) == 1 and tokens[0].isascii() and tokens[0].isdigit() and int(tokens[0]) == expected
-    return {"status": "match" if correct else "wrong_answer", "detail": "number of distinct letters"}
+def validate_input(stdin):
+    word = stdin.removesuffix("\n")
+    return stdin.endswith("\n") and 1 <= len(word) <= 50 and all("a" <= c <= "z" for c in word)
 
 
-def generate(seed, count, scale):
-    return [chr(97 + ((seed + i) % 26)) * scale + "\n" for i in range(count)]
+def compare_outputs(stdin, reference_stdout, submission_stdout):
+    word = stdin.rstrip("\n")
+    modes = {c for c in word if word.count(c) == max(map(word.count, word))}
+    if reference_stdout.strip() not in modes:
+        return "inconclusive"
+    return "match" if submission_stdout.strip() in modes else "wrong_answer"
 
 
-CONTRACT_SOURCE = inspect.getsource(contract)
-GENERATOR_SOURCE = inspect.getsource(generate)
-CONTROLS = [{"stdin": "x\n", "valid": "1\n", "invalid": "2\n"},
-            {"stdin": "ab\n", "valid": "02\n", "invalid": "0\n"}]
+def generate(seed, count):
+    return ["a" + chr(98 + (seed + i) % 25) * 2 + "\n" for i in range(count)]
+
+
+CHECKER = inspect.getsource(validate_input) + "\n" + inspect.getsource(compare_outputs)
+GENERATOR = inspect.getsource(generate)
 
 
 class FixtureBox:
-    """Only recognizes this module's four trusted programs and helper fixtures."""
+    """Only recognizes this module's three trusted programs and two helper fixtures."""
     sequence = count()
 
     def __init__(self, *_):
@@ -67,19 +64,23 @@ class FixtureBox:
         if phase == "build":
             if data in (REFERENCE, CORRECT, SUBMISSION):
                 self.programs[role] = data
-            elif repr(CONTRACT_SOURCE).encode() in data:
-                self.programs[role] = contract
-            elif repr(GENERATOR_SOURCE).encode() in data:
-                self.programs[role] = generate
+            elif repr(CHECKER).encode() in data:
+                self.programs[role] = {"validate_input": validate_input, "compare_outputs": compare_outputs}
+            elif repr(GENERATOR).encode() in data:
+                self.programs[role] = {"generate": generate}
             else:
-                raise AssertionError("unknown source supplied to the synthetic sandbox double")
+                raise AssertionError("unrecognized source in fixture")
             return Execution("success")
         program = self.programs[role]
-        if callable(program):
-            output = json.dumps(program(*json.loads(data))).encode()
+        if isinstance(program, dict):
+            entry, *args = json.loads(data)
+            output = json.dumps(program[entry](*args)).encode()
         else:
             word = data.decode().strip()
-            value = len(word) if program == SUBMISSION else len(set(word))
+            if program == SUBMISSION:
+                value = word[0]
+            else:
+                value = max(sorted(set(word), reverse=program == CORRECT), key=word.count)
             output = f"{value}\n".encode()
         return Execution("success", output, metrics={"cpu_seconds": .01, "peak_memory_bytes": 1024})
 
@@ -94,30 +95,33 @@ def new_session(root, stack, pid="p", submission_ids=("p-bad", "p-good"), statem
                    limits)
     files = Artifacts(root)
     task.save(files)
-    dynamic = GeneratedContract()
-    engine = stack.enter_context(ExperimentEngine(task, cfg, files, Trace(run_id, root, {}),
-                                                  factory=FixtureBox, contract=dynamic))
-    experiments = ExperimentTools(engine, cfg, dynamic, engine.deadline, factory=FixtureBox)
+    engine = stack.enter_context(ExperimentEngine(task, cfg, files, Trace(run_id, root, {}), factory=FixtureBox))
+    experiments = ExperimentTools(engine, cfg, engine.deadline, factory=FixtureBox)
     stack.enter_context(experiments.helpers)
     return engine, experiments
 
 
-def scripted_provider(target):
+def scripted_provider(target=None):
+    def verify(request):
+        tool = request["messages"][-1]
+        candidate = json.loads(tool["content"])["new_candidates"][0]["candidate_id"]
+        return answer(call("verify-" + tool["tool_call_id"], "verify_candidate",
+                           {"candidate_id": candidate, "python_code": CHECKER}))
+
     return QueueProvider(
-        answer(call("propose", "register_contract", {"source": CONTRACT_SOURCE, "controls": CONTROLS})),
-        answer(call("qualify", "check_contract", {})),
-        answer(call("shared", "generate_family", {"source": GENERATOR_SOURCE, "seed": 0, "count": 2})),
-        answer(call("read", "read_submission", {"target": target})),
-        answer(call("hypothesis", "run_family", {"family": "explicit", "inputs": ["book\n"], "target": target})),
-        answer(call("reduce", "shrink_case", {"id": "case-0003", "target": target, "inputs": ["aa\n"]})),
+        answer(call("malformed", "run_generator", {"python_code": "task_statement", "count": 1, "seed": 0})),
+        answer(call("direct", "test_input", {"stdin": "ab\n"})),
+        verify,
+        answer(call("generated", "run_generator", {"python_code": GENERATOR, "count": 1, "seed": 0})),
+        verify,
+        Reply("Experiments complete.", {}, finish_reason="stop"),
     )
 
 
 def scripted_session(root, pid="p", submission_ids=("p-bad", "p-good"), statement=STATEMENT, run_id="mock"):
     with ExitStack() as stack:
         engine, experiments = new_session(root, stack, pid, submission_ids, statement, run_id)
-        target, _ = submission_ids
-        provider = scripted_provider(target)
+        provider = scripted_provider()
         stats = run_agent(experiments, provider=provider, max_calls=6,
                           model_config={"request_interval_seconds": 0, "max_wall_seconds": 10})
         return engine, experiments, provider, stats

@@ -11,7 +11,7 @@ from harness.runtime.openrouter import ProviderError
 from harness.runtime.providers import HSE, LLM_PROFILES, select_transport
 from harness.runtime.config import ROOT, configuration
 from harness.runtime.trace import Trace
-from harness.smoke import smoke
+from tests.fixtures.transport import smoke
 
 
 class HseTransport(unittest.TestCase):

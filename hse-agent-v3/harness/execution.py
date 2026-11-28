@@ -17,40 +17,43 @@ def perform(box, phase, role, program, data, files, destination):
         files.bytes(base / "stderr.txt", result.stderr)
     files.json(base / "execution.json", {"phase": phase, "role": role, "status": result.status,
                                         "container_id": box.metadata["container_id"], **result.metrics})
-    if result.status == "cancelled":
-        raise KeyboardInterrupt
     return result
 
 
 def prepare(box, role, program, files, destination):
     result = perform(box, "build", role, program, program.source, files, destination)
+    if result.status == "cancelled":
+        raise KeyboardInterrupt
     if result.status != "success":
         status = "compilation_error" if result.status == "runtime_error" else result.status
         raise Failure(status, f"{role} build: {status}; see {destination}/execution.json")
 
 
-def reference_issue(contract, data, reference):
-    if (reference.status != "success" or not reference.metrics.get("executed", True)
-            or reference.metrics.get("capture_incomplete")
-            or reference.metrics.get("stdout_truncated")):
-        return {"status": "inconclusive", "detail": f"incomplete or failed reference: {reference.status}"}
-    check = contract.judge(data, reference.stdout, reference.stdout)
-    if check["status"] != "match":
-        return {**check, "status": "inconclusive", "detail": f"reference/checker conflict: {check['detail']}"}
-    return None
+def usable(result):
+    return (result.metrics.get("executed", True)
+            and not any(result.metrics.get(key) for key in
+                        ("capture_incomplete", "stdout_truncated", "stderr_truncated")))
 
 
-def classify(contract, data, reference, submission, *, reference_checked=False):
-    if not reference_checked:
-        issue = reference_issue(contract, data, reference)
-        if issue:
-            return issue
-    if not submission.metrics.get("executed", True):
-        return {"status": "inconclusive", "detail": f"submission did not execute: {submission.status}"}
-    if submission.metrics.get("capture_incomplete") or submission.metrics.get("stdout_truncated"):
-        return {"status": "inconclusive", "detail": "incomplete submission capture"}
-    if submission.status in ("runtime_error", "memory_limit", "time_limit"):
-        return {"status": submission.status, "detail": f"submission: {submission.status}"}
-    if submission.status != "success":
-        return {"status": "inconclusive", "detail": f"submission: {submission.status}"}
-    return contract.judge(data, reference.stdout, submission.stdout)
+def classify(reference, submission):
+    """Only compare complete observations. Record resource failures with kernel evidence."""
+    if reference.status != "success" or not usable(reference) or not usable(submission):
+        return "inconclusive", None
+    metrics = submission.metrics
+    if submission.status == "success":
+        if reference.stdout == submission.stdout:
+            return "observed_match", None
+        return "candidate_output_difference", "wrong_answer"
+    if submission.status == "time_limit":
+        measured = metrics.get("cpu_seconds", 0) > metrics.get("cpu_limit_seconds", float("inf"))
+    elif submission.status == "memory_limit":
+        measured = metrics.get("oom_kills", 0) > 0
+    elif submission.status == "runtime_error":
+        # A normal nonzero process exit can be an algorithmic error (e.g. a
+        # Python exception). A fatal native signal has no such attribution.
+        measured = metrics.get("signal") is None and (metrics.get("exit_code") or 0) > 0
+    else:
+        measured = False
+    if measured:
+        return "candidate_runtime_failure", submission.status
+    return "inconclusive", None

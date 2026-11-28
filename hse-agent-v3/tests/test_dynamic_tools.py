@@ -1,4 +1,5 @@
-"""Dynamic qualification, session registries, and restricted helper execution."""
+"""Native search tools, constrained helper results and isolation."""
+from collections import Counter
 from contextlib import ExitStack
 from hashlib import sha256
 import json
@@ -8,172 +9,150 @@ from tempfile import TemporaryDirectory
 import time
 import unittest
 
-from harness.contracts import ValidationInconclusive
-from harness.dataset import Program, TaskSet
-from harness.engine import ExperimentEngine
-from harness.generated import ExperimentTools, GeneratedContract, Helper, HelperError
+from harness.generated import ExperimentTools, HELPER_STDOUT_BYTES, Helper, HelperError
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import ROOT, configuration
-from harness.runtime.sandbox import Docker, Execution
-from harness.runtime.trace import Trace
-from tests.test_harness_engine import MemoryBox
+from harness.runtime.sandbox import Execution
 
 
-# A mock sandbox recognizes only these exact fixture sources and returns scripted results.
-CHECK = """def contract(mode, stdin, ref, out):
-    if mode == 'valid': return stdin.isalpha()
-    expected = sorted(stdin)
-    ok = sorted(out.strip()) == expected
-    return {'status': 'match' if ok else 'wrong_answer', 'detail': 'letter counts'}
-"""
-GEN = """def generate(seed, count, scale):
-    return ['a' * scale for i in range(count)]
-"""
-EMPTY = """def generate(seed, count, scale):
-    return []
-"""
-UNCERTAIN = """def contract(mode, stdin, ref, out):
-    return {'status': 'inconclusive', 'detail': 'missing rule'}
-"""
-CONTROLS = [{"stdin": "ab", "valid": "ab", "invalid": "a", "alternative": "ba"},
-            {"stdin": "def", "valid": "edf", "invalid": "", "alternative": "fed"}]
+GENERATOR = "def generate(seed, count):\n    return ['x\\r\\n']\n"
+CHECKER = ("def validate_input(stdin):\n    return stdin.strip().isalpha()\n"
+           "def compare_outputs(stdin, reference_stdout, submission_stdout):\n"
+           "    return 'match' if reference_stdout.strip() == submission_stdout.strip() else 'wrong_answer'\n")
 
 
-class DynamicToolsTest(unittest.TestCase):
-    def session(self, *, bad_reference=False):
-        root = Path(self.enter_temp())
-        files = Artifacts(root)
-        cfg = configuration(ROOT / "config.json")
-        contract = GeneratedContract()
-        self.boxes = []
-        def behavior(box, source, data):
-            if source == "letters":
-                return Execution("success", b"\xff" if bad_reference else data)
-            args = json.loads(data)
-            if repr(CHECK) in source:
-                mode, stdin, ref, out = args
-                if mode == "valid":
-                    value = stdin.isalpha()
-                else:
-                    value = {"status": "match" if sorted(stdin) == sorted(out.strip()) else "wrong_answer",
-                             "detail": "letter counts"}
-            elif repr(UNCERTAIN) in source:
-                value = {"status": "inconclusive", "detail": "missing rule"}
-            elif repr(GEN) in source:
-                seed, count, scale = args
-                value = ["a" * scale] * count
-            elif repr(EMPTY) in source:
-                value = []
-            else:
-                return Execution("runtime_error", stderr=b"unknown fixture")
-            return Execution("success", json.dumps(value).encode())
-        def factory(*args):
-            box = MemoryBox(len(self.boxes), behavior)
-            self.boxes.append(box)
-            return box
-        program = Program(b"letters", "py")
-        task = TaskSet("letters", b"Permute the input letters.", program, {"x": program}, {})
-        engine = ExperimentEngine(task, cfg, files, Trace("qualify", root, cfg), contract=contract, factory=factory)
-        self.addCleanup(engine.__exit__, None, None, None)
-        result = ExperimentTools(engine, cfg, contract, float("inf"), factory)
-        self.addCleanup(result.helpers.close)
-        return result
+class ToolEngine:
+    def __init__(self, files):
+        self.files = files
+        self.trace = None
+        self.image_id = None
+        self.candidates = {"c1": {"failure_type": "wrong_answer"}}
+        self.counts = Counter()
+        self.complete = False
+        self.observed = []
 
-    def enter_temp(self):
-        temp = TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        return temp.name
+    def summary(self, status="ok", **fields):
+        return {"status": status, "open_targets": ["variant-1"], **fields}
 
-    def test_correctable_checker_and_frozen_manifest(self):
-        tools = self.session()
-        register = lambda source: tools.dispatch("register_contract", {"source": source, "controls": CONTROLS})
-        tools.call_origin = {"call_id": 1, "tool_call_id": "first"}
-        self.assertEqual(register(UNCERTAIN)["version"], "v001")
-        failed = tools.dispatch("check_contract", {})
-        self.assertFalse(failed["ok"])
-        self.assertEqual(failed["controls"][0]["diagnostic"], "missing rule")
-        self.assertIn("error", tools.dispatch("run_family", {"family": "explicit", "inputs": ["z"]}))
-        tools.call_origin = {"call_id": 3, "tool_call_id": "repair"}
-        self.assertEqual(register(CHECK)["version"], "v002")
-        verdict = tools.dispatch("check_contract", {})
-        self.assertTrue(verdict["ok"])
-        self.assertEqual(verdict["controls"][0]["alternative"]["status"], "match")
-        self.assertEqual(tools.stage, "SHARED")
-        self.assertIn("error", register(UNCERTAIN))
-        root = tools.files.root
-        manifest = json.loads((root / "contract/frozen.json").read_bytes())
-        self.assertEqual(manifest["origin"]["tool_call_id"], "repair")
-        for field, key in (("source", "sha256"), ("controls", "controls_sha256"),
-                           ("qualification", "qualification_sha256")):
-            self.assertEqual(sha256((root / manifest[field]).read_bytes()).hexdigest(), manifest[key])
-        self.assertEqual((root / manifest["source"]).read_bytes(), CHECK.encode())
-        first = json.loads((root / "contract/versions/v001/qualification.json").read_bytes())
-        self.assertFalse(first["ok"])
+    def test_inputs(self, values, *, detailed=False):
+        self.observed.extend(values)
+        return self.summary(tested=len(values), detailed=detailed)
 
-    def test_session_registry_and_dispatch(self):
-        tools = self.session()
-        tools.dispatch("register_contract", {"source": CHECK, "controls": CONTROLS})
-        tools.dispatch("check_contract", {})
-        create = {"source": GEN, "seed": 0, "count": 1}
-        for name, args in (("read_submission", {"target": "x"}), ("generate_family", dict(create, target="x")),
-                           ("generate_family", dict(create, count=True)), ("screen_families", {})):
-            self.assertIn("error", tools.dispatch(name, args))
-        tools.call_origin = {"call_id": 7, "tool_call_id": "family"}
-        first = tools.dispatch("generate_family", create)
-        family = first["generator_id"]
-        self.assertEqual(first["tested"], 1)
-        self.assertEqual(tools.stage, "TARGET")
-        second = tools.dispatch("run_family", {"family": family, "count": 1, "scale": 3, "target": "x"})
-        self.assertEqual(second["example"]["input_preview"], "aaa")
-        self.assertEqual(tools.dispatch("screen_families", {"count_per_family": 1})["families"][0]["duplicates"], 1)
-        record = json.loads((tools.files.root / "generators" / family / "manifest.json").read_bytes())
-        self.assertEqual(record["origin"]["tool_call_id"], "family")
-        new = self.session()
-        self.assertEqual(new.stage, "PREPARE")
-        self.assertFalse(new.dynamic.registered)
-        self.assertEqual(new.dynamic.generators, {})
-        new.dispatch("register_contract", {"source": CHECK, "controls": CONTROLS})
-        new.dispatch("check_contract", {})
-        self.assertIn("error", new.dispatch("run_family", {"family": family}))
-        self.assertIn("error", new.dispatch("screen_families", {"families": [family]}))
+    def verify_candidate(self, cid, checker, *, checker_source):
+        return {"valid": checker("validate_input", "word"), "same": checker("compare_outputs", "word", "1", "1")}
 
-    def test_uncertain_validation_and_malformed_output(self):
-        contract = GeneratedContract()
-        contract.invoke = lambda *args: False
-        with self.assertRaises(ValueError) as caught:
-            contract.validate(b"x")
-        self.assertNotIsInstance(caught.exception, ValidationInconclusive)
-        for value in (None, 1, {"status": "inconclusive", "detail": "outside supported domain"}):
-            contract.invoke = lambda *args: value
-            with self.assertRaises(ValidationInconclusive):
-                contract.validate(b"x")
-        def failed(*args):
-            raise HelperError("local_limit")
-        contract.invoke = failed
-        with self.assertRaisesRegex(ValidationInconclusive, "local_limit"):
-            contract.validate(b"x")
-        self.assertEqual(contract.judge(b"x", b"x", b"y")["status"], "inconclusive")
-        contract.invoke = lambda *args: {"status": "wrong_answer", "detail": "uncertain", "ambiguity": True}
-        self.assertEqual(contract.judge(b"x", b"x", b"y"),
-                         {"status": "inconclusive", "detail": "uncertain", "ambiguity": True})
-        contract.invoke = lambda *args: {"status": "wrong_answer", "detail": "ignored"}
-        self.assertEqual(contract.judge(b"x", b"\xff", b"y")["status"], "inconclusive")
-        tools = self.session(bad_reference=True)
-        tools.dispatch("register_contract", {"source": CHECK, "controls": CONTROLS})
-        self.assertFalse(tools.dispatch("check_contract", {})["ok"])
-        self.assertFalse(tools.frozen)
-        self.assertFalse(tools.engine.cases)
 
-    def test_broken_and_empty_generators_leave_shared_stage_open(self):
-        tools = self.session()
-        tools.dispatch("register_contract", {"source": CHECK, "controls": CONTROLS})
-        tools.dispatch("check_contract", {})
-        for source in (EMPTY, "def generate(seed, count, scale): raise ValueError()"):
-            result = tools.dispatch("generate_family", {"source": source, "seed": 0, "count": 2})
-            self.assertTrue("error" in result or result["tested"] == 0)
-            self.assertEqual(tools.stage, "SHARED")
-            self.assertEqual(tools.engine.solutions["x"]["status"], "open")
-            self.assertFalse(tools.engine.cases)
+class SandboxDouble:
+    """Simulate Docker's typed response without running generated Python in host tests."""
+    metadata = {"container_id": "fixture", "image_id": "fixture-image"}
+
+    def __init__(self, *args):
+        self.messages = []
+        self.result = ["x\r\n"]
+        self.overrides = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        pass
+
+    def perform(self, phase, role, language, data):
+        if phase == "build":
+            return Execution("success")
+        entry, *args = json.loads(data)
+        self.messages.append((entry, args))
+        if entry in self.overrides:
+            return self.overrides[entry]
+        value = {"generate": self.result, "validate_input": True, "compare_outputs": "match"}[entry]
+        return Execution("success", json.dumps(value).encode(), stderr=b"helper stderr")
+
+
+class ToolsTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.engine = ToolEngine(Artifacts(self.root))
+        self.box = SandboxDouble()
+        self.cfg = configuration(ROOT / "config.json")
+        self.tools = ExperimentTools(self.engine, self.cfg, time.monotonic() + 60, factory=lambda *_: self.box)
+        self.addCleanup(self.tools.helpers.close)
+
+    def generate(self, **args):
+        return self.tools.dispatch("run_generator", {"python_code": GENERATOR, "seed": 4, "count": 2, **args})
+
+    def test_schemas_arguments_and_recoverable_diagnostics(self):
+        self.assertEqual([x["function"]["name"] for x in self.tools.tools],
+                         ["test_input", "run_generator", "verify_candidate"])
+        for tool in self.tools.tools:
+            schema = tool["function"]["parameters"]
+            self.assertFalse(schema["additionalProperties"])
+            self.assertEqual(set(schema["properties"]), set(schema["required"]))
+            self.assertTrue(all(field["description"] for field in schema["properties"].values()))
+        for args, reason in (({"python_code": "task_statement"}, "generate(seed, count)"),
+                             ({"python_code": "def generate("}, "syntax"),
+                             ({"python_code": "def outer():\n def generate(seed, count): pass"}, "top-level"),
+                             ({"python_code": "async def generate(seed, count): pass"}, "top-level"),
+                             ({"python_code": "def generate(seed, count=1): pass"}, "signature"),
+                             ({"python_code": " " * 24000 + "x"}, "24000"),
+                             ({"count": True}, "integer"), ({"count": 51}, "limits"),
+                             ({"seed": -1}, "limits"), ({"scale": 3}, "unexpected")):
+            with self.subTest(args=str(args)[:60]):
+                response = self.generate(**args)
+                self.assertIn(reason, response["error"])
+                self.assertTrue(response["open_targets"])
+        self.assertFalse(self.box.messages)
+        result = self.tools.dispatch("test_input", {"stdin": " \r\n"})
+        self.assertTrue(result["detailed"])
+        self.assertEqual(self.engine.observed, [" \r\n"])
+
+    def test_generator_type_caps_empty_and_provenance(self):
+        for malformed in ([1], "word", [None], ["1", "2", "3"]):
+            self.box.result = malformed
+            self.assertIn("list", self.generate()["error"])
+        self.box.result = []
+        self.assertEqual(self.generate()["tested"], 0)
+        self.tools.call_origin = {"call_id": 3, "tool_call_id": "gen"}
+        self.box.result = ["x\r\n"]
+        self.assertEqual(self.generate()["tested"], 1)
+        path = self.root / self.engine.call_origin["generator_manifest"]
+        data = json.loads(path.read_bytes())
+        self.assertEqual(data["sha256"], sha256(GENERATOR.encode()).hexdigest())
+        self.assertEqual(data["parameters"], {"seed": 4, "count": 2})
+        self.assertEqual(data["origin"], self.tools.call_origin)
+        self.assertEqual((path.parent / "source.py").read_bytes(), GENERATOR.encode())
+        self.assertEqual(json.loads((path.parent / "1/stdout").read_bytes()), self.engine.observed)
+        self.assertEqual((path.parent / "1/stderr").read_bytes(), b"helper stderr")
+        self.assertEqual(self.box.messages[-1], ("generate", [4, 2]))
+        self.assertEqual(self.engine.counts["helper_executions"], 6)
+
+    def test_truncated_json_and_incomplete_capture_are_not_results(self):
+        self.box.overrides["generate"] = Execution("local_limit", b'["', metrics={"stdout_truncated": True})
+        self.assertIn("reduce count or size", self.generate()["error"])
+        self.box.overrides["generate"] = Execution("success", b'["ok"]', metrics={"capture_incomplete": True})
+        self.assertIn("error", self.generate())
+        self.box.overrides["generate"] = Execution("success", b'not json')
+        self.assertIn("invalid JSON", self.generate()["error"])
+        self.assertEqual(self.engine.observed, [])
+
+    def test_checker_interface_and_one_isolated_program_per_call(self):
+        for cid, src, message in (("lost", CHECKER, "Unknown candidate_id"),
+                                  ("c1", "def validate_input(stdin): return True", "compare_outputs"),
+                                  ("c1", GENERATOR, "validate_input")):
+            ret = self.tools.dispatch("verify_candidate", {"candidate_id": cid, "python_code": src})
+            self.assertIn(message, ret["error"])
+        self.assertFalse(self.box.messages)
+        ok = self.tools.dispatch("verify_candidate", {"candidate_id": "c1", "python_code": CHECKER})
+        self.assertEqual(ok, {"valid": True, "same": "match"})
+        self.assertEqual(len(list(self.root.glob("helpers/*/build/execution.json"))), 1)
+        self.assertEqual(len(self.box.messages), 2)
+        for entry, value in (("validate_input", 1), ("compare_outputs", {"status": "match"})):
+            with self.subTest(entry=entry):
+                self.box.overrides[entry] = Execution("success", json.dumps(value).encode())
+                result = self.tools.dispatch("verify_candidate", {"candidate_id": "c1", "python_code": CHECKER})
+                self.assertIn(entry + " must return", result["error"])
+                self.box.overrides.clear()
 
 
 @unittest.skipUnless(os.getenv("V3_DOCKER_TESTS") == "1", "requires rootful Linux Docker/cgroup v2")
@@ -182,7 +161,7 @@ class HelperIsolationTest(unittest.TestCase):
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             marker = Path(tmp) / "private-marker"
             marker.write_text("private to host")
-            source = """def generate(seed, count, scale):
+            source = """def generate(seed, count):
     import os, socket, subprocess
     from pathlib import Path
     assert not Path(%r).exists()
@@ -197,6 +176,16 @@ class HelperIsolationTest(unittest.TestCase):
     return ['isolated']
 """ % str(marker)
             config = configuration(ROOT / "config.json")
-            helper = Helper(stack, config["sandbox"], Artifacts(Path(tmp)), time.monotonic() + 60,
-                            source, "generate", Docker)
-            self.assertEqual(helper(1, 1, 1), ["isolated"])
+            helper = Helper(stack, source, ["generate"], settings=config["sandbox"],
+                            files=Artifacts(Path(tmp)), deadline=time.monotonic() + 60)
+            self.assertEqual(helper("generate", 1, 1), ["isolated"])
+
+    def test_native_return_type_and_json_cap(self):
+        with TemporaryDirectory() as tmp, ExitStack() as stack:
+            cfg = configuration(ROOT / "config.json")["sandbox"]
+            for body, diagnostic in [("return ('x',)", "list of at most"), ("return ['x'] * (count + 1)", "list of at most"),
+                                     (f"return ['x' * {HELPER_STDOUT_BYTES}]", "reduce count or input size")]:
+                fn = Helper(stack, "def generate(seed, count): " + body, ["generate"], settings=cfg,
+                            files=Artifacts(Path(tmp)), deadline=time.monotonic() + 60)
+                with self.assertRaisesRegex(HelperError, diagnostic):
+                    fn("generate", 0, 1)

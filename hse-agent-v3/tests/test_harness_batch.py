@@ -29,7 +29,7 @@ class BatchTests(unittest.TestCase):
         self.opts = ["--dataset", str(self.dataset), "--llm", "hse-coder-next", "--max-calls", "5",
                      "--runs-dir", str(self.root / "out")]
 
-    def simulate(self, reason, extra=()):
+    def simulate(self, reason, extra=(), exit_code=0):
         allowances = []
         def search(task, cfg, files, trace, allowance, args):
             initial = json.loads((files.root.parents[1] / "result.json").read_bytes())
@@ -41,7 +41,7 @@ class BatchTests(unittest.TestCase):
             return {"stop_reason": reason, "status": "inconclusive",
                     "solutions": {sid: {"status": "inconclusive", "stop_reason": reason} for sid in task.submissions}}
         with patch.object(batch, "search", side_effect=search):
-            self.assertEqual(batch.main([*self.opts, *extra]), 0)
+            self.assertEqual(batch.main([*self.opts, *extra]), exit_code)
         report, = (self.root / "out").glob("*/result.json")
         return json.loads(report.read_bytes()), allowances
 
@@ -54,8 +54,18 @@ class BatchTests(unittest.TestCase):
     def test_quota_preserves_planned_inventory(self):
         self.check_interruption("insufficient_quota")
 
-    def test_deadline_preserves_planned_inventory(self):
-        self.check_interruption("wall_budget")
+    def test_task_deadline_continues_and_preserves_actual_coverage(self):
+        data, allowances = self.simulate("wall_budget")
+        self.assertEqual(allowances, [2, 4])
+        self.assertEqual((data["processed_pairs"], data["executed_pairs"]), (2, 0))
+        self.assertEqual(data["stop_reason"], "inventory_processed")
+        self.assertIsNone(data["externally_verified_pairs"])
+
+    def test_cancel_preserves_planned_inventory(self):
+        data, allowances = self.simulate("cancelled", exit_code=130)
+        self.assertEqual(allowances, [2])
+        self.assertEqual(data["planned_pairs"], 2)
+        self.assertEqual(data["status"], "cancelled")
 
     def check_interruption(self, reason):
         data, allowances = self.simulate(reason)

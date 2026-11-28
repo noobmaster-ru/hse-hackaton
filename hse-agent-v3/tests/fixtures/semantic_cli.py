@@ -16,34 +16,31 @@ The word may be followed by LF or CRLF. Print a single decimal integer.
 Time limit: 1 second
 Memory limit: 96 MiB
 """
-CONTRACT = """def contract(mode, stdin, ref, out):
+CHECKER = """def validate_input(stdin):
     word = stdin.removesuffix('\\n').removesuffix('\\r') if stdin.endswith('\\n') else stdin
-    if mode == 'valid':
-        return 1 <= len(word) <= 32 and all('a' <= c <= 'z' for c in word)
+    return 1 <= len(word) <= 32 and all('a' <= c <= 'z' for c in word)
+
+def compare_outputs(stdin, reference_stdout, submission_stdout):
     def number(s):
-        s = s.strip()
-        if not s or not s.removeprefix('+').isascii() or not s.removeprefix('+').isdecimal():
-            return None
-        return int(s)
-    expected = word.count('x')
-    if number(ref) != expected:
-        return {'status': 'inconclusive', 'detail': 'reference does not give requested count'}
-    return {'status': 'match' if number(out) == expected else 'wrong_answer', 'detail': 'letter count'}
+        token = s.strip().removeprefix('+')
+        return int(token) if token.isascii() and token.isdecimal() else None
+    expected = stdin.count('x')
+    if number(reference_stdout) != expected:
+        return 'inconclusive'
+    return 'match' if number(submission_stdout) == expected else 'wrong_answer'
 """
-GENERATOR = """def generate(seed, count, scale):
-    return ['a' * scale + ('x' if (seed + i) % 2 else '') + '\\n' for i in range(count)]
+GENERATOR = """def generate(seed, count):
+    return ['x' * (2 + seed) + '\\n']
 """
 
 
 def scripted_provider():
-    controls = [{"stdin": "b\n", "valid": "0", "invalid": "2"},
-                {"stdin": "x\n", "valid": "1", "invalid": "2"}]
     turns = [
-        ("register_contract", {"source": CONTRACT, "controls": controls}),
-        ("check_contract", {}),
-        ("generate_family", {"source": GENERATOR, "count": 2, "seed": 0}),
-        ("read_submission", {"target": "letters-variant"}),
-        ("run_family", {"family": "explicit", "inputs": ["xx\n"], "target": "letters-variant"}),
+        ("run_generator", {"python_code": "task_statement", "seed": 0, "count": 1}),
+        ("test_input", {"stdin": "a\n"}),
+        ("run_generator", {"python_code": GENERATOR, "count": 1, "seed": 0}),
+        ("verify_candidate", {"candidate_id": "candidate-0001", "python_code": CHECKER}),
+        ("verify_candidate", {"candidate_id": "candidate-0003", "python_code": CHECKER}),
     ]
     return QueueProvider(*(answer(call(f"turn-{i}", name, args))
                            for i, (name, args) in enumerate(turns, 1)))

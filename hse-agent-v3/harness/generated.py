@@ -1,4 +1,5 @@
-"""Task-local model-written validators, semantic checkers and input generators."""
+"""Bounded task-local Python helpers and the native experiment tools."""
+import ast
 from contextlib import ExitStack
 from hashlib import sha256
 import json
@@ -7,17 +8,15 @@ import time
 import uuid
 
 from .arguments import validate
-from .contracts import ValidationInconclusive
 from .runtime.sandbox import Docker, Failure
-from .runtime.trace import sanitize, environment_secrets
-from .tools.experiments import experiment_tools
+from .runtime.trace import environment_secrets, sanitize
+from .tools.experiments import TOOLS
 
 
-PROTOCOL_VERSION = 1
 SOURCE_BYTES = 24_000
-CONTROL_BYTES = 20_000
 HELPER_STDOUT_BYTES = 2_100_000
-MAX_GENERATORS = 64
+SIGNATURES = {"generate": ("seed", "count"), "validate_input": ("stdin",),
+              "compare_outputs": ("stdin", "reference_stdout", "submission_stdout")}
 
 
 class HelperError(ValueError):
@@ -52,279 +51,173 @@ def restrict_process():
 restrict_process()
 scope = {"__name__": "__helper__"}
 exec(compile(SOURCE, "<session helper>", "exec"), scope)
-result = scope[ENTRY](*json.load(sys.stdin))
-print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+entry, *args = json.load(sys.stdin)
+result = scope[entry](*args)
+if entry == "generate":
+    if type(result) is not list or len(result) > args[1] or any(type(s) is not str for s in result):
+        raise ValueError("generate must return a list of at most count complete input strings")
+payload = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8") + b"\\n"
+if len(payload) > OUTPUT_BYTES:
+    raise ValueError("helper output exceeds the JSON byte limit; reduce count or input size")
+sys.stdout.buffer.write(payload)
 """
 
 
-def checked_source(source):
-    if not isinstance(source, str) or not source.strip() or len(source.encode()) > SOURCE_BYTES:
-        raise HelperError(f"Expected Python source of at most {SOURCE_BYTES} UTF-8 bytes")
+def check_source(source, entries):
+    raw = source.encode("utf-8")
+    if not raw.strip() or len(raw) > SOURCE_BYTES:
+        raise HelperError(f"Supply full Python code of at most {SOURCE_BYTES} UTF-8 bytes")
     if sanitize(source, environment_secrets()) != source:
         raise HelperError("Sensitive data in helper")
-    return source.encode()
+    try:
+        module = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError) as exc:
+        raise HelperError(f"Python syntax error: {exc}") from exc
+    for entry in entries:
+        names = SIGNATURES[entry]
+        expected = f"def {entry}({', '.join(names)})"
+        matches = [node for node in module.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and node.name == entry]
+        if len(matches) != 1 or not isinstance(matches[0], ast.FunctionDef):
+            raise HelperError(f"Expected one ordinary top-level {expected}")
+        args = matches[0].args
+        if (tuple(arg.arg for arg in [*args.posonlyargs, *args.args]) != names
+                or args.vararg or args.kwarg or args.kwonlyargs or args.defaults or matches[0].decorator_list):
+            raise HelperError(f"Expected the signature {expected}")
+    return raw
 
 
 class Helper:
-    def __init__(self, stack, settings, files, deadline, source, function, factory):
-        checked_source(source)
-        code = (f"SOURCE = {source!r}\nENTRY = {function!r}\n" + DRIVER).encode()
+    """One Python build and a clean jailed process per invocation."""
+    def __init__(self, stack, source, entries, *, settings, files, deadline, factory=Docker,
+                 origin=None, counts=None, parameters=None):
+        raw = check_source(source, entries)
+        self.settings, self.files, self.deadline = settings, files, deadline
+        self.stack, self.factory, self.counts = stack, factory, counts
+        self.code = (f"SOURCE = {source!r}\nOUTPUT_BYTES = {HELPER_STDOUT_BYTES}\n" + DRIVER).encode()
         self.directory = Path("helpers") / uuid.uuid4().hex
-        self.files = files
-        files.bytes(self.directory / "helper.py", code)
-        cfg = {**settings, "max_stdout_bytes": HELPER_STDOUT_BYTES, "max_stderr_bytes": 8192,
-               "pids_limit": 1}
-        limits = {"cpu": {"effective": 2}, "memory": {"effective": 128 * 2**20}}
-        self.box = stack.enter_context(factory(cfg, limits, deadline))
+        self.entries = entries
+        files.bytes(self.directory / "source.py", raw)
+        files.json(self.directory / "manifest.json", {"sha256": sha256(raw).hexdigest(), "entries": entries,
+                   "origin": origin, "parameters": parameters, "json_stdout_bytes": HELPER_STDOUT_BYTES})
+        self.box = None
         self.serial = 0
-        self.perform("build", code)
 
     def perform(self, phase, data):
-        result = self.box.perform(phase, "submission", "py", data)
         label = "build" if phase == "build" else str(self.serial)
-        self.files.json(self.directory / (label + ".json"),
-                        {"status": result.status, **result.metrics, "stderr_preview": result.stderr[-512:]})
+        path = self.directory / label
+        result = self.box.perform(phase, "submission", "py", data)
+        if phase == "run" and self.counts is not None and result.metrics.get("executed", True):
+            self.counts["helper_executions"] += 1
+        self.files.bytes(path / "stdout", result.stdout)
+        self.files.bytes(path / "stderr", result.stderr)
+        self.files.json(path / "execution.json", {"status": result.status, **result.metrics})
         if result.status == "cancelled":
             raise KeyboardInterrupt
-        if result.status == "wall_budget":
-            raise Failure("wall_budget", "helper deadline reached")
-        if (result.status != "success" or result.metrics.get("capture_incomplete")
-                or result.metrics.get("stdout_truncated")):
+        if result.status in ("wall_budget", "sandbox_error"):
+            raise Failure(result.status, result.metrics.get("diagnostic", "helper sandbox unavailable"))
+        if result.metrics.get("stdout_truncated"):
+            raise HelperError(f"Helper output exceeds {HELPER_STDOUT_BYTES} JSON bytes; reduce count or size")
+        if result.status != "success" or result.metrics.get("capture_incomplete") or result.metrics.get("stderr_truncated"):
             tail = result.stderr[-512:].decode("utf-8", "backslashreplace")
             raise HelperError(f"Helper {phase}: {result.status}. {sanitize(tail, environment_secrets())}")
-        return result
+        return result.stdout
 
-    def __call__(self, *args):
+    def __call__(self, entry, *args):
+        if entry not in self.entries:
+            raise HelperError("Unknown helper entry point")
+        if self.box is None:
+            cfg = {**self.settings, "max_stdout_bytes": HELPER_STDOUT_BYTES, "max_stderr_bytes": 8192,
+                   "pids_limit": 1}
+            limits = {"cpu": {"effective": 2}, "memory": {"effective": 128 * 2**20}}
+            self.box = self.stack.enter_context(self.factory(cfg, limits, self.deadline))
+            self.files.json(self.directory / "environment.json", self.box.metadata)
+            self.perform("build", self.code)
         self.serial += 1
-        out = self.perform("run", json.dumps(args, ensure_ascii=False, allow_nan=False).encode())
+        payload = json.dumps([entry, *args], ensure_ascii=False, allow_nan=False).encode()
+        output = self.perform("run", payload)
         try:
-            return json.loads(out.stdout)
+            value = json.loads(output)
         except (ValueError, RecursionError) as exc:
-            raise HelperError("Helper returned invalid JSON") from exc
+            raise HelperError("Helper returned invalid JSON; return a value without printing") from exc
+        if entry == "validate_input" and value is not None and type(value) is not bool:
+            raise HelperError("validate_input must return True, False or None")
+        if entry == "compare_outputs" and value not in ("match", "wrong_answer", "inconclusive"):
+            raise HelperError("compare_outputs must return match, wrong_answer or inconclusive")
+        return value
 
 
-class GeneratedContract:
-    def __init__(self):
-        self.invoke = None
-        self.version = None
-        self.examples = ()
-        self.generators = {}
-
-    @property
-    def registered(self):
-        return self.invoke is not None
-
-    def describe(self):
-        return {"registered": self.registered, "version": self.version, "protocol_version": PROTOCOL_VERSION,
-                "families": {name: {"sha256": row["sha256"]} for name, row in self.generators.items()},
-                "helper_json_stdout_bytes": HELPER_STDOUT_BYTES}
-
-    def controls(self):
-        if not self.registered:
-            raise HelperError("Register a contract before checking controls")
-        return self.examples
-
-    def validate(self, data):
-        if not self.registered:
-            raise ValidationInconclusive("No registered validator")
-        try:
-            verdict = self.invoke("valid", data.decode(), "", "")
-        except (ValueError, RecursionError) as exc:
-            raise ValidationInconclusive(str(exc)) from exc
-        if verdict is False:
-            raise ValueError("Validator rejected this input")
-        if verdict is not True:
-            detail = verdict.get("detail") if isinstance(verdict, dict) else None
-            raise ValidationInconclusive(str(detail or "Validator could not establish validity")[:1024])
-
-    def judge(self, data, reference, actual):
-        if not self.registered:
-            return {"status": "inconclusive", "detail": "No registered checker"}
-        try:
-            values = [data.decode(), reference.decode(), actual.decode()]
-            result = self.invoke("judge", *values)
-        except (ValueError, RecursionError) as exc:
-            return {"status": "inconclusive", "detail": str(exc)[:1024]}
-        if (not isinstance(result, dict) or result.get("status") not in ("match", "wrong_answer", "inconclusive")
-                or not isinstance(result.get("detail"), str)):
-            return {"status": "inconclusive", "detail": "Malformed semantic checker result"}
-        decision = {"status": result["status"], "detail": result["detail"][:1024]}
-        if result.get("ambiguity") is True:
-            decision.update(status="inconclusive", ambiguity=True)
-        return decision
-
-    def generate(self, family, seed, count, scale=1):
-        if family not in self.generators:
-            raise HelperError("Unknown session generator")
-        values = self.generators[family]["run"](seed, count, scale)
-        if not isinstance(values, list) or len(values) > count or not all(isinstance(x, str) for x in values):
-            raise HelperError("Expected a list of at most count UTF-8 input strings")
-        return [x.encode() for x in values]
+def make_checker(stack, source, *, require_comparator, **kwargs):
+    entries = ["validate_input"]
+    if require_comparator:
+        entries.append("compare_outputs")
+    return Helper(stack, source, entries, **kwargs)
 
 
 class ExperimentTools:
-    def __init__(self, engine, config, dynamic, deadline, factory=Docker):
-        if dynamic is not engine.contract or not isinstance(dynamic, GeneratedContract):
-            raise ValueError("Expected this task's dynamic contract")
-        self.engine, self.dynamic = engine, dynamic
+    tools = TOOLS
+
+    def __init__(self, engine, config, deadline, factory=Docker):
+        self.engine = engine
         self.settings, self.deadline = config["sandbox"], deadline
         self.factory = factory
         self.files, self.trace = engine.files, engine.trace
         self.helpers = ExitStack()
-        self.contract_stack = self.helpers.enter_context(ExitStack())
-        self.version_number = 0
-        self.manifest = None
         self.call_origin = None
-
-    @property
-    def frozen(self):
-        return bool(self.engine.checked and self.engine.checked.get("ok"))
 
     @property
     def complete(self):
         return self.engine.complete
 
     @property
-    def stage(self):
-        if self.complete:
-            return "FINISH"
-        if not self.frozen:
-            return "PREPARE"
-        return "TARGET" if self.engine.shared_tested else "SHARED"
-
-    @property
     def stop_reason(self):
-        rows = self.engine.solutions.values()
-        if all(row["status"] == "verified" for row in rows):
-            return "all_locally_verified"
-        if all(row["status"] != "open" for row in rows):
-            return "no_open_submissions"
-        return "case_budget"
+        return self.engine.stop_reason
 
     @property
     def context(self):
-        return {**self.engine.context, "stage": self.stage}
+        return self.engine.context
 
-    @property
-    def shared_cases_remaining(self):
-        return self.engine.max_shared - self.engine.shared
-
-    @property
-    def targets_after_screen(self):
-        if not self.engine.shared_tested:
-            return []
-        return [sid for sid, row in self.engine.solutions.items() if row["status"] == "open"
-                and self.engine.target_counts[sid] < self.engine.target_limits[sid]]
-
-    @property
-    def reducible_cases(self):
-        return {sid: row["case_id"] for sid, row in self.engine.solutions.items()
-                if row["status"] == "verified" and self.engine.target_counts[sid] < self.engine.target_limits[sid]}
-
-    @property
-    def tools(self):
-        targets = [sid for sid, row in self.engine.solutions.items() if row["status"] == "open"]
-        return experiment_tools(self.dynamic.generators, targets, stage=self.stage, registered=self.dynamic.registered,
-                                shared_remaining=self.shared_cases_remaining > 0,
-                                directed_targets=self.targets_after_screen, reducible=self.reducible_cases,
-                                observations=self.engine.cases, generator_slots=len(self.dynamic.generators) < MAX_GENERATORS)
+    def feedback(self):
+        return self.engine.summary()
 
     def dispatch(self, name, arguments):
         self.engine.call_origin = self.call_origin
         if time.monotonic() >= self.deadline:
             raise Failure("wall_budget", "experiment deadline reached")
         try:
-            schemas = {entry["function"]["name"]: entry["function"]["parameters"] for entry in self.tools}
-            if name not in schemas:
-                raise HelperError(f"{name} unavailable in {self.stage}")
-            validate(schemas[name], arguments)
-            if name == "register_contract":
-                return self.register_contract(**arguments)
-            if name == "check_contract":
-                return self.check_contract()
-            if name == "generate_family":
-                return self.generate_family(**arguments)
-            return self.engine.dispatch(name, arguments)
+            for tool in TOOLS:
+                if tool["function"]["name"] == name:
+                    validate(tool["function"]["parameters"], arguments)
+                    break
+            else:
+                raise HelperError(f"Unknown tool {name}")
+            if name == "test_input":
+                return self.engine.test_inputs([arguments["stdin"]], detailed=True)
+            with ExitStack() as stack:
+                settings = self.settings
+                if self.engine.image_id:
+                    settings = {**settings, "image": self.engine.image_id}
+                kwargs = dict(settings=settings, files=self.files, deadline=self.deadline, factory=self.factory,
+                              origin=self.call_origin, counts=self.engine.counts)
+                if name == "run_generator":
+                    if self.engine.complete:
+                        return self.engine.summary(status=self.engine.stop_reason)
+                    seed, count = arguments["seed"], arguments["count"]
+                    helper = Helper(stack, arguments["python_code"], ["generate"], **kwargs,
+                                    parameters={"seed": seed, "count": count})
+                    values = helper("generate", seed, count)
+                    if type(values) is not list or len(values) > count or any(type(s) is not str for s in values):
+                        raise HelperError("Expected a list of at most count complete input strings")
+                    self.engine.call_origin = {**(self.call_origin or {}),
+                                               "generator_manifest": str(helper.directory / "manifest.json")}
+                    return self.engine.test_inputs(values)
+                cid = arguments["candidate_id"]
+                if cid not in self.engine.candidates:
+                    raise HelperError("Unknown candidate_id")
+                source = arguments["python_code"]
+                checker = make_checker(stack, source, **kwargs, parameters={"candidate_id": cid},
+                                       require_comparator=self.engine.candidates[cid]["failure_type"] == "wrong_answer")
+                return self.engine.verify_candidate(cid, checker, checker_source=source)
         except (ValueError, RecursionError) as exc:
-            return {"error": str(exc), "status": "invalid_request"}
-
-    def register_contract(self, source, controls):
-        if self.frozen:
-            raise HelperError("The qualified contract is frozen")
-        raw_source = checked_source(source)
-        if len({row["stdin"] for row in controls}) != len(controls):
-            raise HelperError("Use distinct input strings for every control")
-        if sanitize(controls, environment_secrets()) != controls:
-            raise HelperError("Sensitive data in controls")
-        examples = []
-        for row in controls:
-            values = tuple(row[key].encode() for key in ("stdin", "valid", "invalid", "alternative") if key in row)
-            if any(len(value) > CONTROL_BYTES for value in values):
-                raise HelperError(f"Control strings can contain at most {CONTROL_BYTES} bytes")
-            if row.get("alternative") is not None and row["alternative"] == row["valid"]:
-                raise HelperError("The alternative output must differ from the positive control")
-            examples.append(values)
-        raw_controls = (json.dumps(controls, ensure_ascii=False, indent=2) + "\n").encode()
-        self.contract_stack.close()
-        self.dynamic.invoke = None
-        self.dynamic.examples = ()
-        self.engine.checked = None
-        self.version_number += 1
-        self.dynamic.version = f"v{self.version_number:03}"
-        directory = Path("contract/versions") / self.dynamic.version
-        self.manifest = {"protocol_version": PROTOCOL_VERSION, "version": self.dynamic.version,
-                         "source": str(directory / "source.py"), "sha256": sha256(raw_source).hexdigest(),
-                         "controls": str(directory / "controls.json"), "controls_sha256": sha256(raw_controls).hexdigest(),
-                         "qualification": str(directory / "qualification.json"), "origin": self.call_origin}
-        self.files.bytes(self.manifest["source"], raw_source)
-        self.files.bytes(self.manifest["controls"], raw_controls)
-        self.files.json(directory / "manifest.json", self.manifest)
-        try:
-            self.dynamic.invoke = Helper(self.contract_stack, self.settings, self.files, self.deadline,
-                                         source, "contract", self.factory)
-        except HelperError as exc:
-            self.contract_stack.close()
-            self.save_qualification({"ok": False, "status": "inconclusive", "detail": str(exc)})
-            raise
-        self.dynamic.examples = tuple(examples)
-        return {"registered": True, "version": self.dynamic.version, "sha256": self.manifest["sha256"],
-                "next": "check_contract"}
-
-    def save_qualification(self, result):
-        path = Path(self.manifest["qualification"])
-        self.files.json(path, result)
-        self.manifest["qualification_sha256"] = sha256((self.files.root / path).read_bytes()).hexdigest()
-        self.manifest["qualification_origin"] = self.call_origin
-        self.files.json(path.parent / "manifest.json", self.manifest)
-        if result.get("ok"):
-            self.files.json("contract/frozen.json", self.manifest)
-
-    def check_contract(self):
-        result = self.engine.check_contract()
-        self.save_qualification(result)
-        return result
-
-    def generate_family(self, source, seed, count, scale=1, target=None):
-        digest = sha256(checked_source(source)).hexdigest()
-        family = "gen-" + digest[:16]
-        if family not in self.dynamic.generators:
-            if len(self.dynamic.generators) >= MAX_GENERATORS:
-                raise HelperError("Session generator limit reached")
-            directory = Path("generators") / family
-            self.files.bytes(directory / "source.py", source.encode())
-            self.files.json(directory / "manifest.json", {"protocol_version": PROTOCOL_VERSION, "generator_id": family,
-                            "sha256": digest, "source": str(directory / "source.py"), "origin": self.call_origin,
-                            "initial_parameters": {"seed": seed, "count": count, "scale": scale, "target": target}})
-
-            def run(seed, count, scale):
-                with ExitStack() as stack:
-                    helper = Helper(stack, self.settings, self.files, self.deadline, source, "generate", self.factory)
-                    return helper(seed, count, scale)
-
-            self.dynamic.generators[family] = {"run": run, "sha256": digest}
-        elif self.dynamic.generators[family]["sha256"] != digest:
-            raise HelperError("Generator identity collision")
-        args = {"family": family, "seed": seed, "count": count, "scale": scale}
-        if target is not None:
-            args["target"] = target
-        return {**self.engine.dispatch("run_family", args), "generator_id": family}
+            self.engine.counts["argument_errors"] += 1
+            return self.engine.summary(status="invalid_request", error=str(exc))

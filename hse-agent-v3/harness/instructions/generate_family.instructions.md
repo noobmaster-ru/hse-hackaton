@@ -1,1 +1,0 @@
-Define generate(seed, count, scale) returning a bounded list of legal stdin strings. Choose what scale varies from the current hypothesis. The source field takes Python code. Keep the returned generator ID to repeat this generator with other parameters.

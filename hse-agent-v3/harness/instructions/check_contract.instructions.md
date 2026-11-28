@@ -1,1 +1,0 @@
-Check the current proposed version on its controls and on the actual reference outputs. Inspect the result if any control fails, then register a corrected version. Passing controls freezes this version for the session.

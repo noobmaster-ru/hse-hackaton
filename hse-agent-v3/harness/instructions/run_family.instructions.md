@@ -1,1 +1,0 @@
-Repeat a generator by its advertised session ID, or use the explicit family with a list of stdin strings. A target charges its budget and identifies the hypothesis. Each valid, unique input runs across the open submissions.

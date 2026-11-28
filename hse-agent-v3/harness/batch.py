@@ -11,8 +11,7 @@ import uuid
 from .agent import run_agent
 from .dataset import TaskSet
 from .engine import ExperimentEngine
-from .generated import ExperimentTools, GeneratedContract
-from .profile import SKILLS, TOOL_INSTRUCTIONS
+from .generated import ExperimentTools
 from .runtime.artifacts import Artifacts
 from .runtime.config import ROOT, configuration
 from .runtime.providers import LLM_PROFILES
@@ -20,44 +19,37 @@ from .runtime.trace import Trace, utc
 from .smoke import smoke
 
 
-BUDGETS = ("max_calls", "shared_cases", "target_cases", "task_seconds")
-BATCH_STOPS = {"cancelled", "insufficient_quota", "wall_budget"}
-INCONCLUSIVE = {"case_budget", "llm_call_budget", "unqualified_contract", "wall_budget", "insufficient_quota"}
-FORMAT = "universal-harness/1"
+BUDGETS = ("max_calls", "max_cases_per_task", "task_seconds")
+BATCH_STOPS = {"cancelled", "insufficient_quota"}
+OPEN_STOPS = {"case_budget", "llm_call_budget", "wall_budget", "model_finished", "context_budget", "insufficient_quota"}
+FORMAT = "minimal-harness/2"
 
 
 def fingerprint():
-    """Hash only source/profile directories. A runs directory may be anywhere."""
+    """Hash the executable distribution independently of checkout path and Git."""
     digest = hashlib.sha256()
-    paths = ["harness_cli.py", "run-harness.sh", "sandbox/worker.py", "sandbox/Dockerfile", "sandbox/packages.lock",
-             "harness/AGENTS.md", "harness/agents/search.agent.md", "harness/prompts/search-task.prompt.md",
-             "harness/tools/experiments.py"]
-    paths += [f"harness/{name}.py" for name in (
-        "__init__", "agent", "arguments", "batch", "contracts", "coverage", "dataset", "engine",
-        "execution", "generated", "history", "profile", "smoke")]
-    paths += [f"harness/runtime/{name}.py" for name in (
-        "__init__", "artifacts", "config", "limits", "openrouter", "providers", "requests", "sandbox", "storage", "trace")]
-    paths += [f"harness/skills/{name}/SKILL.md" for name in SKILLS]
-    paths += [f"harness/instructions/{name}.instructions.md" for name in TOOL_INSTRUCTIONS]
-    for name in sorted(paths):
-        digest.update(name.encode() + b"\0" + (ROOT / name).read_bytes() + b"\0")
+    paths = {ROOT / name for name in ("harness_cli.py", "run-harness.sh", "sandbox/worker.py",
+                                       "sandbox/Dockerfile", "sandbox/packages.lock")}
+    for pattern in ("*.py", "*.md"):
+        paths.update((ROOT / "harness").rglob(pattern))
+    for path in sorted(paths):
+        digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
 
 
 def search(task, cfg, files, trace, allowance, args):
-    deadline = time.monotonic() + args.task_seconds
+    started = time.monotonic()
+    deadline = started + args.task_seconds
     task.save(files)
-    contract = GeneratedContract()
-    engine = ExperimentEngine(task, cfg, files, trace, max_shared=args.shared_cases, max_target=args.target_cases,
-                              contract=contract, deadline=deadline)
+    engine = ExperimentEngine(task, cfg, files, trace, max_cases=args.max_cases_per_task, deadline=deadline)
     diagnostic = None
     agent = {}
     try:
         with engine:
-            tools = ExperimentTools(engine, cfg, contract, deadline)
+            tools = ExperimentTools(engine, cfg, deadline)
             with tools.helpers:
                 agent = run_agent(tools, max_calls=allowance,
-                                  model_config={**cfg["model"], "max_wall_seconds": args.task_seconds})
+                                  model_config={**cfg["model"], "max_wall_seconds": max(0, deadline - time.monotonic())})
         reason = agent["stop_reason"]
     except KeyboardInterrupt:
         reason = "cancelled"
@@ -71,7 +63,7 @@ def search(task, cfg, files, trace, allowance, args):
         status = "cancelled"
     elif all(row["status"] == "verified" for row in report["solutions"].values()):
         status = "completed"
-    elif reason in INCONCLUSIVE:
+    elif reason in OPEN_STOPS:
         status = "inconclusive"
     else:
         status = "error"
@@ -80,10 +72,8 @@ def search(task, cfg, files, trace, allowance, args):
     for row in report["solutions"].values():
         if row["status"] not in {"verified", "error"}:
             row["status"] = "error" if status == "error" else "inconclusive"
-    frozen = files.root / "contract/frozen.json"
-    if frozen.is_file():
-        report["frozen_sha256"] = hashlib.sha256(frozen.read_bytes()).hexdigest()
-    return {**report, "status": status, "stop_reason": reason, "agent": agent}
+    return {**report, "status": status, "stop_reason": reason, "agent": agent,
+            "elapsed_seconds": time.monotonic() - started}
 
 
 def save_summary(files, batch):
@@ -92,11 +82,31 @@ def save_summary(files, batch):
     batch["coverage"] = {status: counts[status] for status in ("verified", "inconclusive", "error", "unprocessed")}
     planned = batch["planned_pairs"]
     batch["processed_pairs"] = planned - counts["unprocessed"]
-    batch["local_hsr"] = counts["verified"] / planned
+    for key in ("executed_pairs", "raw_candidate_pairs", "locally_verified_pairs", "unique_inputs",
+                "reference_executions", "submission_executions", "helper_executions", "verification_pairs"):
+        batch[key] = sum(item.get(key, 0) for item in batch["tasks"].values())
+    totals = Counter()
+    agent_totals = Counter()
+    for item in batch["tasks"].values():
+        totals.update(item.get("counts", {}))
+        agent = item.get("agent", {})
+        for key in ("argument_errors", "protocol_errors", "tool_errors", "provider_errors"):
+            agent_totals[key] += agent.get(key, 0)
+    batch["execution_counts"] = dict(totals)
+    batch["agent_counts"] = dict(agent_totals)
+    batch["externally_verified_pairs"] = None
+    batch["tasks_reaching_search"] = sum(item.get("executed_pairs", 0) > 0 for item in batch["tasks"].values())
+    batch["local_hsr"] = batch["locally_verified_pairs"] / planned
+    batch["token_usage"] = {}
+    for item in batch["tasks"].values():
+        for name, usage in item.get("agent", {}).get("token_usage", {}).items():
+            total = batch["token_usage"].setdefault(name, {"known_sum": 0, "unknown_calls": 0})
+            for key in total:
+                total[key] += usage[key]
     files.json("result.json", batch)
     lines = ["# Результаты поиска", "",
              f"Проверено локально {counts['verified']} из {planned} запланированных пар. "
-             f"Обработано {batch['processed_pairs']}. Модель {batch['model']} ({batch['provider']}). "
+             f"Исполнено пар {batch['executed_pairs']}, с кандидатами {batch['raw_candidate_pairs']}. Модель {batch['model']} ({batch['provider']}). "
              f"Физических обращений {batch['llm_calls']}.",
              "", "External validation unavailable.", "",
              "| Задача | Решение | Статус | Причина | Вход |", "|---|---|---|---|---|"]
@@ -135,28 +145,32 @@ def inventory(args, config):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Search for local algorithmic disagreements under a generated contract")
+    parser = argparse.ArgumentParser(description="Find and verify algorithmic disagreements in a sandbox")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dataset", type=Path, help="root containing task directories")
-    group.add_argument("--smoke", action="store_true", help="two-turn synthetic check on the selected provider")
+    group.add_argument("--smoke", action="store_true", help="run two synthetic tasks through the same engine and provider")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--tasks", nargs="+", help="ordered task IDs (default: all tasks)")
     selection.add_argument("--submissions", nargs="+", help="explicit submission IDs")
     parser.add_argument("--llm", required=True, choices=LLM_PROFILES, help="provider and model for this run")
     parser.add_argument("--config", default=ROOT / "config.json", type=Path)
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
-    parser.add_argument("--max-calls", type=int, default=100)
-    parser.add_argument("--shared-cases", type=int, default=200)
-    parser.add_argument("--target-cases", type=int, default=50)
+    parser.add_argument("--max-calls", type=int, help="physical requests for the batch (default 100, smoke 8)")
+    parser.add_argument("--max-cases-per-task", type=int, default=450)
     parser.add_argument("--task-seconds", type=int, default=600)
     args = parser.parse_args(argv)
+    if args.max_calls is None:
+        args.max_calls = 8 if args.smoke else 100
     if min(getattr(args, key) for key in BUDGETS) <= 0:
         parser.error("budgets must be positive")
     try:
         config = configuration(args.config, harness=True, llm=args.llm)
         if args.smoke and (args.tasks or args.submissions):
             raise ValueError("Use task selection with --dataset")
-        tasks, selected = inventory(args, config) if args.dataset else ([], {})
+        if args.smoke:
+            tasks, selected = smoke(), {}
+        else:
+            tasks, selected = inventory(args, config)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     rid = uuid.uuid4().hex
@@ -165,13 +179,7 @@ def main(argv=None):
     files = Artifacts(root)
     files.json("config.json", config)
     print(json.dumps({"run_id": rid, "report": str(root / "result.json")}), flush=True)
-    if args.smoke:
-        trace = Trace(rid, root, config)
-        result = smoke(files, trace, config)
-        result["langfuse"] = trace.finish(result["status"])
-        files.json("result.json", result)
-        return 0 if result["status"] == "verified" else 1
-
+    started = time.monotonic()
     batch = {"format": FORMAT, "run_id": rid, "started_at": utc(time.time()), "status": "running",
              "source_sha256": fingerprint(), "config_sha256": hashlib.sha256((root / "config.json").read_bytes()).hexdigest(),
              "provider": config["model"]["provider"], "model": config["model"]["model"], "route": args.llm,
@@ -179,6 +187,7 @@ def main(argv=None):
              "selected_submissions": selected, "budgets": {k: getattr(args, k) for k in BUDGETS},
              "inventory": {t.problem_id: t.identity() for t in tasks},
              "planned_tasks": [t.problem_id for t in tasks], "planned_pairs": sum(len(t.submissions) for t in tasks),
+             "milestones": dict.fromkeys(("first_input", "first_candidate", "first_verification")),
              "tasks": {t.problem_id: {"status": "unprocessed", "solutions": {sid: {"status": "unprocessed"}
                        for sid in t.submissions}} for t in tasks}, "llm_calls": 0}
     save_summary(files, batch)
@@ -194,6 +203,7 @@ def main(argv=None):
         task_files = Artifacts(folder)
         trace = Trace(f"{rid}-{pid}", folder, config)
         allowance = max(1, remaining // (len(tasks) - i))
+        task_offset = time.monotonic() - started
         try:
             result = search(task, config, task_files, trace, allowance, args)
         except KeyboardInterrupt:
@@ -205,6 +215,11 @@ def main(argv=None):
             rows.setdefault(sid, {"status": "error" if result["status"] == "error" else "inconclusive",
                                   "stop_reason": result["stop_reason"]})
         used = len(list((folder / "agent/calls").glob("*/request.json")))
+        for name, marker in result.get("milestones", {}).items():
+            if marker and batch["milestones"][name] is None:
+                batch["milestones"][name] = {"task": pid,
+                    "elapsed_seconds": task_offset + marker["elapsed_seconds"],
+                    "physical_calls": batch["llm_calls"] + marker["physical_calls"]}
         result.update(llm_calls=used, max_calls=allowance)
         task_files.json("result.json", result)
         result["langfuse"] = trace.finish(result["status"])
@@ -226,7 +241,8 @@ def main(argv=None):
         status = "completed"
     else:
         status = "inconclusive"
-    batch.update(status=status, stop_reason=stop or "inventory_processed", finished_at=utc(time.time()))
+    batch.update(status=status, stop_reason=stop or "inventory_processed", finished_at=utc(time.time()),
+                 elapsed_seconds=time.monotonic() - started)
     for item in batch["tasks"].values():
         if item["status"] == "unprocessed":
             for row in item["solutions"].values():

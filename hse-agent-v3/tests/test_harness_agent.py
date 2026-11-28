@@ -9,7 +9,7 @@ from harness.runtime.artifacts import Artifacts
 from harness.runtime.openrouter import MODEL, OpenRouter, ProviderError, Reply
 from harness.runtime.trace import Trace
 from harness.agent import run_agent
-from harness.smoke import smoke
+from tests.fixtures.transport import smoke
 
 
 def call(cid, name, args):
@@ -34,12 +34,12 @@ class QueueProvider:
         item = next(self.items)
         if isinstance(item, Exception):
             raise item
-        return item
+        return item(request) if callable(item) else item
 
 
 class Engine:
     tools = [{"type": "function", "function": {"name": "probe", "description": "Run an experiment.",
-             "parameters": {"type": "object", "properties": {}, "additionalProperties": False}}}]
+             "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False}}}]
     context = {"statement": "Synthetic task", "submissions": ["1"]}
     complete = False
 
@@ -47,6 +47,9 @@ class Engine:
         self.files = Artifacts(folder)
         self.trace = Trace("sample", folder, {})
         self.calls = []
+
+    def feedback(self):
+        return {"open_targets": ["variant-1"]}
 
     def dispatch(self, name, args):
         self.calls.append((name, args))
@@ -76,7 +79,9 @@ class ModelLoop(unittest.TestCase):
         self.assertEqual(follow[-2]["tool_calls"][0]["id"], "a")
         self.assertEqual(follow[-1], {"role": "tool", "tool_call_id": "a", "content": '{"observed": 1}'})
         self.assertEqual((self.root / "agent/calls/002/request.json").exists(), True)
-        self.assertIn("skills/enumeration/SKILL.md", json.loads((self.root / "agent/profile.json").read_bytes())["sha256"])
+        self.assertEqual(summary["initial_prompt_tokens"], 8)
+        saved = json.loads((self.root / "agent/calls/001/request.json").read_bytes())
+        self.assertEqual(summary["initial_request_bytes"], len(json.dumps(saved, ensure_ascii=False).encode()))
 
     def test_smoke_model_uses_issued_ticket_in_next_turn(self):
         class ObservingProvider:
@@ -118,10 +123,10 @@ class ModelLoop(unittest.TestCase):
     def test_duplicate_id_is_idempotent_and_unknown_tool_is_bounded(self):
         repeated = call("reuse", "probe", {})
         provider = QueueProvider(answer(repeated), answer(repeated), answer(call("u", "missing", {})),
-                                 answer(call("v", "missing", {})))
+                                 answer(call("v", "missing", {})), answer(call("ok", "probe", {})))
         summary = self.run_search(provider, 10)
-        self.assertEqual((summary["tool_errors"], summary["stop_reason"]), (2, "tool_protocol_error"))
-        self.assertEqual(len(self.engine.calls), 1)
+        self.assertEqual((summary["tool_errors"], summary["stop_reason"]), (2, "complete"))
+        self.assertEqual(len(self.engine.calls), 2)
         self.assertTrue(json.loads((self.root / "agent/calls/002/tool-01.json").read_bytes())["replayed"])
 
     def test_bad_argument_gets_correct_tool_observation(self):
@@ -134,13 +139,53 @@ class ModelLoop(unittest.TestCase):
         self.assertIn("duplicate", error["content"])
         self.assertEqual(summary["tool_errors"], 1)
 
-    def test_skills_on_demand(self):
-        provider = QueueProvider(answer(call("s", "load_skill", {"name": "enumeration"})),
-                                 answer(call("ex", "probe", {})))
-        self.run_search(provider, 2)
-        self.assertEqual(self.engine.calls, [("probe", {})])
-        self.assertIn("Enumerate a small domain", provider.requests[1]["messages"][-1]["content"])
-        self.assertNotIn("Enumerate a small domain", provider.requests[0]["messages"][0]["content"])
+    def test_invalid_id_cannot_be_rebound_on_later_request(self):
+        provider = QueueProvider(answer(call("attempt", "probe", {"bogus": 1})),
+                                 answer(call("attempt", "probe", {})),
+                                 answer(call("new", "probe", {})))
+        summary = self.run_search(provider, 3)
+        self.assertEqual((summary["tool_errors"], len(self.engine.calls)), (2, 1))
+        self.assertIn("reused", provider.requests[-1]["messages"][-1]["content"])
+
+    def test_cancelled_provider_attempt_records_usage_and_prior_observations(self):
+        def cancel(_):
+            raise KeyboardInterrupt()
+        provider = QueueProvider(answer(call("first", "probe", {})), cancel)
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_search(provider, 5)
+        saved = json.loads((self.root / "agent/summary.json").read_bytes())
+        self.assertEqual((saved["stop_reason"], saved["llm_calls"]), ("cancelled", 2))
+        log = json.loads((self.root / "agent/messages.json").read_bytes())
+        self.assertEqual(log[-1]["tool_call_id"], "first")
+
+    def test_truncated_calls_never_dispatch_and_text_final_is_retained(self):
+        partial = Reply(None, {}, finish_reason="length", tool_calls=[call("truncated", "probe", {})])
+        final = Reply("All done.", {}, finish_reason="stop")
+        provider = QueueProvider(partial, partial, final)
+        summary = self.run_search(provider, 5)
+        self.assertEqual(summary["stop_reason"], "model_finished")
+        self.assertEqual((summary["protocol_errors"], self.engine.calls), (2, []))
+        self.assertIn("Shorten", provider.requests[-1]["messages"][-1]["content"])
+        saved = json.loads((self.root / "agent/messages.json").read_bytes())
+        self.assertEqual(saved[-1], {"role": "assistant", "content": final.text})
+
+    def test_provider_context_error_preserves_all_source_bytes(self):
+        source = "λ" * 90000
+        self.engine.context = {"source": source}
+        provider = QueueProvider(ProviderError("rejected", http_status=400,
+                                  response={"error": {"code": "context_length_exceeded"}}))
+        result = self.run_search(provider, 7)
+        self.assertEqual((result["llm_calls"], result["stop_reason"]), (1, "context_budget"))
+        self.assertEqual(json.loads(provider.requests[0]["messages"][1]["content"])["source"], source)
+
+    def test_multi_call_stops_additional_execution_after_budget(self):
+        provider = QueueProvider(answer(*(call(str(n), "probe", {}) for n in range(3))))
+        summary = self.run_search(provider, 1)
+        self.assertEqual(summary["tool_calls"], 3)
+        self.assertEqual(len(self.engine.calls), 2)
+        saved = json.loads((self.root / "agent/messages.json").read_bytes())
+        self.assertEqual([msg["tool_call_id"] for msg in saved[-3:]], ["0", "1", "2"])
+        self.assertEqual(json.loads(saved[-1]["content"])["status"], "skipped")
 
     def test_expired_deadline_does_not_contact_model(self):
         self.engine.deadline = time.monotonic() - 1
