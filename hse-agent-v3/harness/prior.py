@@ -3,7 +3,27 @@ from hashlib import sha256
 import json
 import re
 
+from .contracts import contract_for
+from .coverage import merge_ranges, record_metrics
 from .dataset import KNOWN_STATEMENTS
+
+
+def family_coverage(observation, directory, task):
+    if "coverage" in observation:
+        return observation["coverage"]
+    # Older runs recorded exact inputs and streams but did not summarize their shape.
+    coverage = {"measured_inputs": 0, "ranges": {}}
+    if task.contract_id not in ("3", "8"):
+        return coverage
+    contract = contract_for(task.contract_id)
+    for case_id in observation.get("observation_ids", ()):
+        if not re.fullmatch(r"case-[0-9]+", case_id):
+            continue
+        case = directory / "observations" / case_id
+        streams = (case / sid / "execution.json" for sid in task.submissions)
+        if any(path.is_file() and json.loads(path.read_bytes()).get("executed", True) for path in streams):
+            record_metrics(coverage, contract.input_metrics((case / "input.txt").read_bytes()))
+    return coverage
 
 
 def prior_coverage(roots, task):
@@ -47,6 +67,11 @@ def prior_coverage(roots, task):
             state = families.setdefault(name, {"executed_inputs": 0, "scales": set()})
             state["executed_inputs"] += observation["tested"]
             state["scales"].add(spec["scale"])
+            coverage = family_coverage(observation, directory, task)
+            if coverage["measured_inputs"]:
+                summary = state.setdefault("coverage", {"measured_inputs": 0, "ranges": {}})
+                summary["measured_inputs"] += coverage["measured_inputs"]
+                merge_ranges(summary["ranges"], coverage["ranges"])
         for state in families.values():
             state["scales"] = sorted(state["scales"])
         stages.append({"families": families, "targets": {

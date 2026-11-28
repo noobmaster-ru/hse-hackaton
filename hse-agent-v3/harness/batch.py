@@ -75,8 +75,12 @@ def save_summary(files, batch):
              "|---|---|---|---|---|"]
     for r in rows:
         artifact = r.get("artifact")
+        outcome = r.get("failure_type") or "—"
+        if r.get("evidence_status") == "reproduced_reference_disagreement":
+            outcome = "Условие неоднозначно, расхождение с эталоном воспроизведено"
+            artifact = r["reference_disagreement"]["artifact"]
         link = f"[stdin](tasks/{r['task']}/{artifact})" if artifact else "—"
-        lines.append(f"| {r['task']} | {r['submission']} | {r['status']} | {r.get('failure_type') or '—'} | {link} |")
+        lines.append(f"| {r['task']} | {r['submission']} | {r['status']} | {outcome} | {link} |")
     lines.extend(["", "Зачёт означает локальное воспроизведение в свежей песочнице. "
                   "Полные причины остановки, проверенные входы и наблюдения записаны в каталогах задач.", ""])
     files.bytes("summary.md", "\n".join(lines).encode())

@@ -130,12 +130,12 @@ class EngineTest(unittest.TestCase):
     def test_ambiguous_interpretation_is_diagnostic_only(self):
         class Ambiguous(NumberContract):
             def judge(self, data, ref, actual):
-                if data == b"2":
+                if data in (b"2", b"4"):
                     return {"status": "inconclusive", "detail": "undefined at this boundary", "ambiguity": True}
                 return super().judge(data, ref, actual)
 
         def behavior(box, role, data):
-            return Execution("success", b"3" if role == "first" and data == b"2" else data)
+            return Execution("success", b"3" if role == "first" and data in (b"2", b"4") else data)
 
         engine = self.start(behavior, contract=Ambiguous())
         result = engine.run_family("explicit", inputs=["2", "3"])
@@ -146,8 +146,41 @@ class EngineTest(unittest.TestCase):
         self.assertFalse(example["outcomes"]["p-1"]["outputs_equal_tokens"])
         self.assertTrue(example["outcomes"]["p-2"]["outputs_equal_tokens"])
         self.assertEqual(engine.solutions["p-1"]["ambiguous_disagreements"], 1)
+        engine.run_family("explicit", inputs=["4"])
+        self.assertEqual(engine.counts["diagnostic_replay_pairs"], 1)
+        row = engine.report("llm_call_budget")["solutions"]["p-1"]
+        self.assertEqual((row["status"], row["evidence_status"]), ("inconclusive", "reproduced_reference_disagreement"))
+        diagnostic = row["reference_disagreement"]
+        self.assertEqual((self.root / diagnostic["artifact"]).read_bytes(), b"2")
+        self.assertEqual(json.loads((self.root / diagnostic["verification"]).read_bytes()), diagnostic)
+        self.assertEqual(diagnostic["case_id"], "case-0001")
+        directory = (self.root / diagnostic["verification"]).parent
+        replay_id = json.loads((directory / "build/environment.json").read_bytes())["container_id"]
+        search_ids = {json.loads((self.root / f"build/{role}/environment.json").read_bytes())["container_id"]
+                      for role in ("reference", "p-1")}
+        self.assertNotIn(replay_id, search_ids)
         self.assertFalse((self.root / "solutions/p-1/final_counterexample.in").exists())
         self.assertEqual(engine.counts["verification_pairs"], 0)
+
+    def test_ambiguous_disagreement_disappears_in_fresh_box(self):
+        class Ambiguous(NumberContract):
+            def judge(self, data, ref, actual):
+                if data == b"2":
+                    return {"status": "inconclusive", "detail": "undefined boundary", "ambiguity": True}
+                return super().judge(data, ref, actual)
+
+        def behavior(box, role, data):
+            if data == b"2" and role == "first" and "reference" not in box.programs:
+                return Execution("success", b"3")
+            return Execution("success", data)
+
+        engine = self.start(behavior, contract=Ambiguous())
+        result = engine.run_family("explicit", inputs=["2"])
+        self.assertEqual(result["verified"], [])
+        replay = result["example"]["outcomes"]["p-1"]["diagnostic_replay"]
+        self.assertEqual(replay["status"], "not_reproduced")
+        self.assertNotIn("reference_disagreement", engine.report("llm_call_budget")["solutions"]["p-1"])
+        self.assertFalse((self.root / "solutions/p-1/final_counterexample.in").exists())
 
     def test_reference_checker_conflict(self):
         engine = self.start(lambda box, program, data: Execution("success", b"1"))

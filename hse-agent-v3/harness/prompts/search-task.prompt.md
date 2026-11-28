@@ -1,1 +1,3 @@
 Find one valid, independently reproducible discrepancy for each open contest solution. If screen_families is available, begin with one shared batch. Where previous_coverage is available, choose named families or scales that add coverage to earlier experiments. Use the reported outputs to plan the next experiment on an open submission. Keep ambiguous interpretations as diagnostics and test neighboring inputs whose meaning is clear. For a synthetic protocol test use the supplied tool task.
+
+When a diagnostic replay reports reproduced_reference_disagreement, the harness has already saved the input and repeated both outputs. For the next experiment on that submission, choose an input with an unambiguous expected answer.

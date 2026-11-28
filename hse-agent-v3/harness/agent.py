@@ -37,6 +37,11 @@ class Profile:
     def __init__(self, engine):
         self.versions = {}
         self.tool_artifacts = {}
+        self.read_targets = set()
+        self.attempted_targets = set()
+        self.focus = None
+        self.empty_requests = {}
+        self.retry_shared_screen = False
 
         def read(path):
             raw = path.read_bytes()
@@ -63,12 +68,52 @@ class Profile:
         self.messages = [{"role": "system", "content": rules + "\n" + role},
                          {"role": "user", "content": prompt + "\n" + json.dumps(engine.context, ensure_ascii=False)}]
 
-    def request_tools(self, provider):
+    def request_tools(self, provider, engine):
         # The shared screen includes checker qualification. The first action can
         # therefore test an entire family before the first round-trip ends.
-        if provider == "hse" and len(self.messages) == 2 and "screen_families" in self.names:
+        if len(self.messages) == 2 and "screen_families" in self.names and (
+                provider == "hse" or "read_submission" in self.names):
             return [tool for tool in self.tools if tool["function"]["name"] == "screen_families"]
-        return self.tools
+        if self.retry_shared_screen and "screen_families" in self.names:
+            self.focus = None
+            return [tool for tool in self.tools if tool["function"]["name"] == "screen_families"]
+        self.focus = next((sid for sid in getattr(engine, "targets_after_screen", ())
+                           if sid not in self.attempted_targets), None)
+        if self.focus is not None:
+            names = {"run_family", "generate_family"} if self.focus in self.read_targets else {"read_submission"}
+            selected = [copy.deepcopy(t) for t in self.tools if t["function"]["name"] in names]
+            for tool in selected:
+                fn = tool["function"]
+                fn["description"] += f" This turn is reserved for {self.focus}."
+                parameters = fn["parameters"]
+                parameters["properties"]["target"] = {"type": "string", "enum": [self.focus]}
+                if "target" not in parameters["required"]:
+                    parameters["required"].append("target")
+            return selected
+        reducible = getattr(engine, "reducible_cases", None)
+        if reducible is None or "shrink_case" not in self.names:
+            return self.tools
+        selected = [tool for tool in self.tools if tool["function"]["name"] != "shrink_case"]
+        eligible = engine.targets_after_screen
+        if not getattr(engine, "catalog_only", False) and self.read_targets:
+            selected = copy.deepcopy(selected)
+            for entry in selected:
+                fn = entry["function"]
+                if fn["name"] in ("run_family", "generate_family"):
+                    properties = fn["parameters"]["properties"]
+                    if eligible:
+                        properties["target"] = {"type": "string", "enum": eligible}
+                    else:
+                        properties.pop("target", None)
+                        fn["description"] += " Use the remaining shared budget; omit target."
+        if reducible:
+            shrink = copy.deepcopy(next(t for t in self.tools if t["function"]["name"] == "shrink_case"))
+            fn = shrink["function"]
+            fn["parameters"]["properties"]["target"]["enum"] = list(reducible)
+            fn["parameters"]["properties"]["id"]["enum"] = sorted(set(reducible.values()))
+            fn["description"] += " Current verified cases by target: " + json.dumps(reducible)
+            selected.append(shrink)
+        return selected
 
     def dispatch(self, engine, name, args):
         if name not in self.names:
@@ -77,7 +122,34 @@ class Profile:
             if set(args) != {"name"} or not isinstance(args["name"], str) or args["name"] not in self.skills:
                 raise ValueError("expected one registered skill name")
             return {"name": args["name"], "procedure": self.skills[args["name"]]}
-        return engine.dispatch(name, args)
+        result = engine.dispatch(name, args)
+        if name == "screen_families":
+            self.retry_shared_screen = False
+        elif (name in ("run_family", "generate_family") and result.get("status") == "budget_exhausted"
+              and args.get("target") is not None and getattr(engine, "shared_cases_remaining", 0) > 0):
+            self.retry_shared_screen = True
+        if name == "read_submission" and "source" in result:
+            self.read_targets.add(args["target"])
+        if self.focus is not None and name in ("run_family", "generate_family"):
+            # A rejected proposal still used this target's model turn. Give
+            # its siblings their turn before allowing further repairs.
+            self.attempted_targets.add(self.focus)
+        return result
+
+    def experiment(self, engine, name, args, fingerprint, number):
+        digest = hashlib.sha256(fingerprint.encode()).hexdigest()
+        if digest in self.empty_requests:
+            return {**self.empty_requests[digest], "status": "repeated_empty_experiment",
+                    "next": "Select a different input or a new family."}
+        result = self.dispatch(engine, name, args)
+        rows = result.get("families", [result]) if name == "screen_families" else [result]
+        if all(row.get("tested") == 0 for row in rows):
+            reasons = [row["invalid_example"] for row in rows if row.get("invalid_example")]
+            self.empty_requests[digest] = {"tested": 0, "first_call": number,
+                                           "invalid_example": next(iter(reasons), None)}
+            return {**result, "status": "empty_experiment",
+                    "next": "No new valid input ran. Correct the validation error or change the input family."}
+        return result
 
 
 def validate_turn(reply):
@@ -127,6 +199,8 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
             if name not in offered:
                 raise ValueError("tool not offered in this request: " + name)
             args = arguments(raw)
+            if profile.focus is not None and args.get("target") != profile.focus:
+                raise ValueError(f"This turn requires target={profile.focus}.")
             fingerprint = json.dumps([name, args], sort_keys=True, ensure_ascii=True)
             if cid in cache:
                 saved, result = cache[cid]
@@ -136,10 +210,15 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
             elif engine.complete or time.monotonic() >= deadline:
                 result = {"skipped": "search stopped"}
             else:
-                result = profile.dispatch(engine, name, args)
+                if name in ("run_family", "generate_family", "screen_families"):
+                    result = profile.experiment(engine, name, args, fingerprint, number)
+                else:
+                    result = profile.dispatch(engine, name, args)
                 cache[cid] = (fingerprint, result)
             if isinstance(result, dict) and "error" in result:
                 stats["tool_errors"] += 1
+            elif isinstance(result, dict) and result.get("status") in ("empty_experiment", "repeated_empty_experiment"):
+                stats["empty_experiments"] += 1
             else:
                 successes += 1
         except (ValueError, RecursionError) as exc:
@@ -169,7 +248,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     profile = Profile(engine)
     engine.files.json("agent/profile.json", {"sha256": profile.versions, "tools": profile.tools})
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
-             "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0, "token_usage": {}}
+             "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0,
+             "empty_experiments": 0, "token_usage": {}}
     for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
         stats["token_usage"][field] = {"known_sum": 0, "unknown_calls": 0}
     parent = engine.trace.event("harness_started", {}, stats)
@@ -196,7 +276,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             number = stats["llm_calls"] + 1
             messages, history = (hse_view(profile.messages, profile.tool_artifacts)
                                  if adapter.provider == "hse" else (list(profile.messages), None))
-            tools = profile.request_tools(adapter.provider)
+            tools = profile.request_tools(adapter.provider, engine)
             offered = {tool["function"]["name"] for tool in tools}
             max_tokens = cfg["max_tokens"]
             # A catalog selection needs only short arguments. Generated programs
@@ -204,7 +284,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             if adapter.provider == "hse" and not offered.intersection({"run_family", "generate_family", "register_contract"}):
                 max_tokens = min(512, max_tokens)
             request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": max_tokens,
-                       **adapter.request_options(), "tools": tools, "tool_choice": "auto",
+                       **adapter.request_options(), "tools": tools, "tool_choice": "required" if adapter.provider == "hse" else "auto",
                        "messages": messages}
             # Configuration credentials never enter the sandbox or model context.
             if sanitize(request, environment_secrets()) != request:
@@ -215,6 +295,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             now = time.time()
             meta = {"call_id": number, "retry_of": retry_of, "started_at": utc(now), "status": "started",
                     "model": adapter.model, "provider": provider.name, "usage": None}
+            if profile.focus is not None:
+                meta["reserved_target"] = profile.focus
             if history is not None:
                 meta["history"] = history
             event = engine.trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=parent)
@@ -263,6 +345,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 engine.files.json(folder / "metadata.json", meta)
                 engine.trace.event("llm_request_completed", meta, {"artifact": str(folder)}, started=now,
                                    kind="generation", usage=meta["usage"], parent_id=event)
+            previous_empty = stats["empty_experiments"]
             try:
                 calls = validate_turn(reply)
                 if sanitize([calls, reply.text], environment_secrets()) != [calls, reply.text]:
@@ -274,7 +357,9 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 profile.messages.append({"role": "user", "content": str(exc) + ". Use a declared native function."})
                 successful = 0
             engine.files.json("agent/messages.json", profile.messages)
-            bad_turns = 0 if successful else bad_turns + 1
+            # A valid experiment may produce only rejected inputs. Its
+            # observation guides the next turn; protocol errors are separate.
+            bad_turns = 0 if successful or stats["empty_experiments"] > previous_empty else bad_turns + 1
             if bad_turns >= 2:
                 reason = "tool_protocol_error"
                 break

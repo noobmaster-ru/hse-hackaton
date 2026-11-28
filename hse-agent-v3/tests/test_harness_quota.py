@@ -53,6 +53,7 @@ class HseRequestPolicy(unittest.TestCase):
         summary = run_agent(self.engine, max_calls=2, provider=provider, model_config=self.cfg)
         self.assertEqual(summary["stop_reason"], "complete")
         first, second = provider.requests
+        self.assertEqual([item["tool_choice"] for item in (first, second)], ["required", "required"])
         self.assertEqual([t["function"]["name"] for t in first["tools"]], ["screen_families"])
         self.assertEqual(first["max_tokens"], 512)
         self.assertIn("generate_family", [t["function"]["name"] for t in second["tools"]])

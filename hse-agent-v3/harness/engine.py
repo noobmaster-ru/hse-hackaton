@@ -9,6 +9,7 @@ import subprocess
 import time
 
 from agent_v3.sandbox import Docker, Failure
+from .coverage import record_metrics
 from .execution import classify, perform, prepare
 from .tools.experiments import experiment_tools
 
@@ -100,6 +101,8 @@ class ExperimentEngine:
                     row["evidence_status"] = "no_valid_reference" if row["reference_issues"] else "no_execution"
                     if row["reference_issues"]:
                         row["status"] = "inconclusive"
+                elif row.get("reference_disagreement"):
+                    row.update(status="inconclusive", evidence_status="reproduced_reference_disagreement")
                 elif row["unreproduced"]:
                     row.update(status="inconclusive", evidence_status="candidate_not_reproduced")
                 elif row["inconclusive"] and not row["matches"]:
@@ -229,14 +232,42 @@ class ExperimentEngine:
             return {"status": "inconclusive", "detail": f"reference/checker conflict: {check.get('detail','')}"}
         return None
 
+    def _prepare_pair(self, stack, target, directory):
+        box = self._box(stack, directory)
+        for role, program in (("reference", self.task.reference), ("submission", self._program(target))):
+            prepare(box, role, program, self.files, directory / role)
+        return box
+
+    def _replay_ambiguity(self, data, case_id, target, initial_ref, initial_sub):
+        directory = Path("diagnostics") / target / case_id
+        self.files.bytes(directory / "input.in", data)
+        summary = {"status": "not_reproduced", "case_id": case_id, "artifact": str(directory / "input.in"),
+                   "verification": str(directory / "summary.json")}
+        try:
+            with ExitStack() as stack:
+                box = self._prepare_pair(stack, target, directory / "build")
+                ref = self._run(box, None, data, directory / "reference", "diagnostic")
+                sub = self._run(box, target, data, directory / "submission", "diagnostic")
+                self.counts["diagnostic_replay_pairs"] += 1
+                decision = classify(self.contract, data, ref, sub)
+                summary["decision"] = decision
+                if (decision.get("ambiguity") and ref.stdout == initial_ref.stdout
+                        and sub.stdout == initial_sub.stdout):
+                    summary["status"] = "reproduced_reference_disagreement"
+        except (Failure, subprocess.SubprocessError, OSError) as exc:
+            if isinstance(exc, Failure) and exc.status == "wall_budget":
+                raise
+            summary["diagnostic"] = str(exc)
+        self.files.json(directory / "summary.json", summary)
+        self.trace.event("ambiguity_replayed", {"target": target, "id": case_id}, summary)
+        return summary
+
     def _verify(self, data, case_id, target, expected):
         repeats = 3 if expected == "time_limit" else max(1, self.config["verification"]["repetitions"])
         directory = Path("verification") / target / case_id
         report = {"expected": expected, "observed": [], "verified": False, "artifact": str(directory)}
         with ExitStack() as stack:
-            box = self._box(stack, directory / "build")
-            for role, program in (("reference", self.task.reference), ("submission", self._program(target))):
-                prepare(box, role, program, self.files, directory / "build" / role)
+            box = self._prepare_pair(stack, target, directory / "build")
             for i in range(1, repeats + 1):
                 root = directory / str(i)
                 self.files.bytes(root / "input.txt", data)
@@ -282,6 +313,11 @@ class ExperimentEngine:
                     if not result["outputs_equal_tokens"]:
                         row["ambiguous_disagreements"] = row.get("ambiguous_disagreements", 0) + 1
                         row.setdefault("first_ambiguous_disagreement", str(directory / "comparison.json"))
+                        if "reference_disagreement" not in row:
+                            replay = self._replay_ambiguity(data, case_id, target, ref, sub)
+                            result["diagnostic_replay"] = replay
+                            if replay["status"] == "reproduced_reference_disagreement":
+                                row["reference_disagreement"] = replay
             if result["status"] in FINDINGS and (expected is None or expected == result["status"]):
                 self.files.bytes(directory / "candidate.in", data)
                 try:
@@ -376,6 +412,8 @@ class ExperimentEngine:
         candidates = (s.encode() for s in inputs) if family == "explicit" else self.contract.generate(family, seed, count, scale)
         before = {key for key, val in self.solutions.items() if val["status"] == "verified"}
         observations, rejected = [], []
+        coverage = {"measured_inputs": 0, "ranges": {}}
+        measure = getattr(self.contract, "input_metrics", None)
         duplicates = 0
         for data in islice(candidates, count):
             if time.monotonic() >= self.deadline:
@@ -388,9 +426,12 @@ class ExperimentEngine:
                 rejected.append(str(exc))
                 self.counts["invalid_inputs"] += 1
                 continue
+            executed = self.counts["search_submission_executions"]
             case_id, fresh = self._evaluate(data, campaign, target)
             if fresh:
                 observations.append(case_id)
+                if measure and self.counts["search_submission_executions"] > executed:
+                    record_metrics(coverage, measure(data))
             else:
                 duplicates += 1
         after = [k for k,v in self.solutions.items() if v["status"] == "verified" and k not in before]
@@ -403,6 +444,8 @@ class ExperimentEngine:
                   "invalid": len(rejected), "invalid_example": next(iter(rejected), None),
                   "verified": after, "open": [k for k,v in self.solutions.items() if v["status"] == "open"],
                   "observation_ids": observations, "shared_remaining": self._remaining(None)}
+        if coverage["measured_inputs"]:
+            result["coverage"] = coverage
         if observations:
             selected = observations[-1]
             selected_target = next((sid for sid in self.solutions if sid in self.matrix[selected]), None)

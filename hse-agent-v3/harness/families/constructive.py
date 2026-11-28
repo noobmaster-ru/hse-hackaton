@@ -1,5 +1,6 @@
 """Constructive tasks: replay a navigation trace or validate a tournament table."""
 from bisect import bisect_left
+from collections import Counter
 from heapq import heappop, heappush
 import re
 from .common import Contract, encode, numbers, require, rows
@@ -15,6 +16,16 @@ def manager_input(raw):
     k, = numbers(lines[-2], 1, 1, 10)
     targets = tuple(n - 1 for n in numbers(lines[-1], k, 1, n))
     return names, targets
+
+
+def manager_metrics(case):
+    names, _ = case
+    metrics = {"files": len(names), "max_name_length": max(map(len, names)),
+               "file_pairs": len(names) * (len(names) - 1) // 2}
+    for length in (1, 8, 64, 512):
+        groups = Counter(name[:length] for name in names if len(name) >= length)
+        metrics[f"pairs_lcp_at_least_{length}"] = sum(n * (n - 1) // 2 for n in groups.values())
+    return metrics
 
 
 def replay(case, raw):
@@ -200,7 +211,8 @@ MANAGER = Contract("File manager", "replay each block; match minimal cost for ea
     manager_input, manager_family, replay, optimal_routes,
     ((FILE_CONTROL, b"2\nup\nup\n", b"2\nup\ndown\n"),
      (FILE_CONTROL, b"2\nAlt\nc\n", b"1\ndown\n")),
-    group_sizes={"rotated_pair_sweep": PAIR_SWEEP_CASES, "prefix_cost_crossover": 3})
+    group_sizes={"rotated_pair_sweep": PAIR_SWEEP_CASES, "prefix_cost_crossover": 3},
+    measure=manager_metrics)
 
 
 def scores_input(raw):

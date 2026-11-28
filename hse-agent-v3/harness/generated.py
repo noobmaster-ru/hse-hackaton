@@ -126,6 +126,14 @@ class ExperimentTools:
     def frozen(self):
         return bool(self.engine.checked and self.engine.checked.get("ok") or self.engine.cases)
 
+    def untested_catalog_families(self):
+        if not self.catalog_only or not self.previous_coverage or self.engine.shared:
+            return []
+        tested = {name for stage in self.previous_coverage
+                  for name, facts in stage.get("families", {}).items()
+                  if facts.get("executed_inputs", 0) > 0}
+        return [name for name in self.engine.contract.describe()["families"] if name not in tested]
+
     @property
     def context(self):
         result = self.engine.context
@@ -133,11 +141,30 @@ class ExperimentTools:
             result["previous_coverage"] = self.previous_coverage
         if self.catalog_only:
             result["experiment"] = "Black-box mathematical coverage: use screen_families to test named families, scales and seeds."
+            untested = self.untested_catalog_families()
+            if untested:
+                result["default_first_screen_families"] = untested
         return result
 
     @property
     def complete(self):
         return self.engine.complete or (self.catalog_only and self.engine.shared >= self.engine.max_shared)
+
+    @property
+    def shared_cases_remaining(self):
+        return self.engine.max_shared - self.engine.shared
+
+    @property
+    def targets_after_screen(self):
+        if self.catalog_only or self.engine.shared == 0:
+            return []
+        return [sid for sid, row in self.engine.solutions.items() if row["status"] == "open"
+                and self.engine.target_counts[sid] < self.engine.target_limits[sid]]
+
+    @property
+    def reducible_cases(self):
+        return {sid: row["case_id"] for sid, row in self.engine.solutions.items()
+                if row["status"] == "verified" and self.engine.target_counts[sid] < self.engine.target_limits[sid]}
 
     @property
     def tools(self):
@@ -149,6 +176,10 @@ class ExperimentTools:
     def dispatch(self, name, arguments):
         if self.catalog_only and name not in CATALOG_TOOLS:
             return {"error": "Select a registered mathematical family with screen_families"}
+        if name == "screen_families" and "families" not in arguments:
+            untested = self.untested_catalog_families()
+            if untested:
+                arguments = {**arguments, "families": untested}
         if name not in ("generate_family", "register_contract"):
             return self.engine.dispatch(name, arguments)
         try:
@@ -175,9 +206,21 @@ class ExperimentTools:
             count, seed = arguments["count"], arguments["seed"]
             if type(count) != int or not 1 <= count <= 50 or type(seed) != int:
                 raise HelperError("Expected an integer seed and 1..50 inputs")
+            source = arguments["source"]
+            if isinstance(source, str) and len(source) <= 80:
+                source_name = source.strip()
+                if source_name in self.engine.contract.describe()["families"]:
+                    params = {"family": source_name, "seed": seed, "count": count}
+                    if "target" in arguments:
+                        params["target"] = arguments["target"]
+                    result = self.engine.dispatch("run_family", params)
+                    return {**result, "resolved_family": source_name}
+                if source_name.startswith("case-") and source_name[5:].isdigit():
+                    return {"error": "source refers to an observation. To inspect it, use inspect_observation. "
+                                     "For a new input, use run_family or supply Python defining generate(seed, count)."}
             with ExitStack() as stack:
                 helper = Helper(stack, self.settings, self.files, self.deadline,
-                                arguments["source"], "generate", self.factory)
+                                source, "generate", self.factory)
                 values = helper(seed, count)
             if not isinstance(values, list) or not 1 <= len(values) <= count or not all(isinstance(x, str) for x in values):
                 raise HelperError("Expected a bounded list of input strings")

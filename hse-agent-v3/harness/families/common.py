@@ -63,6 +63,7 @@ class Contract:
     expected: Callable
     examples: tuple
     group_sizes: dict = field(default_factory=dict)
+    measure: Callable | None = None
 
     def describe(self):
         return {"name": self.name, "output": self.output, "families": dict(self.families)}
@@ -73,6 +74,9 @@ class Contract:
 
     def validate(self, data):
         self._parsed(data)
+
+    def input_metrics(self, data):
+        return self.measure(self._parsed(data)) if self.measure else {}
 
     def generate(self, family, seed, count, scale=1):
         require(family in self.families, f"unknown family: {family}")
