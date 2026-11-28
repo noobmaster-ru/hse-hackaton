@@ -1,1 +1,0 @@
-"""Single-proposal countertest pipeline."""
