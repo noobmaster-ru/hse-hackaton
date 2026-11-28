@@ -11,6 +11,22 @@ from tests.test_harness_agent import QueueProvider, answer, call, request_state
 
 
 class SessionProtocol(unittest.TestCase):
+    def test_duplicate_with_pending_uses_next_request_for_verification(self):
+        from harness.runtime.openrouter import Reply
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            _, tools = new_session(Path(tmp), stack)
+            def check(request):
+                self.assertEqual(request_state(request)["remaining_physical_requests"], 2)
+                self.assertEqual(request["tool_choice"], {"type": "function", "function": {"name": "verify_candidates"}})
+                return answer(call("check-pending", "verify_candidates", {"python_code": CHECKER}))
+            provider = QueueProvider(answer(call("observe", "test_input", {"stdin": "ab\n"})),
+                                     answer(call("same-input", "test_input", {"stdin": "ab\n"})),
+                                     check, Reply("Done.", {}, finish_reason="stop"))
+            stats = run_agent(tools, max_calls=4, provider=provider,
+                              model_config={"request_interval_seconds": 0, "max_wall_seconds": 5})
+            self.assertEqual(stats["llm_calls"], 4)
+            self.assertEqual(provider.requests[-1]["tool_choice"], "auto")
+
     def test_generator_error_alternative_answer_and_true_wrong_answer(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -52,7 +68,7 @@ class SessionProtocol(unittest.TestCase):
                 answer(call("early", "run_generator", generate)),
                 answer(call("invalid", "test_input", {"stdin": 42})),
                 answer(call("second", "test_input", {"stdin": "aa\n"})),
-                answer(call("no-cases", "run_generator", generate)),
+                answer(call("no-cases", "run_generator", {**generate, "seed": 1})),
                 verify,
             )
             summary = run_agent(tools, provider=provider, max_calls=5,

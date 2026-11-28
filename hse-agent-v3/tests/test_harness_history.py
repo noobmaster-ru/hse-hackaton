@@ -4,13 +4,35 @@ import tempfile
 import unittest
 
 from harness.agent import run_agent
-from harness.history import HISTORY_BYTES, hse_view, wire_size
+from harness.history import HISTORY_BYTES, hse_view, request_view, wire_size
 from harness.runtime.openrouter import ProviderError
 from harness.runtime.providers import HSE
 from tests.test_harness_agent import Engine, QueueProvider, answer, call, request_state
 
 
 class HistoryTests(unittest.TestCase):
+    def test_wire_omits_only_old_fully_repeated_search_turns(self):
+        initial = [{"role": "system", "content": "rules"}, {"role": "user", "content": '{"statement":"task"}'}]
+        transcript = list(initial)
+        for index, statuses in enumerate((["ok"], ["duplicate_input"], ["duplicate_generator", "ok"],
+                                          ["no_new_inputs"], ["duplicate_input"])):
+            calls = [call(f"{index}-{i}", "test_input", {"stdin": "x"}) for i in range(len(statuses))]
+            transcript.append({"role": "assistant", "tool_calls": calls, "content": None})
+            for req, status in zip(calls, statuses):
+                transcript.append({"role": "tool", "tool_call_id": req["id"],
+                                   "content": json.dumps({"status": status, "state": {"pending_count": 0}})})
+        original = json.dumps(transcript)
+        for route in ("hse", "openrouter"):
+            with self.subTest(route=route):
+                wire, info = request_view(transcript, {"pending_count": 0}, route)
+                self.assertEqual(info["omitted_duplicate_groups"], 1)
+                self.assertTrue(info["last_search_without_progress"])
+                self.assertEqual([m["tool_call_id"] for m in wire if m["role"] == "tool"],
+                                 ["0-0", "2-0", "2-1", "3-0", "4-0"])
+                self.assertEqual(wire[-1]["role"], "user")
+                self.assertIn("zero inputs", wire[-1]["content"])
+        self.assertEqual(json.dumps(transcript), original)
+
     def test_digest_and_complete_multitool_groups(self):
         messages = [{"role": "system", "content": "system"}, {"role": "user", "content": "full source"}]
         for n in range(15):

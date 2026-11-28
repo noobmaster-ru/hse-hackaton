@@ -167,6 +167,7 @@ class ExperimentTools:
         self.helpers = ExitStack()
         self.checker_stack = self.helpers.enter_context(ExitStack())
         self.checker = None
+        self.completed_generators = {}
         self.call_origin = None
 
     @property
@@ -286,22 +287,37 @@ class ExperimentTools:
                 raise HelperError(f"Unknown tool {name}")
             if name == "verify_candidates":
                 return self.verify_candidates(arguments)
-            if self.engine.remaining_cases <= 0:
-                return self.engine.summary("case_budget_exhausted")
             if name == "test_input":
                 return self.engine.test_inputs([arguments["stdin"]], detailed=True)
-            if self.engine.complete:
-                return self.engine.summary(status=self.engine.stop_reason)
-            seed, count = arguments["seed"], arguments["count"]
-            with ExitStack() as stack:
-                helper = Helper(stack, arguments["python_code"], ["generate"], **self.helper_settings(),
-                                parameters={"seed": seed, "count": count})
-                values = helper("generate", seed, count)
-            if type(values) is not list or len(values) > count or any(type(s) is not str for s in values):
-                raise HelperError("Expected a list of at most count complete input strings")
-            self.engine.call_origin = {**(self.call_origin or {}),
-                                       "generator_manifest": str(helper.directory / "manifest.json")}
-            return {**self.engine.test_inputs(values), "requested": count, "returned": len(values)}
+            return self.run_generator(arguments["python_code"], arguments["seed"], arguments["count"])
         except (ValueError, RecursionError) as exc:
             self.engine.counts["argument_errors"] += 1
             return self.engine.summary(status="invalid_request", error=str(exc))
+
+    def run_generator(self, source, seed, count):
+        # Only the identity and size of a fully processed deterministic series are task-local.
+        key = (sha256(source.encode("utf-8")).digest(), seed, count)
+        if key in self.completed_generators:
+            call, previous_returned = self.completed_generators[key]
+            self.engine.counts["suppressed_generator_calls"] += 1
+            self.engine.counts["known_inputs_skipped"] += previous_returned
+            self.files.json("progress.json", self.engine.report())
+            return self.engine.summary("duplicate_generator", repeat_of_call=call, requested=count, returned=0,
+                                       previous_returned=previous_returned, known_inputs_skipped=previous_returned)
+        if self.engine.remaining_cases <= 0:
+            return self.engine.summary("case_budget_exhausted")
+        if self.engine.complete:
+            return self.engine.summary(status=self.engine.stop_reason)
+        with ExitStack() as stack:
+            helper = Helper(stack, source, ["generate"], **self.helper_settings(), parameters={"seed": seed, "count": count})
+            values = helper("generate", seed, count)
+        if type(values) is not list or len(values) > count or any(type(s) is not str for s in values):
+            raise HelperError("Expected a list of at most count complete input strings")
+        self.engine.call_origin = {**(self.call_origin or {}), "generator_manifest": str(helper.directory / "manifest.json")}
+        result = self.engine.test_inputs(values)
+        returned = len(values)
+        if result["status"] == "ok" and result["tested"] + result.get("duplicates", 0) == returned:
+            self.completed_generators[key] = ((self.call_origin or {}).get("call_id"), returned)
+            if result["tested"] == 0:
+                result.update(status="no_new_inputs", detail="No new input was executed.")
+        return {**result, "requested": count, "returned": returned}

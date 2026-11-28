@@ -118,19 +118,20 @@ class ToolsTest(unittest.TestCase):
             self.box.result = malformed
             self.assertIn("list", self.generate()["error"])
         self.box.result = []
-        self.assertEqual(self.generate()["tested"], 0)
+        empty = self.generate()
+        self.assertEqual((empty["tested"], empty["status"], empty["returned"]), (0, "no_new_inputs", 0))
         self.tools.call_origin = {"call_id": 3, "tool_call_id": "gen"}
         self.box.result = ["x\r\n"]
-        self.assertEqual(self.generate()["tested"], 1)
+        self.assertEqual(self.generate(seed=5)["tested"], 1)
         path = self.root / self.engine.call_origin["generator_manifest"]
         data = json.loads(path.read_bytes())
         self.assertEqual(data["sha256"], sha256(GENERATOR.encode()).hexdigest())
-        self.assertEqual(data["parameters"], {"seed": 4, "count": 2})
+        self.assertEqual(data["parameters"], {"seed": 5, "count": 2})
         self.assertEqual(data["origin"], self.tools.call_origin)
         self.assertEqual((path.parent / "source.py").read_bytes(), GENERATOR.encode())
         self.assertEqual(json.loads((path.parent / "1/stdout").read_bytes()), self.engine.observed)
         self.assertEqual((path.parent / "1/stderr").read_bytes(), b"helper stderr")
-        self.assertEqual(self.box.messages[-1], ("generate", [4, 2]))
+        self.assertEqual(self.box.messages[-1], ("generate", [5, 2]))
         self.assertEqual(self.engine.counts["helper_executions"], 6)
 
     def test_truncated_json_and_incomplete_capture_are_not_results(self):
@@ -244,6 +245,78 @@ class ToolsTest(unittest.TestCase):
         self.assertTrue(all(r["status"] == "inconclusive" and "checker_error" not in r for r in result["results"]))
         self.assertTrue(result["state"]["checker_ready"])
         self.assertEqual(self.engine.counts["verification_pairs"], 0)
+
+    def test_repeat_series_skips_helper_and_uses_current_pending_state(self):
+        self.letter_experiment(max_cases=2)
+        self.box.result = ["a", "b"]
+        self.tools.call_origin = {"call_id": 3, "tool_call_id": "first"}
+        first = self.generate()
+        self.assertEqual((first["status"], first["tested"], first["returned"]), ("ok", 2, 2))
+        self.assertEqual(self.engine.counts["helper_executions"], 1)
+        self.tools.call_origin = {"call_id": 4, "tool_call_id": "check"}
+        self.verify(candidate_ids=["candidate-0002"], python_code=CHECKER)
+        counts = self.engine.counts.copy()
+        self.tools.call_origin = {"call_id": 5, "tool_call_id": "again"}
+        repeat = self.generate()
+        self.assertEqual((repeat["status"], repeat["repeat_of_call"], repeat["requested"], repeat["returned"],
+                          repeat["previous_returned"], repeat["tested"], repeat["duplicates"]),
+                         ("duplicate_generator", 3, 2, 0, 2, 0, 0))
+        self.assertIn("variant-2", repeat["state"]["verified_targets"])
+        self.assertEqual(repeat["state"]["remaining_cases"], 0)
+        self.assertGreater(repeat["state"]["pending_count"], 0)
+        for key in ("helper_executions", "search_reference_executions", "search_submission_executions"):
+            self.assertEqual(self.engine.counts[key], counts[key])
+        self.assertEqual(self.engine.counts["suppressed_generator_calls"], 1)
+        self.assertEqual(self.engine.counts["known_inputs_skipped"], 2)
+        self.assertEqual(self.generate(seed=8)["status"], "case_budget_exhausted")
+
+    def test_direct_repeat_and_distinct_generator_arguments(self):
+        self.letter_experiment(max_cases=6)
+        self.tools.dispatch("test_input", {"stdin": "x"})
+        duplicate = self.tools.dispatch("test_input", {"stdin": "x"})
+        self.assertEqual((duplicate["status"], duplicate["case_id"], duplicate["tested"], duplicate["duplicates"]),
+                         ("duplicate_input", "case-0001", 0, 1))
+        self.assertNotIn("observation", duplicate)
+        self.assertGreater(duplicate["state"]["pending_count"], 0)
+        self.box.result = ["x"]
+        for options in ({}, {"seed": 5}, {"count": 1}, {"python_code": GENERATOR+"\n"}):
+            no_new = self.generate(**options)
+            self.assertEqual((no_new["status"], no_new["tested"], no_new["returned"], no_new["duplicates"]),
+                             ("no_new_inputs", 0, 1, 1))
+        self.assertEqual(self.engine.counts["helper_executions"], 4)
+        self.assertEqual(self.engine.counts["search_reference_executions"], 1)
+        self.assertEqual(self.engine.counts["known_inputs_skipped"], 5)
+        self.assertEqual(self.engine.counts["suppressed_generator_calls"], 0)
+        # Search evidence and series identities start fresh, even for the same task and source.
+        self.root = self.root / "another-task"
+        self.root.mkdir()
+        self.letter_experiment()
+        fresh = self.generate()
+        self.assertEqual((fresh["status"], fresh["tested"], self.engine.counts["helper_executions"]), ("ok", 1, 1))
+
+    def test_failed_and_partially_rejected_series_remain_retryable(self):
+        self.letter_experiment(max_cases=4)
+        self.box.overrides["generate"] = Execution("runtime_error", stderr=b"synthetic failure")
+        self.assertEqual(self.generate()["status"], "invalid_request")
+        self.box.overrides.clear()
+        self.engine.config["sandbox"]["max_input_bytes"] = 2
+        self.box.result = ["x", "oversized"]
+        result = self.generate()
+        self.assertEqual((result["status"], result["tested"]), ("invalid_request", 1))
+        retry = self.generate()
+        self.assertEqual((retry["status"], retry["tested"], retry["duplicates"]), ("invalid_request", 0, 1))
+        self.assertEqual(self.engine.counts["helper_executions"], 3)
+        self.assertEqual(self.engine.counts["suppressed_generator_calls"], 0)
+
+    def test_empty_successful_series_has_zero_known_rows_when_suppressed(self):
+        self.letter_experiment()
+        self.box.result = []
+        first = self.generate()
+        repeat = self.generate()
+        self.assertEqual((first["status"], first["requested"], first["returned"], first["duplicates"]),
+                         ("no_new_inputs", 2, 0, 0))
+        self.assertEqual((repeat["status"], repeat["known_inputs_skipped"]), ("duplicate_generator", 0))
+        self.assertEqual(self.engine.counts["helper_executions"], 1)
 
     def test_invalid_validator_and_comparator_types_are_inconclusive(self):
         self.letter_experiment()

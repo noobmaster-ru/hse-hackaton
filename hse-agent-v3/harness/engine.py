@@ -278,7 +278,7 @@ class ExperimentEngine:
         return obs
 
     def test_inputs(self, inputs, *, detailed=False):
-        if self.remaining_cases <= 0:
+        if self.remaining_cases <= 0 and not detailed:
             return self.summary("case_budget_exhausted")
         observations = []
         duplicates = 0
@@ -297,6 +297,7 @@ class ExperimentEngine:
             if digest in self.by_digest:
                 duplicates += 1
                 self.counts["duplicates"] += 1
+                self.counts["known_inputs_skipped"] += 1
                 last = self.cases[self.by_digest[digest]]
                 continue
             if self.remaining_cases <= 0 or not self.open_targets:
@@ -306,8 +307,16 @@ class ExperimentEngine:
                 origin = {**origin, "generator_index": index}
             last = self._test(data, digest, origin)
             observations.append(last)
+        if detailed and not observations and not errors:
+            if duplicates:
+                result = self.summary("duplicate_input", case_id=last["id"], duplicates=duplicates,
+                                      known_inputs_skipped=duplicates)
+                self.files.json("progress.json", self.report())
+                return result
+            if self.remaining_cases <= 0:
+                return self.summary("case_budget_exhausted")
         stats = summarize(observations)
-        result = self.summary(tested=len(observations), duplicates=duplicates,
+        result = self.summary(tested=len(observations), duplicates=duplicates, known_inputs_skipped=duplicates,
                               reference_issues=sum(obs["reference_issue"] for obs in observations),
                               **{k: dict(list(v.items())[:PREVIEW_TARGETS]) for k, v in stats.items()},
                               previews_truncated=len(self.aliases) > PREVIEW_TARGETS)

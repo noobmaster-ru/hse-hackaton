@@ -217,6 +217,7 @@ class EngineTest(unittest.TestCase):
             return Execution("success", data)
         engine = self.start(measured)
         engine.test_inputs(["22"])
+        self.assertEqual(engine.test_inputs(["22"], detailed=True)["status"], "duplicate_input")
         self.assertEqual(self.verify(engine)["observed"], ["time_limit"]*3)
         self.assertEqual(self.verify(engine, numeric, "candidate-0002")["observed"],
                          ["runtime_error"])

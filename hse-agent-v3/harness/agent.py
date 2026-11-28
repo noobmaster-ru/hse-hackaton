@@ -173,7 +173,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             state = session_state(engine, max_calls - stats["llm_calls"], deadline)
             messages, history = request_view(transcript, state, adapter.provider)
             choice = "auto"
-            if number == max_calls and state["pending_count"] and "verify_candidates" in offered:
+            if (state["pending_count"] and "verify_candidates" in offered
+                    and (number == max_calls or history["last_search_without_progress"])):
                 choice = {"type": "function", "function": {"name": "verify_candidates"}}
             request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
                        **adapter.request_options(), "tools": tools, "tool_choice": choice,
