@@ -102,7 +102,7 @@ class ExperimentEngine:
                     row["evidence_status"] = "no_confirmed_discrepancy"
         return {"problem_id": self.task.problem_id, "solutions": rows,
                 "shared_inputs": self.shared, "shared_tested": self.shared_tested,
-                "target_inputs": dict(self.target_counts),
+                "target_inputs": {sid: self.target_counts[sid] for sid in rows if sid in self.target_counts},
                 "unique_inputs": len(self.cases), "counts": dict(self.counts),
                 "reference_executions": self.counts["search_reference_executions"],
                 "submission_executions": self.counts["search_submission_executions"],

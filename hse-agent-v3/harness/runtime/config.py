@@ -44,6 +44,4 @@ def configuration(path, *, harness=False, llm=None):
         raise ValueError("unknown harness provider/model pair")
     if not harness and route != LLM_PROFILES["openrouter-coder-next"]:
         raise ValueError("expected OpenRouter qwen/qwen3-coder-next")
-    if defaults["verification"]["comparison"] != "exact":
-        raise ValueError("expected exact comparison")
     return defaults

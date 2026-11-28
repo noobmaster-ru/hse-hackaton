@@ -8,18 +8,8 @@
     "retry_limit": 2,
     "request_interval_seconds": 2
   },
-  "generators": {
-    "logic": {
-      "enabled": true,
-      "max_attempts": 5,
-      "max_llm_calls": 15,
-      "max_wall_seconds": 600
-    }
-  },
   "sandbox": {
     "image": "hse-agent-v3:1",
-    "default_time_limit_seconds": 2,
-    "default_memory_limit_mib": 256,
     "wall_timeout_seconds": 10,
     "max_input_bytes": 10000000,
     "max_stdout_bytes": 10000000,
@@ -29,18 +19,10 @@
     "build_seconds": 60,
     "build_memory_mib": 768
   },
-  "history": {
-    "max_input_preview_bytes": 8192,
-    "max_stdout_preview_bytes": 8192,
-    "max_stderr_preview_bytes": 4096
-  },
   "verification": {
-    "enabled": true,
-    "repetitions": 1,
-    "comparison": "exact"
+    "repetitions": 1
   },
   "tracking": {
-    "runs_directory": "runs",
     "langfuse": {
       "enabled": false,
       "base_url": "http://127.0.0.1:3137",

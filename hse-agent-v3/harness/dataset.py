@@ -4,7 +4,7 @@ from hashlib import sha256
 import re
 
 from harness.runtime.limits import limit
-from harness.runtime.trace import environment_secrets
+from harness.runtime.trace import DatasetID, environment_secrets, sanitize
 
 
 def read_text_bytes(path):
@@ -43,8 +43,8 @@ class TaskSet:
 
     @classmethod
     def load(cls, directory, config, selected=None):
-        pid = directory.name
-        if directory.is_symlink() or not re.fullmatch(r"[A-Za-z0-9_-]+", pid):
+        pid = DatasetID(directory.name)
+        if directory.is_symlink() or not re.fullmatch(r"[A-Za-z0-9_-]+", pid) or sanitize(pid, environment_secrets()) != pid:
             raise ValueError("Expected an alphanumeric problem directory")
         raw = read_text_bytes(directory / "statement.md")
         references = list(directory.glob(f"{pid}-correct.*"))
@@ -59,7 +59,9 @@ class TaskSet:
                 continue
             if not re.fullmatch(re.escape(pid) + r"-[A-Za-z0-9_-]+", p.stem) or p.stem in variants:
                 raise ValueError(f"Ambiguous submission name {p.name}")
-            variants[p.stem] = Program.load(p)
+            if sanitize(p.stem, environment_secrets()) != p.stem:
+                raise ValueError("Credential in submission ID")
+            variants[DatasetID(p.stem)] = Program.load(p)
         if wanted is not None and wanted != set(variants):
             raise ValueError(f"Unknown submissions in task {pid}: {sorted(wanted - set(variants))}")
         if not variants:

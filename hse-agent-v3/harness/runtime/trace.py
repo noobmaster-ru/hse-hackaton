@@ -41,9 +41,14 @@ def utc(epoch):
     return datetime.fromtimestamp(epoch, timezone.utc).isoformat(timespec="microseconds")
 
 
+class DatasetID(str):
+    """A directory or program label used as a map key, even when named 'token'."""
+
+
 def sanitize(data, secrets):
     if isinstance(data, dict):
-        return {str(key): "[redacted]" if str(key).lower() in PRIVATE_FIELDS
+        return {key if isinstance(key, DatasetID) else str(key):
+                "[redacted]" if not isinstance(key, DatasetID) and str(key).lower() in PRIVATE_FIELDS
                 else sanitize(value, secrets) for key, value in data.items()}
     if isinstance(data, (tuple, list)):
         return [sanitize(value, secrets) for value in data]
