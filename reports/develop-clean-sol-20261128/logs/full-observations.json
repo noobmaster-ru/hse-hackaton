@@ -1,0 +1,160 @@
+{
+  "1": {
+    "class_counts": {
+      "wrong_answer": 2
+    },
+    "raw_observations": 2,
+    "raw_pairs": 2,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "locally_verified_under_generated_check": 2
+    },
+    "tool_error_categories": {}
+  },
+  "10": {
+    "class_counts": {
+      "wrong_answer": 34
+    },
+    "raw_observations": 34,
+    "raw_pairs": 5,
+    "identical_tokens_different_bytes": 26,
+    "pairs_with_token_equal_example": 2,
+    "attempted_verification_pairs": 5,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "semantic_match": 3,
+      "locally_verified_under_generated_check": 4
+    },
+    "tool_error_categories": {}
+  },
+  "2": {
+    "class_counts": {
+      "wrong_answer": 68,
+      "time_limit": 2
+    },
+    "raw_observations": 70,
+    "raw_pairs": 5,
+    "identical_tokens_different_bytes": 36,
+    "pairs_with_token_equal_example": 4,
+    "attempted_verification_pairs": 0,
+    "raw_pairs_never_verified_by_tool": 5,
+    "verification_attempts": {},
+    "tool_error_categories": {}
+  },
+  "3": {
+    "class_counts": {
+      "wrong_answer": 3
+    },
+    "raw_observations": 3,
+    "raw_pairs": 2,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "semantic_match": 3
+    },
+    "tool_error_categories": {}
+  },
+  "4": {
+    "class_counts": {
+      "runtime_error": 1,
+      "wrong_answer": 2
+    },
+    "raw_observations": 3,
+    "raw_pairs": 3,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 1,
+    "verification_attempts": {
+      "locally_verified_under_generated_check": 8
+    },
+    "tool_error_categories": {}
+  },
+  "5": {
+    "class_counts": {
+      "wrong_answer": 3
+    },
+    "raw_observations": 3,
+    "raw_pairs": 2,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "locally_verified_under_generated_check": 3
+    },
+    "tool_error_categories": {}
+  },
+  "6": {
+    "class_counts": {
+      "wrong_answer": 10
+    },
+    "raw_observations": 10,
+    "raw_pairs": 2,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "locally_verified_under_generated_check": 1,
+      "semantic_match": 1
+    },
+    "tool_error_categories": {}
+  },
+  "7": {
+    "class_counts": {
+      "wrong_answer": 80
+    },
+    "raw_observations": 80,
+    "raw_pairs": 5,
+    "identical_tokens_different_bytes": 54,
+    "pairs_with_token_equal_example": 5,
+    "attempted_verification_pairs": 3,
+    "raw_pairs_never_verified_by_tool": 2,
+    "verification_attempts": {
+      "semantic_match": 4,
+      "locally_verified_under_generated_check": 1
+    },
+    "tool_error_categories": {}
+  },
+  "8": {
+    "class_counts": {
+      "wrong_answer": 22
+    },
+    "raw_observations": 22,
+    "raw_pairs": 2,
+    "identical_tokens_different_bytes": 21,
+    "pairs_with_token_equal_example": 1,
+    "attempted_verification_pairs": 2,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "semantic_match": 1,
+      "locally_verified_under_generated_check": 4
+    },
+    "tool_error_categories": {}
+  },
+  "9": {
+    "class_counts": {
+      "wrong_answer": 1
+    },
+    "raw_observations": 1,
+    "raw_pairs": 1,
+    "identical_tokens_different_bytes": 0,
+    "pairs_with_token_equal_example": 0,
+    "attempted_verification_pairs": 1,
+    "raw_pairs_never_verified_by_tool": 0,
+    "verification_attempts": {
+      "locally_verified_under_generated_check": 1
+    },
+    "tool_error_categories": {
+      "limit": 2,
+      "helper": 1,
+      "other": 1
+    }
+  }
+}

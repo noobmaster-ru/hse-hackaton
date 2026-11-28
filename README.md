@@ -5,5 +5,6 @@
 - [Запуск и формат датасета](hse-agent-v3/README.md)
 - [Агентный цикл и три инструмента](hse-agent-v3/docs/ARCHITECTURE.md)
 - [Метрики, свидетельства и аудит](hse-agent-v3/docs/EXPERIMENTS.md)
+- [Результаты основного прогона на 50 парах и логи](reports/develop-clean-sol-20261128/README.md)
 - [Отчёт о предыдущей версии](REFACTOR_REPORT.md)
 - [Развёртывание Langfuse](deploy/README.md)

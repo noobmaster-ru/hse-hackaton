@@ -1,0 +1,3 @@
+{"task": "digits", "case_id": "case-0001", "candidate_id": "candidate-0001", "target": "digits-a", "status": "locally_verified_under_generated_check", "verified": true, "expected": "wrong_answer", "observed": ["wrong_answer"]}
+{"task": "neighbors", "case_id": "case-0001", "candidate_id": "candidate-0001", "target": "neighbors-a", "status": "locally_verified_under_generated_check", "verified": true, "expected": "wrong_answer", "observed": ["wrong_answer"]}
+{"task": "neighbors", "case_id": "case-0001", "candidate_id": "candidate-0002", "target": "neighbors-b", "status": "locally_verified_under_generated_check", "verified": true, "expected": "wrong_answer", "observed": ["wrong_answer"]}

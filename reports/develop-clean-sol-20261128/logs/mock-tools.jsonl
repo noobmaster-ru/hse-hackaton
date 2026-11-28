@@ -1,0 +1,5 @@
+{"call_id": 1, "name": "run_generator", "tool_call_id": "malformed", "status": "invalid_request", "tested": 0, "open_targets": ["variant-1", "variant-2"], "verified_targets": []}
+{"call_id": 2, "name": "test_input", "tool_call_id": "direct", "status": "ok", "tested": 1, "open_targets": ["variant-1", "variant-2"], "verified_targets": []}
+{"call_id": 3, "name": "verify_candidate", "tool_call_id": "verify-direct", "status": "semantic_match", "tested": 0, "open_targets": ["variant-1", "variant-2"], "verified_targets": []}
+{"call_id": 4, "name": "run_generator", "tool_call_id": "generated", "status": "ok", "tested": 1, "open_targets": ["variant-1", "variant-2"], "verified_targets": []}
+{"call_id": 5, "name": "verify_candidate", "tool_call_id": "verify-generated", "status": "locally_verified_under_generated_check", "tested": 0, "open_targets": ["variant-2"], "verified_targets": ["variant-1"]}

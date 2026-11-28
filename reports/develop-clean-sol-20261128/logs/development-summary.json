@@ -1,0 +1,146 @@
+{
+  "format": "minimal-harness/2",
+  "run_id": "f498465df01d45d7b6446df4e98c8bcc",
+  "started_at": "2026-11-28T17:54:26.079821+00:00",
+  "finished_at": "2026-11-28T17:56:33.421814+00:00",
+  "status": "inconclusive",
+  "stop_reason": "inventory_processed",
+  "source_sha256": "502e2ed573472a78615f4f914d7ebb64e76d00d556da90b0a0d642a924199004",
+  "config_sha256": "4e4e2e013fc8af64d52903ee7b84f83496354ace749d053ee726c12c50ed199b",
+  "provider": "openrouter",
+  "model": "qwen/qwen3-coder-next",
+  "route": "openrouter-coder-next",
+  "budgets": {
+    "max_calls": 10,
+    "max_cases_per_task": 450,
+    "task_seconds": 600
+  },
+  "planned_pairs": 5,
+  "processed_pairs": 5,
+  "executed_pairs": 5,
+  "raw_candidate_pairs": 2,
+  "locally_verified_pairs": 0,
+  "externally_verified_pairs": null,
+  "unique_inputs": 100,
+  "tasks_reaching_search": 1,
+  "reference_executions": 100,
+  "submission_executions": 500,
+  "helper_executions": 8,
+  "verification_pairs": 2,
+  "milestones": {
+    "first_input": {
+      "task": "1",
+      "elapsed_seconds": 4.780287623987533,
+      "physical_calls": 1
+    },
+    "first_candidate": {
+      "task": "1",
+      "elapsed_seconds": 5.230115388054401,
+      "physical_calls": 1
+    },
+    "first_verification": null
+  },
+  "llm_calls": 7,
+  "token_usage": {
+    "prompt_tokens": {
+      "known_sum": 58767,
+      "unknown_calls": 0
+    },
+    "completion_tokens": {
+      "known_sum": 5028,
+      "unknown_calls": 0
+    },
+    "total_tokens": {
+      "known_sum": 63795,
+      "unknown_calls": 0
+    }
+  },
+  "elapsed_seconds": 127.34201211691834,
+  "execution_counts": {
+    "helper_executions": 8,
+    "search_reference_executions": 100,
+    "search_submission_executions": 500,
+    "duplicates": 1,
+    "verification_reference_executions": 2,
+    "verification_submission_executions": 2,
+    "verification_pairs": 2
+  },
+  "agent_counts": {
+    "argument_errors": 1,
+    "protocol_errors": 0,
+    "tool_errors": 1,
+    "provider_errors": 0
+  },
+  "coverage": {
+    "verified": 0,
+    "inconclusive": 5,
+    "error": 0,
+    "unprocessed": 0
+  },
+  "tasks": {
+    "1": {
+      "status": "inconclusive",
+      "stop_reason": "model_finished",
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "raw_candidate_pairs": 2,
+      "locally_verified_pairs": 0,
+      "externally_verified_pairs": null,
+      "unique_inputs": 100,
+      "reference_executions": 100,
+      "submission_executions": 500,
+      "helper_executions": 8,
+      "verification_pairs": 2,
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 4.775667492998764,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 5.2254952570656314,
+          "physical_calls": 1
+        },
+        "first_verification": null
+      },
+      "llm_calls": 7,
+      "elapsed_seconds": 127.33477914705873,
+      "problem_id": "1",
+      "max_calls": 10,
+      "counts": {
+        "helper_executions": 8,
+        "search_reference_executions": 100,
+        "search_submission_executions": 500,
+        "duplicates": 1,
+        "verification_reference_executions": 2,
+        "verification_submission_executions": 2,
+        "verification_pairs": 2
+      },
+      "agent": {
+        "initial_context_bytes": 10976,
+        "initial_request_bytes": 12831,
+        "initial_prompt_tokens": 4188,
+        "tool_calls": 6,
+        "argument_errors": 1,
+        "protocol_errors": 0,
+        "tool_errors": 1,
+        "provider_errors": 0,
+        "provider_failure_counts": {},
+        "token_usage": {
+          "prompt_tokens": {
+            "known_sum": 58767,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "known_sum": 5028,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "known_sum": 63795,
+            "unknown_calls": 0
+          }
+        }
+      },
+      "verified_by_class": {}
+    }
+  }
+}
