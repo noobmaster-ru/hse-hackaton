@@ -1,3 +1,3 @@
 # Measure algorithmic scaling
 
-Choose canonical legal instances with an easily checked answer. Vary one structural size within the problem's limits, with all other features held comparable. Compare recorded per-execution CPU and memory for reference and submission. A complexity estimate is a hypothesis; report only measured, independently repeated failures.
+Choose a parameter justified by the statement or observed source. Vary it across legal inputs while keeping other properties comparable. Check validity and output semantics at each scale. Compare the observed CPU time and peak memory, including the reference's measurements. Leave the complexity estimate as a hypothesis unless the executions support it.

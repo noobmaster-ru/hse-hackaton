@@ -6,7 +6,9 @@ from pathlib import Path
 from harness.runtime.requests import retry_delay, timed_request
 from harness.runtime.openrouter import MODEL, ChatCompletions, ProviderError
 from harness.runtime.providers import select_transport
+from harness.runtime.sandbox import Failure
 from harness.runtime.trace import environment_secrets, sanitize, utc
+from .arguments import validate
 from .history import hse_view
 from .profile import Profile
 
@@ -51,9 +53,9 @@ def provider_failure(exc):
     status = exc.http_status
     body = exc.response if isinstance(exc.response, dict) else {}
     detail = body.get("error", body)
+    if status == 402 or isinstance(detail, dict) and "insufficient_quota" in (detail.get("code"), detail.get("type")):
+        return "insufficient_quota"
     if status == 429:
-        if isinstance(detail, dict) and "insufficient_quota" in (detail.get("code"), detail.get("type")):
-            return "insufficient_quota"
         return "rate_limit"
     if status is None:
         return "transport_error"
@@ -72,13 +74,13 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
         name, raw = fn["name"], fn["arguments"]
         stats["tool_calls"] += 1
         record = {"call_id": number, "tool_call_id": cid, "name": name}
+        artifact = Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json"
         started = time.time()
         try:
             if name not in offered:
                 raise ValueError("tool not offered in this request: " + name)
             args = arguments(raw)
-            if profile.focus is not None and args.get("target") != profile.focus:
-                raise ValueError(f"This turn requires target={profile.focus}.")
+            validate(offered[name], args)
             fingerprint = json.dumps([name, args], sort_keys=True, ensure_ascii=True)
             if cid in cache:
                 saved, result = cache[cid]
@@ -88,6 +90,7 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
             elif engine.complete or time.monotonic() >= deadline:
                 result = {"skipped": "search stopped"}
             else:
+                engine.call_origin = {**record, "tool_artifact": str(artifact)}
                 if name in ("run_family", "generate_family", "screen_families"):
                     result = profile.experiment(engine, name, args, fingerprint, number)
                 else:
@@ -103,7 +106,6 @@ def execute_turn(engine, profile, calls, text, number, parent, cache, stats, dea
             stats["tool_errors"] += 1
             result = {"error": str(exc)}
         result = sanitize(result, environment_secrets())
-        artifact = Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json"
         engine.files.json(artifact, {**record, "arguments": raw, "result": result})
         profile.tool_artifacts[len(profile.messages)] = str(artifact)
         engine.trace.event("tool_completed", record, result, started=started, parent_id=parent)
@@ -124,7 +126,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
     deadline = min(started + cfg["max_wall_seconds"], getattr(engine, "deadline", float("inf")))
     provider = provider if provider is not None else adapter
     profile = Profile(engine)
-    engine.files.json("agent/profile.json", {"sha256": profile.versions, "tools": profile.tools})
+    engine.files.json("agent/profile.json", {"sha256": profile.versions, "initial_tools": profile.request_tools(engine)})
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
              "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0,
              "empty_experiments": 0, "token_usage": {}}
@@ -154,14 +156,9 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             number = stats["llm_calls"] + 1
             messages, history = (hse_view(profile.messages, profile.tool_artifacts)
                                  if adapter.provider == "hse" else (list(profile.messages), None))
-            tools = profile.request_tools(adapter.provider, engine)
-            offered = {tool["function"]["name"] for tool in tools}
-            max_tokens = cfg["max_tokens"]
-            # A catalog selection needs only short arguments. Generated programs
-            # and explicit candidate inputs retain the configured response limit.
-            if adapter.provider == "hse" and not offered.intersection({"run_family", "generate_family", "register_contract"}):
-                max_tokens = min(512, max_tokens)
-            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": max_tokens,
+            tools = profile.request_tools(engine)
+            offered = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
+            request = {"model": adapter.model, "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
                        **adapter.request_options(), "tools": tools, "tool_choice": "required" if adapter.provider == "hse" else "auto",
                        "messages": messages}
             # Configuration credentials never enter the sandbox or model context.
@@ -173,8 +170,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
             now = time.time()
             meta = {"call_id": number, "retry_of": retry_of, "started_at": utc(now), "status": "started",
                     "model": adapter.model, "provider": provider.name, "usage": None}
-            if profile.focus is not None:
-                meta["reserved_target"] = profile.focus
+            if hasattr(engine, "stage"):
+                meta["stage"] = engine.stage
             if history is not None:
                 meta["history"] = history
             event = engine.trace.event("llm_request_started", meta, {"artifact": str(folder)}, parent_id=parent)
@@ -202,11 +199,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 if exc.response is not None:
                     engine.files.json(folder / "response.json", exc.response)
                 temporary = cause in ("transport_error", "request_timeout", "rate_limit", "service_error")
-                if adapter.provider != "hse" and cause == "insufficient_quota":
-                    # Keep the legacy OpenRouter retry policy.
-                    temporary = True
                 if not temporary or retries >= cfg["retry_limit"]:
-                    reason = cause if adapter.provider == "hse" else "provider_error"
+                    reason = cause
                     break
                 retries += 1
                 retry_of = retry_of or number
@@ -242,7 +236,23 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None):
                 reason = "tool_protocol_error"
                 break
         else:
-            reason = "complete" if engine.complete else "llm_call_budget"
+            if engine.complete:
+                reason = getattr(engine, "stop_reason", "complete")
+            elif time.monotonic() >= deadline:
+                reason = "wall_budget"
+            elif retry_of is not None:
+                reason = stats["last_provider_error"]["kind"]
+                stats["budget_reason"] = "llm_call_budget"
+            elif getattr(engine, "stage", None) == "PREPARE":
+                reason = "unqualified_contract"
+                stats["budget_reason"] = "llm_call_budget"
+            else:
+                reason = "llm_call_budget"
+    except Failure as exc:
+        reason = exc.status
+        stats["diagnostic"] = sanitize(str(exc), environment_secrets())
+        if reason != "wall_budget":
+            raise
     except Exception as exc:
         reason = "harness_error"
         stats["diagnostic"] = sanitize(str(exc), environment_secrets())

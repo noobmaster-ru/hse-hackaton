@@ -45,24 +45,22 @@ class HseRequestPolicy(unittest.TestCase):
                 self.assertEqual(summary["provider_failure_counts"], {name: 2})
                 self.assertEqual(provider.requests[0], provider.requests[1])
 
-    def test_first_screen_turn_is_small_and_followup_can_request_source_generation(self):
-        self.engine.tools = [{"type": "function", "function": {"name": name, "description": "Test", "parameters": {}}}
-                             for name in ("screen_families", "generate_family")]
-        provider = QueueProvider(answer(call("first", "screen_families", {})),
-                                 answer(call("next", "generate_family", {})))
+    def test_configured_response_budget_applies_to_every_turn(self):
+        provider = QueueProvider(answer(call("first", "probe", {})), answer(call("second", "probe", {})))
         summary = run_agent(self.engine, max_calls=2, provider=provider, model_config=self.cfg)
         self.assertEqual(summary["stop_reason"], "complete")
-        first, second = provider.requests
-        self.assertEqual([item["tool_choice"] for item in (first, second)], ["required", "required"])
-        self.assertEqual([t["function"]["name"] for t in first["tools"]], ["screen_families"])
-        self.assertEqual(first["max_tokens"], 512)
-        self.assertIn("generate_family", [t["function"]["name"] for t in second["tools"]])
-        self.assertEqual(second["max_tokens"], 4096)
+        self.assertEqual([r["tool_choice"] for r in provider.requests], ["required", "required"])
+        self.assertEqual([r["max_tokens"] for r in provider.requests], [4096, 4096])
 
     def test_unadvertised_tool_is_not_executed(self):
-        self.engine.tools = [{"type": "function", "function": {"name": n, "description": "", "parameters": {}}}
-                             for n in ("screen_families", "read_submission")]
-        provider = QueueProvider(answer(call("read", "read_submission", {})))
+        provider = QueueProvider(answer(call("invented", "read_submission", {})))
         summary = run_agent(self.engine, max_calls=1, provider=provider, model_config=self.cfg)
         self.assertEqual(summary["tool_errors"], 1)
         self.assertEqual(self.engine.calls, [])
+
+    def test_openrouter_quota_stops_without_retry(self):
+        from harness.runtime.openrouter import MODEL
+        provider = QueueProvider(ProviderError("quota", http_status=429, response={"error":{"code":"insufficient_quota"}}))
+        summary = run_agent(self.engine, max_calls=5, provider=provider, model_config={
+            **self.cfg, "provider": "openrouter", "model": MODEL})
+        self.assertEqual((summary["llm_calls"], summary["stop_reason"]), (1, "insufficient_quota"))

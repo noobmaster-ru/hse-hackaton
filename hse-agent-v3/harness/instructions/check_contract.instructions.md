@@ -1,1 +1,1 @@
-Check the expected answer grammar, all input promises, and official examples. Use independent positive and negative controls. When multiple different outputs can be correct, accept at least two valid constructions and reject an invalid one.
+Check the current proposed version on its controls and on the actual reference outputs. Inspect the result if any control fails, then register a corrected version. Passing controls freezes this version for the session.

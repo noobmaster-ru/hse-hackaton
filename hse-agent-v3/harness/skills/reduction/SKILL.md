@@ -1,3 +1,3 @@
 # Reduce an observed witness
 
-Simplify the mathematical instance while retaining input promises. Preserve the original bytes and verify the same class of discrepancy after each reduction. A failing reduction leaves the original confirmed witness available.
+Choose a smaller legal input that preserves the tested mathematical property. Use shrink_case on the current verified case. A replacement must reproduce the same failure class in fresh executions. The original witness and its verification remain available.

@@ -1,1 +1,1 @@
-Choose an advertised family, concrete parameters and a count that fits the reported budget. Start with 16–32 shared canonical instances if available. Follow an observed match with a new branch, size regime or control; preserve every input promise.
+Repeat a generator by its advertised session ID, or use the explicit family with a list of stdin strings. A target charges its budget and identifies the hypothesis. Each valid, unique input runs across the open submissions.

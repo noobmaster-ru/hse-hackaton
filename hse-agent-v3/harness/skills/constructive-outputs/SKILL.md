@@ -1,3 +1,3 @@
 # Check a constructed object
 
-Generate an admissible hidden construction and derive the public input from it. Verify all invariants of a submitted object. For optimization, simulate its actual actions and compare the achieved cost with an independently established optimum. Test with distinct valid outputs.
+Parse the submitted object and check every required property from the statement. If an objective matters, compute its value from the object itself and compare it with a justified optimum. Include two valid outputs for the same input when possible. Record uncertainty whenever the checker cannot establish the required property or optimum.

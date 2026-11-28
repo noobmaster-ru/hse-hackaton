@@ -18,9 +18,9 @@ def facts(obj, keys, max_field=512):
     return {key: obj[key] for key in keys if key in obj and wire_size(obj[key]) <= max_field}
 
 
-RESULT_FIELDS = ("family", "family_id", "status", "tested", "invalid", "duplicates", "open",
+RESULT_FIELDS = ("family", "family_id", "generator_id", "status", "tested", "invalid", "duplicates", "open",
                  "verified", "reference_issues", "verdict_counts", "shared_remaining", "target",
-                 "ok", "error", "selected", "original", "coverage", "first_call", "invalid_example", "next")
+                 "ok", "error", "registered", "version", "sha256", "validation_inconclusive", "validation_diagnostic", "selected", "original", "coverage", "first_call", "invalid_example", "next")
 
 
 def replayed_disagreements(result):
@@ -61,9 +61,9 @@ def observation(call, message, path):
             summary["reproduced_disagreements"] = diagnostics
         example = result.get("example", result)
         if isinstance(example, dict):
-            summary["result"].update(facts(example.get("case"), ("id", "sha256")))
+            summary["result"].update(facts(example.get("case"), ("id", "sha256", "reference_resources")))
             if isinstance(example.get("outcomes"), dict):
-                summary["result"]["outcomes"] = {sid: facts(row, ("status", "ambiguity", "outputs_equal_tokens"))
+                summary["result"]["outcomes"] = {sid: facts(row, ("status", "ambiguity", "outputs_equal_tokens", "resources"))
                                                  for sid, row in example["outcomes"].items()}
         if isinstance(result.get("families"), list):
             summary["result"]["families"] = [facts(row, RESULT_FIELDS) for row in result["families"]]
