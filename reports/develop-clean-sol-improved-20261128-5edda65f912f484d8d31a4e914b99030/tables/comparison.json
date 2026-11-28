@@ -1,0 +1,485 @@
+{
+  "runs": {
+    "baseline": {
+      "label": "baseline",
+      "run_id": "01956acdb04947fa8503d43510d70f6e",
+      "format": "minimal-harness/2",
+      "route": "openrouter-coder-next",
+      "model": "qwen/qwen3-coder-next",
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "comparison": "exact",
+      "budgets": {
+        "max_calls": 100,
+        "max_cases_per_task": 450,
+        "task_seconds": 600
+      },
+      "planned": 50,
+      "processed": 50,
+      "executed": 50,
+      "tasks_reaching_execution": 10,
+      "tasks": 10,
+      "raw_pairs": 29,
+      "attempted": 21,
+      "local": 14,
+      "external": 12,
+      "oracle": 20,
+      "external_hsr": 0.24,
+      "oracle_hsr": 0.4,
+      "corpus_unknown_observations": 0,
+      "pairs_without_oracle_with_unknown": 0,
+      "raw_classes": {
+        "wrong_answer": 225,
+        "time_limit": 2,
+        "runtime_error": 1
+      },
+      "local_classes": {
+        "wrong_answer": 14
+      },
+      "external_classes": {
+        "wrong_answer": 12
+      },
+      "oracle_pairs_per_class": {
+        "wrong_answer": 18,
+        "time_limit": 1,
+        "runtime_error": 1
+      },
+      "final_outcomes": {
+        "accepted": 12,
+        "invalid_input": 2
+      },
+      "unknown_finals": 0,
+      "rejected_finals": 2,
+      "same_checker_reproduced": 14,
+      "corpus_outcomes": {
+        "accepted": 69,
+        "invalid_input": 30,
+        "semantic_match": 129
+      },
+      "accepted_signals": {
+        "all": 69,
+        "seen": 25,
+        "unseen": 44,
+        "seen_unchecked": 11,
+        "checked": 14,
+        "checked_without_local": 1
+      },
+      "losses": {
+        "final_and_oracle": 12,
+        "no_accepted_corpus": 30,
+        "seen_no_check": 7,
+        "checked_no_final": 1
+      },
+      "independent_final_intersection_oracle": 12,
+      "fraction_oracle_in_selected_finals": 0.6,
+      "pending_at_stop": null,
+      "unattempted_on_open_at_stop": 169,
+      "inputs": 125,
+      "duplicates": 13,
+      "inputs_per_physical": 1.25,
+      "new_inputs_per_generator_call": 4.217391304347826,
+      "generator_calls": 23,
+      "generator_count_requests": {
+        "1": 6,
+        "10": 4,
+        "5": 13
+      },
+      "generator_requested": 111,
+      "generator_returned": 104,
+      "generator_unknown_return": 3,
+      "generator_new": 97,
+      "generator_duplicates": 7,
+      "generator_shapes": {
+        "count_driven_family": 14,
+        "preselected_fixed_set": 3,
+        "single_computed_or_fixed_case": 6
+      },
+      "generator_varied_lengths": 16,
+      "generator_varied_line_counts": 7,
+      "generator_varied_token_counts": 9,
+      "reference_execs": 125,
+      "submission_execs": 552,
+      "raw_count": 228,
+      "stream_comparison": {
+        "token_difference": 88,
+        "trailing_whitespace": 83,
+        "time_limit": 2,
+        "runtime_error": 1,
+        "within_record_whitespace": 54
+      },
+      "whitespace_suppressed": 0,
+      "remaining_same_token_raw": 137,
+      "raw_ids_tool_emitted": 76,
+      "raw_ids_received": 73,
+      "raw_ids_state_recommended_received": 0,
+      "state_checks": {
+        "physical_requests": 100,
+        "requests_without_persistent_state": 100,
+        "stale_remaining_requests": 90,
+        "historical_open_target_snapshots": 418,
+        "requests_with_latest_tool_targets": 88,
+        "requests_with_previously_unchecked_raw_candidate": 60,
+        "no_unchecked_id_in_latest_new_candidates": 33,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "state_mismatches": 0,
+      "group_calls": 0,
+      "groups_dispatched": 0,
+      "single_verify_calls": 36,
+      "pair_checks": 36,
+      "fresh_program_pairs": 36,
+      "checker_source_submissions": 36,
+      "distinct_sources_with_check": 17,
+      "checker_creations": 36,
+      "checker_reuses": 0,
+      "average_checks_per_verification_action": 1.0,
+      "helpers": 131,
+      "check_outcomes": {
+        "locally_verified_under_generated_check": 24,
+        "semantic_match": 12
+      },
+      "repeat_after_close": 10,
+      "identical_repeat": 8,
+      "guard_closed": 0,
+      "guard_checked": 0,
+      "physical": 100,
+      "tools": {
+        "test_input": 35,
+        "verify_candidate": 36,
+        "run_generator": 23
+      },
+      "retries": 3,
+      "http429": 4,
+      "truncations": 2,
+      "argument_errors": 4,
+      "protocol_errors": 2,
+      "usage": {
+        "prompt_tokens": {
+          "known_sum": 1158059,
+          "missing": 4
+        },
+        "completion_tokens": {
+          "known_sum": 64852,
+          "missing": 4
+        },
+        "total_tokens": {
+          "known_sum": 1222911,
+          "missing": 4
+        }
+      },
+      "request_bytes": 3772140,
+      "max_request_bytes": 83287,
+      "cost_known": "0.14908868",
+      "cost_missing": 4,
+      "cost_per_independent_final_known": 0.012424056666666667,
+      "elapsed": 1252.391719,
+      "milestones": {
+        "first_input": {
+          "task": "1",
+          "elapsed_seconds": 55.56428459309973,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "task": "1",
+          "elapsed_seconds": 55.9338676041225,
+          "physical_calls": 1
+        },
+        "first_verification": {
+          "task": "1",
+          "elapsed_seconds": 68.36276305210777,
+          "physical_calls": 2
+        }
+      },
+      "stop": "inventory_processed",
+      "task_stops": {
+        "llm_call_budget": 10
+      },
+      "search_cpu": 26.086232,
+      "search_process_wall": 30.869905833154917,
+      "helper_cpu": 8.409749,
+      "helper_process_wall": 8.901265125838108,
+      "physical_budget_fraction": 1.0,
+      "case_budget_fraction": 0.027777777777777776,
+      "task_wall_budget_fraction": 0.20872173406317598,
+      "anytime": {
+        "10": {
+          "calls": 100,
+          "external_finals_selected": 12,
+          "cost_known": "0.14908868",
+          "cost_missing": 4
+        },
+        "20": {
+          "calls": 100,
+          "external_finals_selected": 12,
+          "cost_known": "0.14908868",
+          "cost_missing": 4
+        },
+        "40": {
+          "calls": 100,
+          "external_finals_selected": 12,
+          "cost_known": "0.14908868",
+          "cost_missing": 4
+        }
+      }
+    },
+    "new": {
+      "label": "new",
+      "run_id": "5edda65f912f484d8d31a4e914b99030",
+      "format": "minimal-harness/3",
+      "route": "openrouter-coder-next",
+      "model": "qwen/qwen3-coder-next",
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "comparison": "lines",
+      "budgets": {
+        "max_calls": 400,
+        "max_cases_per_task": 450,
+        "task_seconds": 1800
+      },
+      "planned": 50,
+      "processed": 50,
+      "executed": 50,
+      "tasks_reaching_execution": 10,
+      "tasks": 10,
+      "raw_pairs": 39,
+      "attempted": 39,
+      "local": 31,
+      "external": 29,
+      "oracle": 32,
+      "external_hsr": 0.58,
+      "oracle_hsr": 0.64,
+      "corpus_unknown_observations": 1,
+      "pairs_without_oracle_with_unknown": 0,
+      "raw_classes": {
+        "wrong_answer": 370,
+        "time_limit": 2,
+        "memory_limit": 2,
+        "runtime_error": 23
+      },
+      "local_classes": {
+        "wrong_answer": 24,
+        "time_limit": 1,
+        "memory_limit": 1,
+        "runtime_error": 5
+      },
+      "external_classes": {
+        "wrong_answer": 22,
+        "time_limit": 1,
+        "memory_limit": 1,
+        "runtime_error": 5
+      },
+      "oracle_pairs_per_class": {
+        "wrong_answer": 28,
+        "time_limit": 1,
+        "memory_limit": 1,
+        "runtime_error": 5
+      },
+      "final_outcomes": {
+        "accepted": 29,
+        "unsupported": 1,
+        "invalid_input": 1
+      },
+      "unknown_finals": 1,
+      "rejected_finals": 1,
+      "same_checker_reproduced": 31,
+      "corpus_outcomes": {
+        "accepted": 210,
+        "invalid_input": 168,
+        "unsupported": 1,
+        "semantic_match": 18
+      },
+      "accepted_signals": {
+        "all": 210,
+        "seen": 53,
+        "unseen": 157,
+        "seen_unchecked": 16,
+        "checked": 38,
+        "checked_without_local": 9
+      },
+      "losses": {
+        "final_and_oracle": 29,
+        "no_accepted_corpus": 18,
+        "checked_no_final": 3
+      },
+      "independent_final_intersection_oracle": 29,
+      "fraction_oracle_in_selected_finals": 0.90625,
+      "pending_at_stop": 0,
+      "unattempted_on_open_at_stop": 0,
+      "inputs": 1090,
+      "duplicates": 1016,
+      "inputs_per_physical": 2.725,
+      "new_inputs_per_generator_call": 6.822368421052632,
+      "generator_calls": 152,
+      "generator_count_requests": {
+        "1": 59,
+        "10": 16,
+        "100": 1,
+        "20": 9,
+        "30": 4,
+        "5": 1,
+        "50": 60
+      },
+      "generator_requested": 3624,
+      "generator_returned": 1951,
+      "generator_unknown_return": 4,
+      "generator_new": 1037,
+      "generator_duplicates": 893,
+      "generator_shapes": {
+        "preselected_fixed_set": 95,
+        "count_driven_family": 23,
+        "missing_entry": 3,
+        "single_computed_or_fixed_case": 31
+      },
+      "generator_varied_lengths": 90,
+      "generator_varied_line_counts": 34,
+      "generator_varied_token_counts": 40,
+      "reference_execs": 1090,
+      "submission_execs": 3477,
+      "raw_count": 397,
+      "stream_comparison": {
+        "token_difference": 370,
+        "time_limit": 2,
+        "memory_limit": 2,
+        "runtime_error": 23
+      },
+      "whitespace_suppressed": 662,
+      "remaining_same_token_raw": 0,
+      "raw_ids_tool_emitted": 232,
+      "raw_ids_received": 228,
+      "raw_ids_state_recommended_received": 96,
+      "state_checks": {
+        "physical_requests": 400,
+        "request_snapshots": 400,
+        "physical_retries_checked": 16,
+        "last_request_reminders": 1,
+        "tool_snapshots": 380,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 206,
+        "requests_with_pending": 122,
+        "recommendations_in_request": 221,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0,
+        "changed_heads_between_requests": 53,
+        "new_head_after_previous_check": 42,
+        "newly_preferred_eligible_head": 11,
+        "named_verification_requests": 1
+      },
+      "state_mismatches": 0,
+      "group_calls": 52,
+      "groups_dispatched": 52,
+      "single_verify_calls": 0,
+      "pair_checks": 210,
+      "fresh_program_pairs": 212,
+      "checker_source_submissions": 29,
+      "distinct_sources_with_check": 11,
+      "checker_creations": 11,
+      "checker_reuses": 29,
+      "average_checks_per_verification_action": 4.038461538461538,
+      "helpers": 622,
+      "check_outcomes": {
+        "locally_verified_under_generated_check": 31,
+        "inconclusive": 163,
+        "semantic_match": 15,
+        "not_reproduced": 1
+      },
+      "repeat_after_close": 0,
+      "identical_repeat": 0,
+      "guard_closed": 28,
+      "guard_checked": 11,
+      "physical": 400,
+      "tools": {
+        "test_input": 176,
+        "run_generator": 152,
+        "verify_candidates": 52
+      },
+      "retries": 16,
+      "http429": 17,
+      "truncations": 2,
+      "argument_errors": 4,
+      "protocol_errors": 2,
+      "usage": {
+        "prompt_tokens": {
+          "known_sum": 9047523,
+          "missing": 17
+        },
+        "completion_tokens": {
+          "known_sum": 116827,
+          "missing": 17
+        },
+        "total_tokens": {
+          "known_sum": 9164350,
+          "missing": 17
+        }
+      },
+      "request_bytes": 29978169,
+      "max_request_bytes": 173792,
+      "cost_known": "1.09794836",
+      "cost_missing": 17,
+      "cost_per_independent_final_known": 0.03786028827586207,
+      "elapsed": 2814.687944,
+      "milestones": {
+        "first_input": {
+          "task": "1",
+          "elapsed_seconds": 3.3893306449754164,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "task": "1",
+          "elapsed_seconds": 24.45838302397169,
+          "physical_calls": 4
+        },
+        "first_verification": {
+          "task": "1",
+          "elapsed_seconds": 52.56156530394219,
+          "physical_calls": 5
+        }
+      },
+      "stop": "inventory_processed",
+      "task_stops": {
+        "llm_call_budget": 7,
+        "all_locally_verified": 2,
+        "case_budget": 1
+      },
+      "search_cpu": 149.38502300000002,
+      "search_process_wall": 166.54115252394695,
+      "helper_cpu": 23.108634999999996,
+      "helper_process_wall": 25.599498938187025,
+      "physical_budget_fraction": 1.0,
+      "case_budget_fraction": 0.24222222222222223,
+      "task_wall_budget_fraction": 0.1563660283325007,
+      "anytime": {
+        "10": {
+          "calls": 90,
+          "external_finals_selected": 28,
+          "cost_known": "0.10854612",
+          "cost_missing": 5
+        },
+        "20": {
+          "calls": 169,
+          "external_finals_selected": 28,
+          "cost_known": "0.27046592",
+          "cost_missing": 8
+        },
+        "40": {
+          "calls": 309,
+          "external_finals_selected": 28,
+          "cost_known": "0.69474424",
+          "cost_missing": 12
+        }
+      }
+    }
+  },
+  "new_minus_baseline": {
+    "external": 17,
+    "oracle": 12,
+    "physical": 300,
+    "inputs": 965,
+    "local": 17,
+    "raw_pairs": 10,
+    "attempted": 18,
+    "elapsed": 1562.2962249999998,
+    "reported_cost_delta": "0.94885968",
+    "reported_cost_delta_per_extra_final": 0.055815275294117644
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "5edda65f912f484d8d31a4e914b99030",
+  "checkpoints": [
+    {
+      "physical_request_cap_per_task": 10,
+      "physical_calls_used": 90,
+      "planned_pairs": 50,
+      "local_pairs": 30,
+      "independent_selected_pairs": 28,
+      "independent_corpus_pairs": 32
+    },
+    {
+      "physical_request_cap_per_task": 20,
+      "physical_calls_used": 169,
+      "planned_pairs": 50,
+      "local_pairs": 30,
+      "independent_selected_pairs": 28,
+      "independent_corpus_pairs": 32
+    },
+    {
+      "physical_request_cap_per_task": 40,
+      "physical_calls_used": 309,
+      "planned_pairs": 50,
+      "local_pairs": 30,
+      "independent_selected_pairs": 28,
+      "independent_corpus_pairs": 32
+    },
+    {
+      "physical_request_cap_per_task": null,
+      "physical_calls_used": 400,
+      "planned_pairs": 50,
+      "local_pairs": 31,
+      "independent_selected_pairs": 29,
+      "independent_corpus_pairs": 32
+    }
+  ]
+}

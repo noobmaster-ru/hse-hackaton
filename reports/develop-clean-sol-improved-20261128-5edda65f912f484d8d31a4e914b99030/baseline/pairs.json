@@ -1,0 +1,2132 @@
+{
+  "1": {
+    "1-1": {
+      "search_executions": 1,
+      "raw": 1,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "1-1",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0001"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "1-2": {
+      "search_executions": 16,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "1-3": {
+      "search_executions": 1,
+      "raw": 1,
+      "first_candidate": "candidate-0002",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0002"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0002"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "1-3",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0002"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0002"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "1-4": {
+      "search_executions": 16,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "1-5": {
+      "search_executions": 16,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    }
+  },
+  "10": {
+    "10-1": {
+      "search_executions": 15,
+      "raw": 1,
+      "first_candidate": "candidate-0028",
+      "first_observed_call": 7,
+      "first_presented_on_disk": [
+        7,
+        "candidate-0028"
+      ],
+      "first_id_in_request_receiving_response": [
+        8,
+        "candidate-0028"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0028",
+          "target": "10-1",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "invalid_input": 1
+      },
+      "independent_final_outcome": "invalid_input",
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "local_final_invalid_input"
+    },
+    "10-2": {
+      "search_executions": 5,
+      "raw": 2,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 2
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 verify_candidate",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "10-2",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1,
+        "invalid_input": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0001"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "10-3": {
+      "search_executions": 15,
+      "raw": 15,
+      "first_candidate": "candidate-0002",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0002"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0002"
+      ],
+      "ids_in_a_received_request": 2,
+      "ids_in_received_request_before_or_at_any_check": 2,
+      "ids_in_tool_results": 2,
+      "ids_with_complete_initial_previews": 2,
+      "classes": {
+        "trailing_whitespace": 11,
+        "token_difference": 4
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 verify_candidate",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "10-3",
+          "call": 3,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        },
+        {
+          "candidate_id": "candidate-0014",
+          "target": "10-3",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "semantic_match": 4,
+        "invalid_input": 10,
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0014"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0014"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "10-4": {
+      "search_executions": 5,
+      "raw": 1,
+      "first_candidate": "candidate-0012",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0012"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0012"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 verify_candidate",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0012",
+          "target": "10-4",
+          "call": 5,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0012"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0012"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "10-5": {
+      "search_executions": 15,
+      "raw": 15,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 2,
+      "ids_in_received_request_before_or_at_any_check": 2,
+      "ids_in_tool_results": 2,
+      "ids_with_complete_initial_previews": 2,
+      "classes": {
+        "trailing_whitespace": 15
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 verify_candidate",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "10-5",
+          "call": 4,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        },
+        {
+          "candidate_id": "candidate-0015",
+          "target": "10-5",
+          "call": 9,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 5,
+        "invalid_input": 10
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    }
+  },
+  "2": {
+    "2-1": {
+      "search_executions": 18,
+      "raw": 8,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 3,
+      "ids_in_received_request_before_or_at_any_check": 3,
+      "ids_in_tool_results": 3,
+      "ids_with_complete_initial_previews": 3,
+      "classes": {
+        "trailing_whitespace": 2,
+        "token_difference": 6
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 run_generator",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 2,
+        "accepted": 6
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0008"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "2-2": {
+      "search_executions": 18,
+      "raw": 18,
+      "first_candidate": "candidate-0002",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0002"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0002"
+      ],
+      "ids_in_a_received_request": 7,
+      "ids_in_received_request_before_or_at_any_check": 7,
+      "ids_in_tool_results": 8,
+      "ids_with_complete_initial_previews": 8,
+      "classes": {
+        "trailing_whitespace": 6,
+        "token_difference": 12
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 run_generator",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 6,
+        "accepted": 12
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0005",
+        "candidate-0009",
+        "candidate-0065"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "2-3": {
+      "search_executions": 18,
+      "raw": 18,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 7,
+      "ids_in_received_request_before_or_at_any_check": 7,
+      "ids_in_tool_results": 8,
+      "ids_with_complete_initial_previews": 8,
+      "classes": {
+        "trailing_whitespace": 12,
+        "token_difference": 6
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 run_generator",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 12,
+        "accepted": 6
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0010"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "2-4": {
+      "search_executions": 18,
+      "raw": 8,
+      "first_candidate": "candidate-0011",
+      "first_observed_call": 3,
+      "first_presented_on_disk": [
+        3,
+        "candidate-0011"
+      ],
+      "first_id_in_request_receiving_response": [
+        4,
+        "candidate-0011"
+      ],
+      "ids_in_a_received_request": 3,
+      "ids_in_received_request_before_or_at_any_check": 3,
+      "ids_in_tool_results": 3,
+      "ids_with_complete_initial_previews": 3,
+      "classes": {
+        "token_difference": 8
+      },
+      "steps_after_first_feedback": [
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "accepted": 8
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0011",
+        "candidate-0036",
+        "candidate-0060"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "2-5": {
+      "search_executions": 18,
+      "raw": 18,
+      "first_candidate": "candidate-0004",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0004"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0004"
+      ],
+      "ids_in_a_received_request": 7,
+      "ids_in_received_request_before_or_at_any_check": 7,
+      "ids_in_tool_results": 8,
+      "ids_with_complete_initial_previews": 8,
+      "classes": {
+        "trailing_whitespace": 16,
+        "time_limit": 2
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 run_generator",
+        "004 run_generator",
+        "005 run_generator",
+        "006 test_input",
+        "007 test_input",
+        "008 test_input",
+        "009 test_input",
+        "010 test_input"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 16,
+        "accepted": 2
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0054"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    }
+  },
+  "3": {
+    "3-1": {
+      "search_executions": 9,
+      "raw": 2,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 3,
+      "first_presented_on_disk": [
+        3,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        5,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 2,
+      "ids_in_received_request_before_or_at_any_check": 2,
+      "ids_in_tool_results": 2,
+      "ids_with_complete_initial_previews": 2,
+      "classes": {
+        "token_difference": 2
+      },
+      "steps_after_first_feedback": [
+        "005 verify_candidate",
+        "006 verify_candidate",
+        "007 run_generator",
+        "008 test_input",
+        "009 test_input",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "3-1",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0001",
+          "target": "3-1",
+          "call": 6,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 1,
+        "invalid_input": 1
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    },
+    "3-2": {
+      "search_executions": 9,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "3-3": {
+      "search_executions": 9,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "3-4": {
+      "search_executions": 9,
+      "raw": 1,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 7,
+      "first_presented_on_disk": [
+        7,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        8,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "008 test_input",
+        "009 test_input",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "3-4",
+          "call": 10,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 3
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "invalid_input": 1
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    },
+    "3-5": {
+      "search_executions": 9,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    }
+  },
+  "4": {
+    "4-1": {
+      "search_executions": 1,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "4-2": {
+      "search_executions": 1,
+      "raw": 1,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "runtime_error": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 test_input",
+        "005 verify_candidate",
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "4-3": {
+      "search_executions": 1,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "4-4": {
+      "search_executions": 1,
+      "raw": 1,
+      "first_candidate": "candidate-0002",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0002"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0002"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 test_input",
+        "005 verify_candidate",
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "4-4",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0002"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0002"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "4-5": {
+      "search_executions": 1,
+      "raw": 1,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 verify_candidate",
+        "003 verify_candidate",
+        "004 test_input",
+        "005 verify_candidate",
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 5,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 7,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0003"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0003"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    }
+  },
+  "5": {
+    "5-1": {
+      "search_executions": 5,
+      "raw": 2,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 4,
+      "first_presented_on_disk": [
+        4,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        5,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 2,
+      "ids_in_received_request_before_or_at_any_check": 2,
+      "ids_in_tool_results": 2,
+      "ids_with_complete_initial_previews": 2,
+      "classes": {
+        "token_difference": 2
+      },
+      "steps_after_first_feedback": [
+        "005 test_input",
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 test_input",
+        "009 test_input",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "5-1",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0002",
+          "target": "5-1",
+          "call": 7,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 2
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "5-2": {
+      "search_executions": 7,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "5-3": {
+      "search_executions": 7,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "5-4": {
+      "search_executions": 7,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "5-5": {
+      "search_executions": 7,
+      "raw": 1,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 9,
+      "first_presented_on_disk": [
+        9,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        10,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "5-5",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0003"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0003"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    }
+  },
+  "6": {
+    "6-1": {
+      "search_executions": 17,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "6-2": {
+      "search_executions": 12,
+      "raw": 7,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 5,
+      "first_presented_on_disk": [
+        5,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        6,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 7
+      },
+      "steps_after_first_feedback": [
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 429",
+        "009 run_generator",
+        "010 429"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "6-2",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 7
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0001"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "6-3": {
+      "search_executions": 17,
+      "raw": 3,
+      "first_candidate": "candidate-0005",
+      "first_observed_call": 5,
+      "first_presented_on_disk": [
+        5,
+        "candidate-0005"
+      ],
+      "first_id_in_request_receiving_response": [
+        6,
+        "candidate-0005"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 3
+      },
+      "steps_after_first_feedback": [
+        "006 verify_candidate",
+        "007 verify_candidate",
+        "008 429",
+        "009 run_generator",
+        "010 429"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0005",
+          "target": "6-3",
+          "call": 7,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "accepted": 3
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0005"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0005"
+      ],
+      "outcome_reason": "accepted_corpus_candidate_checked_without_final"
+    },
+    "6-4": {
+      "search_executions": 17,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "6-5": {
+      "search_executions": 17,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    }
+  },
+  "7": {
+    "7-1": {
+      "search_executions": 16,
+      "raw": 16,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "within_record_whitespace": 7,
+        "token_difference": 9
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "7-1",
+          "call": 3,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0011",
+          "target": "7-1",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0061",
+          "target": "7-1",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "semantic_match": 7,
+        "accepted": 9
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0061"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0061"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "7-2": {
+      "search_executions": 16,
+      "raw": 16,
+      "first_candidate": "candidate-0002",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0002"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0002"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "within_record_whitespace": 12,
+        "token_difference": 4
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 12,
+        "accepted": 4
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0062"
+      ],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "accepted_corpus_candidate_visible_without_check"
+    },
+    "7-3": {
+      "search_executions": 16,
+      "raw": 16,
+      "first_candidate": "candidate-0003",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0003"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0003"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "within_record_whitespace": 15,
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 16
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    },
+    "7-4": {
+      "search_executions": 16,
+      "raw": 16,
+      "first_candidate": "candidate-0004",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0004"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0004"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "within_record_whitespace": 10,
+        "token_difference": 6
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0064",
+          "target": "7-4",
+          "call": 9,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 16
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    },
+    "7-5": {
+      "search_executions": 16,
+      "raw": 16,
+      "first_candidate": "candidate-0005",
+      "first_observed_call": 1,
+      "first_presented_on_disk": [
+        1,
+        "candidate-0005"
+      ],
+      "first_id_in_request_receiving_response": [
+        2,
+        "candidate-0005"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "within_record_whitespace": 10,
+        "token_difference": 6
+      },
+      "steps_after_first_feedback": [
+        "002 test_input",
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 test_input",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0065",
+          "target": "7-5",
+          "call": 10,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "semantic_match": 16
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    }
+  },
+  "8": {
+    "8-1": {
+      "search_executions": 5,
+      "raw": 1,
+      "first_candidate": "candidate-0004",
+      "first_observed_call": 2,
+      "first_presented_on_disk": [
+        2,
+        "candidate-0004"
+      ],
+      "first_id_in_request_receiving_response": [
+        3,
+        "candidate-0004"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 run_generator",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "invalid_input": 1
+      },
+      "independent_final_outcome": "invalid_input",
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "local_final_invalid_input"
+    },
+    "8-2": {
+      "search_executions": 21,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "8-3": {
+      "search_executions": 21,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "8-4": {
+      "search_executions": 21,
+      "raw": 21,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 2,
+      "first_presented_on_disk": [
+        2,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        3,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 4,
+      "ids_in_received_request_before_or_at_any_check": 4,
+      "ids_in_tool_results": 4,
+      "ids_with_complete_initial_previews": 4,
+      "classes": {
+        "trailing_whitespace": 21
+      },
+      "steps_after_first_feedback": [
+        "003 verify_candidate",
+        "004 run_generator",
+        "005 verify_candidate",
+        "006 run_generator",
+        "007 run_generator",
+        "008 verify_candidate",
+        "009 verify_candidate",
+        "010 verify_candidate"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0007",
+          "target": "8-4",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {
+        "invalid_input": 5,
+        "semantic_match": 16
+      },
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_independently_accepted_candidate_in_corpus"
+    },
+    "8-5": {
+      "search_executions": 21,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    }
+  },
+  "9": {
+    "9-1": {
+      "search_executions": 5,
+      "raw": 1,
+      "first_candidate": "candidate-0001",
+      "first_observed_call": 8,
+      "first_presented_on_disk": [
+        8,
+        "candidate-0001"
+      ],
+      "first_id_in_request_receiving_response": [
+        9,
+        "candidate-0001"
+      ],
+      "ids_in_a_received_request": 1,
+      "ids_in_received_request_before_or_at_any_check": 1,
+      "ids_in_tool_results": 1,
+      "ids_with_complete_initial_previews": 1,
+      "classes": {
+        "token_difference": 1
+      },
+      "steps_after_first_feedback": [
+        "009 verify_candidate",
+        "010 run_generator"
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "9-1",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "final": "verified",
+      "stop_reason": "confirmed_in_fresh_sandbox",
+      "independent_corpus_outcomes": {
+        "accepted": 1
+      },
+      "independent_final_outcome": "accepted",
+      "independently_accepted_before_check_visible_ids": [
+        "candidate-0001"
+      ],
+      "independently_accepted_checked_ids": [
+        "candidate-0001"
+      ],
+      "outcome_reason": "independently_accepted_final"
+    },
+    "9-2": {
+      "search_executions": 5,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "9-3": {
+      "search_executions": 5,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "9-4": {
+      "search_executions": 5,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    },
+    "9-5": {
+      "search_executions": 5,
+      "raw": 0,
+      "first_candidate": null,
+      "first_observed_call": null,
+      "first_presented_on_disk": null,
+      "first_id_in_request_receiving_response": null,
+      "ids_in_a_received_request": 0,
+      "ids_in_received_request_before_or_at_any_check": 0,
+      "ids_in_tool_results": 0,
+      "ids_with_complete_initial_previews": 0,
+      "classes": {},
+      "steps_after_first_feedback": [],
+      "verification_attempts": [],
+      "final": "inconclusive",
+      "stop_reason": "llm_call_budget",
+      "independent_corpus_outcomes": {},
+      "independent_final_outcome": null,
+      "independently_accepted_before_check_visible_ids": [],
+      "independently_accepted_checked_ids": [],
+      "outcome_reason": "no_raw_candidate"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "5edda65f912f484d8d31a4e914b99030",
+  "archive": "logs-improved-5edda65f912f484d8d31a4e914b99030.zip",
+  "bytes": 26691848,
+  "sha256": "39467cad8e9497879f99ac087e8416f1cc6a96e3aeed3ba985a7760b77f17757",
+  "members": 42313,
+  "unzip_test": "passed",
+  "member_sha256_test": "passed"
+}

@@ -1,0 +1,611 @@
+{
+  "1": {
+    "task": "1",
+    "aliases": {
+      "1-1": "variant-1",
+      "1-2": "variant-2",
+      "1-3": "variant-3",
+      "1-4": "variant-4",
+      "1-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 50,
+      "reference": 16
+    },
+    "search_cpu_seconds": {
+      "submission": 4.7425890000000015,
+      "reference": 0.256022
+    },
+    "search_wall_seconds": {
+      "submission": 4.9271581643261015,
+      "reference": 0.31333017884753644
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.250423,
+      "wall_seconds": 0.27238704508636147
+    },
+    "unique_exact_inputs": 16,
+    "case_completion_records": 16,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 16,
+      "reference_executions": 16,
+      "submission_executions": 50,
+      "verification_pairs": 2,
+      "counts": {
+        "search_reference_executions": 16,
+        "search_submission_executions": 50,
+        "helper_executions": 8,
+        "verification_reference_executions": 2,
+        "verification_submission_executions": 2,
+        "verification_pairs": 2
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 55.55953532306012,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 55.92911833408289,
+          "physical_calls": 1
+        },
+        "first_verification": {
+          "elapsed_seconds": 68.35801378206816,
+          "physical_calls": 2
+        }
+      },
+      "elapsed_seconds": 104.35798312397674,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "10": {
+    "task": "10",
+    "aliases": {
+      "10-1": "variant-1",
+      "10-2": "variant-2",
+      "10-3": "variant-3",
+      "10-4": "variant-4",
+      "10-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 55,
+      "reference": 15
+    },
+    "search_cpu_seconds": {
+      "submission": 0.228601,
+      "reference": 0.07286
+    },
+    "search_wall_seconds": {
+      "submission": 0.42134321678895503,
+      "reference": 0.1305125398794189
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.734837,
+      "wall_seconds": 0.8126506679691374
+    },
+    "unique_exact_inputs": 15,
+    "case_completion_records": 15,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 15,
+      "reference_executions": 15,
+      "submission_executions": 55,
+      "verification_pairs": 7,
+      "counts": {
+        "helper_executions": 23,
+        "search_reference_executions": 15,
+        "search_submission_executions": 55,
+        "verification_reference_executions": 7,
+        "verification_submission_executions": 7,
+        "verification_pairs": 7,
+        "duplicates": 1
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 5.31304378202185,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 8.02005630696658,
+          "physical_calls": 1
+        },
+        "first_verification": {
+          "elapsed_seconds": 18.649478790001012,
+          "physical_calls": 2
+        }
+      },
+      "elapsed_seconds": 73.33834882895462,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "2": {
+    "task": "2",
+    "aliases": {
+      "2-1": "variant-1",
+      "2-2": "variant-2",
+      "2-3": "variant-3",
+      "2-4": "variant-4",
+      "2-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 90,
+      "reference": 18
+    },
+    "search_cpu_seconds": {
+      "submission": 8.504769999999997,
+      "reference": 0.12644999999999998
+    },
+    "search_wall_seconds": {
+      "submission": 11.107376295258291,
+      "reference": 0.20612590422388166
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.15125,
+      "wall_seconds": 0.16258914698846638
+    },
+    "unique_exact_inputs": 18,
+    "case_completion_records": 18,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 18,
+      "reference_executions": 18,
+      "submission_executions": 90,
+      "verification_pairs": 0,
+      "counts": {
+        "search_reference_executions": 18,
+        "search_submission_executions": 90,
+        "inconclusive_observations": 10,
+        "helper_executions": 3,
+        "duplicates": 4
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 2.2154666440328583,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 3.0877842500340194,
+          "physical_calls": 1
+        },
+        "first_verification": null
+      },
+      "elapsed_seconds": 61.587237388012,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "3": {
+    "task": "3",
+    "aliases": {
+      "3-1": "variant-1",
+      "3-2": "variant-2",
+      "3-3": "variant-3",
+      "3-4": "variant-4",
+      "3-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 45,
+      "reference": 9
+    },
+    "search_cpu_seconds": {
+      "submission": 0.23373000000000008,
+      "reference": 0.053114
+    },
+    "search_wall_seconds": {
+      "submission": 0.4070445519173518,
+      "reference": 0.08603844000026584
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.369721,
+      "wall_seconds": 0.40420762298163027
+    },
+    "unique_exact_inputs": 9,
+    "case_completion_records": 9,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 9,
+      "reference_executions": 9,
+      "submission_executions": 45,
+      "verification_pairs": 3,
+      "counts": {
+        "search_reference_executions": 9,
+        "search_submission_executions": 45,
+        "helper_executions": 10,
+        "verification_reference_executions": 3,
+        "verification_submission_executions": 3,
+        "verification_pairs": 3,
+        "duplicates": 1
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 6.1775018610060215,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 19.407661753939465,
+          "physical_calls": 3
+        },
+        "first_verification": null
+      },
+      "elapsed_seconds": 117.435255066026,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "4": {
+    "task": "4",
+    "aliases": {
+      "4-1": "variant-1",
+      "4-2": "variant-2",
+      "4-3": "variant-3",
+      "4-4": "variant-4",
+      "4-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 5,
+      "reference": 1
+    },
+    "search_cpu_seconds": {
+      "submission": 0.089578,
+      "reference": 0.025322
+    },
+    "search_wall_seconds": {
+      "submission": 0.10724842792842537,
+      "reference": 0.028628897038288414
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.785754,
+      "wall_seconds": 0.8716311920434237
+    },
+    "unique_exact_inputs": 1,
+    "case_completion_records": 1,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 1,
+      "reference_executions": 1,
+      "submission_executions": 5,
+      "verification_pairs": 8,
+      "counts": {
+        "search_reference_executions": 1,
+        "search_submission_executions": 5,
+        "helper_executions": 24,
+        "verification_reference_executions": 8,
+        "verification_submission_executions": 8,
+        "verification_pairs": 8,
+        "duplicates": 1
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 22.64971718704328,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 23.631715883035213,
+          "physical_calls": 1
+        },
+        "first_verification": {
+          "elapsed_seconds": 31.6187842420768,
+          "physical_calls": 2
+        }
+      },
+      "elapsed_seconds": 114.68512688204646,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "5": {
+    "task": "5",
+    "aliases": {
+      "5-1": "variant-1",
+      "5-2": "variant-2",
+      "5-3": "variant-3",
+      "5-4": "variant-4",
+      "5-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 33,
+      "reference": 7
+    },
+    "search_cpu_seconds": {
+      "submission": 0.5779930000000001,
+      "reference": 0.132342
+    },
+    "search_wall_seconds": {
+      "submission": 0.7010045853676274,
+      "reference": 0.15364147315267473
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.30108999999999997,
+      "wall_seconds": 0.3514850939391181
+    },
+    "unique_exact_inputs": 7,
+    "case_completion_records": 7,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 7,
+      "reference_executions": 7,
+      "submission_executions": 33,
+      "verification_pairs": 3,
+      "counts": {
+        "search_reference_executions": 7,
+        "search_submission_executions": 33,
+        "helper_executions": 9,
+        "verification_reference_executions": 3,
+        "verification_submission_executions": 3,
+        "verification_pairs": 3
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 9.447483981959522,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 23.169245232013054,
+          "physical_calls": 4
+        },
+        "first_verification": {
+          "elapsed_seconds": 57.40244326193351,
+          "physical_calls": 6
+        }
+      },
+      "elapsed_seconds": 118.63702991802711,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "6": {
+    "task": "6",
+    "aliases": {
+      "6-1": "variant-1",
+      "6-2": "variant-2",
+      "6-3": "variant-3",
+      "6-4": "variant-4",
+      "6-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 80,
+      "reference": 17
+    },
+    "search_cpu_seconds": {
+      "submission": 1.350741,
+      "reference": 0.279373
+    },
+    "search_wall_seconds": {
+      "submission": 1.6513045014580712,
+      "reference": 0.33305490913335234
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.27053099999999997,
+      "wall_seconds": 0.295273317839019
+    },
+    "unique_exact_inputs": 17,
+    "case_completion_records": 17,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 17,
+      "reference_executions": 17,
+      "submission_executions": 80,
+      "verification_pairs": 2,
+      "counts": {
+        "search_reference_executions": 17,
+        "search_submission_executions": 80,
+        "helper_executions": 8,
+        "verification_reference_executions": 2,
+        "verification_submission_executions": 2,
+        "verification_pairs": 2
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 26.548479162040167,
+          "physical_calls": 2
+        },
+        "first_candidate": {
+          "elapsed_seconds": 112.54797545110341,
+          "physical_calls": 5
+        },
+        "first_verification": {
+          "elapsed_seconds": 120.61108191602398,
+          "physical_calls": 6
+        }
+      },
+      "elapsed_seconds": 142.43329755903687,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "7": {
+    "task": "7",
+    "aliases": {
+      "7-1": "variant-1",
+      "7-2": "variant-2",
+      "7-3": "variant-3",
+      "7-4": "variant-4",
+      "7-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 80,
+      "reference": 16
+    },
+    "search_cpu_seconds": {
+      "submission": 0.4184879999999999,
+      "reference": 0.324958
+    },
+    "search_wall_seconds": {
+      "submission": 0.7150849174940959,
+      "reference": 0.38741055014543235
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.583723,
+      "wall_seconds": 0.6519051269860938
+    },
+    "unique_exact_inputs": 16,
+    "case_completion_records": 16,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 16,
+      "reference_executions": 16,
+      "submission_executions": 80,
+      "verification_pairs": 5,
+      "counts": {
+        "search_reference_executions": 16,
+        "search_submission_executions": 80,
+        "helper_executions": 17,
+        "verification_reference_executions": 5,
+        "verification_submission_executions": 5,
+        "verification_pairs": 5,
+        "duplicates": 2
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 8.206452536047436,
+          "physical_calls": 1
+        },
+        "first_candidate": {
+          "elapsed_seconds": 9.414640145027079,
+          "physical_calls": 1
+        },
+        "first_verification": {
+          "elapsed_seconds": 131.98305102798622,
+          "physical_calls": 8
+        }
+      },
+      "elapsed_seconds": 160.55744730005972,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "8": {
+    "task": "8",
+    "aliases": {
+      "8-1": "variant-1",
+      "8-2": "variant-2",
+      "8-3": "variant-3",
+      "8-4": "variant-4",
+      "8-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 89,
+      "reference": 21
+    },
+    "search_cpu_seconds": {
+      "submission": 0.44294899999999987,
+      "reference": 0.092707
+    },
+    "search_wall_seconds": {
+      "submission": 0.797505002701655,
+      "reference": 0.16661369369830936
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 0.6768950000000001,
+      "wall_seconds": 0.7666595248738304
+    },
+    "unique_exact_inputs": 21,
+    "case_completion_records": 21,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 21,
+      "reference_executions": 21,
+      "submission_executions": 89,
+      "verification_pairs": 5,
+      "counts": {
+        "helper_executions": 19,
+        "search_reference_executions": 21,
+        "search_submission_executions": 89,
+        "verification_reference_executions": 5,
+        "verification_submission_executions": 5,
+        "verification_pairs": 5,
+        "duplicates": 4
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 71.48798292293213,
+          "physical_calls": 2
+        },
+        "first_candidate": {
+          "elapsed_seconds": 76.83306258998346,
+          "physical_calls": 2
+        },
+        "first_verification": {
+          "elapsed_seconds": 98.17657952499576,
+          "physical_calls": 3
+        }
+      },
+      "elapsed_seconds": 202.30191892501898,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  },
+  "9": {
+    "task": "9",
+    "aliases": {
+      "9-1": "variant-1",
+      "9-2": "variant-2",
+      "9-3": "variant-3",
+      "9-4": "variant-4",
+      "9-5": "variant-5"
+    },
+    "search_executions": {
+      "submission": 25,
+      "reference": 5
+    },
+    "search_cpu_seconds": {
+      "submission": 8.026649,
+      "reference": 0.10699599999999998
+    },
+    "search_wall_seconds": {
+      "submission": 8.10578179883305,
+      "reference": 0.12369778496213257
+    },
+    "helper_compute_seconds": {
+      "cpu_seconds": 4.285525,
+      "wall_seconds": 4.312476387131028
+    },
+    "unique_exact_inputs": 5,
+    "case_completion_records": 5,
+    "reported": {
+      "planned_pairs": 5,
+      "executed_pairs": 5,
+      "unique_inputs": 5,
+      "reference_executions": 5,
+      "submission_executions": 25,
+      "verification_pairs": 1,
+      "counts": {
+        "helper_executions": 10,
+        "argument_errors": 3,
+        "search_reference_executions": 5,
+        "search_submission_executions": 25,
+        "verification_reference_executions": 1,
+        "verification_submission_executions": 1,
+        "verification_pairs": 1
+      },
+      "milestones": {
+        "first_input": {
+          "elapsed_seconds": 35.17484406591393,
+          "physical_calls": 3
+        },
+        "first_candidate": {
+          "elapsed_seconds": 137.806287297979,
+          "physical_calls": 8
+        },
+        "first_verification": {
+          "elapsed_seconds": 149.4390419399133,
+          "physical_calls": 9
+        }
+      },
+      "elapsed_seconds": 156.99675938789733,
+      "stop_reason": "llm_call_budget",
+      "max_calls": 10
+    }
+  }
+}

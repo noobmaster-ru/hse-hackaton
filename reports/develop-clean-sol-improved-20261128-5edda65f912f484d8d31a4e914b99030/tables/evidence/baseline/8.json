@@ -1,0 +1,407 @@
+{
+  "task": "8",
+  "row_count": 5,
+  "planned": 5,
+  "executed": 5,
+  "raw_pairs": 2,
+  "attempted": 2,
+  "local": 1,
+  "external": 0,
+  "oracle": 0,
+  "losses": {
+    "no_accepted_corpus": 5
+  },
+  "unique_cases": 21,
+  "reference_execs": 21,
+  "submission_execs": 89,
+  "calls": 10,
+  "call_limit": 10,
+  "seconds": 202.30191892501898,
+  "stop": "llm_call_budget",
+  "pending": null,
+  "milestones": {
+    "first_input": {
+      "elapsed_seconds": 71.48798292293213,
+      "physical_calls": 2
+    },
+    "first_candidate": {
+      "elapsed_seconds": 76.83306258998346,
+      "physical_calls": 2
+    },
+    "first_verification": {
+      "elapsed_seconds": 98.17657952499576,
+      "physical_calls": 3
+    }
+  },
+  "search_cpu_seconds": 0.5356559999999999,
+  "search_process_wall_seconds": 0.9641186963999644,
+  "cost_known": "0.01784868",
+  "cost_missing": 0,
+  "pairs": {
+    "8-1": {
+      "task": "8",
+      "solution": "8-1",
+      "search_executions": 5,
+      "raw": 1,
+      "raw_classes": {
+        "wrong_answer": 1
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 2,
+      "first_id_on_received_request": [
+        3,
+        "candidate-0004"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 4,
+      "attempt_calls": [
+        3,
+        8,
+        9,
+        10
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 4
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0004",
+      "selected_class": "wrong_answer",
+      "selected_on_call": 3,
+      "independent_final": "invalid_input",
+      "selected_input_in_corpus": "invalid_input",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "invalid_input": 1
+      },
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": null,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "rejected_final",
+      "loss_category": "no_accepted_corpus"
+    },
+    "8-2": {
+      "task": "8",
+      "solution": "8-2",
+      "search_executions": 21,
+      "raw": 0,
+      "raw_classes": {},
+      "highest_observed": "—",
+      "first_observation_call": null,
+      "first_id_on_received_request": null,
+      "observed_ids_in_received_requests": 0,
+      "verification_attempts": 0,
+      "attempt_calls": [],
+      "attempt_outcomes": {},
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {},
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": null,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "8-3": {
+      "task": "8",
+      "solution": "8-3",
+      "search_executions": 21,
+      "raw": 0,
+      "raw_classes": {},
+      "highest_observed": "—",
+      "first_observation_call": null,
+      "first_id_on_received_request": null,
+      "observed_ids_in_received_requests": 0,
+      "verification_attempts": 0,
+      "attempt_calls": [],
+      "attempt_outcomes": {},
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {},
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": null,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "8-4": {
+      "task": "8",
+      "solution": "8-4",
+      "search_executions": 21,
+      "raw": 21,
+      "raw_classes": {
+        "wrong_answer": 21
+      },
+      "highest_observed": "пробельное различие",
+      "first_observation_call": 2,
+      "first_id_on_received_request": [
+        3,
+        "candidate-0001"
+      ],
+      "observed_ids_in_received_requests": 4,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "semantic_match": 1
+      },
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {
+        "invalid_input": 5,
+        "semantic_match": 16
+      },
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": null,
+      "still_open_unattempted_raw": 20,
+      "stop": "llm_call_budget",
+      "reason": "no_accepted_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "8-5": {
+      "task": "8",
+      "solution": "8-5",
+      "search_executions": 21,
+      "raw": 0,
+      "raw_classes": {},
+      "highest_observed": "—",
+      "first_observation_call": null,
+      "first_id_on_received_request": null,
+      "observed_ids_in_received_requests": 0,
+      "verification_attempts": 0,
+      "attempt_calls": [],
+      "attempt_outcomes": {},
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {},
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": null,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_raw",
+      "loss_category": "no_accepted_corpus"
+    }
+  },
+  "physical": [
+    {
+      "call": 1,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [],
+      "latest_recommended": [],
+      "request_bytes": 18514,
+      "cost": 0.00393632
+    },
+    {
+      "call": 2,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 5,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 18657,
+      "cost": 0.00086996
+    },
+    {
+      "call": 3,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidate",
+          "outcome": "locally_verified_under_generated_check",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 23278,
+      "cost": 0.0013948
+    },
+    {
+      "call": 4,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 5,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 27345,
+      "cost": 0.002233
+    },
+    {
+      "call": 5,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidate",
+          "outcome": "semantic_match",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 36123,
+      "cost": 0.00142804
+    },
+    {
+      "call": 6,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 3,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 38939,
+      "cost": 0.00115396
+    },
+    {
+      "call": 7,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 8,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 42566,
+      "cost": 0.00123968
+    },
+    {
+      "call": 8,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidate",
+          "outcome": "locally_verified_under_generated_check",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 46102,
+      "cost": 0.00166148
+    },
+    {
+      "call": 9,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidate",
+          "outcome": "locally_verified_under_generated_check",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 49486,
+      "cost": 0.00211156
+    },
+    {
+      "call": 10,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidate",
+          "outcome": "locally_verified_under_generated_check",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 52741,
+      "cost": 0.00181988
+    }
+  ]
+}

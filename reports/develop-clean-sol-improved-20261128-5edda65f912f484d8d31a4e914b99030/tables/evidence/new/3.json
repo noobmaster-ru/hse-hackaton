@@ -1,0 +1,1119 @@
+{
+  "task": "3",
+  "row_count": 5,
+  "planned": 5,
+  "executed": 5,
+  "raw_pairs": 4,
+  "attempted": 4,
+  "local": 1,
+  "external": 1,
+  "oracle": 1,
+  "losses": {
+    "final_and_oracle": 1,
+    "no_accepted_corpus": 4
+  },
+  "unique_cases": 25,
+  "reference_execs": 25,
+  "submission_execs": 121,
+  "calls": 45,
+  "call_limit": 45,
+  "seconds": 360.10344304400496,
+  "stop": "llm_call_budget",
+  "pending": 0,
+  "milestones": {
+    "first_input": {
+      "elapsed_seconds": 8.480523264035583,
+      "physical_calls": 1
+    },
+    "first_candidate": {
+      "elapsed_seconds": 10.821057862020098,
+      "physical_calls": 1
+    },
+    "first_verification": {
+      "elapsed_seconds": 51.83693020499777,
+      "physical_calls": 3
+    }
+  },
+  "search_cpu_seconds": 1.45111,
+  "search_process_wall_seconds": 2.009335855138488,
+  "cost_known": "0.14210312",
+  "cost_missing": 0,
+  "pairs": {
+    "3-1": {
+      "task": "3",
+      "solution": "3-1",
+      "search_executions": 21,
+      "raw": 12,
+      "raw_classes": {
+        "wrong_answer": 10,
+        "memory_limit": 2
+      },
+      "highest_observed": "MLE",
+      "first_observation_call": 1,
+      "first_id_on_received_request": [
+        2,
+        "candidate-0001"
+      ],
+      "observed_ids_in_received_requests": 4,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        3
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0017",
+      "selected_class": "memory_limit",
+      "selected_on_call": 3,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "semantic_match": 4,
+        "accepted": 8
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0007",
+        "candidate-0009",
+        "candidate-0011",
+        "candidate-0013",
+        "candidate-0015",
+        "candidate-0017",
+        "candidate-0019",
+        "candidate-0022"
+      ],
+      "accepted_seen": [
+        "candidate-0007",
+        "candidate-0017"
+      ],
+      "accepted_checked": [
+        "candidate-0017"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    },
+    "3-2": {
+      "task": "3",
+      "solution": "3-2",
+      "search_executions": 25,
+      "raw": 0,
+      "raw_classes": {},
+      "highest_observed": "—",
+      "first_observation_call": null,
+      "first_id_on_received_request": null,
+      "observed_ids_in_received_requests": 0,
+      "verification_attempts": 0,
+      "attempt_calls": [],
+      "attempt_outcomes": {},
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {},
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "3-3": {
+      "task": "3",
+      "solution": "3-3",
+      "search_executions": 25,
+      "raw": 1,
+      "raw_classes": {
+        "wrong_answer": 1
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 2,
+      "first_id_on_received_request": [
+        3,
+        "candidate-0020"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        3
+      ],
+      "attempt_outcomes": {
+        "semantic_match": 1
+      },
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {
+        "semantic_match": 1
+      },
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_accepted_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "3-4": {
+      "task": "3",
+      "solution": "3-4",
+      "search_executions": 25,
+      "raw": 10,
+      "raw_classes": {
+        "wrong_answer": 10
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 2,
+      "first_id_on_received_request": [
+        3,
+        "candidate-0018"
+      ],
+      "observed_ids_in_received_requests": 10,
+      "verification_attempts": 10,
+      "attempt_calls": [
+        3,
+        3,
+        3,
+        10,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "attempt_outcomes": {
+        "semantic_match": 10
+      },
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {
+        "semantic_match": 10
+      },
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_accepted_raw",
+      "loss_category": "no_accepted_corpus"
+    },
+    "3-5": {
+      "task": "3",
+      "solution": "3-5",
+      "search_executions": 25,
+      "raw": 2,
+      "raw_classes": {
+        "wrong_answer": 2
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 2,
+      "first_id_on_received_request": [
+        3,
+        "candidate-0021"
+      ],
+      "observed_ids_in_received_requests": 2,
+      "verification_attempts": 2,
+      "attempt_calls": [
+        3,
+        10
+      ],
+      "attempt_outcomes": {
+        "semantic_match": 2
+      },
+      "local": false,
+      "local_status": "inconclusive",
+      "selected_id": null,
+      "selected_class": null,
+      "selected_on_call": null,
+      "independent_final": null,
+      "selected_input_in_corpus": null,
+      "same_checker_replay": null,
+      "corpus_outcomes": {
+        "semantic_match": 2
+      },
+      "oracle": false,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [],
+      "accepted_seen": [],
+      "accepted_checked": [],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "llm_call_budget",
+      "reason": "no_accepted_raw",
+      "loss_category": "no_accepted_corpus"
+    }
+  },
+  "physical": [
+    {
+      "call": 1,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 41305,
+      "cost": 0.00158868
+    },
+    {
+      "call": 2,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 20,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0001"
+      ],
+      "request_bytes": 46062,
+      "cost": 0.00185316
+    },
+    {
+      "call": 3,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 8,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0017",
+        "candidate-0018",
+        "candidate-0020",
+        "candidate-0021"
+      ],
+      "request_bytes": 52836,
+      "cost": 0.00184584
+    },
+    {
+      "call": 4,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 56158,
+      "cost": 0.00147372
+    },
+    {
+      "call": 5,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "invalid_request",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 58798,
+      "cost": 0.00306932
+    },
+    {
+      "call": 6,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 63995,
+      "cost": 0.00181364
+    },
+    {
+      "call": 7,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0024",
+        "candidate-0025"
+      ],
+      "request_bytes": 66198,
+      "cost": 0.00234232
+    },
+    {
+      "call": 8,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0024",
+        "candidate-0025"
+      ],
+      "request_bytes": 68318,
+      "cost": 0.0018712
+    },
+    {
+      "call": 9,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0024",
+        "candidate-0025"
+      ],
+      "request_bytes": 70423,
+      "cost": 0.00195184
+    },
+    {
+      "call": 10,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 2,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0024",
+        "candidate-0025"
+      ],
+      "request_bytes": 72544,
+      "cost": 0.00248884
+    },
+    {
+      "call": 11,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 75626,
+      "cost": 0.00212824
+    },
+    {
+      "call": 12,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 78325,
+      "cost": 0.00546116
+    },
+    {
+      "call": 13,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 78383,
+      "cost": 0.00221528
+    },
+    {
+      "call": 14,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 81065,
+      "cost": 0.00306556
+    },
+    {
+      "call": 15,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 85459,
+      "cost": 0.00248952
+    },
+    {
+      "call": 16,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 6,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0003"
+      ],
+      "request_bytes": 88108,
+      "cost": 0.00293668
+    },
+    {
+      "call": 17,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 91480,
+      "cost": 0.00270672
+    },
+    {
+      "call": 18,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 1,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 94455,
+      "cost": 0.00327884
+    },
+    {
+      "call": 19,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 97471,
+      "cost": 0.00291668
+    },
+    {
+      "call": 20,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 1,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 100210,
+      "cost": 0.00371916
+    },
+    {
+      "call": 21,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 104304,
+      "cost": 0.00324988
+    },
+    {
+      "call": 22,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 106104,
+      "cost": 0.00331072
+    },
+    {
+      "call": 23,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 107134,
+      "cost": 0.00334036
+    },
+    {
+      "call": 24,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 108164,
+      "cost": 0.00337
+    },
+    {
+      "call": 25,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 109194,
+      "cost": 0.00339964
+    },
+    {
+      "call": 26,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 110224,
+      "cost": 0.00342928
+    },
+    {
+      "call": 27,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 111254,
+      "cost": 0.00345892
+    },
+    {
+      "call": 28,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 112284,
+      "cost": 0.00348856
+    },
+    {
+      "call": 29,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 113314,
+      "cost": 0.0035182
+    },
+    {
+      "call": 30,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 114344,
+      "cost": 0.00354784
+    },
+    {
+      "call": 31,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 115374,
+      "cost": 0.00357748
+    },
+    {
+      "call": 32,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 116404,
+      "cost": 0.00360712
+    },
+    {
+      "call": 33,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 117434,
+      "cost": 0.00363676
+    },
+    {
+      "call": 34,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 118464,
+      "cost": 0.0036664
+    },
+    {
+      "call": 35,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 119494,
+      "cost": 0.00369604
+    },
+    {
+      "call": 36,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 120524,
+      "cost": 0.00372568
+    },
+    {
+      "call": 37,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 121553,
+      "cost": 0.0037552
+    },
+    {
+      "call": 38,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 122583,
+      "cost": 0.00378484
+    },
+    {
+      "call": 39,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 123613,
+      "cost": 0.00381448
+    },
+    {
+      "call": 40,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 124643,
+      "cost": 0.00384412
+    },
+    {
+      "call": 41,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 125673,
+      "cost": 0.00387376
+    },
+    {
+      "call": 42,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 126703,
+      "cost": 0.0039034
+    },
+    {
+      "call": 43,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 127733,
+      "cost": 0.00393304
+    },
+    {
+      "call": 44,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 128763,
+      "cost": 0.00396268
+    },
+    {
+      "call": 45,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 129793,
+      "cost": 0.00399232
+    }
+  ]
+}

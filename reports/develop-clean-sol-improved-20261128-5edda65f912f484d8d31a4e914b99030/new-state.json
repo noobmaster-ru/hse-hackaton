@@ -1,0 +1,196 @@
+{
+  "run_id": "5edda65f912f484d8d31a4e914b99030",
+  "format": "minimal-harness/3",
+  "counts": {
+    "physical_requests": 400,
+    "request_snapshots": 400,
+    "physical_retries_checked": 16,
+    "last_request_reminders": 1,
+    "tool_snapshots": 380,
+    "replayed_tool_states_checked": 0,
+    "recommendations_in_tool": 206,
+    "requests_with_pending": 122,
+    "recommendations_in_request": 221,
+    "requests_with_detected_mismatches": 0,
+    "tool_results_with_detected_mismatches": 0,
+    "changed_heads_between_requests": 53,
+    "new_head_after_previous_check": 42,
+    "newly_preferred_eligible_head": 11,
+    "named_verification_requests": 1
+  },
+  "tasks": {
+    "1": {
+      "counts": {
+        "physical_requests": 40,
+        "request_snapshots": 40,
+        "physical_retries_checked": 0,
+        "last_request_reminders": 0,
+        "tool_snapshots": 40,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 4,
+        "requests_with_pending": 1,
+        "recommendations_in_request": 4,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "10": {
+      "counts": {
+        "physical_requests": 40,
+        "request_snapshots": 40,
+        "physical_retries_checked": 1,
+        "last_request_reminders": 0,
+        "tool_snapshots": 38,
+        "recommendations_in_tool": 37,
+        "replayed_tool_states_checked": 0,
+        "requests_with_pending": 18,
+        "recommendations_in_request": 39,
+        "changed_heads_between_requests": 11,
+        "new_head_after_previous_check": 8,
+        "newly_preferred_eligible_head": 3,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "2": {
+      "counts": {
+        "physical_requests": 5,
+        "request_snapshots": 5,
+        "physical_retries_checked": 0,
+        "last_request_reminders": 0,
+        "tool_snapshots": 5,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 5,
+        "requests_with_pending": 2,
+        "recommendations_in_request": 5,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "3": {
+      "counts": {
+        "physical_requests": 45,
+        "request_snapshots": 45,
+        "physical_retries_checked": 0,
+        "last_request_reminders": 0,
+        "tool_snapshots": 44,
+        "recommendations_in_tool": 21,
+        "replayed_tool_states_checked": 0,
+        "requests_with_pending": 15,
+        "recommendations_in_request": 22,
+        "changed_heads_between_requests": 4,
+        "newly_preferred_eligible_head": 2,
+        "new_head_after_previous_check": 2,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "4": {
+      "counts": {
+        "physical_requests": 45,
+        "request_snapshots": 45,
+        "physical_retries_checked": 4,
+        "last_request_reminders": 1,
+        "tool_snapshots": 41,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 50,
+        "requests_with_pending": 41,
+        "recommendations_in_request": 56,
+        "changed_heads_between_requests": 4,
+        "newly_preferred_eligible_head": 4,
+        "named_verification_requests": 1,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "5": {
+      "counts": {
+        "physical_requests": 5,
+        "request_snapshots": 5,
+        "physical_retries_checked": 0,
+        "last_request_reminders": 0,
+        "tool_snapshots": 5,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 5,
+        "requests_with_pending": 1,
+        "recommendations_in_request": 5,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "6": {
+      "counts": {
+        "physical_requests": 55,
+        "request_snapshots": 55,
+        "physical_retries_checked": 1,
+        "last_request_reminders": 0,
+        "tool_snapshots": 54,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 2,
+        "requests_with_pending": 1,
+        "recommendations_in_request": 2,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "7": {
+      "counts": {
+        "physical_requests": 55,
+        "request_snapshots": 55,
+        "physical_retries_checked": 4,
+        "last_request_reminders": 0,
+        "tool_snapshots": 50,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 75,
+        "requests_with_pending": 40,
+        "recommendations_in_request": 81,
+        "changed_heads_between_requests": 34,
+        "new_head_after_previous_check": 32,
+        "newly_preferred_eligible_head": 2,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "8": {
+      "counts": {
+        "physical_requests": 19,
+        "request_snapshots": 19,
+        "physical_retries_checked": 0,
+        "last_request_reminders": 0,
+        "tool_snapshots": 18,
+        "recommendations_in_tool": 2,
+        "replayed_tool_states_checked": 0,
+        "requests_with_pending": 2,
+        "recommendations_in_request": 2,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "9": {
+      "counts": {
+        "physical_requests": 91,
+        "request_snapshots": 91,
+        "physical_retries_checked": 6,
+        "last_request_reminders": 0,
+        "tool_snapshots": 85,
+        "replayed_tool_states_checked": 0,
+        "recommendations_in_tool": 5,
+        "requests_with_pending": 1,
+        "recommendations_in_request": 5,
+        "requests_with_detected_mismatches": 0,
+        "tool_results_with_detected_mismatches": 0
+      },
+      "mismatch_examples": []
+    }
+  },
+  "mismatches": 0
+}

@@ -1,0 +1,3508 @@
+{
+  "1": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 12831,
+      "duration_seconds": 55.10294556617737,
+      "usage": {
+        "prompt_tokens": 4188,
+        "completion_tokens": 3518,
+        "total_tokens": 7706,
+        "cost": 0.00331696
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 7199,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 26855,
+      "duration_seconds": 9.7236328125,
+      "usage": {
+        "prompt_tokens": 9873,
+        "completion_tokens": 613,
+        "total_tokens": 10486,
+        "cost": 0.00147356
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 231,
+      "visible_explicit_candidate_ids": [
+        "candidate-0001",
+        "candidate-0002"
+      ]
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 29693,
+      "duration_seconds": 8.064696550369263,
+      "usage": {
+        "prompt_tokens": 10669,
+        "completion_tokens": 447,
+        "total_tokens": 11116,
+        "cost": 0.00114828
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 32015,
+      "duration_seconds": 6.237944602966309,
+      "usage": {
+        "prompt_tokens": 11299,
+        "completion_tokens": 346,
+        "total_tokens": 11645,
+        "cost": 0.00111428
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 108,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 34181,
+      "duration_seconds": 3.487679958343506,
+      "usage": {
+        "prompt_tokens": 11995,
+        "completion_tokens": 194,
+        "total_tokens": 12189,
+        "cost": 0.0015946
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 115,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 35864,
+      "duration_seconds": 1.7006118297576904,
+      "usage": {
+        "prompt_tokens": 12538,
+        "completion_tokens": 48,
+        "total_tokens": 12586,
+        "cost": 0.00099576
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 60,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 38847,
+      "duration_seconds": 1.7152862548828125,
+      "usage": {
+        "prompt_tokens": 13540,
+        "completion_tokens": 49,
+        "total_tokens": 13589,
+        "cost": 0.0010592
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 46,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 41819,
+      "duration_seconds": 2.0598971843719482,
+      "usage": {
+        "prompt_tokens": 14550,
+        "completion_tokens": 62,
+        "total_tokens": 14612,
+        "cost": 0.0011332
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 68,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 44812,
+      "duration_seconds": 1.669729232788086,
+      "usage": {
+        "prompt_tokens": 15574,
+        "completion_tokens": 45,
+        "total_tokens": 15619,
+        "cost": 0.00118488
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 50,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 47781,
+      "duration_seconds": 1.8681297302246094,
+      "usage": {
+        "prompt_tokens": 16577,
+        "completion_tokens": 55,
+        "total_tokens": 16632,
+        "cost": 0.00125564
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 94,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "10": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 16526,
+      "duration_seconds": 4.066964864730835,
+      "usage": {
+        "prompt_tokens": 5398,
+        "completion_tokens": 186,
+        "total_tokens": 5584,
+        "cost": 0.00079656
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 23218,
+      "duration_seconds": 4.6162731647491455,
+      "usage": {
+        "prompt_tokens": 7629,
+        "completion_tokens": 296,
+        "total_tokens": 7925,
+        "cost": 0.00115228
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 25067,
+      "duration_seconds": 4.6235737800598145,
+      "usage": {
+        "prompt_tokens": 8113,
+        "completion_tokens": 284,
+        "total_tokens": 8397,
+        "cost": 0.00082636
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 26848,
+      "duration_seconds": 6.182535409927368,
+      "usage": {
+        "prompt_tokens": 8581,
+        "completion_tokens": 284,
+        "total_tokens": 8865,
+        "cost": 0.00099772
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 28629,
+      "duration_seconds": 4.824989557266235,
+      "usage": {
+        "prompt_tokens": 9049,
+        "completion_tokens": 284,
+        "total_tokens": 9333,
+        "cost": 0.00090988
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 30431,
+      "duration_seconds": 1.7001309394836426,
+      "usage": {
+        "prompt_tokens": 9522,
+        "completion_tokens": 45,
+        "total_tokens": 9567,
+        "cost": 0.00074664
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 33869,
+      "duration_seconds": 4.13974666595459,
+      "usage": {
+        "prompt_tokens": 10606,
+        "completion_tokens": 188,
+        "total_tokens": 10794,
+        "cost": 0.00101992
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 39017,
+      "duration_seconds": 4.507938623428345,
+      "usage": {
+        "prompt_tokens": 12273,
+        "completion_tokens": 284,
+        "total_tokens": 12557,
+        "cost": 0.00123916
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0028"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0028"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 40819,
+      "duration_seconds": 5.463299751281738,
+      "usage": {
+        "prompt_tokens": 12746,
+        "completion_tokens": 284,
+        "total_tokens": 13030,
+        "cost": 0.00123832
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0028"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 42600,
+      "duration_seconds": 5.4733710289001465,
+      "usage": {
+        "prompt_tokens": 13215,
+        "completion_tokens": 284,
+        "total_tokens": 13499,
+        "cost": 0.0011794
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0028"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "2": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 7673,
+      "duration_seconds": 1.0571818351745605,
+      "usage": {
+        "prompt_tokens": 2281,
+        "completion_tokens": 26,
+        "total_tokens": 2307,
+        "cost": 0.00026572
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 16371,
+      "duration_seconds": 3.189213514328003,
+      "usage": {
+        "prompt_tokens": 5156,
+        "completion_tokens": 175,
+        "total_tokens": 5331,
+        "cost": 0.00072992
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 442,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 24714,
+      "duration_seconds": 4.681092023849487,
+      "usage": {
+        "prompt_tokens": 7861,
+        "completion_tokens": 264,
+        "total_tokens": 8125,
+        "cost": 0.00092412
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 375,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 32669,
+      "duration_seconds": 8.617543458938599,
+      "usage": {
+        "prompt_tokens": 10506,
+        "completion_tokens": 640,
+        "total_tokens": 11146,
+        "cost": 0.00139832
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 956,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 42147,
+      "duration_seconds": 6.601844549179077,
+      "usage": {
+        "prompt_tokens": 13526,
+        "completion_tokens": 419,
+        "total_tokens": 13945,
+        "cost": 0.00143992
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 448,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 49732,
+      "duration_seconds": 3.504058837890625,
+      "usage": {
+        "prompt_tokens": 16014,
+        "completion_tokens": 180,
+        "total_tokens": 16194,
+        "cost": 0.00140328
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037",
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 393,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 57876,
+      "duration_seconds": 2.596069574356079,
+      "usage": {
+        "prompt_tokens": 18665,
+        "completion_tokens": 82,
+        "total_tokens": 18747,
+        "cost": 0.0015278
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037",
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 158,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 61470,
+      "duration_seconds": 2.118786573410034,
+      "usage": {
+        "prompt_tokens": 19760,
+        "completion_tokens": 52,
+        "total_tokens": 19812,
+        "cost": 0.0023264
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037",
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 68,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 69100,
+      "duration_seconds": 2.0773909091949463,
+      "usage": {
+        "prompt_tokens": 22275,
+        "completion_tokens": 73,
+        "total_tokens": 22348,
+        "cost": 0.0018098
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037",
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065",
+        "candidate-0066",
+        "candidate-0067"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0065",
+        "candidate-0066",
+        "candidate-0067"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 122,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 72642,
+      "duration_seconds": 1.6841537952423096,
+      "usage": {
+        "prompt_tokens": 23359,
+        "completion_tokens": 46,
+        "total_tokens": 23405,
+        "cost": 0.00186068
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037",
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065",
+        "candidate-0066",
+        "candidate-0067"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 51,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "3": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 40039,
+      "duration_seconds": 4.001956462860107,
+      "usage": {
+        "prompt_tokens": 11780,
+        "completion_tokens": 232,
+        "total_tokens": 12012,
+        "cost": 0.0015704
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 988,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 45284,
+      "duration_seconds": 1.9079310894012451,
+      "usage": {
+        "prompt_tokens": 13460,
+        "completion_tokens": 52,
+        "total_tokens": 13512,
+        "cost": 0.001628
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 67,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 49704,
+      "duration_seconds": 2.182893753051758,
+      "usage": {
+        "prompt_tokens": 15002,
+        "completion_tokens": 56,
+        "total_tokens": 15058,
+        "cost": 0.00126904
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 87,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": false,
+      "http": 429,
+      "finish": null,
+      "retry_of": null,
+      "request_bytes": 55316,
+      "duration_seconds": 0.5562996864318848,
+      "usage": {},
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 0,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": 4,
+      "request_bytes": 55316,
+      "duration_seconds": 15.090403079986572,
+      "usage": {
+        "prompt_tokens": 16917,
+        "completion_tokens": 934,
+        "total_tokens": 17851,
+        "cost": 0.00211484
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1560,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 59416,
+      "duration_seconds": 14.748852968215942,
+      "usage": {
+        "prompt_tokens": 18033,
+        "completion_tokens": 863,
+        "total_tokens": 18896,
+        "cost": 0.00201916
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 227,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 64000,
+      "duration_seconds": 10.256672859191895,
+      "usage": {
+        "prompt_tokens": 19078,
+        "completion_tokens": 590,
+        "total_tokens": 19668,
+        "cost": 0.00186856
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1084,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 70154,
+      "duration_seconds": 9.606898546218872,
+      "usage": {
+        "prompt_tokens": 21068,
+        "completion_tokens": 651,
+        "total_tokens": 21719,
+        "cost": 0.00230016
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1777,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 76230,
+      "duration_seconds": 2.408600091934204,
+      "usage": {
+        "prompt_tokens": 23172,
+        "completion_tokens": 83,
+        "total_tokens": 23255,
+        "cost": 0.00189664
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 60,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 80008,
+      "duration_seconds": 28.076581478118896,
+      "usage": {
+        "prompt_tokens": 24422,
+        "completion_tokens": 1690,
+        "total_tokens": 26112,
+        "cost": 0.00313064
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 2636,
+      "visible_explicit_candidate_ids": [
+        "candidate-0003"
+      ]
+    }
+  ],
+  "4": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 7976,
+      "duration_seconds": 22.086161613464355,
+      "usage": {
+        "prompt_tokens": 2462,
+        "completion_tokens": 1748,
+        "total_tokens": 4210,
+        "cost": 0.00166504
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 5181,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 21176,
+      "duration_seconds": 5.618494510650635,
+      "usage": {
+        "prompt_tokens": 6809,
+        "completion_tokens": 382,
+        "total_tokens": 7191,
+        "cost": 0.00100748
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 305,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 23358,
+      "duration_seconds": 5.5825395584106445,
+      "usage": {
+        "prompt_tokens": 7376,
+        "completion_tokens": 326,
+        "total_tokens": 7702,
+        "cost": 0.00111712
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 107,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 25340,
+      "duration_seconds": 11.317583084106445,
+      "usage": {
+        "prompt_tokens": 7887,
+        "completion_tokens": 790,
+        "total_tokens": 8677,
+        "cost": 0.00126164
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 2117,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 31021,
+      "duration_seconds": 17.91061544418335,
+      "usage": {
+        "prompt_tokens": 9743,
+        "completion_tokens": 1090,
+        "total_tokens": 10833,
+        "cost": 0.00169556
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 2347,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 35272,
+      "duration_seconds": 8.087794303894043,
+      "usage": {
+        "prompt_tokens": 11018,
+        "completion_tokens": 425,
+        "total_tokens": 11443,
+        "cost": 0.00120136
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 391,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 37540,
+      "duration_seconds": 8.043078899383545,
+      "usage": {
+        "prompt_tokens": 11628,
+        "completion_tokens": 425,
+        "total_tokens": 12053,
+        "cost": 0.00118816
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 391,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 39808,
+      "duration_seconds": 7.1409642696380615,
+      "usage": {
+        "prompt_tokens": 12238,
+        "completion_tokens": 425,
+        "total_tokens": 12663,
+        "cost": 0.00123256
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 391,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 42076,
+      "duration_seconds": 7.911243915557861,
+      "usage": {
+        "prompt_tokens": 12848,
+        "completion_tokens": 425,
+        "total_tokens": 13273,
+        "cost": 0.00127696
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 391,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 44344,
+      "duration_seconds": 6.91959547996521,
+      "usage": {
+        "prompt_tokens": 13458,
+        "completion_tokens": 425,
+        "total_tokens": 13883,
+        "cost": 0.00158056
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 391,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "5": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 13051,
+      "duration_seconds": 9.068217992782593,
+      "usage": {
+        "prompt_tokens": 3988,
+        "completion_tokens": 627,
+        "total_tokens": 4615,
+        "cost": 0.00095136
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1736,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 19029,
+      "duration_seconds": 3.0838539600372314,
+      "usage": {
+        "prompt_tokens": 6044,
+        "completion_tokens": 155,
+        "total_tokens": 6199,
+        "cost": 0.00082048
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 196,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 23389,
+      "duration_seconds": 3.6555042266845703,
+      "usage": {
+        "prompt_tokens": 7615,
+        "completion_tokens": 171,
+        "total_tokens": 7786,
+        "cost": 0.0007626
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 215,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 27776,
+      "duration_seconds": 4.679709196090698,
+      "usage": {
+        "prompt_tokens": 9203,
+        "completion_tokens": 232,
+        "total_tokens": 9435,
+        "cost": 0.00091556
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 627,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 33727,
+      "duration_seconds": 20.481224060058594,
+      "usage": {
+        "prompt_tokens": 11228,
+        "completion_tokens": 1220,
+        "total_tokens": 12448,
+        "cost": 0.00189136
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 3027,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 42231,
+      "duration_seconds": 11.921776056289673,
+      "usage": {
+        "prompt_tokens": 14237,
+        "completion_tokens": 643,
+        "total_tokens": 14880,
+        "cost": 0.00167564
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0002"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 320,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 45399,
+      "duration_seconds": 8.010923624038696,
+      "usage": {
+        "prompt_tokens": 15069,
+        "completion_tokens": 564,
+        "total_tokens": 15633,
+        "cost": 0.00208668
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 104,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 48337,
+      "duration_seconds": 4.4116082191467285,
+      "usage": {
+        "prompt_tokens": 15819,
+        "completion_tokens": 224,
+        "total_tokens": 16043,
+        "cost": 0.00138628
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 381,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 52307,
+      "duration_seconds": 3.8038976192474365,
+      "usage": {
+        "prompt_tokens": 17240,
+        "completion_tokens": 185,
+        "total_tokens": 17425,
+        "cost": 0.0014392
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 286,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 57337,
+      "duration_seconds": 40.869441747665405,
+      "usage": {
+        "prompt_tokens": 19001,
+        "completion_tokens": 2520,
+        "total_tokens": 21521,
+        "cost": 0.00346092
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0003"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 4683,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "6": [
+    {
+      "call": 1,
+      "received": false,
+      "http": 429,
+      "finish": null,
+      "retry_of": null,
+      "request_bytes": 10424,
+      "duration_seconds": 0.6314003467559814,
+      "usage": {},
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 0,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": 1,
+      "request_bytes": 10424,
+      "duration_seconds": 23.9961256980896,
+      "usage": {
+        "prompt_tokens": 3219,
+        "completion_tokens": 1826,
+        "total_tokens": 5045,
+        "cost": 0.00181828
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 4219,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 18962,
+      "duration_seconds": 28.11513638496399,
+      "usage": {
+        "prompt_tokens": 6501,
+        "completion_tokens": 2143,
+        "total_tokens": 8644,
+        "cost": 0.00235052
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 4797,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "length",
+      "retry_of": null,
+      "request_bytes": 28096,
+      "duration_seconds": 52.698577642440796,
+      "usage": {
+        "prompt_tokens": 10094,
+        "completion_tokens": 4096,
+        "total_tokens": 14190,
+        "cost": 0.00417128
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 0,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 8036,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 28239,
+      "duration_seconds": 2.3854191303253174,
+      "usage": {
+        "prompt_tokens": 10121,
+        "completion_tokens": 124,
+        "total_tokens": 10245,
+        "cost": 0.00082412
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 32455,
+      "duration_seconds": 4.686253786087036,
+      "usage": {
+        "prompt_tokens": 11616,
+        "completion_tokens": 283,
+        "total_tokens": 11899,
+        "cost": 0.00113072
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 109,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 34298,
+      "duration_seconds": 3.5572640895843506,
+      "usage": {
+        "prompt_tokens": 12084,
+        "completion_tokens": 213,
+        "total_tokens": 12297,
+        "cost": 0.00104448
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": false,
+      "http": 429,
+      "finish": null,
+      "retry_of": null,
+      "request_bytes": 35784,
+      "duration_seconds": 0.6036262512207031,
+      "usage": {},
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "native_calls": 0,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": 8,
+      "request_bytes": 35784,
+      "duration_seconds": 11.293016910552979,
+      "usage": {
+        "prompt_tokens": 12483,
+        "completion_tokens": 813,
+        "total_tokens": 13296,
+        "cost": 0.00157236
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1472,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": false,
+      "http": 429,
+      "finish": null,
+      "retry_of": null,
+      "request_bytes": 38966,
+      "duration_seconds": 0.5936267375946045,
+      "usage": {},
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "native_calls": 0,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "7": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 15878,
+      "duration_seconds": 7.53940486907959,
+      "usage": {
+        "prompt_tokens": 4705,
+        "completion_tokens": 541,
+        "total_tokens": 5246,
+        "cost": 0.0009686
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 2026,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 28477,
+      "duration_seconds": 4.122365236282349,
+      "usage": {
+        "prompt_tokens": 9023,
+        "completion_tokens": 230,
+        "total_tokens": 9253,
+        "cost": 0.00103636
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 669,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 39720,
+      "duration_seconds": 16.32858896255493,
+      "usage": {
+        "prompt_tokens": 13039,
+        "completion_tokens": 949,
+        "total_tokens": 13988,
+        "cost": 0.00229508
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1314,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 44244,
+      "duration_seconds": 7.177261590957642,
+      "usage": {
+        "prompt_tokens": 14172,
+        "completion_tokens": 413,
+        "total_tokens": 14585,
+        "cost": 0.00159904
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 336,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 53410,
+      "duration_seconds": 11.306320905685425,
+      "usage": {
+        "prompt_tokens": 17215,
+        "completion_tokens": 646,
+        "total_tokens": 17861,
+        "cost": 0.001949
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 145,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 56742,
+      "duration_seconds": 39.31137752532959,
+      "usage": {
+        "prompt_tokens": 18042,
+        "completion_tokens": 2371,
+        "total_tokens": 20413,
+        "cost": 0.00322664
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 4930,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 65624,
+      "duration_seconds": 12.144057989120483,
+      "usage": {
+        "prompt_tokens": 21672,
+        "completion_tokens": 725,
+        "total_tokens": 22397,
+        "cost": 0.00228784
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1300,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 76015,
+      "duration_seconds": 15.947681427001953,
+      "usage": {
+        "prompt_tokens": 25226,
+        "completion_tokens": 920,
+        "total_tokens": 26146,
+        "cost": 0.00269752
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0061",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0061",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 597,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 79856,
+      "duration_seconds": 10.829929828643799,
+      "usage": {
+        "prompt_tokens": 26327,
+        "completion_tokens": 671,
+        "total_tokens": 26998,
+        "cost": 0.00245764
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0061",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 246,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 83287,
+      "duration_seconds": 12.210897445678711,
+      "usage": {
+        "prompt_tokens": 27175,
+        "completion_tokens": 638,
+        "total_tokens": 27813,
+        "cost": 0.0024754
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0061",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 77,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "8": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "length",
+      "retry_of": null,
+      "request_bytes": 18514,
+      "duration_seconds": 65.38726592063904,
+      "usage": {
+        "prompt_tokens": 5736,
+        "completion_tokens": 4096,
+        "total_tokens": 9832,
+        "cost": 0.00393632
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 0,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 11819,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 18657,
+      "duration_seconds": 4.354832410812378,
+      "usage": {
+        "prompt_tokens": 5763,
+        "completion_tokens": 259,
+        "total_tokens": 6022,
+        "cost": 0.00086996
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 0,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 23278,
+      "duration_seconds": 16.176325798034668,
+      "usage": {
+        "prompt_tokens": 7270,
+        "completion_tokens": 977,
+        "total_tokens": 8247,
+        "cost": 0.0013948
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001",
+        "candidate-0004"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1224,
+      "visible_explicit_candidate_ids": [
+        "candidate-0004"
+      ]
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 27345,
+      "duration_seconds": 30.824074745178223,
+      "usage": {
+        "prompt_tokens": 8435,
+        "completion_tokens": 1958,
+        "total_tokens": 10393,
+        "cost": 0.002233
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 5271,
+      "visible_explicit_candidate_ids": [
+        "candidate-0001",
+        "candidate-0004"
+      ]
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 36123,
+      "duration_seconds": 10.600476264953613,
+      "usage": {
+        "prompt_tokens": 11187,
+        "completion_tokens": 611,
+        "total_tokens": 11798,
+        "cost": 0.00142804
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0007"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 98,
+      "visible_explicit_candidate_ids": [
+        "candidate-0007"
+      ]
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 38939,
+      "duration_seconds": 6.085726976394653,
+      "usage": {
+        "prompt_tokens": 11983,
+        "completion_tokens": 329,
+        "total_tokens": 12312,
+        "cost": 0.00115396
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 323,
+      "visible_explicit_candidate_ids": [
+        "candidate-0004"
+      ]
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 42566,
+      "duration_seconds": 5.2808239459991455,
+      "usage": {
+        "prompt_tokens": 13104,
+        "completion_tokens": 304,
+        "total_tokens": 13408,
+        "cost": 0.00123968
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007",
+        "candidate-0012"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0012"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 202,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 46102,
+      "duration_seconds": 12.174932718276978,
+      "usage": {
+        "prompt_tokens": 14219,
+        "completion_tokens": 736,
+        "total_tokens": 14955,
+        "cost": 0.00166148
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007",
+        "candidate-0012",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0015"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 769,
+      "visible_explicit_candidate_ids": [
+        "candidate-0004"
+      ]
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 49486,
+      "duration_seconds": 9.91441559791565,
+      "usage": {
+        "prompt_tokens": 15143,
+        "completion_tokens": 728,
+        "total_tokens": 15871,
+        "cost": 0.00211156
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007",
+        "candidate-0012",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 636,
+      "visible_explicit_candidate_ids": [
+        "candidate-0004"
+      ]
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 52741,
+      "duration_seconds": 12.181050300598145,
+      "usage": {
+        "prompt_tokens": 16059,
+        "completion_tokens": 730,
+        "total_tokens": 16789,
+        "cost": 0.00181988
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007",
+        "candidate-0012",
+        "candidate-0015"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 588,
+      "visible_explicit_candidate_ids": []
+    }
+  ],
+  "9": [
+    {
+      "call": 1,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 8641,
+      "duration_seconds": 15.431544065475464,
+      "usage": {
+        "prompt_tokens": 2695,
+        "completion_tokens": 1232,
+        "total_tokens": 3927,
+        "cost": 0.0012802
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": null,
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 3124,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 2,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 13690,
+      "duration_seconds": 3.1496965885162354,
+      "usage": {
+        "prompt_tokens": 4025,
+        "completion_tokens": 171,
+        "total_tokens": 4196,
+        "cost": 0.0005046
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 84,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 3,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 14752,
+      "duration_seconds": 10.74963927268982,
+      "usage": {
+        "prompt_tokens": 4294,
+        "completion_tokens": 551,
+        "total_tokens": 4845,
+        "cost": 0.00092728
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1249,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 4,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 20231,
+      "duration_seconds": 63.90667533874512,
+      "usage": {
+        "prompt_tokens": 6252,
+        "completion_tokens": 4096,
+        "total_tokens": 10348,
+        "cost": 0.00382544
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 210,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 5,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 25111,
+      "duration_seconds": 16.446896076202393,
+      "usage": {
+        "prompt_tokens": 6441,
+        "completion_tokens": 973,
+        "total_tokens": 7414,
+        "cost": 0.00126332
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 1864,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 6,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 28911,
+      "duration_seconds": 3.3788297176361084,
+      "usage": {
+        "prompt_tokens": 7934,
+        "completion_tokens": 147,
+        "total_tokens": 8081,
+        "cost": 0.00089688
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 43,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 7,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 30738,
+      "duration_seconds": 2.844794750213623,
+      "usage": {
+        "prompt_tokens": 8600,
+        "completion_tokens": 147,
+        "total_tokens": 8747,
+        "cost": 0.0007752
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 43,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 8,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 32566,
+      "duration_seconds": 4.958171606063843,
+      "usage": {
+        "prompt_tokens": 9267,
+        "completion_tokens": 336,
+        "total_tokens": 9603,
+        "cost": 0.00097764
+      },
+      "candidate_ids_in_actual_request": [],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 87,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 9,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 36173,
+      "duration_seconds": 8.372330904006958,
+      "usage": {
+        "prompt_tokens": 10501,
+        "completion_tokens": 566,
+        "total_tokens": 11067,
+        "cost": 0.00125212
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [
+        "candidate-0001"
+      ],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 550,
+      "visible_explicit_candidate_ids": []
+    },
+    {
+      "call": 10,
+      "received": true,
+      "http": 200,
+      "finish": "tool_calls",
+      "retry_of": null,
+      "request_bytes": 38814,
+      "duration_seconds": 5.819777011871338,
+      "usage": {
+        "prompt_tokens": 11256,
+        "completion_tokens": 397,
+        "total_tokens": 11653,
+        "cost": 0.00114992
+      },
+      "candidate_ids_in_actual_request": [
+        "candidate-0001"
+      ],
+      "native_calls": 1,
+      "latest_tool_open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "latest_tool_new": [],
+      "state_recommended_ids": [],
+      "fresh_pending_state_targets": [],
+      "physical_remaining_in_state": null,
+      "visible_text_length": 315,
+      "visible_explicit_candidate_ids": []
+    }
+  ]
+}

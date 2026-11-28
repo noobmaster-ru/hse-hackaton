@@ -1,0 +1,86 @@
+{
+  "run_id": "5edda65f912f484d8d31a4e914b99030",
+  "group_selection": {
+    "explicit_groups": 15,
+    "explicit_candidate_attempts": 17,
+    "explicit_attempts_before_id_exposure": 0,
+    "explicit_local_final_attempts": 8,
+    "explicit_local_final_attempts_after_exposure": 8,
+    "implicit_groups": 37,
+    "implicit_candidate_attempts": 193,
+    "implicit_attempts_before_id_exposure": 115,
+    "implicit_local_final_attempts": 23,
+    "implicit_local_final_attempts_after_exposure": 23
+  },
+  "tasks": {
+    "1": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 4
+      },
+      "inconclusive_categories": {}
+    },
+    "10": {
+      "outcomes": {
+        "inconclusive": 23,
+        "locally_verified_under_generated_check": 1
+      },
+      "inconclusive_categories": {
+        "inconclusive_observation": 23
+      }
+    },
+    "2": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 5
+      },
+      "inconclusive_categories": {}
+    },
+    "3": {
+      "outcomes": {
+        "semantic_match": 13,
+        "locally_verified_under_generated_check": 1
+      },
+      "inconclusive_categories": {}
+    },
+    "4": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 4
+      },
+      "inconclusive_categories": {}
+    },
+    "5": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 5
+      },
+      "inconclusive_categories": {}
+    },
+    "6": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 2
+      },
+      "inconclusive_categories": {}
+    },
+    "7": {
+      "outcomes": {
+        "inconclusive": 140,
+        "locally_verified_under_generated_check": 3,
+        "semantic_match": 2
+      },
+      "inconclusive_categories": {
+        "failed_reference_self_comparison": 140
+      }
+    },
+    "8": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 2
+      },
+      "inconclusive_categories": {}
+    },
+    "9": {
+      "outcomes": {
+        "locally_verified_under_generated_check": 4,
+        "not_reproduced": 1
+      },
+      "inconclusive_categories": {}
+    }
+  }
+}

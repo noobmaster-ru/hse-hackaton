@@ -1,0 +1,381 @@
+{
+  "1": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "1-1",
+      "call": 2,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0002",
+      "target": "1-3",
+      "call": 3,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    }
+  ],
+  "10": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "10-2",
+      "call": 2,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0002",
+      "target": "10-3",
+      "call": 3,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "10-5",
+      "call": 4,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0012",
+      "target": "10-4",
+      "call": 5,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0014",
+      "target": "10-3",
+      "call": 8,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0015",
+      "target": "10-5",
+      "call": 9,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0028",
+      "target": "10-1",
+      "call": 10,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    }
+  ],
+  "2": [],
+  "3": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "3-1",
+      "call": 5,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0001",
+      "target": "3-1",
+      "call": 6,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "3-4",
+      "call": 10,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 3
+    }
+  ],
+  "4": [
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 2,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0002",
+      "target": "4-4",
+      "call": 3,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 5,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 6,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 7,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 8,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 9,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "4-5",
+      "call": 10,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    }
+  ],
+  "5": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "5-1",
+      "call": 6,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0002",
+      "target": "5-1",
+      "call": 7,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0003",
+      "target": "5-5",
+      "call": 10,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    }
+  ],
+  "6": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "6-2",
+      "call": 6,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0005",
+      "target": "6-3",
+      "call": 7,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    }
+  ],
+  "7": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "7-1",
+      "call": 3,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0011",
+      "target": "7-1",
+      "call": 5,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0061",
+      "target": "7-1",
+      "call": 8,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0064",
+      "target": "7-4",
+      "call": 9,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0065",
+      "target": "7-5",
+      "call": 10,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    }
+  ],
+  "8": [
+    {
+      "candidate_id": "candidate-0004",
+      "target": "8-1",
+      "call": 3,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    },
+    {
+      "candidate_id": "candidate-0007",
+      "target": "8-4",
+      "call": 5,
+      "status": "semantic_match",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 2
+    },
+    {
+      "candidate_id": "candidate-0004",
+      "target": "8-1",
+      "call": 8,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 3
+    },
+    {
+      "candidate_id": "candidate-0004",
+      "target": "8-1",
+      "call": 9,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 3
+    },
+    {
+      "candidate_id": "candidate-0004",
+      "target": "8-1",
+      "call": 10,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": true,
+      "after_target_closed": true,
+      "checker_revision_ordinal": 3
+    }
+  ],
+  "9": [
+    {
+      "candidate_id": "candidate-0001",
+      "target": "9-1",
+      "call": 9,
+      "status": "locally_verified_under_generated_check",
+      "pair_replays": 1,
+      "same_candidate_same_checker": false,
+      "after_target_closed": false,
+      "checker_revision_ordinal": 1
+    }
+  ]
+}

@@ -1,0 +1,2407 @@
+{
+  "1": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0002"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0002"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-3"
+      ],
+      "open": [
+        "variant-2",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    }
+  ],
+  "10": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0012"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0002"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2",
+        "variant-4"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0012"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [
+        "variant-2",
+        "variant-4"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 10,
+      "duplicates": 0,
+      "verified": [
+        "variant-2",
+        "variant-4"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0014",
+        "candidate-0015",
+        "candidate-0028"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "open": [
+        "variant-1",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0014"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "open": [
+        "variant-1",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0015"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "open": [
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0028"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "2": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0005",
+        "candidate-0006",
+        "candidate-0007"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0011",
+        "candidate-0012"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0033",
+        "candidate-0034",
+        "candidate-0035",
+        "candidate-0036",
+        "candidate-0037"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 3,
+      "duplicates": 2,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0052",
+        "candidate-0053",
+        "candidate-0054",
+        "candidate-0060"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0065",
+        "candidate-0066",
+        "candidate-0067"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0068",
+        "candidate-0069",
+        "candidate-0070"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    }
+  ],
+  "3": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "4": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0002"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-4",
+        "variant-5"
+      ],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "5": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0002"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0002"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0003"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1",
+        "variant-5"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0003"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "6": [
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 10,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0005"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0005"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [
+        "variant-2"
+      ],
+      "open": [
+        "variant-1",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    }
+  ],
+  "7": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0004",
+        "candidate-0005"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0006",
+        "candidate-0007",
+        "candidate-0008",
+        "candidate-0009",
+        "candidate-0010"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 10,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0011",
+        "candidate-0012",
+        "candidate-0013",
+        "candidate-0014",
+        "candidate-0015"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0011"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 0,
+      "duplicates": 1,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 4,
+      "duplicates": 1,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0061",
+        "candidate-0062",
+        "candidate-0063",
+        "candidate-0064",
+        "candidate-0065"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0061"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0064"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0065"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "8": [
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001",
+        "candidate-0004"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0004"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 5,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0007"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "semantic_match",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0007"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 3,
+      "duplicates": 2,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0012"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 8,
+      "duplicates": 2,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0015"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0004"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0004"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0004"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    }
+  ],
+  "9": [
+    {
+      "call": 1,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "invalid_request",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 2,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "invalid_request",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 3,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 4,
+      "index": "tool-01",
+      "tool": "test_input",
+      "status": "invalid_request",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 5,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 6,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 7,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 8,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "ok",
+      "tested": 1,
+      "duplicates": 0,
+      "verified": [],
+      "open": [
+        "variant-1",
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [
+        "candidate-0001"
+      ],
+      "check_code_submitted": false,
+      "replayed": false
+    },
+    {
+      "call": 9,
+      "index": "tool-01",
+      "tool": "verify_candidate",
+      "status": "locally_verified_under_generated_check",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [
+        "candidate-0001"
+      ],
+      "new_candidates": [],
+      "check_code_submitted": true,
+      "replayed": false
+    },
+    {
+      "call": 10,
+      "index": "tool-01",
+      "tool": "run_generator",
+      "status": "invalid_request",
+      "tested": 0,
+      "duplicates": 0,
+      "verified": [
+        "variant-1"
+      ],
+      "open": [
+        "variant-2",
+        "variant-3",
+        "variant-4",
+        "variant-5"
+      ],
+      "checker_ready_after": null,
+      "group_rows": 0,
+      "outcomes": {},
+      "verification_requested_ids": [],
+      "new_candidates": [],
+      "check_code_submitted": false,
+      "replayed": false
+    }
+  ]
+}

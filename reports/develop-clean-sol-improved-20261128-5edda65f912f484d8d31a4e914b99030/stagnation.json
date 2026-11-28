@@ -1,0 +1,759 @@
+{
+  "run_id": "5edda65f912f484d8d31a4e914b99030",
+  "cheap_cpu_seconds": 0.25,
+  "method": {
+    "identity": "Exact argument bytes and separately parsed argument objects (key order ignored); stdin/source text is unchanged. Counts are per task.",
+    "cached": "Repeated native id served from the tool cache; a fresh native id repeating an argument object is a separate operation.",
+    "returned": "Size of the list captured after actual helper execution. Cached responses do not count as a second execution or a second list.",
+    "new_source": "First appearance of these source bytes in the current task. Known inputs are successful publications in earlier search operations, including direct inputs.",
+    "cheap": "Successful requested count 1–5, nonempty fresh inputs, helper CPU and the maximum measured combined reference/submission CPU for any one fresh input both at or below the given threshold. No compilation, waiting or inference time is included. Missing measurement is unknown.",
+    "streaks": "Physical requests (including provider errors), independent per task. 'No new pair' is reported separately for first raw-candidate pairs and first locally verified pairs. Verification of a new pair counts as progress even without fresh search inputs. These are counts, not a judgment that a turn was useless."
+  },
+  "totals": {
+    "search_actions": 328,
+    "search_same_argument_bytes": 204,
+    "search_same_parsed_arguments": 204,
+    "search_same_parsed_args_new_native_id": 204,
+    "search_cached_native_id_replay": 0,
+    "generator_actions": 152,
+    "generator_requested_all_actions": 3624,
+    "generator_requested_actual_helpers": 3523,
+    "generator_returned_physical_elements": 1951,
+    "generator_no_usable_returned_list": 4,
+    "generator_successes": 148,
+    "generator_success_no_new_input": 107,
+    "generator_success_empty": 0,
+    "generator_nonempty_only_previously_tested": 107,
+    "generator_first_source_only_known_inputs": 17,
+    "generator_first_source_same_ordered_batch_as_other_source": 11,
+    "generator_any_source_same_ordered_batch_as_other_source": 11,
+    "generator_any_source_same_multiset_as_other_source": 11,
+    "generator_count_1_to_5": 60,
+    "small_success_measured_cheap": 3,
+    "small_success_measured_costly": 0,
+    "small_success_unknown_cost": 56,
+    "physical_requests": 400,
+    "search_tool_turns": 328,
+    "new_inputs": 1090
+  },
+  "final_open": 19,
+  "tasks": {
+    "1": {
+      "totals": {
+        "search_actions": 39,
+        "search_same_argument_bytes": 1,
+        "search_same_parsed_arguments": 1,
+        "search_same_parsed_args_new_native_id": 1,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 5,
+        "generator_requested_all_actions": 270,
+        "generator_requested_actual_helpers": 170,
+        "generator_returned_physical_elements": 170,
+        "generator_no_usable_returned_list": 1,
+        "generator_successes": 4,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 40,
+        "search_tool_turns": 39,
+        "new_inputs": 203
+      },
+      "final_open": 1,
+      "streaks": {
+        "no_new_input": {
+          "longest": 1,
+          "longest_call_range": [
+            5,
+            5
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_pair": {
+          "longest": 36,
+          "longest_call_range": [
+            5,
+            40
+          ],
+          "trailing": 36
+        },
+        "no_new_local_pair": {
+          "longest": 35,
+          "longest_call_range": [
+            6,
+            40
+          ],
+          "trailing": 35
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 1,
+          "longest_call_range": [
+            9,
+            9
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 35,
+          "longest_call_range": [
+            6,
+            40
+          ],
+          "trailing": 35
+        }
+      }
+    },
+    "10": {
+      "totals": {
+        "search_actions": 26,
+        "search_same_argument_bytes": 3,
+        "search_same_parsed_arguments": 3,
+        "search_same_parsed_args_new_native_id": 3,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 18,
+        "generator_requested_all_actions": 195,
+        "generator_requested_actual_helpers": 195,
+        "generator_returned_physical_elements": 191,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 18,
+        "generator_success_no_new_input": 14,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 14,
+        "generator_first_source_only_known_inputs": 14,
+        "generator_first_source_same_ordered_batch_as_other_source": 11,
+        "generator_any_source_same_ordered_batch_as_other_source": 11,
+        "generator_any_source_same_multiset_as_other_source": 11,
+        "generator_count_1_to_5": 1,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 1,
+        "physical_requests": 40,
+        "search_tool_turns": 26,
+        "new_inputs": 42
+      },
+      "final_open": 4,
+      "streaks": {
+        "no_new_input": {
+          "longest": 14,
+          "longest_call_range": [
+            13,
+            26
+          ],
+          "trailing": 13
+        },
+        "no_new_raw_pair": {
+          "longest": 39,
+          "longest_call_range": [
+            2,
+            40
+          ],
+          "trailing": 39
+        },
+        "no_new_local_pair": {
+          "longest": 31,
+          "longest_call_range": [
+            10,
+            40
+          ],
+          "trailing": 31
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 14,
+          "longest_call_range": [
+            13,
+            26
+          ],
+          "trailing": 13
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 31,
+          "longest_call_range": [
+            10,
+            40
+          ],
+          "trailing": 31
+        }
+      }
+    },
+    "2": {
+      "totals": {
+        "search_actions": 2,
+        "search_same_argument_bytes": 0,
+        "search_same_parsed_arguments": 0,
+        "search_same_parsed_args_new_native_id": 0,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 2,
+        "generator_requested_all_actions": 30,
+        "generator_requested_actual_helpers": 30,
+        "generator_returned_physical_elements": 30,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 2,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 5,
+        "search_tool_turns": 2,
+        "new_inputs": 30
+      },
+      "final_open": 0,
+      "streaks": {
+        "no_new_input": {
+          "longest": 1,
+          "longest_call_range": [
+            1,
+            1
+          ],
+          "trailing": 1
+        },
+        "no_new_raw_pair": {
+          "longest": 1,
+          "longest_call_range": [
+            1,
+            1
+          ],
+          "trailing": 1
+        },
+        "no_new_local_pair": {
+          "longest": 2,
+          "longest_call_range": [
+            1,
+            2
+          ],
+          "trailing": 0
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 1,
+          "longest_call_range": [
+            1,
+            1
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 1,
+          "longest_call_range": [
+            1,
+            1
+          ],
+          "trailing": 0
+        }
+      }
+    },
+    "3": {
+      "totals": {
+        "search_actions": 39,
+        "search_same_argument_bytes": 29,
+        "search_same_parsed_arguments": 29,
+        "search_same_parsed_args_new_native_id": 29,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 29,
+        "generator_requested_all_actions": 48,
+        "generator_requested_actual_helpers": 47,
+        "generator_returned_physical_elements": 47,
+        "generator_no_usable_returned_list": 1,
+        "generator_successes": 28,
+        "generator_success_no_new_input": 24,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 24,
+        "generator_first_source_only_known_inputs": 1,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 28,
+        "small_success_measured_cheap": 3,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 24,
+        "physical_requests": 45,
+        "search_tool_turns": 39,
+        "new_inputs": 25
+      },
+      "final_open": 4,
+      "streaks": {
+        "no_new_input": {
+          "longest": 24,
+          "longest_call_range": [
+            22,
+            45
+          ],
+          "trailing": 24
+        },
+        "no_new_raw_pair": {
+          "longest": 43,
+          "longest_call_range": [
+            3,
+            45
+          ],
+          "trailing": 43
+        },
+        "no_new_local_pair": {
+          "longest": 42,
+          "longest_call_range": [
+            4,
+            45
+          ],
+          "trailing": 42
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 24,
+          "longest_call_range": [
+            22,
+            45
+          ],
+          "trailing": 24
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 42,
+          "longest_call_range": [
+            4,
+            45
+          ],
+          "trailing": 42
+        }
+      }
+    },
+    "4": {
+      "totals": {
+        "search_actions": 39,
+        "search_same_argument_bytes": 32,
+        "search_same_parsed_arguments": 32,
+        "search_same_parsed_args_new_native_id": 32,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 32,
+        "generator_requested_all_actions": 51,
+        "generator_requested_actual_helpers": 51,
+        "generator_returned_physical_elements": 45,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 32,
+        "generator_success_no_new_input": 31,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 31,
+        "generator_first_source_only_known_inputs": 2,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 31,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 31,
+        "physical_requests": 45,
+        "search_tool_turns": 39,
+        "new_inputs": 18
+      },
+      "final_open": 1,
+      "streaks": {
+        "no_new_input": {
+          "longest": 31,
+          "longest_call_range": [
+            15,
+            45
+          ],
+          "trailing": 31
+        },
+        "no_new_raw_pair": {
+          "longest": 41,
+          "longest_call_range": [
+            5,
+            45
+          ],
+          "trailing": 41
+        },
+        "no_new_local_pair": {
+          "longest": 35,
+          "longest_call_range": [
+            10,
+            44
+          ],
+          "trailing": 0
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 30,
+          "longest_call_range": [
+            15,
+            44
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 35,
+          "longest_call_range": [
+            10,
+            44
+          ],
+          "trailing": 0
+        }
+      }
+    },
+    "5": {
+      "totals": {
+        "search_actions": 4,
+        "search_same_argument_bytes": 0,
+        "search_same_parsed_arguments": 0,
+        "search_same_parsed_args_new_native_id": 0,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 1,
+        "generator_requested_all_actions": 50,
+        "generator_requested_actual_helpers": 50,
+        "generator_returned_physical_elements": 50,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 1,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 5,
+        "search_tool_turns": 4,
+        "new_inputs": 53
+      },
+      "final_open": 0,
+      "streaks": {
+        "no_new_input": {
+          "longest": 1,
+          "longest_call_range": [
+            5,
+            5
+          ],
+          "trailing": 1
+        },
+        "no_new_raw_pair": {
+          "longest": 3,
+          "longest_call_range": [
+            1,
+            3
+          ],
+          "trailing": 1
+        },
+        "no_new_local_pair": {
+          "longest": 4,
+          "longest_call_range": [
+            1,
+            4
+          ],
+          "trailing": 0
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 0,
+          "longest_call_range": [],
+          "trailing": 0
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 3,
+          "longest_call_range": [
+            1,
+            3
+          ],
+          "trailing": 0
+        }
+      }
+    },
+    "6": {
+      "totals": {
+        "search_actions": 53,
+        "search_same_argument_bytes": 43,
+        "search_same_parsed_arguments": 43,
+        "search_same_parsed_args_new_native_id": 43,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 46,
+        "generator_requested_all_actions": 2130,
+        "generator_requested_actual_helpers": 2130,
+        "generator_returned_physical_elements": 570,
+        "generator_no_usable_returned_list": 2,
+        "generator_successes": 44,
+        "generator_success_no_new_input": 38,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 38,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 55,
+        "search_tool_turns": 53,
+        "new_inputs": 123
+      },
+      "final_open": 3,
+      "streaks": {
+        "no_new_input": {
+          "longest": 40,
+          "longest_call_range": [
+            16,
+            55
+          ],
+          "trailing": 40
+        },
+        "no_new_raw_pair": {
+          "longest": 52,
+          "longest_call_range": [
+            4,
+            55
+          ],
+          "trailing": 52
+        },
+        "no_new_local_pair": {
+          "longest": 51,
+          "longest_call_range": [
+            5,
+            55
+          ],
+          "trailing": 51
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 40,
+          "longest_call_range": [
+            16,
+            55
+          ],
+          "trailing": 40
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 51,
+          "longest_call_range": [
+            5,
+            55
+          ],
+          "trailing": 51
+        }
+      }
+    },
+    "7": {
+      "totals": {
+        "search_actions": 27,
+        "search_same_argument_bytes": 17,
+        "search_same_parsed_arguments": 17,
+        "search_same_parsed_args_new_native_id": 17,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 5,
+        "generator_requested_all_actions": 200,
+        "generator_requested_actual_helpers": 200,
+        "generator_returned_physical_elements": 198,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 5,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 55,
+        "search_tool_turns": 27,
+        "new_inputs": 101
+      },
+      "final_open": 2,
+      "streaks": {
+        "no_new_input": {
+          "longest": 27,
+          "longest_call_range": [
+            14,
+            40
+          ],
+          "trailing": 6
+        },
+        "no_new_raw_pair": {
+          "longest": 47,
+          "longest_call_range": [
+            9,
+            55
+          ],
+          "trailing": 47
+        },
+        "no_new_local_pair": {
+          "longest": 50,
+          "longest_call_range": [
+            6,
+            55
+          ],
+          "trailing": 50
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 27,
+          "longest_call_range": [
+            14,
+            40
+          ],
+          "trailing": 6
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 47,
+          "longest_call_range": [
+            9,
+            55
+          ],
+          "trailing": 47
+        }
+      }
+    },
+    "8": {
+      "totals": {
+        "search_actions": 16,
+        "search_same_argument_bytes": 0,
+        "search_same_parsed_arguments": 0,
+        "search_same_parsed_args_new_native_id": 0,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 13,
+        "generator_requested_all_actions": 600,
+        "generator_requested_actual_helpers": 600,
+        "generator_returned_physical_elements": 600,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 13,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 19,
+        "search_tool_turns": 16,
+        "new_inputs": 450
+      },
+      "final_open": 3,
+      "streaks": {
+        "no_new_input": {
+          "longest": 2,
+          "longest_call_range": [
+            7,
+            8
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_pair": {
+          "longest": 13,
+          "longest_call_range": [
+            7,
+            19
+          ],
+          "trailing": 13
+        },
+        "no_new_local_pair": {
+          "longest": 12,
+          "longest_call_range": [
+            8,
+            19
+          ],
+          "trailing": 12
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 1,
+          "longest_call_range": [
+            1,
+            1
+          ],
+          "trailing": 0
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 12,
+          "longest_call_range": [
+            8,
+            19
+          ],
+          "trailing": 12
+        }
+      }
+    },
+    "9": {
+      "totals": {
+        "search_actions": 83,
+        "search_same_argument_bytes": 79,
+        "search_same_parsed_arguments": 79,
+        "search_same_parsed_args_new_native_id": 79,
+        "search_cached_native_id_replay": 0,
+        "generator_actions": 1,
+        "generator_requested_all_actions": 50,
+        "generator_requested_actual_helpers": 50,
+        "generator_returned_physical_elements": 50,
+        "generator_no_usable_returned_list": 0,
+        "generator_successes": 1,
+        "generator_success_no_new_input": 0,
+        "generator_success_empty": 0,
+        "generator_nonempty_only_previously_tested": 0,
+        "generator_first_source_only_known_inputs": 0,
+        "generator_first_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_ordered_batch_as_other_source": 0,
+        "generator_any_source_same_multiset_as_other_source": 0,
+        "generator_count_1_to_5": 0,
+        "small_success_measured_cheap": 0,
+        "small_success_measured_costly": 0,
+        "small_success_unknown_cost": 0,
+        "physical_requests": 91,
+        "search_tool_turns": 83,
+        "new_inputs": 45
+      },
+      "final_open": 1,
+      "streaks": {
+        "no_new_input": {
+          "longest": 85,
+          "longest_call_range": [
+            7,
+            91
+          ],
+          "trailing": 85
+        },
+        "no_new_raw_pair": {
+          "longest": 88,
+          "longest_call_range": [
+            4,
+            91
+          ],
+          "trailing": 88
+        },
+        "no_new_local_pair": {
+          "longest": 87,
+          "longest_call_range": [
+            5,
+            91
+          ],
+          "trailing": 87
+        },
+        "no_new_input_or_local_pair": {
+          "longest": 85,
+          "longest_call_range": [
+            7,
+            91
+          ],
+          "trailing": 85
+        },
+        "no_new_raw_or_local_pair": {
+          "longest": 87,
+          "longest_call_range": [
+            5,
+            91
+          ],
+          "trailing": 87
+        }
+      }
+    }
+  }
+}

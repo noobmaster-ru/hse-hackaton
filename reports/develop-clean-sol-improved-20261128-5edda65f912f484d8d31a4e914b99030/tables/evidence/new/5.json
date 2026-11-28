@@ -1,0 +1,438 @@
+{
+  "task": "5",
+  "row_count": 5,
+  "planned": 5,
+  "executed": 5,
+  "raw_pairs": 5,
+  "attempted": 5,
+  "local": 5,
+  "external": 5,
+  "oracle": 5,
+  "losses": {
+    "final_and_oracle": 5
+  },
+  "unique_cases": 53,
+  "reference_execs": 53,
+  "submission_execs": 265,
+  "calls": 5,
+  "call_limit": 45,
+  "seconds": 47.090584586025216,
+  "stop": "all_locally_verified",
+  "pending": 0,
+  "milestones": {
+    "first_input": {
+      "elapsed_seconds": 7.399465664988384,
+      "physical_calls": 1
+    },
+    "first_candidate": {
+      "elapsed_seconds": 25.604339572950266,
+      "physical_calls": 4
+    },
+    "first_verification": {
+      "elapsed_seconds": 42.853689648909494,
+      "physical_calls": 5
+    }
+  },
+  "search_cpu_seconds": 5.698017999999996,
+  "search_process_wall_seconds": 6.8251588717103004,
+  "cost_known": "0.00535340",
+  "cost_missing": 0,
+  "pairs": {
+    "5-1": {
+      "task": "5",
+      "solution": "5-1",
+      "search_executions": 53,
+      "raw": 14,
+      "raw_classes": {
+        "wrong_answer": 14
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 4,
+      "first_id_on_received_request": [
+        5,
+        "candidate-0001"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0001",
+      "selected_class": "wrong_answer",
+      "selected_on_call": 5,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "accepted": 14
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0001",
+        "candidate-0002",
+        "candidate-0003",
+        "candidate-0005",
+        "candidate-0008",
+        "candidate-0014",
+        "candidate-0021",
+        "candidate-0031",
+        "candidate-0033",
+        "candidate-0036",
+        "candidate-0043",
+        "candidate-0044",
+        "candidate-0045",
+        "candidate-0048"
+      ],
+      "accepted_seen": [
+        "candidate-0001"
+      ],
+      "accepted_checked": [
+        "candidate-0001"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "all_locally_verified",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    },
+    "5-2": {
+      "task": "5",
+      "solution": "5-2",
+      "search_executions": 53,
+      "raw": 2,
+      "raw_classes": {
+        "wrong_answer": 2
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 4,
+      "first_id_on_received_request": [
+        5,
+        "candidate-0007"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0007",
+      "selected_class": "wrong_answer",
+      "selected_on_call": 5,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "accepted": 2
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0007",
+        "candidate-0022"
+      ],
+      "accepted_seen": [
+        "candidate-0007"
+      ],
+      "accepted_checked": [
+        "candidate-0007"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "all_locally_verified",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    },
+    "5-3": {
+      "task": "5",
+      "solution": "5-3",
+      "search_executions": 53,
+      "raw": 1,
+      "raw_classes": {
+        "wrong_answer": 1
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 4,
+      "first_id_on_received_request": [
+        5,
+        "candidate-0023"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0023",
+      "selected_class": "wrong_answer",
+      "selected_on_call": 5,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "accepted": 1
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0023"
+      ],
+      "accepted_seen": [
+        "candidate-0023"
+      ],
+      "accepted_checked": [
+        "candidate-0023"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "all_locally_verified",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    },
+    "5-4": {
+      "task": "5",
+      "solution": "5-4",
+      "search_executions": 53,
+      "raw": 19,
+      "raw_classes": {
+        "runtime_error": 11,
+        "wrong_answer": 8
+      },
+      "highest_observed": "обычный RE",
+      "first_observation_call": 4,
+      "first_id_on_received_request": [
+        5,
+        "candidate-0004"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0004",
+      "selected_class": "runtime_error",
+      "selected_on_call": 5,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "accepted": 19
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0004",
+        "candidate-0006",
+        "candidate-0009",
+        "candidate-0010",
+        "candidate-0012",
+        "candidate-0015",
+        "candidate-0018",
+        "candidate-0019",
+        "candidate-0024",
+        "candidate-0027",
+        "candidate-0029",
+        "candidate-0032",
+        "candidate-0034",
+        "candidate-0037",
+        "candidate-0039",
+        "candidate-0041",
+        "candidate-0046",
+        "candidate-0049",
+        "candidate-0051"
+      ],
+      "accepted_seen": [
+        "candidate-0004"
+      ],
+      "accepted_checked": [
+        "candidate-0004"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "all_locally_verified",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    },
+    "5-5": {
+      "task": "5",
+      "solution": "5-5",
+      "search_executions": 53,
+      "raw": 16,
+      "raw_classes": {
+        "wrong_answer": 16
+      },
+      "highest_observed": "разные токены",
+      "first_observation_call": 4,
+      "first_id_on_received_request": [
+        5,
+        "candidate-0025"
+      ],
+      "observed_ids_in_received_requests": 1,
+      "verification_attempts": 1,
+      "attempt_calls": [
+        5
+      ],
+      "attempt_outcomes": {
+        "locally_verified_under_generated_check": 1
+      },
+      "local": true,
+      "local_status": "verified",
+      "selected_id": "candidate-0025",
+      "selected_class": "wrong_answer",
+      "selected_on_call": 5,
+      "independent_final": "accepted",
+      "selected_input_in_corpus": "accepted",
+      "same_checker_replay": "reproduced",
+      "corpus_outcomes": {
+        "accepted": 16
+      },
+      "oracle": true,
+      "unresolved_without_oracle": false,
+      "accepted_corpus_ids": [
+        "candidate-0011",
+        "candidate-0013",
+        "candidate-0016",
+        "candidate-0017",
+        "candidate-0020",
+        "candidate-0025",
+        "candidate-0026",
+        "candidate-0028",
+        "candidate-0030",
+        "candidate-0035",
+        "candidate-0038",
+        "candidate-0040",
+        "candidate-0042",
+        "candidate-0047",
+        "candidate-0050",
+        "candidate-0052"
+      ],
+      "accepted_seen": [
+        "candidate-0025"
+      ],
+      "accepted_checked": [
+        "candidate-0025"
+      ],
+      "end_pending": 0,
+      "still_open_unattempted_raw": 0,
+      "stop": "all_locally_verified",
+      "reason": "accepted_final",
+      "loss_category": "final_and_oracle"
+    }
+  },
+  "physical": [
+    {
+      "call": 1,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 14317,
+      "cost": 0.00095604
+    },
+    {
+      "call": 2,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 19886,
+      "cost": 0.00073992
+    },
+    {
+      "call": 3,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "test_input",
+          "outcome": "ok",
+          "tested": 1,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 23236,
+      "cost": 0.00088804
+    },
+    {
+      "call": 4,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "run_generator",
+          "outcome": "ok",
+          "tested": 50,
+          "group_rows": 0,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [],
+      "request_bytes": 26580,
+      "cost": 0.0014516
+    },
+    {
+      "call": 5,
+      "http": 200,
+      "received": true,
+      "retry_of": null,
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "outcome": "ok",
+          "tested": 0,
+          "group_rows": 8,
+          "replayed": false
+        }
+      ],
+      "latest_recommended": [
+        "candidate-0001",
+        "candidate-0004",
+        "candidate-0007",
+        "candidate-0023",
+        "candidate-0025"
+      ],
+      "request_bytes": 33923,
+      "cost": 0.0013178
+    }
+  ]
+}

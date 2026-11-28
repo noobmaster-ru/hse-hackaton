@@ -1,0 +1,6569 @@
+{
+  "1": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "1-1",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        2
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        2
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "1-1",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0002": {
+      "case_id": "case-0001",
+      "solution": "1-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        3
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        2
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "1-3",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    }
+  },
+  "10": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "10-2",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        2,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "10-2",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0002": {
+      "case_id": "case-0001",
+      "solution": "10-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1,
+        3,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "10-3",
+          "call": 3,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0001",
+      "solution": "10-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1,
+        4,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "10-5",
+          "call": 4,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0004": {
+      "case_id": "case-0002",
+      "solution": "10-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0005": {
+      "case_id": "case-0002",
+      "solution": "10-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0006": {
+      "case_id": "case-0003",
+      "solution": "10-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0007": {
+      "case_id": "case-0003",
+      "solution": "10-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0008": {
+      "case_id": "case-0004",
+      "solution": "10-2",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0009": {
+      "case_id": "case-0004",
+      "solution": "10-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0010": {
+      "case_id": "case-0004",
+      "solution": "10-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0011": {
+      "case_id": "case-0005",
+      "solution": "10-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0012": {
+      "case_id": "case-0005",
+      "solution": "10-4",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        5
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0012",
+          "target": "10-4",
+          "call": 5,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0013": {
+      "case_id": "case-0005",
+      "solution": "10-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0014": {
+      "case_id": "case-0006",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        8
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0014",
+          "target": "10-3",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0015": {
+      "case_id": "case-0006",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        7,
+        9
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0015",
+          "target": "10-5",
+          "call": 9,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8,
+        9
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0016": {
+      "case_id": "case-0007",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0017": {
+      "case_id": "case-0007",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0018": {
+      "case_id": "case-0008",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0019": {
+      "case_id": "case-0008",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0020": {
+      "case_id": "case-0009",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0021": {
+      "case_id": "case-0009",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0022": {
+      "case_id": "case-0010",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0023": {
+      "case_id": "case-0010",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0024": {
+      "case_id": "case-0011",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0025": {
+      "case_id": "case-0011",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0026": {
+      "case_id": "case-0012",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0027": {
+      "case_id": "case-0012",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0028": {
+      "case_id": "case-0013",
+      "solution": "10-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        10
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0028",
+          "target": "10-1",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0029": {
+      "case_id": "case-0013",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0030": {
+      "case_id": "case-0013",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0031": {
+      "case_id": "case-0014",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0032": {
+      "case_id": "case-0014",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0033": {
+      "case_id": "case-0015",
+      "solution": "10-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0034": {
+      "case_id": "case-0015",
+      "solution": "10-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "2": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "2-1",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0002": {
+      "case_id": "case-0001",
+      "solution": "2-2",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0001",
+      "solution": "2-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0004": {
+      "case_id": "case-0001",
+      "solution": "2-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        1
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0005": {
+      "case_id": "case-0002",
+      "solution": "2-2",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0006": {
+      "case_id": "case-0002",
+      "solution": "2-3",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0007": {
+      "case_id": "case-0002",
+      "solution": "2-5",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0008": {
+      "case_id": "case-0003",
+      "solution": "2-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        3
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0009": {
+      "case_id": "case-0003",
+      "solution": "2-2",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        3
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0010": {
+      "case_id": "case-0003",
+      "solution": "2-3",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        3
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0011": {
+      "case_id": "case-0003",
+      "solution": "2-4",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        3
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0012": {
+      "case_id": "case-0003",
+      "solution": "2-5",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        3
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0013": {
+      "case_id": "case-0004",
+      "solution": "2-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0014": {
+      "case_id": "case-0004",
+      "solution": "2-2",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0015": {
+      "case_id": "case-0004",
+      "solution": "2-3",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0016": {
+      "case_id": "case-0004",
+      "solution": "2-4",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0017": {
+      "case_id": "case-0004",
+      "solution": "2-5",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0018": {
+      "case_id": "case-0005",
+      "solution": "2-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0019": {
+      "case_id": "case-0005",
+      "solution": "2-2",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0020": {
+      "case_id": "case-0005",
+      "solution": "2-3",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0021": {
+      "case_id": "case-0005",
+      "solution": "2-4",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0022": {
+      "case_id": "case-0005",
+      "solution": "2-5",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0023": {
+      "case_id": "case-0006",
+      "solution": "2-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0024": {
+      "case_id": "case-0006",
+      "solution": "2-2",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0025": {
+      "case_id": "case-0006",
+      "solution": "2-3",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0026": {
+      "case_id": "case-0006",
+      "solution": "2-4",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0027": {
+      "case_id": "case-0006",
+      "solution": "2-5",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0028": {
+      "case_id": "case-0007",
+      "solution": "2-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0029": {
+      "case_id": "case-0007",
+      "solution": "2-2",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0030": {
+      "case_id": "case-0007",
+      "solution": "2-3",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0031": {
+      "case_id": "case-0007",
+      "solution": "2-4",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0032": {
+      "case_id": "case-0007",
+      "solution": "2-5",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0033": {
+      "case_id": "case-0008",
+      "solution": "2-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0034": {
+      "case_id": "case-0008",
+      "solution": "2-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0035": {
+      "case_id": "case-0008",
+      "solution": "2-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0036": {
+      "case_id": "case-0008",
+      "solution": "2-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0037": {
+      "case_id": "case-0008",
+      "solution": "2-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0038": {
+      "case_id": "case-0009",
+      "solution": "2-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0039": {
+      "case_id": "case-0009",
+      "solution": "2-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0040": {
+      "case_id": "case-0009",
+      "solution": "2-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0041": {
+      "case_id": "case-0010",
+      "solution": "2-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0042": {
+      "case_id": "case-0010",
+      "solution": "2-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0043": {
+      "case_id": "case-0010",
+      "solution": "2-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0044": {
+      "case_id": "case-0011",
+      "solution": "2-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0045": {
+      "case_id": "case-0011",
+      "solution": "2-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0046": {
+      "case_id": "case-0011",
+      "solution": "2-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0047": {
+      "case_id": "case-0011",
+      "solution": "2-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0048": {
+      "case_id": "case-0011",
+      "solution": "2-5",
+      "first_observed_call": 4,
+      "class": "time_limit",
+      "stream_comparison": "time_limit",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0049": {
+      "case_id": "case-0012",
+      "solution": "2-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0050": {
+      "case_id": "case-0012",
+      "solution": "2-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0051": {
+      "case_id": "case-0012",
+      "solution": "2-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0052": {
+      "case_id": "case-0013",
+      "solution": "2-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        5
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0053": {
+      "case_id": "case-0013",
+      "solution": "2-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        5
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0054": {
+      "case_id": "case-0013",
+      "solution": "2-5",
+      "first_observed_call": 5,
+      "class": "time_limit",
+      "stream_comparison": "time_limit",
+      "tool_results_with_id": [
+        5
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0055": {
+      "case_id": "case-0014",
+      "solution": "2-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0056": {
+      "case_id": "case-0014",
+      "solution": "2-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0057": {
+      "case_id": "case-0014",
+      "solution": "2-5",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0058": {
+      "case_id": "case-0015",
+      "solution": "2-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0059": {
+      "case_id": "case-0015",
+      "solution": "2-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0060": {
+      "case_id": "case-0015",
+      "solution": "2-4",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        5
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0061": {
+      "case_id": "case-0015",
+      "solution": "2-5",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0062": {
+      "case_id": "case-0016",
+      "solution": "2-2",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        6,
+        7
+      ],
+      "requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 6,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0063": {
+      "case_id": "case-0016",
+      "solution": "2-3",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        6,
+        7
+      ],
+      "requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 6,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0064": {
+      "case_id": "case-0016",
+      "solution": "2-5",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        6,
+        7
+      ],
+      "requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 6,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0065": {
+      "case_id": "case-0017",
+      "solution": "2-2",
+      "first_observed_call": 8,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        8,
+        9
+      ],
+      "requests_with_id": [
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 8,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0066": {
+      "case_id": "case-0017",
+      "solution": "2-3",
+      "first_observed_call": 8,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        8,
+        9
+      ],
+      "requests_with_id": [
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 8,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0067": {
+      "case_id": "case-0017",
+      "solution": "2-5",
+      "first_observed_call": 8,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        8,
+        9
+      ],
+      "requests_with_id": [
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 8,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0068": {
+      "case_id": "case-0018",
+      "solution": "2-2",
+      "first_observed_call": 10,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        10
+      ],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": {
+        "call": 10,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0069": {
+      "case_id": "case-0018",
+      "solution": "2-3",
+      "first_observed_call": 10,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        10
+      ],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": {
+        "call": 10,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0070": {
+      "case_id": "case-0018",
+      "solution": "2-5",
+      "first_observed_call": 10,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        10
+      ],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": {
+        "call": 10,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "3": {
+    "candidate-0001": {
+      "case_id": "case-0003",
+      "solution": "3-1",
+      "first_observed_call": 3,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        3,
+        5,
+        6
+      ],
+      "requests_with_id": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 3,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "3-1",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0001",
+          "target": "3-1",
+          "call": 6,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        5
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0002": {
+      "case_id": "case-0008",
+      "solution": "3-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        9
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0008",
+      "solution": "3-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        9,
+        10
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        10
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "3-4",
+          "call": 10,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 3
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "4": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "4-2",
+      "first_observed_call": 1,
+      "class": "runtime_error",
+      "stream_comparison": "runtime_error",
+      "tool_results_with_id": [
+        1,
+        4
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0002": {
+      "case_id": "case-0001",
+      "solution": "4-4",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        3,
+        4
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "4-4",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0003": {
+      "case_id": "case-0001",
+      "solution": "4-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 2,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 5,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 7,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0003",
+          "target": "4-5",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    }
+  },
+  "5": {
+    "candidate-0001": {
+      "case_id": "case-0004",
+      "solution": "5-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        4,
+        6
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "5-1",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        5,
+        6
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0002": {
+      "case_id": "case-0005",
+      "solution": "5-1",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        5,
+        7
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0002",
+          "target": "5-1",
+          "call": 7,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        6,
+        7
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0007",
+      "solution": "5-5",
+      "first_observed_call": 9,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        9,
+        10
+      ],
+      "requests_with_id": [
+        10
+      ],
+      "received_requests_with_id": [
+        10
+      ],
+      "first_preview": {
+        "call": 9,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0003",
+          "target": "5-5",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    }
+  },
+  "6": {
+    "candidate-0001": {
+      "case_id": "case-0003",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        5,
+        6
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        9
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "6-2",
+          "call": 6,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        6
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0002": {
+      "case_id": "case-0004",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0005",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0004": {
+      "case_id": "case-0006",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0005": {
+      "case_id": "case-0006",
+      "solution": "6-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        5,
+        7
+      ],
+      "requests_with_id": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        6,
+        7,
+        9
+      ],
+      "first_preview": {
+        "call": 5,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0005",
+          "target": "6-3",
+          "call": 7,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        6,
+        7
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0006": {
+      "case_id": "case-0007",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0007": {
+      "case_id": "case-0007",
+      "solution": "6-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0008": {
+      "case_id": "case-0008",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0009": {
+      "case_id": "case-0010",
+      "solution": "6-2",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0010": {
+      "case_id": "case-0012",
+      "solution": "6-3",
+      "first_observed_call": 5,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "7": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "7-1",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        1,
+        3,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "7-1",
+          "call": 3,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        2,
+        3
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0002": {
+      "case_id": "case-0001",
+      "solution": "7-2",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        1,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0001",
+      "solution": "7-3",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        1,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0004": {
+      "case_id": "case-0001",
+      "solution": "7-4",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        1,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0005": {
+      "case_id": "case-0001",
+      "solution": "7-5",
+      "first_observed_call": 1,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        1,
+        6
+      ],
+      "requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 1,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0006": {
+      "case_id": "case-0002",
+      "solution": "7-1",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0007": {
+      "case_id": "case-0002",
+      "solution": "7-2",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0008": {
+      "case_id": "case-0002",
+      "solution": "7-3",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0009": {
+      "case_id": "case-0002",
+      "solution": "7-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0010": {
+      "case_id": "case-0002",
+      "solution": "7-5",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0011": {
+      "case_id": "case-0003",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        4,
+        5
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0011",
+          "target": "7-1",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        5
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0012": {
+      "case_id": "case-0003",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0013": {
+      "case_id": "case-0003",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0014": {
+      "case_id": "case-0003",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0015": {
+      "case_id": "case-0003",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        4
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0016": {
+      "case_id": "case-0004",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0017": {
+      "case_id": "case-0004",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0018": {
+      "case_id": "case-0004",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0019": {
+      "case_id": "case-0004",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0020": {
+      "case_id": "case-0004",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0021": {
+      "case_id": "case-0005",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0022": {
+      "case_id": "case-0005",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0023": {
+      "case_id": "case-0005",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0024": {
+      "case_id": "case-0005",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0025": {
+      "case_id": "case-0005",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0026": {
+      "case_id": "case-0006",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0027": {
+      "case_id": "case-0006",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0028": {
+      "case_id": "case-0006",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0029": {
+      "case_id": "case-0006",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0030": {
+      "case_id": "case-0006",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0031": {
+      "case_id": "case-0007",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0032": {
+      "case_id": "case-0007",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0033": {
+      "case_id": "case-0007",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0034": {
+      "case_id": "case-0007",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0035": {
+      "case_id": "case-0007",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0036": {
+      "case_id": "case-0008",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0037": {
+      "case_id": "case-0008",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0038": {
+      "case_id": "case-0008",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0039": {
+      "case_id": "case-0008",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0040": {
+      "case_id": "case-0008",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0041": {
+      "case_id": "case-0009",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0042": {
+      "case_id": "case-0009",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0043": {
+      "case_id": "case-0009",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0044": {
+      "case_id": "case-0009",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0045": {
+      "case_id": "case-0009",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0046": {
+      "case_id": "case-0010",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0047": {
+      "case_id": "case-0010",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0048": {
+      "case_id": "case-0010",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0049": {
+      "case_id": "case-0010",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0050": {
+      "case_id": "case-0010",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0051": {
+      "case_id": "case-0011",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0052": {
+      "case_id": "case-0011",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0053": {
+      "case_id": "case-0011",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0054": {
+      "case_id": "case-0011",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0055": {
+      "case_id": "case-0011",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0056": {
+      "case_id": "case-0012",
+      "solution": "7-1",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0057": {
+      "case_id": "case-0012",
+      "solution": "7-2",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0058": {
+      "case_id": "case-0012",
+      "solution": "7-3",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0059": {
+      "case_id": "case-0012",
+      "solution": "7-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0060": {
+      "case_id": "case-0012",
+      "solution": "7-5",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0061": {
+      "case_id": "case-0013",
+      "solution": "7-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        8
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0061",
+          "target": "7-1",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0062": {
+      "case_id": "case-0013",
+      "solution": "7-2",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0063": {
+      "case_id": "case-0013",
+      "solution": "7-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [
+        7
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0064": {
+      "case_id": "case-0013",
+      "solution": "7-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        9
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0064",
+          "target": "7-4",
+          "call": 9,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8,
+        9
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0065": {
+      "case_id": "case-0013",
+      "solution": "7-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        7,
+        10
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0065",
+          "target": "7-5",
+          "call": 10,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0066": {
+      "case_id": "case-0014",
+      "solution": "7-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0067": {
+      "case_id": "case-0014",
+      "solution": "7-2",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0068": {
+      "case_id": "case-0014",
+      "solution": "7-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0069": {
+      "case_id": "case-0014",
+      "solution": "7-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0070": {
+      "case_id": "case-0014",
+      "solution": "7-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0071": {
+      "case_id": "case-0015",
+      "solution": "7-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0072": {
+      "case_id": "case-0015",
+      "solution": "7-2",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0073": {
+      "case_id": "case-0015",
+      "solution": "7-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0074": {
+      "case_id": "case-0015",
+      "solution": "7-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0075": {
+      "case_id": "case-0015",
+      "solution": "7-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0076": {
+      "case_id": "case-0016",
+      "solution": "7-1",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0077": {
+      "case_id": "case-0016",
+      "solution": "7-2",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0078": {
+      "case_id": "case-0016",
+      "solution": "7-3",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0079": {
+      "case_id": "case-0016",
+      "solution": "7-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0080": {
+      "case_id": "case-0016",
+      "solution": "7-5",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "within_record_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "8": {
+    "candidate-0001": {
+      "case_id": "case-0001",
+      "solution": "8-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        2
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        4
+      ],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0002": {
+      "case_id": "case-0002",
+      "solution": "8-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0003": {
+      "case_id": "case-0003",
+      "solution": "8-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0004": {
+      "case_id": "case-0004",
+      "solution": "8-1",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 2,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        3,
+        4,
+        6,
+        8,
+        9
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 3,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 8,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        },
+        {
+          "candidate_id": "candidate-0004",
+          "target": "8-1",
+          "call": 10,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": true,
+          "after_target_closed": true,
+          "checker_revision_ordinal": 3
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        3
+      ],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": true
+    },
+    "candidate-0005": {
+      "case_id": "case-0004",
+      "solution": "8-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0006": {
+      "case_id": "case-0005",
+      "solution": "8-4",
+      "first_observed_call": 2,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0007": {
+      "case_id": "case-0006",
+      "solution": "8-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        4,
+        5
+      ],
+      "requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 4,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [
+        5
+      ],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0007",
+          "target": "8-4",
+          "call": 5,
+          "status": "semantic_match",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 2
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        5
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0008": {
+      "case_id": "case-0007",
+      "solution": "8-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0009": {
+      "case_id": "case-0008",
+      "solution": "8-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0010": {
+      "case_id": "case-0009",
+      "solution": "8-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0011": {
+      "case_id": "case-0010",
+      "solution": "8-4",
+      "first_observed_call": 4,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0012": {
+      "case_id": "case-0011",
+      "solution": "8-4",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        6
+      ],
+      "requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 6,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0013": {
+      "case_id": "case-0012",
+      "solution": "8-4",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0014": {
+      "case_id": "case-0013",
+      "solution": "8-4",
+      "first_observed_call": 6,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0015": {
+      "case_id": "case-0014",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [
+        7
+      ],
+      "requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        8,
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 7,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [
+        8,
+        9,
+        10
+      ],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0016": {
+      "case_id": "case-0015",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0017": {
+      "case_id": "case-0016",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0018": {
+      "case_id": "case-0017",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0019": {
+      "case_id": "case-0018",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0020": {
+      "case_id": "case-0019",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "semantic_match",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0021": {
+      "case_id": "case-0020",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    },
+    "candidate-0022": {
+      "case_id": "case-0021",
+      "solution": "8-4",
+      "first_observed_call": 7,
+      "class": "wrong_answer",
+      "stream_comparison": "trailing_whitespace",
+      "tool_results_with_id": [],
+      "requests_with_id": [],
+      "received_requests_with_id": [],
+      "first_preview": null,
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [],
+      "received_requests_before_or_at_check": [],
+      "visible_only_after_check": false,
+      "external_status": "invalid_input",
+      "is_local_final_in_external_corpus": false
+    }
+  },
+  "9": {
+    "candidate-0001": {
+      "case_id": "case-0005",
+      "solution": "9-1",
+      "first_observed_call": 8,
+      "class": "wrong_answer",
+      "stream_comparison": "token_difference",
+      "tool_results_with_id": [
+        8,
+        9
+      ],
+      "requests_with_id": [
+        9,
+        10
+      ],
+      "received_requests_with_id": [
+        9,
+        10
+      ],
+      "first_preview": {
+        "call": 8,
+        "input_and_both_outputs_in_preview": true,
+        "preview_truncated": false,
+        "measured_resources_in_preview": true
+      },
+      "recommended_in_received_requests": [],
+      "explicit_id_in_visible_text": [],
+      "verification_attempts": [
+        {
+          "candidate_id": "candidate-0001",
+          "target": "9-1",
+          "call": 9,
+          "status": "locally_verified_under_generated_check",
+          "pair_replays": 1,
+          "same_candidate_same_checker": false,
+          "after_target_closed": false,
+          "checker_revision_ordinal": 1
+        }
+      ],
+      "received_requests_before_or_at_check": [
+        9
+      ],
+      "visible_only_after_check": false,
+      "external_status": "accepted",
+      "is_local_final_in_external_corpus": true
+    }
+  }
+}

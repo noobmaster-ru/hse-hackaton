@@ -1,0 +1,57 @@
+{
+  "refs": {
+    "baseline_code": "0b0536cc34dab61385de4d66e718f325a04a601c",
+    "baseline_report": "15012e2ee4c1b8eb7180a1850360c01ccd84425c",
+    "initial_improvement": "b077af48fcef72abd4cb98fedd30b1564860366f",
+    "full_code": "8bc8a6e506d9ab1dbecdb3698a63af059eb39753",
+    "evaluator": "c0d2cf92827e82babc3f106ee83153a9f3b5197d"
+  },
+  "scope_counts": {
+    "baseline_code": {
+      "runtime": {
+        "files": 26,
+        "lines": 2233
+      },
+      "tests": {
+        "files": 19,
+        "lines": 1824
+      }
+    },
+    "initial_improvement": {
+      "runtime": {
+        "files": 26,
+        "lines": 2480
+      },
+      "tests": {
+        "files": 19,
+        "lines": 2091
+      }
+    },
+    "full_code": {
+      "runtime": {
+        "files": 26,
+        "lines": 2488
+      },
+      "tests": {
+        "files": 19,
+        "lines": 2093
+      }
+    }
+  },
+  "run_profile": {
+    "route": "openrouter-coder-next",
+    "model": "qwen/qwen3-coder-next",
+    "max_calls_batch": 400,
+    "max_cases_per_task": 450,
+    "task_seconds": 1800,
+    "max_tokens": 4096,
+    "temperature": 0.3,
+    "output_comparison": "lines"
+  },
+  "baseline_run": "01956acdb04947fa8503d43510d70f6e",
+  "baseline_archive": {
+    "sha256": "b97e605b774ac981b87b782da80d5fd683b3129fb239fb223fb0570801bbdf18",
+    "bytes": 1767231
+  },
+  "scope_definition": "Physical lines including comments and blank lines. Runtime = harness/**/*.py + search-task.prompt.md + harness_cli.py + run-harness.sh. Tests = tests/**/*.py."
+}
