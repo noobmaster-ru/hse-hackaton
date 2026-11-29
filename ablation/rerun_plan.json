@@ -1,0 +1,881 @@
+{
+  "seed": 20261129,
+  "tasks": [
+    "agc021_e",
+    "agc034_a",
+    "abc156_c",
+    "abc127_e",
+    "agc027_b",
+    "abc153_e",
+    "abc164_b",
+    "abc100_a",
+    "agc012_d",
+    "agc045_b"
+  ],
+  "arms": [
+    "direct_one",
+    "direct_multi",
+    "basic_agent",
+    "full",
+    "no_fewshot",
+    "no_restart",
+    "no_target",
+    "ru_translation",
+    "black_box",
+    "hidden_reference"
+  ],
+  "info_tasks": [
+    "agc021_e",
+    "agc034_a",
+    "abc156_c",
+    "abc127_e",
+    "agc027_b"
+  ],
+  "rows": [
+    {
+      "task": "agc021_e",
+      "arm": "direct_one"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "full"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_restart"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_target"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "ru_translation"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "black_box"
+    },
+    {
+      "task": "agc021_e",
+      "arm": "hidden_reference"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_one"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box"
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_one"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "black_box"
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_one"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "ru_translation"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "black_box"
+    },
+    {
+      "task": "abc127_e",
+      "arm": "hidden_reference"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "direct_one"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "full"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_restart"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_target"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "ru_translation"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "black_box"
+    },
+    {
+      "task": "agc027_b",
+      "arm": "hidden_reference"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "direct_one"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "full"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_restart"
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_target"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "direct_one"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "full"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_restart"
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_target"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "direct_one"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "full"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_restart"
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_target"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "direct_one"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "full"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_restart"
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_target"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "direct_one"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "direct_multi"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "basic_agent"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "full"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_fewshot"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_restart"
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_target"
+    }
+  ],
+  "schedule": [
+    [
+      [
+        "agc021_e",
+        "direct_multi",
+        1
+      ],
+      [
+        "agc021_e",
+        "full",
+        50
+      ],
+      [
+        "agc034_a",
+        "full",
+        50
+      ],
+      [
+        "agc034_a",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc156_c",
+        "full",
+        50
+      ],
+      [
+        "abc156_c",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc127_e",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc127_e",
+        "full",
+        50
+      ],
+      [
+        "agc027_b",
+        "direct_multi",
+        1
+      ],
+      [
+        "agc027_b",
+        "full",
+        50
+      ],
+      [
+        "abc153_e",
+        "full",
+        50
+      ],
+      [
+        "abc153_e",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc164_b",
+        "full",
+        50
+      ],
+      [
+        "abc164_b",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc100_a",
+        "direct_multi",
+        1
+      ],
+      [
+        "abc100_a",
+        "full",
+        50
+      ],
+      [
+        "agc012_d",
+        "direct_multi",
+        1
+      ],
+      [
+        "agc012_d",
+        "full",
+        50
+      ],
+      [
+        "agc045_b",
+        "direct_multi",
+        1
+      ],
+      [
+        "agc045_b",
+        "full",
+        50
+      ]
+    ],
+    [
+      [
+        "agc021_e",
+        "direct_multi",
+        5
+      ],
+      [
+        "agc021_e",
+        "basic_agent",
+        50
+      ],
+      [
+        "agc034_a",
+        "basic_agent",
+        50
+      ],
+      [
+        "agc034_a",
+        "direct_multi",
+        5
+      ],
+      [
+        "abc156_c",
+        "direct_multi",
+        5
+      ],
+      [
+        "abc156_c",
+        "basic_agent",
+        50
+      ],
+      [
+        "abc127_e",
+        "direct_multi",
+        5
+      ],
+      [
+        "abc127_e",
+        "basic_agent",
+        50
+      ],
+      [
+        "agc027_b",
+        "direct_multi",
+        5
+      ],
+      [
+        "agc027_b",
+        "basic_agent",
+        50
+      ],
+      [
+        "abc153_e",
+        "basic_agent",
+        50
+      ],
+      [
+        "abc153_e",
+        "direct_multi",
+        5
+      ],
+      [
+        "abc164_b",
+        "direct_multi",
+        5
+      ],
+      [
+        "abc164_b",
+        "basic_agent",
+        50
+      ],
+      [
+        "abc100_a",
+        "basic_agent",
+        50
+      ],
+      [
+        "abc100_a",
+        "direct_multi",
+        5
+      ],
+      [
+        "agc012_d",
+        "direct_multi",
+        5
+      ],
+      [
+        "agc012_d",
+        "basic_agent",
+        50
+      ],
+      [
+        "agc045_b",
+        "direct_multi",
+        5
+      ],
+      [
+        "agc045_b",
+        "basic_agent",
+        50
+      ]
+    ],
+    [
+      [
+        "agc021_e",
+        "direct_multi",
+        50
+      ],
+      [
+        "agc021_e",
+        "no_target",
+        50
+      ],
+      [
+        "agc034_a",
+        "no_target",
+        50
+      ],
+      [
+        "agc034_a",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc156_c",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc156_c",
+        "no_target",
+        50
+      ],
+      [
+        "abc127_e",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc127_e",
+        "no_target",
+        50
+      ],
+      [
+        "agc027_b",
+        "no_target",
+        50
+      ],
+      [
+        "agc027_b",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc153_e",
+        "no_target",
+        50
+      ],
+      [
+        "abc153_e",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc164_b",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc164_b",
+        "no_target",
+        50
+      ],
+      [
+        "abc100_a",
+        "direct_multi",
+        50
+      ],
+      [
+        "abc100_a",
+        "no_target",
+        50
+      ],
+      [
+        "agc012_d",
+        "no_target",
+        50
+      ],
+      [
+        "agc012_d",
+        "direct_multi",
+        50
+      ],
+      [
+        "agc045_b",
+        "direct_multi",
+        50
+      ],
+      [
+        "agc045_b",
+        "no_target",
+        50
+      ]
+    ],
+    [
+      [
+        "agc021_e",
+        "no_restart",
+        50
+      ],
+      [
+        "agc034_a",
+        "no_restart",
+        50
+      ],
+      [
+        "abc156_c",
+        "no_restart",
+        50
+      ],
+      [
+        "abc127_e",
+        "no_restart",
+        50
+      ],
+      [
+        "agc027_b",
+        "no_restart",
+        50
+      ],
+      [
+        "abc153_e",
+        "no_restart",
+        50
+      ],
+      [
+        "abc164_b",
+        "no_restart",
+        50
+      ],
+      [
+        "abc100_a",
+        "no_restart",
+        50
+      ],
+      [
+        "agc012_d",
+        "no_restart",
+        50
+      ],
+      [
+        "agc045_b",
+        "no_restart",
+        50
+      ]
+    ],
+    [
+      [
+        "agc021_e",
+        "no_fewshot",
+        50
+      ],
+      [
+        "agc034_a",
+        "no_fewshot",
+        50
+      ],
+      [
+        "abc156_c",
+        "no_fewshot",
+        50
+      ],
+      [
+        "abc127_e",
+        "no_fewshot",
+        50
+      ],
+      [
+        "agc027_b",
+        "no_fewshot",
+        50
+      ],
+      [
+        "abc153_e",
+        "no_fewshot",
+        50
+      ],
+      [
+        "abc164_b",
+        "no_fewshot",
+        50
+      ],
+      [
+        "abc100_a",
+        "no_fewshot",
+        50
+      ],
+      [
+        "agc012_d",
+        "no_fewshot",
+        50
+      ],
+      [
+        "agc045_b",
+        "no_fewshot",
+        50
+      ]
+    ],
+    [
+      [
+        "agc021_e",
+        "ru_translation",
+        50
+      ],
+      [
+        "agc021_e",
+        "hidden_reference",
+        50
+      ],
+      [
+        "agc021_e",
+        "black_box",
+        50
+      ],
+      [
+        "agc034_a",
+        "black_box",
+        50
+      ],
+      [
+        "agc034_a",
+        "ru_translation",
+        50
+      ],
+      [
+        "agc034_a",
+        "hidden_reference",
+        50
+      ],
+      [
+        "abc156_c",
+        "black_box",
+        50
+      ],
+      [
+        "abc156_c",
+        "ru_translation",
+        50
+      ],
+      [
+        "abc156_c",
+        "hidden_reference",
+        50
+      ],
+      [
+        "abc127_e",
+        "black_box",
+        50
+      ],
+      [
+        "abc127_e",
+        "ru_translation",
+        50
+      ],
+      [
+        "abc127_e",
+        "hidden_reference",
+        50
+      ],
+      [
+        "agc027_b",
+        "ru_translation",
+        50
+      ],
+      [
+        "agc027_b",
+        "black_box",
+        50
+      ],
+      [
+        "agc027_b",
+        "hidden_reference",
+        50
+      ]
+    ]
+  ],
+  "stock_sha": "56a51caaa5192ce1a7dd0544c70031953b426ec4",
+  "previous_sha": "a7fa6a870cf86b134345d77c2ff669368fb57c42",
+  "calls": 50,
+  "cases": 450,
+  "seconds": 600,
+  "workers": 4,
+  "model_concurrency": 2,
+  "model_budget": 2000,
+  "pilot_calls": 6,
+  "translations": {
+    "agc021_e": "296a4c79398b87f55f51bd1d630fe620f252e5fd90ae85a53e7efbeea2326668",
+    "agc034_a": "1efbeacfe86eddf44e8030de2028cfcd26732240b42dc74aeb172583e83d070d",
+    "abc156_c": "df95a628fd5a41277e0956e2f1bff100f120be21ecb8a6fb3159e3244c311e95",
+    "abc127_e": "00ad4a899c02d761ade628f189111e2b315a28bcd32fa53f6cde9a4a3d95d758",
+    "agc027_b": "777b14c911199e38ad17ea46782515201248d60eac99046bab4b4e73c9ecbb7c"
+  }
+}
