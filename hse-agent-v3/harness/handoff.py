@@ -14,17 +14,6 @@ from .runtime.trace import environment_secrets, sanitize
 
 PROMPTS = Path(__file__).with_name("prompts")
 MAX_CONTEXT_BYTES = 262144
-STATUS = ("unproductive_within_budget", "unresolved", "promising", "contradicted_by_observation")
-NOTES = ("constraints", "diagnostics", "unresolved", "untested")
-TEXT_FIELDS = ("mechanism", "approach", "tested_scope", "observations", "lesson")
-OPTIONAL_TEXT = ("trigger_conditions", "revisit_if")
-SCHEMA = {"hypotheses": [{"targets": ["current alias, or shared"], "mechanism": "suspected source assumption",
-           "source_refs": ["reference:1-3 or variant alias and actual line number(s), if applicable"],
-           "trigger_conditions": "distinguishing legal condition", "approach": "input family or method actually used",
-           "tested_scope": "tested parameters, scale and limits of coverage", "observations": "evidence-linked interpretation",
-           "evidence_refs": ["call:N, case-NNNN or candidate-NNNN within this episode"],
-           "status": "one of " + ", ".join(STATUS), "lesson": "what the sample suggests",
-           "revisit_if": "what would justify revisiting this hypothesis"}], **{name: ["short evidence-based notes"] for name in NOTES}}
 
 
 class HandoffContextError(ValueError):
@@ -72,10 +61,10 @@ def clean(value):
     return value
 
 
-def text_list(value, name):
-    if not isinstance(value,list) or not all(isinstance(s,str) and s.strip() for s in value):
-        raise ValueError("expected nonempty text items in "+name)
-    return value
+def visible_comment(text):
+    if not isinstance(text,str):
+        return ""
+    return re.sub(r"(?is)<(think|analysis|reasoning)\b[^>]*>.*?(?:</\1>|$)", "", text).strip()
 
 
 def strict_json(text):
@@ -94,67 +83,51 @@ def strict_json(text):
     return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
 
 
-def visible_comment(text):
-    if not isinstance(text,str):
-        return ""
-    return re.sub(r"(?is)<(think|analysis|reasoning)\b[^>]*>.*?(?:</\1>|$)", "", text).strip()
+def has_note(value):
+    if isinstance(value, dict):
+        return any(has_note(item) for item in value.values())
+    if isinstance(value, list):
+        return any(has_note(item) for item in value)
+    return isinstance(value, str) and any(c.isalnum() for c in value)
 
 
-def parse_interpretation(reply, sources, refs, current_refs=None):
+def parse_interpretation(reply, sources=None, refs=None, current_refs=None):
+    """Keep visible notes as advisory data, independently of the factual journal."""
     if reply is None:
         raise ValueError("absent_response")
     if reply.tool_calls or reply.has_tool_calls:
         raise ValueError("unexpected_tool_call")
-    if reply.finish_reason != "stop" or not isinstance(reply.text,str):
+    if reply.finish_reason not in ("stop", "length"):
         raise ValueError("incomplete_summary")
+    raw = visible_comment(reply.text)
+    fence = re.fullmatch(r"```(?:json|markdown|text)?[ \t]*\n(.*?)(?:\n```|$)", raw, re.DOTALL)
+    if fence:
+        raw = fence[1].strip()
+    clean(raw).encode("utf-8")
     try:
-        clean(reply.text).encode("utf-8")
-        obj=strict_json(reply.text)
-        content(obj).encode("utf-8")  # reject lone surrogates introduced by JSON escapes
-    except (ValueError, RecursionError, UnicodeError):
-        raise ValueError("invalid_or_sensitive_summary_json") from None
-    if not isinstance(obj,dict) or set(obj)-{"hypotheses",*NOTES} or not isinstance(obj.get("hypotheses"),list):
-        raise ValueError("invalid_summary_schema")
-    if not obj["hypotheses"]:
+        value = strict_json(raw)
+    except ValueError:
+        # A truncated JSON key alone has no note; keep a partial value or prose.
+        if not has_note(re.sub(r'"[^"\n]*"\s*:', '', raw)):
+            raise ValueError("empty_summary") from None
+        return {"text": raw}
+    clean(value)
+    content(value).encode("utf-8")
+    if not has_note(value):
         raise ValueError("empty_summary")
-    output = {"hypotheses":[],**{name:text_list(obj.get(name,[]),name) for name in NOTES}}
-    for h in obj["hypotheses"]:
-        allowed={"targets","source_refs","evidence_refs","status",*TEXT_FIELDS,*OPTIONAL_TEXT}
-        if not isinstance(h,dict) or set(h)-allowed or h.get("status") not in STATUS:
-            raise ValueError("invalid_hypothesis_schema")
-        for field in TEXT_FIELDS:
-            if not isinstance(h.get(field),str) or not h[field].strip():
-                raise ValueError("missing_hypothesis_"+field)
-        for field in OPTIONAL_TEXT:
-            if field in h and not isinstance(h[field],str):
-                raise ValueError("invalid_hypothesis_"+field)
-        targets=text_list(h.get("targets"),"targets")
-        if not targets or (targets!=["shared"] and not set(targets)<=set(sources)-{"reference"}):
-            raise ValueError("unknown_target_reference")
-        evidence=text_list(h.get("evidence_refs"),"evidence_refs")
-        if not evidence or any(ref not in refs for ref in evidence):
-            raise ValueError("unknown_episode_evidence_reference")
-        if current_refs is not None and not any(ref in current_refs for ref in evidence):
-            raise ValueError("hypothesis_lacks_this_episode_evidence")
-        for ref in evidence:
-            if refs[ref] and targets!=["shared"] and not refs[ref].intersection(targets):
-                raise ValueError("evidence_belongs_to_different_target")
-        for ref in text_list(h.get("source_refs",[]),"source_refs"):
-            match=re.fullmatch(r"([a-zA-Z0-9_-]+):([0-9]{1,8})(?:-([0-9]{1,8}))?",ref)
-            if not match or match[1] not in sources or not 1 <= int(match[2]) <= int(match[3] or match[2]) <= sources[match[1]]:
-                raise ValueError("unknown_source_line_reference")
-        mentioned=[h[k] for k in (*TEXT_FIELDS,*OPTIONAL_TEXT) if k in h]
-        check_prose_refs(mentioned,sources,refs)
-        output["hypotheses"].append(h)
-    check_prose_refs([note for field in NOTES for note in output[field]],sources,refs)
-    return output
-
-
-def check_prose_refs(strings,sources,refs):
-    for message in strings:
-        for ref in re.findall(r"(?<![A-Za-z0-9_-])(?:call:[0-9]+|case-[0-9]+|candidate-[0-9]+|variant-[0-9]+)\b",message):
-            if ref not in refs and ref not in sources:
-                raise ValueError("unknown_reference_in_summary_text")
+    # Keep structured hypotheses readable by existing journal consumers.
+    if isinstance(value, dict) and isinstance(value.get("hypotheses"), list) and all(
+            isinstance(h, dict) for h in value["hypotheses"]):
+        for hypothesis in value["hypotheses"]:
+            hypothesis.pop("source_refs", None)
+            hypothesis.pop("evidence_refs", None)
+        if not has_note(value):
+            raise ValueError("empty_summary")
+        if all(isinstance(h.get("mechanism"), str) and isinstance(h.get("targets", []), list)
+               and all(isinstance(t, str) for t in h.get("targets", [])) for h in value["hypotheses"]):
+            return value
+        return {"text": content(value)}
+    return {"text": value if isinstance(value, str) else raw}
 
 
 def parameter_expressions(source):
@@ -248,7 +221,6 @@ class EpisodeMemory:
         self.files=engine.files
         self.max_context_bytes=max_context_bytes
         self.entries=[]
-        self._prior_refs={}
         self._prepared=None
 
     def _checker(self):
@@ -297,7 +269,6 @@ class EpisodeMemory:
         if self.entries and first_call <= self.entries[-1]["last_search_call"]:
             raise ValueError("overlapping episode call ranges")
         cases=defaultdict(list)
-        refs={}
         engine=getattr(self.tools,"engine",None)
         for case_id, observation in getattr(engine,"cases",{}).items():
             if not re.fullmatch(r"case-[0-9]+",case_id):
@@ -306,9 +277,6 @@ class EpisodeMemory:
             number=origin.get("call_id")
             if type(number) is not int or not first_call<=number<=last_call: continue
             cases[origin.get("tool_artifact")].append(observation)
-            refs[case_id]=set(observation.get("outcomes",{}))
-            for alias,outcome in observation.get("outcomes",{}).items():
-                if "candidate_id" in outcome: refs[outcome["candidate_id"]]={alias}
 
         rows, programs = [], {}
         first_tool_ref = {}
@@ -317,8 +285,6 @@ class EpisodeMemory:
             if not (path/"metadata.json").is_file(): continue
             meta=read(path/"metadata.json")
             if meta.get("request_kind","search")!="search":continue
-            ref=f"call:{number}"
-            refs[ref]=set()
             row={"call":number,"transport":meta["status"],"actions":[]}
             if meta.get("finish_reason"):row["finish"]=meta["finish_reason"]
             if meta.get("failure_kind"):row["failure_kind"]=meta["failure_kind"]
@@ -366,8 +332,6 @@ class EpisodeMemory:
                         verified_candidate=getattr(engine,"candidates",{}).get(cid)
                         if verified_candidate:
                             alias=engine.aliases[verified_candidate["target"]]
-                            refs[cid]={alias}
-                            refs[verified_candidate["case_id"]]={alias}|refs.get(verified_candidate["case_id"],set())
                             if alias not in a.get("paired_examples", {}):
                                 sample = self._verified_sample(verified_candidate, item, relative)
                                 if sample is not None:
@@ -381,8 +345,6 @@ class EpisodeMemory:
                     paired = search_samples(examples)
                     if paired:
                         a["paired_examples"] = paired
-                refs[ref].update(a.get("outcomes",{}))
-                refs[ref].update(r["target"] for r in a.get("checks",[]) if "target" in r)
                 row["actions"].append(a)
             rows.append(row)
         # Only the current episode's visible assistant comments; never provider reasoning fields.
@@ -391,7 +353,7 @@ class EpisodeMemory:
             if message.get("role")=="assistant" and (text:=visible_comment(message.get("content"))):
                 comments.append({"tool_call_ids":[c.get("id") for c in message.get("tool_calls",[])],
                                  "text":excerpt(text,1800)})
-        self._prepared=(key,rows,programs,refs,comments)
+        self._prepared=(key,rows,programs,comments)
         return self._prepared[1:]
 
     @staticmethod
@@ -458,7 +420,7 @@ class EpisodeMemory:
                 "generator_sources":[dict(p,source=excerpt(p["source"],limit)) for p in programs.values()]}
 
     def summary_messages(self, *, episode_id, transcript, trigger, state, first_call, last_call):
-        rows,programs,_,comments=self._episode(episode_id,transcript,first_call,last_call)
+        rows,programs,comments=self._episode(episode_id,transcript,first_call,last_call)
         system=(PROMPTS/"episode-summary.prompt.md").read_text()
         last_bytes=0
         for compact in (False,True):
@@ -470,27 +432,21 @@ class EpisodeMemory:
             if compact and len(comments)>4:notes=comments[:2]+comments[-2:]
             payload={**self.tools.context,"state":state,"task_checker":self._checker(),"episode_memory":memory,
                      "completed_episode":current,"visible_assistant_comments":notes,
-                     "omitted_visible_comments":len(comments)-len(notes),"summary_schema":SCHEMA}
+                     "omitted_visible_comments":len(comments)-len(notes)}
             messages=[{"role":"system","content":system},{"role":"user","content":content(clean(payload))}]
             last_bytes=wire_size(messages)
             if last_bytes<=self.max_context_bytes:return messages
         raise HandoffContextError(f"context_budget: summary requires {last_bytes} bytes; limit {self.max_context_bytes}")
 
     def record(self, *, episode_id, transcript, trigger, state, first_call,last_call,summary_call,reply,error):
-        rows,programs,refs,comments=self._episode(episode_id,transcript,first_call,last_call)
+        rows,programs,comments=self._episode(episode_id,transcript,first_call,last_call)
         if episode_id!=len(self.entries)+1:
             raise ValueError("episode already journaled")
-        context=self.tools.context
-        sources={name:len(p["source"].splitlines()) for name,p in context.get("submissions",{}).items()}
-        if "reference" in context:sources["reference"]=len(context["reference"]["source"].splitlines())
         interpretation=None
         why=sanitize(str(error),environment_secrets())[:240] if error else None
         if not why:
             try:
-                valid_refs = dict(self._prior_refs)
-                for reference, targets in refs.items():
-                    valid_refs[reference] = valid_refs.get(reference, set()) | targets
-                interpretation = parse_interpretation(reply, sources, valid_refs, refs)
+                interpretation = parse_interpretation(reply)
             except (ValueError,RecursionError,UnicodeError) as exc:
                 why=str(exc)
         checker=self._checker()
@@ -506,8 +462,6 @@ class EpisodeMemory:
         frozen=deepcopy(entry)
         self.files.json("agent/hypotheses.json",{"episodes":[*self.entries,frozen]})
         self.entries.append(frozen)
-        for reference, targets in refs.items():
-            self._prior_refs.setdefault(reference, set()).update(targets)
         self._prepared=None
         return entry
 

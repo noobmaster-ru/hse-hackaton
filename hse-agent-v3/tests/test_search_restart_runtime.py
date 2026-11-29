@@ -9,6 +9,7 @@ from unittest.mock import patch
 from harness.agent import run_agent
 from harness.episodes import ProgressTracker
 from harness.handoff import HandoffContextError
+from harness.profile import PROMPT
 from harness.runtime.openrouter import ProviderError, Reply
 from tests.fixtures.session import CHECKER, GENERATOR, new_session
 from tests.test_harness_agent import QueueProvider, answer, call
@@ -169,6 +170,11 @@ class RestartTests(unittest.TestCase):
                 for i in (3,7):
                     self.assertNotIn("tools",requests[i])
                     self.assertNotIn("tool_choice",requests[i])
+                examples = PROMPT.with_name("search-few-shots.md").read_text()
+                for index, request in enumerate(requests):
+                    occurrences = sum((message.get("content") or "").count(examples)
+                                      for message in request["messages"])
+                    self.assertEqual(occurrences, 0 if index in (3, 7) else 1)
                 initial=json.loads(requests[0]["messages"][1]["content"])
                 for i,n in ((4,1),(8,2)):
                     self.assertEqual([m["role"] for m in requests[i]["messages"]],["system","user"])

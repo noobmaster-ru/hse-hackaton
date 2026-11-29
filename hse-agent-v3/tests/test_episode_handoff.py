@@ -170,18 +170,43 @@ class HandoffTests(unittest.TestCase):
                 self.assertEqual(actions[2]["replay_of"], actions[0]["ref"])
                 self.assertEqual(actions[3]["replay_of"], actions[1]["ref"])
 
-    def test_schema_scope_truncation_tools_and_transport_fallback(self):
-        invalids=[
-            (Reply('{"hypotheses":',{},finish_reason="length"),None),
-            (Reply('{"hypotheses":[]}',{},finish_reason="stop",tool_calls=[{"id":"bogus"}]),None),
-            (Reply("bad",{},finish_reason="stop"),None),
-            (reply([hypothesis(evidence_refs=["candidate-0999"])]),None),
-            (reply([hypothesis(source_refs=["variant-1:700"])]),None),
-            (reply([hypothesis(evidence_refs=["../../other/agent/messages.json"])]),None),
-            (reply([hypothesis(targets=["variant-2"],evidence_refs=["case-0001"])]),None),
-            (reply([hypothesis(lesson="candidate-9999 is verified")]),None),
-            (reply([hypothesis(targets=["variant-99"])]),None),
-            (None,"rate_limit"),
+    def test_advisory_notes_survive_missing_fields_and_imprecise_references(self):
+        notes = [
+            {"approach": "Enumerate mixed words."},
+            {"mechanism": "Repeated characters", "source_refs": ["variant-1:700"],
+             "evidence_refs": ["call:1, case-0001", "case-0030..case-0040"]},
+        ]
+        stored = self.close(reply(notes))
+        self.assertFalse(stored["fallback"])
+        self.assertEqual(json.loads(stored["model_interpretation"]["text"])["hypotheses"],
+                         [{"approach": "Enumerate mixed words."}, {"mechanism": "Repeated characters"}])
+        self.assertEqual(stored["facts"][0]["actions"][0]["cases"], ["case-0001"])
+
+    def test_prose_and_partial_json_survive_two_restarts_on_the_same_target(self):
+        notes = ["Uniform words matched. Try mixed words on variant-1.",
+                 '{"observations": "Mixed words of length two matched; try length three']
+        for index, note in enumerate(notes):
+            number = 1 + 2*index
+            if index:
+                self.add_case(number, "case-0002")
+            self.close(Reply(note, {}, finish_reason="length" if index else "stop"),
+                       first=number, last=number, ep=index+1)
+            fresh = self.memory.restart_messages(state=self.state, trigger=self.trigger)
+            data = json.loads(fresh[1]["content"])
+            self.assertEqual(data["submissions"], self.tools.context["submissions"])
+            self.assertEqual(data["state"], self.state)
+            self.assertEqual([ep["model_interpretation"]["text"] for ep in data["episode_memory"]["episodes"]],
+                             notes[:index+1])
+
+    def test_empty_unsafe_tools_and_transport_fallback(self):
+        invalids = [
+            (Reply('{"hypotheses":', {}, finish_reason="length"), None),
+            (Reply("", {}, finish_reason="stop", tool_calls=[{"id":"bogus"}]), None),
+            (Reply("   ", {}), None),
+            (Reply('<think>hidden</think>', {}), None),
+            (Reply('{"hypotheses":[]}', {}), None),
+            (Reply('{"password":"synthetic-value"}', {}), None),
+            (None, "rate_limit"),
         ]
         for i,(value,why) in enumerate(invalids):
             with self.subTest(index=i):
