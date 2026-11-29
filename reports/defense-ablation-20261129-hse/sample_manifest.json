@@ -1,0 +1,418 @@
+{
+  "dataset": "TrickyBugs v2.0",
+  "release": "https://doi.org/10.5281/zenodo.10252289",
+  "manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "provenance_sha256": "a92d8e1465f0a9ffbfe26fa5ade93934890024e48eb358a0fc61a75836b190d4",
+  "seed": 20261129,
+  "population": 50,
+  "sample_size": 15,
+  "selection": "Sort all 50 distinct task IDs lexicographically, shuffle with Python random.Random(seed), take first 15 in order. Each task has one supplied reference and target. No outcome-based replacements.",
+  "metric_scope": "Only semantic wrong answers on valid inputs with both processes exiting normally qualify. The corpus provenance does not label the historical failure type.",
+  "pairs": [
+    {
+      "position": 1,
+      "task": "abc160_d",
+      "title": "D - Line++",
+      "trickybugs_id": "p02726",
+      "source_row": 15,
+      "difficulty": 879,
+      "source_url": "https://atcoder.jp/contests/abc160/tasks/abc160_d?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer lines",
+      "paths": {
+        "statement": "tasks/abc160_d/statement.txt",
+        "submission": "tasks/abc160_d/incorrect.cpp",
+        "reference": "tasks/abc160_d/reference.cpp"
+      },
+      "sha256": {
+        "statement": "0b91374ecd45e29302baa56a8e4fe60b7873d0dfd60bfcb20155513b8d588a92",
+        "submission": "63b0006bc6f1230c964360e01cd1d5ce9b99c01e3eee344ec72b4b86610e0943",
+        "reference": "6a547728cdfa651fca92bd3bb18e7aa7c2ce647641c95849d93206f18cecf236"
+      },
+      "official_sample_count": 4,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p02726/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p02726/buggy_programs/cpp/sol_64.cpp"
+    },
+    {
+      "position": 2,
+      "task": "abc154_e",
+      "title": "E - Almost Everywhere Zero",
+      "trickybugs_id": "p02781",
+      "source_row": 21,
+      "difficulty": 1298,
+      "source_url": "https://atcoder.jp/contests/abc154/tasks/abc154_e?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc154_e/statement.txt",
+        "submission": "tasks/abc154_e/incorrect.cpp",
+        "reference": "tasks/abc154_e/reference.cpp"
+      },
+      "sha256": {
+        "statement": "9bbfb1703ff60a4aba80f9c0432147d127ab4a1b5141e1a04e2573ed38f6bec1",
+        "submission": "657e640a8c3a512788140bdc8d167a0f2430e5def400dfdfc1c4df356edb6fe4",
+        "reference": "2eac77b9f677073b4a61b1c9fb47fb53c91e724860beccf42d5c0d60482343ec"
+      },
+      "official_sample_count": 4,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p02781/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p02781/buggy_programs/cpp/sol_165.cpp"
+    },
+    {
+      "position": 3,
+      "task": "arc069_d",
+      "title": "F - Flags",
+      "trickybugs_id": "p03802",
+      "source_row": 46,
+      "difficulty": 3200,
+      "source_url": "https://atcoder.jp/contests/arc069/tasks/arc069_d?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/arc069_d/statement.txt",
+        "submission": "tasks/arc069_d/incorrect.cpp",
+        "reference": "tasks/arc069_d/reference.cpp"
+      },
+      "sha256": {
+        "statement": "93916aea77d5f945590e695401c794f446814b2850cc95aeb8d8dabcd8f34e69",
+        "submission": "fa19b59c411689622462651ac7318a47cd4ad31df3e72a17a9accd1acce70bac",
+        "reference": "5b0b7f9f2ce0b1574f6637858b556af4f5c5733b0829caaf5eaae124a070bab3"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 5.0,
+      "memory_mib": 256,
+      "reference_id": "problems/p03802/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03802/buggy_programs/cpp/sol_27.cpp"
+    },
+    {
+      "position": 4,
+      "task": "arc082_a",
+      "title": "C - Together",
+      "trickybugs_id": "p03613",
+      "source_row": 9,
+      "difficulty": 407,
+      "source_url": "https://atcoder.jp/contests/arc082/tasks/arc082_a?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/arc082_a/statement.txt",
+        "submission": "tasks/arc082_a/incorrect.cpp",
+        "reference": "tasks/arc082_a/reference.cpp"
+      },
+      "sha256": {
+        "statement": "7977450236487b4cc4c47aff9f012af6e4a4e94570469c8aa7fa35d827cb89d5",
+        "submission": "fbac4378d831c26c7c3f99af1d1ea61729ecd413f13d49135ba71346fcf52db1",
+        "reference": "df78d6a8728202da067c13132ec421a0cc935afa2ba0827a6f726613b2cc929f"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 256,
+      "reference_id": "problems/p03613/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03613/buggy_programs/cpp/sol_59.cpp"
+    },
+    {
+      "position": 5,
+      "task": "abc123_b",
+      "title": "B - Five Dishes",
+      "trickybugs_id": "p03076",
+      "source_row": 7,
+      "difficulty": 148,
+      "source_url": "https://atcoder.jp/contests/abc123/tasks/abc123_b?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc123_b/statement.txt",
+        "submission": "tasks/abc123_b/incorrect.cpp",
+        "reference": "tasks/abc123_b/reference.cpp"
+      },
+      "sha256": {
+        "statement": "2c67ffc9c78435ba5477ed9193c9411aa0169ae4a658f9479c064629d5979e12",
+        "submission": "499d60adc2d2c07123460331b41b88fb3bcbe8b088dd465e32af35811bce45d6",
+        "reference": "2127a35e30e9273342a89280cf143c4c070070068d400f5655344f6cd5192d26"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03076/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03076/buggy_programs/cpp/sol_140.cpp"
+    },
+    {
+      "position": 6,
+      "task": "agc021_e",
+      "title": "E - Ball Eat Chameleons",
+      "trickybugs_id": "p03431",
+      "source_row": 50,
+      "difficulty": 3944,
+      "source_url": "https://atcoder.jp/contests/agc021/tasks/agc021_e?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/agc021_e/statement.txt",
+        "submission": "tasks/agc021_e/incorrect.cpp",
+        "reference": "tasks/agc021_e/reference.cpp"
+      },
+      "sha256": {
+        "statement": "1f864fc45de619c7e5ec9d30c94465d3723d39f4532dbc9a8b9aa2e456fbf43a",
+        "submission": "3f7f1c300f297442725de6c41c7f4031e3511cf3317b6b0ba9e56c7a74a6c9b4",
+        "reference": "e94bebf22c823c6bd1c36e892d5c45acc7403ee12f81a376427406aa91abf2e2"
+      },
+      "official_sample_count": 5,
+      "cpu_seconds": 2.0,
+      "memory_mib": 256,
+      "reference_id": "problems/p03431/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03431/buggy_programs/cpp/sol_140.cpp"
+    },
+    {
+      "position": 7,
+      "task": "agc033_a",
+      "title": "A - Darker and Darker",
+      "trickybugs_id": "p03053",
+      "source_row": 19,
+      "difficulty": 1159,
+      "source_url": "https://atcoder.jp/contests/agc033/tasks/agc033_a?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/agc033_a/statement.txt",
+        "submission": "tasks/agc033_a/incorrect.cpp",
+        "reference": "tasks/agc033_a/reference.cpp"
+      },
+      "sha256": {
+        "statement": "9967fe52a8829ba6ae196b973fe23fab7e5171da2a23378a43f8d4dbc44d0952",
+        "submission": "63d9cf936e361c4669c73cafa30add7224a8108adea3d3470d95baeaa3f106d2",
+        "reference": "315d116c4f2871135efe1bb1cc9b2943a413e028d01641821427fe6e63d79186"
+      },
+      "official_sample_count": 2,
+      "cpu_seconds": 1.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03053/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03053/buggy_programs/cpp/sol_103.cpp"
+    },
+    {
+      "position": 8,
+      "task": "abc172_c",
+      "title": "C - Tsundoku",
+      "trickybugs_id": "p02623",
+      "source_row": 16,
+      "difficulty": 930,
+      "source_url": "https://atcoder.jp/contests/abc172/tasks/abc172_c?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc172_c/statement.txt",
+        "submission": "tasks/abc172_c/incorrect.cpp",
+        "reference": "tasks/abc172_c/reference.cpp"
+      },
+      "sha256": {
+        "statement": "451874f8e88ab3b4049915fd11c4fc784278b9a3f44c061d9651147e6fb235af",
+        "submission": "b321706b91ea14df95bf442597b4619ffe062e4c548a31fb9bbe913e03cfbfe6",
+        "reference": "1a0475d896b9a43c82dfd61b8fe1273b540faad22de4fa29ad1a9ae32cc32c1f"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p02623/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p02623/buggy_programs/cpp/sol_115.cpp"
+    },
+    {
+      "position": 9,
+      "task": "abc129_d",
+      "title": "D - Lamp",
+      "trickybugs_id": "p03014",
+      "source_row": 18,
+      "difficulty": 1103,
+      "source_url": "https://atcoder.jp/contests/abc129/tasks/abc129_d?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc129_d/statement.txt",
+        "submission": "tasks/abc129_d/incorrect.cpp",
+        "reference": "tasks/abc129_d/reference.cpp"
+      },
+      "sha256": {
+        "statement": "be861bdf9526819805dc5a6bef69152f7892402bcf90bf0b885f854c68cebe0e",
+        "submission": "f7df34572105507456d208b4c86f6121a480b0f4854b5195e93d787af70db784",
+        "reference": "f4c4eba4b540c169c0739379c0988f4e73df37ccef8a678d9cfd60170baed05a"
+      },
+      "official_sample_count": 2,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03014/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03014/buggy_programs/cpp/sol_163.cpp"
+    },
+    {
+      "position": 10,
+      "task": "arc100_d",
+      "title": "F - Colorful Sequences",
+      "trickybugs_id": "p03314",
+      "source_row": 48,
+      "difficulty": 3486,
+      "source_url": "https://atcoder.jp/contests/arc100/tasks/arc100_d?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/arc100_d/statement.txt",
+        "submission": "tasks/arc100_d/incorrect.cpp",
+        "reference": "tasks/arc100_d/reference.cpp"
+      },
+      "sha256": {
+        "statement": "4c6d6ebe0e743bd118f2c2854bc0bbc5727b3e5802bff60cf725b14d8dc82460",
+        "submission": "d4e5c0725b915ba04bd5826d440dc96afb4ce979823d5267807f850b1fc4f173",
+        "reference": "4ea925f6626179320a57082d50b87aa65ea805d1fdd989a20665008ed232a5e8"
+      },
+      "official_sample_count": 7,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03314/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03314/buggy_programs/cpp/sol_39.cpp"
+    },
+    {
+      "position": 11,
+      "task": "agc034_a",
+      "title": "A - Kenken Race",
+      "trickybugs_id": "p03017",
+      "source_row": 13,
+      "difficulty": 662,
+      "source_url": "https://atcoder.jp/contests/agc034/tasks/agc034_a?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "Yes/No",
+      "paths": {
+        "statement": "tasks/agc034_a/statement.txt",
+        "submission": "tasks/agc034_a/incorrect.cpp",
+        "reference": "tasks/agc034_a/reference.cpp"
+      },
+      "sha256": {
+        "statement": "b32ad88995994b3d03b782b4b73d406c2a0547a379149cb88368f50bf53e4799",
+        "submission": "99409e651c50a7eb4e67e2932a026fdcca7c5af7e4bb3373a8ad9f27cb0b5323",
+        "reference": "96bf8033c42494598f39e065ba5e450c6edf8269cdf3cb1c75b31cef34ca614b"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03017/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03017/buggy_programs/cpp/sol_42.cpp"
+    },
+    {
+      "position": 12,
+      "task": "arc061_b",
+      "title": "D - Snuke's Coloring",
+      "trickybugs_id": "p04000",
+      "source_row": 27,
+      "difficulty": 1682,
+      "source_url": "https://atcoder.jp/contests/arc061/tasks/arc061_b?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer lines",
+      "paths": {
+        "statement": "tasks/arc061_b/statement.txt",
+        "submission": "tasks/arc061_b/incorrect.cpp",
+        "reference": "tasks/arc061_b/reference.cpp"
+      },
+      "sha256": {
+        "statement": "a1ab4d8458a4d03e76e36492a8470a9e9dd89381768b376c2a73bbb5dc92c1de",
+        "submission": "ff74129f5123e674fa4d9fd12cbbc0c0f4384cee35ab9badbbc52e0a1cbeef30",
+        "reference": "eeda3f2d2ea665d794aef08870eeabbf7bddd4d820246b2e5c0686cb9dcbed7f"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 3.0,
+      "memory_mib": 256,
+      "reference_id": "problems/p04000/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p04000/buggy_programs/cpp/sol_137.cpp"
+    },
+    {
+      "position": 13,
+      "task": "abc156_c",
+      "title": "C - Rally",
+      "trickybugs_id": "p02767",
+      "source_row": 4,
+      "difficulty": 85,
+      "source_url": "https://atcoder.jp/contests/abc156/tasks/abc156_c?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc156_c/statement.txt",
+        "submission": "tasks/abc156_c/incorrect.cpp",
+        "reference": "tasks/abc156_c/reference.cpp"
+      },
+      "sha256": {
+        "statement": "0bf17305c3c9b69eeac4d19fe4ef4d6e61e87ba639ef4164aa61c9d7b63da580",
+        "submission": "769d0e9f2ee6d3e0057a47d5b79aedd0b8c771dfb96568e16e22a462bfdd3126",
+        "reference": "2c4006874322c218f14e1d28bc79ce3c880c4f0f6a0c53a144b8ed7ffd846dd2"
+      },
+      "official_sample_count": 2,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p02767/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p02767/buggy_programs/cpp/sol_63.cpp"
+    },
+    {
+      "position": 14,
+      "task": "abc127_e",
+      "title": "E - Cell Distance",
+      "trickybugs_id": "p03039",
+      "source_row": 31,
+      "difficulty": 1938,
+      "source_url": "https://atcoder.jp/contests/abc127/tasks/abc127_e?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc127_e/statement.txt",
+        "submission": "tasks/abc127_e/incorrect.cpp",
+        "reference": "tasks/abc127_e/reference.cpp"
+      },
+      "sha256": {
+        "statement": "ada7c2862cc4d957d4bdf43554d0b86b403568093b42ee3410e13f25a4061b4a",
+        "submission": "d189d9c26d630c986c6841a509b6fcb357bf512bde3c4b9139a7950b730beec6",
+        "reference": "c728277f5b7f81158f50e492c1b54b91557cd49f521784484d8b6d0a9f344e51"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p03039/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p03039/buggy_programs/cpp/sol_34.cpp"
+    },
+    {
+      "position": 15,
+      "task": "abc138_f",
+      "title": "F - Coincidence",
+      "trickybugs_id": "p02938",
+      "source_row": 37,
+      "difficulty": 2431,
+      "source_url": "https://atcoder.jp/contests/abc138/tasks/abc138_f?lang=en",
+      "statement_language": "en",
+      "program_language": "C++",
+      "answer_format": "integer",
+      "paths": {
+        "statement": "tasks/abc138_f/statement.txt",
+        "submission": "tasks/abc138_f/incorrect.cpp",
+        "reference": "tasks/abc138_f/reference.cpp"
+      },
+      "sha256": {
+        "statement": "ce596a7da5d10f7b76cbb5c55742f6bf9f3f12704ed9d871770939a32c7b43b5",
+        "submission": "a7bfa13f29152b5f80f4dbf8fedd0b783582f2e44a26b08f31e2c881b0ffdb38",
+        "reference": "743b76b49ba799154147ff175723f62195b73c2f1eabf59efeac96fe9d4ec07f"
+      },
+      "official_sample_count": 3,
+      "cpu_seconds": 2.0,
+      "memory_mib": 1024,
+      "reference_id": "problems/p02938/reference_programs/sol_0.cpp",
+      "submission_id": "problems/p02938/buggy_programs/cpp/sol_151.cpp"
+    }
+  ]
+}
