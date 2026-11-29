@@ -180,3 +180,48 @@ def generate(seed, count):
 ```
 
 Six controls produce different, valid index pairs. Six probes reuse the same index. Check both outputs independently: parse exactly two integers, check bounds and distinctness, then sum the indexed values. Verify input promises separately.
+
+## 9. Search for an adjacent-merge decision
+
+Joining two adjacent stacks costs their combined height. Minimize the total fee until one stack remains (2–6 stacks, heights 1–5). The reference tries every possible last split of an interval; the submission repeatedly joins the adjacent pair with the smallest sum, breaking ties to the left. A cheap first join may leave an expensive later join.
+
+`count=8`
+
+```python
+from functools import lru_cache
+from itertools import product
+import random
+
+def generate(seed, count):
+    @lru_cache(None)
+    def best(row):
+        if len(row) == 1:
+            return 0
+        return min(fee + best(row[:i] + (fee,) + row[i+2:])
+                   for i, fee in enumerate(a+b for a, b in zip(row, row[1:])))
+
+    def greedy(row):
+        total = 0
+        while len(row) > 1:
+            i = min(range(len(row)-1), key=lambda j: row[j]+row[j+1])
+            fee = row[i]+row[i+1]
+            total += fee
+            row = row[:i] + (fee,) + row[i+2:]
+        return total
+
+    rows = list(product(range(1, 6), repeat=4))
+    random.Random(seed).shuffle(rows)
+    answers = []
+    control = None
+    for row in rows:
+        stdin = "4\n" + " ".join(map(str, row)) + "\n"
+        if best(row) != greedy(row):
+            answers.append(stdin)
+        elif control is None:
+            control = stdin
+        if len(answers) >= count or (control and len(answers) >= max(1, count-1)):
+            break
+    return (answers + ([control] if control else []))[:count]
+```
+
+The generator examines legal rows internally and sends a small set of predicted disagreements plus one matching control when space permits. The tool executes both original programs. With seed 42 and count 8 the synthetic fixture gives seven wrong answers and one match.

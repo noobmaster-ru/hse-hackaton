@@ -9,6 +9,14 @@
     "min_remaining_seconds": 15,
     "max_context_bytes": 262144
   },
+  "target_search": {
+    "enabled": false,
+    "min_general_restarts": 2,
+    "max_calls": 600,
+    "max_cases_per_task": 900,
+    "task_seconds": 1800,
+    "max_episode_turns": 8
+  },
   "model": {
     "provider": "openrouter",
     "model": "qwen/qwen3-coder-next",

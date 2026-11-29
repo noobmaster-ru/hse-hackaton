@@ -356,14 +356,20 @@ class EpisodeMemory:
         self._prepared=(key,rows,programs,comments)
         return self._prepared[1:]
 
-    @staticmethod
-    def _journal_view(entry, compact):
+    def _journal_view(self, entry, compact, focus=None):
         """Keep every interpretation and action; compact repeated diagnostic details only."""
         facts=[]
         seen_sample_kinds=set()
         for row in entry["facts"]:
             actions=[]
             for a in row["actions"]:
+                if focus:
+                    a = dict(a)
+                    for key in ("paired_examples", "outcomes"):
+                        if key in a:
+                            a[key] = {focus: a[key][focus]} if focus in a[key] else {}
+                    if "checks" in a:
+                        a["checks"] = [item for item in a["checks"] if item.get("target") in (None, focus)]
                 if not compact:
                     actions.append(a)
                     continue
@@ -394,6 +400,16 @@ class EpisodeMemory:
             facts=list(distinct.values())
         notes=entry.get("visible_fallback_notes",[])
         selected_notes=notes if not compact or len(notes)<=4 else [*notes[:2],*notes[-2:]]
+        notes_from_model = entry["model_interpretation"]
+        if focus and isinstance(notes_from_model, dict) and "hypotheses" in notes_from_model:
+            # Only discard entries explicitly scoped to other known aliases.
+            aliases = self.tools.context["submissions"]
+            def relevant(hypothesis):
+                targets = hypothesis.get("targets")
+                return (not targets or focus in targets
+                        or any(t not in aliases for t in targets))
+            notes_from_model = {**notes_from_model, "hypotheses": [
+                h for h in notes_from_model["hypotheses"] if relevant(h)]}
         return {"episode":entry["episode_id"],"search_calls":[entry["first_search_call"],entry["last_search_call"]],
                 "trigger":entry["trigger"],"checker_sha256":entry["checker_sha256"],
                 "fallback":entry["fallback"],"fallback_reason":entry["fallback_reason"],
@@ -402,9 +418,9 @@ class EpisodeMemory:
                                            "remaining_physical_requests","remaining_task_seconds")},
                 "facts":facts,"visible_fallback_notes":selected_notes,
                 "omitted_fallback_note_count":len(notes)-len(selected_notes),
-                "model_interpretation":entry["model_interpretation"]}
+                "model_interpretation":notes_from_model}
 
-    def _memory(self, compact, active_programs=()):
+    def _memory(self, compact, active_programs=(), focus=None):
         # Store source text once per distinct generator across episodes.
         programs={}
         for episode in self.entries:
@@ -412,27 +428,53 @@ class EpisodeMemory:
         programs.update(dict(active_programs))
         limit=600 if compact else 2400
         return {"view":"compact" if compact else "detailed",
-                "detail_policy":("All episode hypotheses, action counts, evidence ranges and measurements retained. "
+                "detail_policy":("Evidence about the focused alias and shared or uncertain notes are shown. "
+                                 "Exact copies of other submissions in notes and evidence are omitted. "
+                                 "Full records remain in the task journal." if focus else
+                                 "All episode hypotheses, action counts, evidence ranges and measurements retained. "
                                  "Examples are bounded; repeated stream kinds retain their case/replay references. "
                                  "Long generator sources are excerpted."
                                  if compact else "Long generator sources and visible comments may be excerpted with byte counts."),
-                "episodes":[self._journal_view(e,compact) for e in self.entries],
+                "episodes":[self._journal_view(e,compact,focus) for e in self.entries],
                 "generator_sources":[dict(p,source=excerpt(p["source"],limit)) for p in programs.values()]}
 
-    def summary_messages(self, *, episode_id, transcript, trigger, state, first_call, last_call):
+    def _payload(self, focus, **records):
+        context = self.tools.context
+        if focus is None:
+            return {**context, **records}
+        selected = context["submissions"][focus]
+        visible = [selected["source"], context["reference"]["source"], context["statement"]]
+        omitted = {program["source"].strip() for name, program in context["submissions"].items()
+                   if name != focus and program["source"].strip()}
+        # Generated notes, stdout or checker code can quote entire files. The
+        # original journal remains exact on disk, including ambiguous prose.
+        literals = sorted((s for s in omitted if not any(s in v for v in visible)), key=len, reverse=True)
+        def scoped(value):
+            if isinstance(value, str):
+                for literal in literals:
+                    value = value.replace(literal, "[other submission source omitted]")
+                return value
+            if isinstance(value, list):
+                return [scoped(item) for item in value]
+            if isinstance(value, dict):
+                return {k: scoped(item) for k, item in value.items()}
+            return value
+        return {**context, "focused_target": focus, "submissions": {focus: selected}, **scoped(records)}
+
+    def summary_messages(self, *, episode_id, transcript, trigger, state, first_call, last_call, focus=None):
         rows,programs,comments=self._episode(episode_id,transcript,first_call,last_call)
         system=(PROMPTS/"episode-summary.prompt.md").read_text()
         last_bytes=0
         for compact in (False,True):
-            memory=self._memory(compact,programs)
+            memory=self._memory(compact,programs,focus)
             current=self._journal_view({"episode_id":episode_id,"first_search_call":first_call,"last_search_call":last_call,
                     "trigger":trigger,"checker_sha256":None,"fallback":False,"fallback_reason":None,
-                    "facts":rows,"model_interpretation":None},compact)
+                    "facts":rows,"model_interpretation":None},compact,focus)
             notes=comments
             if compact and len(comments)>4:notes=comments[:2]+comments[-2:]
-            payload={**self.tools.context,"state":state,"task_checker":self._checker(),"episode_memory":memory,
-                     "completed_episode":current,"visible_assistant_comments":notes,
-                     "omitted_visible_comments":len(comments)-len(notes)}
+            payload=self._payload(focus, state=state, task_checker=self._checker(), episode_memory=memory,
+                    completed_episode=current, visible_assistant_comments=notes,
+                    omitted_visible_comments=len(comments)-len(notes))
             messages=[{"role":"system","content":system},{"role":"user","content":content(clean(payload))}]
             last_bytes=wire_size(messages)
             if last_bytes<=self.max_context_bytes:return messages
@@ -465,14 +507,16 @@ class EpisodeMemory:
         self._prepared=None
         return entry
 
-    def restart_messages(self, *, state, trigger):
+    def restart_messages(self, *, state, trigger, focus=None):
         if not self.entries:raise ValueError("cannot restart without a closed episode")
         instructions=(PROMPTS/"episode-restart.prompt.md").read_text().strip()
+        if focus:
+            instructions = (PROMPTS/"target-search.prompt.md").read_text().strip()
         required=0
         for compact in (False,True):
-            payload={**self.tools.context,"restart":{"episode_id":len(self.entries)+1,"reason":trigger},
-                     "task_checker":{**self._checker(),"as_of_episode_start":len(self.entries)+1},
-                     "episode_memory":self._memory(compact)}
+            payload=self._payload(focus, restart={"episode_id":len(self.entries)+1,"reason":trigger},
+                    task_checker={**self._checker(),"as_of_episode_start":len(self.entries)+1},
+                    episode_memory=self._memory(compact, focus=focus))
             messages=initial_messages(clean(payload),state)
             messages[0]={**messages[0],"content":messages[0]["content"].rstrip()+"\n\n"+instructions}
             required=wire_size(messages)

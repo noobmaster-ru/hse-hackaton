@@ -13,6 +13,7 @@ from .episodes import ProgressTracker, action_facts
 from .history import request_view, wire_size
 from .handoff import EpisodeMemory, HandoffContextError
 from .profile import initial_messages
+from .target_search import TargetSearch
 
 
 def arguments(raw):
@@ -94,14 +95,14 @@ def session_state(engine, remaining_calls, deadline, *, include_checker=False):
     return state
 
 
-def execute_turn(engine, messages, calls, text, number, parent, cache, stats, deadline, offered, episode, track):
+def execute_turn(engine, messages, calls, text, number, parent, cache, stats, deadline, offered, episode, track, phase):
     actions = []
     messages.append({"role": "assistant", "content": text, "tool_calls": calls})
     for index, call in enumerate(calls, 1):
         cid, fn = call["id"], call["function"]
         name, raw = fn["name"], fn["arguments"]
         stats["tool_calls"] += 1
-        record = {"call_id": number, "tool_call_id": cid, "name": name, "episode_id": episode}
+        record = {"call_id": number, "tool_call_id": cid, "name": name, "episode_id": episode, **phase}
         case_count = len(getattr(getattr(engine, "engine", None), "cases", {})) if track else 0
         artifact = Path("agent/calls") / f"{number:03}" / f"tool-{index:02}.json"
         started = time.time()
@@ -143,7 +144,7 @@ def execute_turn(engine, messages, calls, text, number, parent, cache, stats, de
         if "error" in result:
             stats["tool_errors"] += 1
         # A cached operation replays the observation; its session state is always live.
-        result = {**result, "state": session_state(engine, stats["max_calls"] - number, deadline, include_checker=track)}
+        result = {**result, "state": {**session_state(engine, stats["max_calls"] - number, deadline, include_checker=track), **phase}}
         result = sanitize(result, environment_secrets())
         engine.files.json(artifact, {**record, "arguments": raw, "result": result})
         engine.trace.event("tool_completed", record, result, started=started, parent_id=parent)
@@ -162,6 +163,7 @@ class PhysicalRequests:
         self.config, self.stats, self.deadline, self.parent = config, stats, deadline, parent
         self.pacing = pacing
         self.first_search = {}
+        self.focus = None
 
     def ask(self, kind, episode, make, *, reserve=0, summary_limit=0):
         stats, cfg = self.stats, self.config
@@ -198,6 +200,7 @@ class PhysicalRequests:
             now = time.time()
             size = wire_size(request)
             meta = {"call_id": number, "episode_id": episode, "request_kind": kind, "retry_of": retry_of,
+                    "search_mode": "target" if self.focus else "general", "focused_target": self.focus,
                     "started_at": utc(now), "status": "started", "provider": self.provider.name,
                     "model": self.adapter.model, "usage": None, "request_bytes": size}
             if history is not None:
@@ -296,7 +299,7 @@ def token_counters():
     return {k: {"known_sum": 0, "unknown_calls": 0} for k in ("prompt_tokens", "completion_tokens", "total_tokens")}
 
 
-def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_config=None, pacing=None):
+def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_config=None, pacing=None, target_config=None):
     """Run one task. A restart replaces only the provider view and its native ID namespace."""
     if type(max_calls) is not int or max_calls < 0:
         raise ValueError("expected a nonnegative physical request budget")
@@ -310,8 +313,15 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
     provider = adapter if provider is None else provider
     started = time.monotonic()
     deadline = min(started + cfg["max_wall_seconds"], getattr(engine, "deadline", float("inf")))
-    def state():
-        return session_state(engine, max_calls - stats["llm_calls"], deadline, include_checker=policy["enabled"])
+    target = TargetSearch(target_config)
+    core = getattr(engine, "engine", None)
+
+    def state(focus=None):
+        live = session_state(engine, max_calls - stats["llm_calls"], deadline, include_checker=policy["enabled"])
+        if target.enabled:
+            alias = focus or target.focus
+            live.update(search_mode="target" if alias else "general", focused_target=alias)
+        return live
 
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
              "retry_calls": 0, "recovered_requests": 0, "provider_wait_seconds": 0.0,
@@ -340,16 +350,18 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
     grace = False
     disabled_reason = None
     transitions = []
+    episode_turns = 0
+    reminded_to_continue = False
 
-    def archive(status):
+    def archive(status, boundary_state=None):
         engine.files.json("agent/messages.json", previous + transcript)
         if memory:
             folder = Path("agent/episodes") / f"{episode:03}"
             engine.files.json(folder / "messages.json", transcript)
             engine.files.json(folder / "progress.json", tracker.turns)
-            engine.files.json(folder / "episode.json", {"episode_id": episode, "status": status,
+            engine.files.json(folder / "episode.json", {"episode_id": episode, "status": status, **target.metadata(),
                 "first_search_call": transport.first_search.get(episode), "last_search_call": last_search,
-                "trigger": trigger, "transitions": transitions, "state": state()})
+                "trigger": trigger, "transitions": transitions, "state": boundary_state or state()})
 
     def restart_blocker():
         live = state()
@@ -375,7 +387,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
         messages, history = request_view(transcript, live, adapter.provider)
         choice = "auto"
         if (live["pending_count"] and "verify_candidates" in offered
-                and (number == max_calls or grace or history["last_search_without_progress"])):
+                and (number == max_calls or grace or history["last_search_without_progress"]
+                     or target.focus and episode not in target.target_episodes)):
             choice = {"type": "function", "function": {"name": "verify_candidates"}}
         return messages, {"tools": tools, "tool_choice": choice}, history
 
@@ -388,12 +401,30 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                 stats["diagnostic"] = str(exc)
                 reason = "provider_error"
                 return stats
-        while not engine.complete and stats["llm_calls"] < max_calls:
+        while True:
+            closing_state = None
+            if target.eligible(trigger, grace, tracker) and not disabled_reason and core.open_targets:
+                # The detector and verification grace finished in general mode.
+                # Only now can the next phase spend its separate allowance.
+                closing_state = state()
+                now = time.monotonic()
+                target.switch = {"calls": stats["llm_calls"], "cases": len(core.cases),
+                                 "seconds": now - started, "episode_id": episode, "reason": trigger["reason"]}
+                max_calls = stats["llm_calls"] + target.config["max_calls"]
+                deadline = now + target.config["task_seconds"]
+                engine.set_search_limits(len(core.cases) + target.config["max_cases_per_task"], deadline)
+                stats["max_calls"] = max_calls
+                transport.deadline = deadline
+                summary_limit += max(1, target.config["max_calls"] // 3)
+                stats["summary_call_limit"] = summary_limit
+            if engine.complete or stats["llm_calls"] >= max_calls:
+                reason = getattr(engine, "stop_reason", "complete") if engine.complete else "llm_call_budget"
+                break
             if time.monotonic() >= deadline:
                 reason = "wall_budget"
                 break
             if trigger is not None and not grace:
-                if trigger["reason"] == "invalid_tool_arguments" and memory.entries:
+                if not target.switch and trigger["reason"] == "invalid_tool_arguments" and memory.entries:
                     previous_episode = memory.entries[-1]
                     if (previous_episode["trigger"]["reason"] == trigger["reason"]
                             and not any(turn["new_inputs"] or turn["signals"] for turn in tracker.turns)):
@@ -401,19 +432,26 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                         transitions.append({"decision": "stopped", "reason": reason, "trigger": trigger})
                         break
                 unavailable = restart_blocker()
-                if unavailable:
+                if unavailable and not target.switch:
                     skip(unavailable)
                     trigger = None
                 else:
+                    next_focus = target.next_focus(core.open_targets) if target.switch else None
+                    summary_focus = target.focus or next_focus
+                    transport.focus = summary_focus
                     stats["restart_attempts"] += 1
                     boundary = {"episode_id": episode, "transcript": transcript, "trigger": trigger,
                                 "first_call": transport.first_search[episode], "last_call": last_search}
                     def summary_request(_):
-                        return memory.summary_messages(**boundary, state=state()), {}, None
+                        return memory.summary_messages(**boundary, state=state(summary_focus), focus=summary_focus), {}, None
                     before_summary = stats["llm_calls"]
                     try:
-                        reply, summary_call, error, _ = transport.ask("episode_summary", episode, summary_request,
-                            reserve=2, summary_limit=summary_limit)
+                        if unavailable:
+                            # Spend the final requests on experiments or pending checks.
+                            reply, summary_call, error = None, None, unavailable
+                        else:
+                            reply, summary_call, error, _ = transport.ask("episode_summary", episode, summary_request,
+                                reserve=2, summary_limit=summary_limit)
                     except KeyboardInterrupt:
                         attempted = stats["llm_calls"] if stats["llm_calls"] > before_summary else None
                         transitions.append({"decision": "stopped", "reason": "cancelled", "summary_call": attempted})
@@ -421,13 +459,16 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                     if reply is not None and sanitize([reply.tool_calls, reply.text], environment_secrets()) != [reply.tool_calls, reply.text]:
                         reply, error = None, "sensitive_response"
                     try:
-                        entry = memory.record(**boundary, state=state(), summary_call=summary_call, reply=reply, error=error)
+                        entry = memory.record(**boundary, state=closing_state or state(), summary_call=summary_call, reply=reply, error=error)
                     except HandoffContextError as exc:
                         stats["last_handoff_diagnostic"] = sanitize(str(exc), environment_secrets())
                         if error in ("insufficient_quota", "wall_budget"):
                             reason = error
                             break
                         disabled_reason = "handoff_unavailable"
+                        if target.switch:
+                            reason = disabled_reason
+                            break
                         skip(disabled_reason)
                         trigger = None
                         continue
@@ -441,23 +482,32 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                         reason = error
                         break
                     try:
-                        fresh = memory.restart_messages(state=state(), trigger=trigger)
+                        fresh = memory.restart_messages(state=state(next_focus), trigger=trigger, focus=next_focus)
                     except HandoffContextError as exc:
                         stats["last_handoff_diagnostic"] = sanitize(str(exc), environment_secrets())
                         disabled_reason = "restart_context_budget" if str(exc).startswith("context_budget") else "handoff_unavailable"
+                        if target.switch:
+                            reason = "context_budget" if disabled_reason == "restart_context_budget" else disabled_reason
+                            break
                         skip(disabled_reason)
                         trigger = None
                     else:
-                        if deadline - max(time.monotonic(), transport.pacing.earliest) < policy["min_remaining_seconds"]:
+                        if not target.switch and deadline - max(time.monotonic(), transport.pacing.earliest) < policy["min_remaining_seconds"]:
                             skip("wall_reserve_after_summary")
                             trigger = None
                         else:
                             transitions.append({"decision": "prepared", "summary_call": summary_call,
-                                                "fallback": entry["fallback"], "next_episode": episode + 1})
-                            archive("closed_for_restart")
+                                                "fallback": entry["fallback"], "next_episode": episode + 1,
+                                                "next_focused_target": next_focus})
+                            archive("closed_for_restart", closing_state)
                             previous.extend(transcript)
                             transcript = fresh
                             episode += 1
+                            if next_focus:
+                                target.choose(next_focus)
+                                transport.focus = next_focus
+                            episode_turns = 0
+                            reminded_to_continue = False
                             cache, transitions = {}, []
                             tracker.reset()
                             stats["restart_contexts_prepared"] += 1
@@ -474,6 +524,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                 reason = failure
                 break
             was_grace = grace
+            target.received(episode, number)
+            episode_turns += 1
             try:
                 wire_size([reply.tool_calls, reply.text])
                 if sanitize([reply.tool_calls, reply.text], environment_secrets()) != [reply.tool_calls, reply.text]:
@@ -491,6 +543,18 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                             "verify_candidates before finishing if the evidence permits."})
                         archive("active")
                         continue
+                    if target.enabled and tracker and number < max_calls:
+                        if (tracker.turns and not restart_blocker()) or (target.focus and (tracker.turns or reminded_to_continue)):
+                            trigger = tracker.trigger("model_finished", before["open_targets"], [number])
+                            grace = bool(before["pending_count"]) and not was_grace
+                            archive("active")
+                            continue
+                        if not reminded_to_continue:
+                            reminded_to_continue = True
+                            transcript.append({"role": "user", "content": "There are still open submissions. "
+                                               "Use a new valid experiment or verify pending evidence."})
+                            archive("active")
+                            continue
                     reason = "model_finished"
                     break
                 calls = validate_turn(reply)
@@ -502,11 +566,19 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                     grace = False
             else:
                 actions = execute_turn(engine, transcript, calls, reply.text, number, event, cache, stats,
-                                       deadline, offered, episode, tracker is not None)
+                                       deadline, offered, episode, tracker is not None, target.metadata() if target.enabled else {})
                 if tracker:
                     after = state()
                     all_open = getattr(getattr(engine, "engine", None), "open_targets", after.get("open_targets", []))
                     detected = tracker.observe(number, actions, before, after, all_open)
+                    if target.focus:
+                        confirmed = [r["target"] for a in actions for r in a["verification"]
+                                     if r.get("status") == "locally_verified_under_generated_check"]
+                        tracker.turns[-1]["focused_confirmations"] = [a for a in confirmed if a == target.focus]
+                        tracker.turns[-1]["incidental_confirmations"] = [a for a in confirmed if a != target.focus]
+                    if target.focus and detected and (target.focus not in detected["targets"]
+                            or target.focus in tracker.turns[-1]["signal_targets"]):
+                        detected = None
                     if was_grace:
                         grace = False
                         outcomes = tracker.turns[-1]["signals"]
@@ -516,18 +588,22 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                     else:
                         trigger = detected
                         if (trigger and after["pending_count"] and "verify_candidates" in offered
-                                and (trigger["reason"] == "invalid_tool_arguments" or not restart_blocker())):
+                                and (trigger["reason"] == "invalid_tool_arguments" or not restart_blocker()
+                                     or number < max_calls and target.eligible(trigger, False, tracker))):
                             grace = True
                             stats["pending_verification_graces"] += 1
                             transitions.append({"decision": "verify_first", "at_call": number, "trigger": trigger})
+            if target.focus and core.open_targets:
+                rotation = None
+                if target.focus not in core.open_targets:
+                    rotation = "target_closed"
+                elif episode_turns >= target.config["max_episode_turns"]:
+                    rotation = "target_episode_limit"
+                if rotation:
+                    trigger = tracker.trigger(rotation, core.open_targets, [number])
+                    grace = (rotation != "target_closed" and not was_grace and bool(state()["pending_count"])
+                             and episode_turns == target.config["max_episode_turns"])
             archive("active")
-        else:
-            if engine.complete:
-                reason = getattr(engine, "stop_reason", "complete")
-            elif time.monotonic() >= deadline:
-                reason = "wall_budget"
-            else:
-                reason = "llm_call_budget"
     except Failure as exc:
         reason = exc.status
         stats["diagnostic"] = sanitize(str(exc), environment_secrets())
@@ -540,6 +616,8 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
     finally:
         archive(reason)
         stats.update(stop_reason=reason, wall_time_seconds=time.monotonic() - started)
+        if target.enabled:
+            stats["target_search"] = target.report(reason, stats["llm_calls"], len(core.cases), stats["wall_time_seconds"])
         engine.files.json("agent/summary.json", stats)
         engine.trace.event("harness_finished", {}, stats, parent_id=parent)
     return stats

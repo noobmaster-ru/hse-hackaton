@@ -38,6 +38,11 @@ def configuration(path, *, harness=False, llm=None):
         raise ValueError("output_comparison must be 'tokens' or 'lines'")
     if defaults["restart"]["min_remaining_calls"] < 3:
         raise ValueError("restart.min_remaining_calls must reserve one summary and at least two search requests")
+    target = defaults["target_search"]
+    if target["min_general_restarts"] < 2:
+        raise ValueError("target_search.min_general_restarts must be at least two")
+    if target["enabled"] and not defaults["restart"]["enabled"]:
+        raise ValueError("target_search requires general restart.enabled")
     model = defaults["model"]
     if llm is not None:
         if not harness or llm not in LLM_PROFILES:

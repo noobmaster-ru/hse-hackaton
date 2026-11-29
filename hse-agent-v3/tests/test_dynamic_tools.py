@@ -13,7 +13,7 @@ from harness.dataset import Program, TaskSet
 from harness.engine import ExperimentEngine, VERIFIED
 from harness.runtime.trace import Trace
 from tests.test_harness_engine import MemoryBox
-from harness.generated import ExperimentTools, HELPER_STDOUT_BYTES, Helper, HelperError
+from harness.generated import ExperimentTools, GENERATOR_STDOUT_BYTES, HELPER_STDOUT_BYTES, Helper, HelperError
 from harness.runtime.artifacts import Artifacts
 from harness.runtime.config import ROOT, configuration
 from harness.runtime.sandbox import Execution
@@ -142,6 +142,22 @@ class ToolsTest(unittest.TestCase):
         self.box.overrides["generate"] = Execution("success", b'not json')
         self.assertIn("invalid JSON", self.generate()["error"])
         self.assertEqual(self.engine.observed, [])
+
+    def test_generator_only_cap_and_string_array_format(self):
+        with ExitStack() as stack:
+            checker = Helper(stack, CHECKER, ["validate_input", "compare_outputs"], settings=self.cfg["sandbox"],
+                             files=self.engine.files, deadline=time.monotonic() + 30, factory=lambda *_: self.box)
+            manifest = json.loads((self.root / checker.directory / "manifest.json").read_bytes())
+            self.assertEqual(manifest["json_stdout_bytes"], HELPER_STDOUT_BYTES)
+            self.box.overrides["validate_input"] = Execution("success", b" " * HELPER_STDOUT_BYTES + b"1")
+            with self.assertRaisesRegex(HelperError, "2100000 JSON bytes"):
+                checker("validate_input", "x")
+        for bad in (b'["a",]', b'["a"] []', b'[{}]', b'[["a"]]', b'["a", "b", "c"]', b'["\xff"]'):
+            self.box.overrides["generate"] = Execution("success", bad)
+            self.assertIn("invalid JSON", self.generate()["error"])
+        self.box.overrides["generate"] = Execution("success", b' \r\n[ "\\u03c0", "" ] \t\n')
+        self.assertEqual(self.generate()["tested"], 2)
+        self.assertEqual(self.engine.observed, ["π", ""])
 
     def letter_experiment(self, max_cases=3):
         # One-letter input. Either uppercase or lowercase representation is accepted.
@@ -374,8 +390,53 @@ class HelperIsolationTest(unittest.TestCase):
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             cfg = configuration(ROOT / "config.json")["sandbox"]
             for body, diagnostic in [("return ('x',)", "list of at most"), ("return ['x'] * (count + 1)", "list of at most"),
-                                     (f"return ['x' * {HELPER_STDOUT_BYTES}]", "reduce count or input size")]:
+                                     ("return [chr(0) * 6_000_000]", "reduce count or input size")]:
                 fn = Helper(stack, "def generate(seed, count): " + body, ["generate"], settings=cfg,
                             files=Artifacts(Path(tmp)), deadline=time.monotonic() + 60)
                 with self.assertRaisesRegex(HelperError, diagnostic):
                     fn("generate", 0, 1)
+
+    def test_large_generator_boundary_through_native_tool(self):
+        cfg = configuration(ROOT / "config.json")
+        max_input = cfg["sandbox"]["max_input_bytes"]
+        cap = GENERATOR_STDOUT_BYTES
+        # The final value includes one- and four-byte characters and JSON escapes.
+        ending = 'π🙂"\\\n\x00'
+        overhead = len(json.dumps(["", "", "", ending], ensure_ascii=False, separators=(",", ":")).encode()) + 1
+        padding = cap - 3 * max_input - overhead
+        self.assertTrue(0 < padding < max_input)
+        source = f"""def generate(seed, count):
+    packet = 'a' * {max_input}
+    if seed == 2:
+        return ['short', packet + 'x', packet]
+    return [packet, packet, packet, 'b' * ({padding} + seed) + {ending!r}]
+"""
+        program = Program(b"import sys\nprint(len(sys.stdin.buffer.read()))\n", "py")
+        task = TaskSet("length", b"Print input byte length.", program, {"length-copy": program},
+                       {"cpu": {"effective": 2}, "memory": {"effective": 128 * 1024**2}})
+        with TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            engine = stack.enter_context(ExperimentEngine(task, cfg, Artifacts(root), Trace("size", root, {}),
+                                                          deadline=time.monotonic() + 120))
+            tools = ExperimentTools(engine, cfg, engine.deadline)
+            stack.enter_context(tools.helpers)
+
+            def batch(seed):
+                return tools.dispatch("run_generator", {"python_code": source, "seed": seed, "count": 4})
+
+            result = batch(0)
+            self.assertEqual((result["tested"], result["duplicates"], result["returned"]), (2, 2, 4))
+            self.assertLess(len(json.dumps(result).encode()), 10000)
+            first, second = sorted((root / "observations").glob("*/input.txt"))
+            self.assertEqual(first.read_bytes(), b"a" * max_input)
+            self.assertEqual(second.read_bytes(), b"b" * padding + ending.encode())
+            manifest, = root.glob("helpers/*/manifest.json")
+            self.assertEqual(json.loads(manifest.read_bytes())["json_stdout_bytes"], cap)
+            self.assertEqual((manifest.parent / "1/stdout").stat().st_size, cap)
+            self.assertEqual(batch(0)["status"], "duplicate_generator")
+            self.assertIn("reduce count or input size", batch(1)["error"])
+            self.assertEqual(len(engine.cases), 2)
+            limited = batch(2)
+            self.assertEqual((limited["status"], limited["tested"], limited["duplicates"], limited["rejected_inputs"]),
+                             ("invalid_request", 1, 1, 1))
+            self.assertIn(str(max_input), limited["error"])

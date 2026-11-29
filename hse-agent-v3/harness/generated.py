@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import time
 import uuid
 
@@ -15,6 +16,8 @@ from .tools.experiments import TOOLS, MAX_VERIFY_BATCH
 
 SOURCE_BYTES = 24_000
 HELPER_STDOUT_BYTES = 2_100_000
+GENERATOR_STDOUT_BYTES = 32 * 1024**2
+JSON_SPACE = re.compile(r"[ \t\r\n]*")
 SIGNATURES = {"generate": ("seed", "count"), "validate_input": ("stdin",),
               "compare_outputs": ("stdin", "reference_stdout", "submission_stdout")}
 
@@ -48,6 +51,26 @@ def restrict_process():
     finally:
         lib.seccomp_release(ctx)
 
+def write_generator(values):
+    # Escaping can expand a single string sixfold. Bound each temporary buffer
+    # while preserving the compact JSON representation and its final newline.
+    written = 0
+    def emit(chunk):
+        nonlocal written
+        written += len(chunk)
+        if written > OUTPUT_BYTES:
+            raise ValueError(f"generator output exceeds {OUTPUT_BYTES} JSON bytes; reduce count or input size")
+        sys.stdout.buffer.write(chunk)
+
+    emit(b"[")
+    for index, value in enumerate(values):
+        emit(b',"' if index else b'"')
+        for start in range(0, len(value), 65536):
+            quoted = json.dumps(value[start:start + 65536], ensure_ascii=False)
+            emit(quoted[1:-1].encode("utf-8"))
+        emit(b'"')
+    emit(b"]\\n")
+
 restrict_process()
 scope = {"__name__": "__helper__"}
 exec(compile(SOURCE, "<session helper>", "exec"), scope)
@@ -56,10 +79,12 @@ result = scope[entry](*args)
 if entry == "generate":
     if type(result) is not list or len(result) > args[1] or any(type(s) is not str for s in result):
         raise ValueError("generate must return a list of at most count complete input strings")
-payload = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8") + b"\\n"
-if len(payload) > OUTPUT_BYTES:
-    raise ValueError("helper output exceeds the JSON byte limit; reduce count or input size")
-sys.stdout.buffer.write(payload)
+    write_generator(result)
+else:
+    payload = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8") + b"\\n"
+    if len(payload) > OUTPUT_BYTES:
+        raise ValueError("helper output exceeds the JSON byte limit; reduce count or input size")
+    sys.stdout.buffer.write(payload)
 """
 
 
@@ -87,6 +112,31 @@ def check_source(source, entries):
     return raw
 
 
+def decode_generator(output, count):
+    """Decode only the permitted JSON array of strings before allocating its elements."""
+    text = output.decode("utf-8")
+    decoder = json.JSONDecoder()
+    error = HelperError("Generator returned invalid JSON; expected a list of at most count complete input strings")
+    pos = JSON_SPACE.match(text).end()
+    if text[pos:pos + 1] != "[":
+        raise error
+    pos = JSON_SPACE.match(text, pos + 1).end()
+    values = []
+    if text[pos:pos + 1] != "]":
+        while True:
+            if len(values) == count or text[pos:pos + 1] != '"':
+                raise error
+            value, pos = decoder.raw_decode(text, pos)
+            values.append(value)
+            pos = JSON_SPACE.match(text, pos).end()
+            if text[pos:pos + 1] != ",":
+                break
+            pos = JSON_SPACE.match(text, pos + 1).end()
+    if text[pos:pos + 1] != "]" or JSON_SPACE.match(text, pos + 1).end() != len(text):
+        raise error
+    return values
+
+
 class Helper:
     """One Python build and a clean jailed process per invocation."""
     def __init__(self, stack, source, entries, *, settings, files, deadline, factory=Docker,
@@ -94,12 +144,13 @@ class Helper:
         raw = check_source(source, entries)
         self.settings, self.files, self.deadline = settings, files, deadline
         self.stack, self.factory, self.counts = stack, factory, counts
-        self.code = (f"SOURCE = {source!r}\nOUTPUT_BYTES = {HELPER_STDOUT_BYTES}\n" + DRIVER).encode()
+        self.output_bytes = GENERATOR_STDOUT_BYTES if entries == ["generate"] else HELPER_STDOUT_BYTES
+        self.code = (f"SOURCE = {source!r}\nOUTPUT_BYTES = {self.output_bytes}\n" + DRIVER).encode()
         self.directory = Path("helpers") / uuid.uuid4().hex
         self.entries = entries
         files.bytes(self.directory / "source.py", raw)
         files.json(self.directory / "manifest.json", {"sha256": sha256(raw).hexdigest(), "entries": entries,
-                   "origin": origin, "parameters": parameters, "json_stdout_bytes": HELPER_STDOUT_BYTES})
+                   "origin": origin, "parameters": parameters, "json_stdout_bytes": self.output_bytes})
         self.box = None
         self.serial = 0
         self.successful_calls = 0
@@ -120,8 +171,8 @@ class Helper:
             raise KeyboardInterrupt
         if result.status in ("wall_budget", "sandbox_error"):
             raise Failure(result.status, result.metrics.get("diagnostic", "helper sandbox unavailable"))
-        if result.metrics.get("stdout_truncated"):
-            raise HelperError(f"Helper output exceeds {HELPER_STDOUT_BYTES} JSON bytes; reduce count or size")
+        if result.metrics.get("stdout_truncated") or len(result.stdout) > self.output_bytes:
+            raise HelperError(f"Helper output exceeds {self.output_bytes} JSON bytes; reduce count or size")
         if result.status != "success" or result.metrics.get("capture_incomplete") or result.metrics.get("stderr_truncated"):
             tail = result.stderr[-512:].decode("utf-8", "backslashreplace")
             raise HelperError(f"Helper {phase}: {result.status}. {sanitize(tail, environment_secrets())}")
@@ -131,7 +182,7 @@ class Helper:
         if entry not in self.entries:
             raise HelperError("Unknown helper entry point")
         if self.box is None:
-            cfg = {**self.settings, "max_stdout_bytes": HELPER_STDOUT_BYTES, "max_stderr_bytes": 8192,
+            cfg = {**self.settings, "max_stdout_bytes": self.output_bytes, "max_stderr_bytes": 8192,
                    "pids_limit": 1}
             limits = {"cpu": {"effective": 2}, "memory": {"effective": 128 * 2**20}}
             self.box = self.stack.enter_context(self.factory(cfg, limits, self.deadline))
@@ -141,7 +192,9 @@ class Helper:
         payload = json.dumps([entry, *args], ensure_ascii=False, allow_nan=False).encode()
         output = self.perform("run", payload)
         try:
-            value = json.loads(output)
+            value = decode_generator(output, args[1]) if entry == "generate" else json.loads(output)
+        except HelperError:
+            raise
         except (ValueError, RecursionError) as exc:
             raise HelperError("Helper returned invalid JSON; return a value without printing") from exc
         if entry == "validate_input" and value is not None and type(value) is not bool:
@@ -184,6 +237,17 @@ class ExperimentTools:
 
     def feedback(self):
         return {"state": self.engine.state()}
+
+    def set_search_limits(self, max_cases, deadline):
+        """Activate the extra task allowance, including already-open sandboxes."""
+        self.engine.max_cases = max_cases
+        self.deadline = self.engine.deadline = deadline
+        for box in self.engine.boxes.values():
+            box.end = deadline
+        if self.checker is not None:
+            self.checker.deadline = deadline
+            if self.checker.box is not None:
+                self.checker.box.end = deadline
 
     def helper_settings(self):
         settings = self.settings

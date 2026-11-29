@@ -49,7 +49,9 @@ def search(task, cfg, files, trace, allowance, args, *, pacing=None):
         with engine:
             tools = ExperimentTools(engine, cfg, deadline)
             with tools.helpers:
+                target = {**cfg["target_search"], "max_calls": args.target_allowance}
                 agent = run_agent(tools, max_calls=allowance, restart_config=cfg["restart"], pacing=pacing,
+                                  target_config=target,
                                   model_config={**cfg["model"], "max_wall_seconds": max(0, deadline - time.monotonic())})
         reason = agent["stop_reason"]
     except KeyboardInterrupt:
@@ -195,11 +197,18 @@ def main(argv=None):
              "milestones": dict.fromkeys(("first_input", "first_candidate", "first_verification")),
              "tasks": {t.problem_id: {"status": "unprocessed", "solutions": {sid: {"status": "unprocessed"}
                        for sid in t.submissions}} for t in tasks}, "llm_calls": 0}
+    target_budget = config["target_search"]["max_calls"] if config["target_search"]["enabled"] else 0
+    batch["budgets"]["target_max_calls"] = target_budget
+    batch["budgets"]["max_total_calls"] = args.max_calls + target_budget
+    batch["base_calls"] = batch["target_calls"] = 0
     save_summary(files, batch)
     stop = None
     pacing = RequestPacing()
     for i, task in enumerate(tasks):
-        remaining = args.max_calls - batch["llm_calls"]
+        remaining = args.max_calls - batch["base_calls"]
+        # Unused focus shares cannot take capacity from any later task.
+        share, extra = divmod(target_budget, len(tasks))
+        args.target_allowance = share + int(i < extra)
         if remaining <= 0:
             stop = "llm_call_budget"
             break
@@ -226,7 +235,19 @@ def main(argv=None):
                 batch["milestones"][name] = {"task": pid,
                     "elapsed_seconds": task_offset + marker["elapsed_seconds"],
                     "physical_calls": batch["llm_calls"] + marker["physical_calls"]}
-        result.update(llm_calls=used, max_calls=allowance)
+        # Charge even a partially recorded/interrupted physical request. The
+        # private agent journal is diagnostic; the sent request files are the ledger.
+        target_used = 0
+        if target_budget:
+            for request in (folder / "agent/calls").glob("*/request.json"):
+                metadata = request.with_name("metadata.json")
+                if metadata.is_file() and json.loads(metadata.read_bytes()).get("search_mode") == "target":
+                    target_used += 1
+        batch["base_calls"] += used - target_used
+        batch["target_calls"] += target_used
+        result.update(llm_calls=used, max_calls=allowance, base_allowance=allowance,
+                      target_allowance=args.target_allowance, max_total_calls=allowance + args.target_allowance,
+                      base_calls=used - target_used, target_calls=target_used)
         task_files.json("result.json", result)
         result["langfuse"] = trace.finish(result["status"])
         task_files.json("result.json", result)
