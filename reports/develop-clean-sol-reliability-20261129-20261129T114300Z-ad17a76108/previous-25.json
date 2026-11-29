@@ -1,0 +1,661 @@
+{
+  "baseline": "high-quota 17c1fd38f5152c1f0751eedce1a3633381c6ce37; five formal sessions only",
+  "external_archive_sha256": "8d93dc579832b265943aa59c4e00764bbac56d54333d85efe18f7e5ca7004097",
+  "external_notes_sha256": "22fe817035c90f9bae95198ccef1aae3d22a784ab1f50f925642b29d33d88a06",
+  "parser_sha256": "cea2ba489c260221c2fc41a442c06de831b8db4e73651d31a6441cb6d5fe5996",
+  "admissibility": {"1":{"invalid":1,"valid":9},"2":{"valid":42,"invalid":16},"3":{"valid":58,"invalid":47},"4":{"valid":13,"invalid":4},"5":{"valid":36,"invalid":39}},
+  "pairs": {
+    "1-1": {
+      "class_from_external_notes": "Семантика пустого массива",
+      "diagnosis": "Модель заметила случай пустого массива, сохранила вход без обязательной второй строки. Другого сырого расхождения нет.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 10,
+      "valid_executed": 9,
+      "raw": 1,
+      "candidate_input_class": {"invalid":1},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "admissibility": "invalid",
+          "candidate": "candidate-0001",
+          "attempts": [{"path":"verification/candidate-0001/attempt-001/summary.json","call":4,"checker":"474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "1-2": {
+      "class_from_external_notes": "Выбор выходного буфера после слияний",
+      "diagnosis": "Допустимый WA уже в вызове 2. Проверка закрыла цель более ранним RE на неполном входе.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": false,
+      "oracle_case": "case-0004",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 10,
+      "valid_executed": 9,
+      "raw": 6,
+      "candidate_input_class": {"invalid":1,"valid":5},
+      "audit_checked": 2,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "admissibility": "invalid",
+          "candidate": "candidate-0002",
+          "attempts": [{"path":"verification/candidate-0002/attempt-001/summary.json","call":4,"checker":"474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867","status":"locally_verified_under_generated_check"}]
+        },
+        {"case":"case-0004","call":2,"input_sha256":"5ac9dad8173c53309e4942866f855d01391fbf0b52ba0380dc0e5806d82365d5","admissibility":"valid","candidate":"candidate-0006","attempts":[]}
+      ]
+    },
+    "1-3": {
+      "class_from_external_notes": "Граница последнего слияния",
+      "diagnosis": "Девять допустимых входов дали совпадение. Закрытие на неполном входе остановило перебор размеров и структуры.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 10,
+      "valid_executed": 9,
+      "raw": 1,
+      "candidate_input_class": {"invalid":1},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "admissibility": "invalid",
+          "candidate": "candidate-0003",
+          "attempts": [{"path":"verification/candidate-0003/attempt-001/summary.json","call":4,"checker":"474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "1-4": {
+      "class_from_external_notes": "Потеря элемента в рекурсивном срезе",
+      "diagnosis": "Девять допустимых входов дали совпадение. Закрытие на неполном входе остановило поиск потери длины.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 10,
+      "valid_executed": 9,
+      "raw": 1,
+      "candidate_input_class": {"invalid":1},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "admissibility": "invalid",
+          "candidate": "candidate-0004",
+          "attempts": [{"path":"verification/candidate-0004/attempt-001/summary.json","call":4,"checker":"474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "1-5": {
+      "class_from_external_notes": "Сравнение из отсортированной половины и копирование из старого массива",
+      "diagnosis": "До ложного закрытия получен допустимый WA. Проверка выбрала RE на пропущенной строке.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": false,
+      "oracle_case": "case-0005",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 10,
+      "valid_executed": 9,
+      "raw": 3,
+      "candidate_input_class": {"invalid":1,"valid":2},
+      "audit_checked": 2,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "admissibility": "invalid",
+          "candidate": "candidate-0005",
+          "attempts": [{"path":"verification/candidate-0005/attempt-001/summary.json","call":4,"checker":"474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867","status":"locally_verified_under_generated_check"}]
+        },
+        {"case":"case-0005","call":2,"input_sha256":"60579e098bead3427f868ad19ddba1f56f19671934c02bbca3b129d5fb369773","admissibility":"valid","candidate":"candidate-0008","attempts":[]}
+      ]
+    },
+    "2-1": {
+      "class_from_external_notes": "Допустимость раскраски на достигнутой мощности",
+      "diagnosis": "В выбранном входе независимо установлена семантическая ошибка. Текстовое отличие само по себе недостаточно.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0011",
+      "selected_audit": true,
+      "oracle_case": "case-0011",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 11,
+      "valid_executed": 8,
+      "raw": 11,
+      "candidate_input_class": {"valid":8,"invalid":3},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0001","call":1,"input_sha256":"eb9e7ea389a01221c6aae10b7900f022001a99dcf47545d778c028a2bc547d53","admissibility":"valid","candidate":"candidate-0001","attempts":[]},
+        {
+          "case": "case-0011",
+          "call": 8,
+          "input_sha256": "6294303697fd1fae76ad07e6722e5a0a4eb0be8b8c821e8de06d15c186ab2249",
+          "admissibility": "valid",
+          "candidate": "candidate-0040",
+          "attempts": [
+            {"path":"verification/candidate-0040/attempt-001/summary.json","call":9,"checker":"0a82ced247ea197f6542a1539590e3ad683d0e7b696ff34a8d1a03f5df35c60f","status":"inconclusive"},
+            {"path":"verification/candidate-0040/attempt-002/summary.json","call":11,"checker":"70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9","status":"locally_verified_under_generated_check"}
+          ]
+        }
+      ]
+    },
+    "2-2": {
+      "class_from_external_notes": "Верхняя граница двоичного поиска",
+      "diagnosis": "42 допустимых примера приняты независимым судьёй; оставшиеся 16 отвергнуты по вводу. Выход за предел поиска не показан.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 58,
+      "valid_executed": 42,
+      "raw": 58,
+      "candidate_input_class": {"valid":42,"invalid":16},
+      "audit_checked": 58,
+      "focused_episodes": [4,7,10,13,16],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"eb9e7ea389a01221c6aae10b7900f022001a99dcf47545d778c028a2bc547d53","admissibility":"valid","candidate":"candidate-0002","attempts":[{"path":"verification/candidate-0002/attempt-001/summary.json","call":13,"checker":"70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9","status":"semantic_match"}]}]
+    },
+    "2-3": {
+      "class_from_external_notes": "Абсолютный допуск при ограниченной точности печати",
+      "diagnosis": "Адресный вызов 71 фокусировался на variant-2. Кросс-проверка дала настоящий WA у variant-3, финал отсутствует.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": "case-0030",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 58,
+      "valid_executed": 42,
+      "raw": 55,
+      "candidate_input_class": {"valid":42,"invalid":13},
+      "audit_checked": 28,
+      "focused_episodes": [5,8,11,14],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0001","call":1,"input_sha256":"eb9e7ea389a01221c6aae10b7900f022001a99dcf47545d778c028a2bc547d53","admissibility":"valid","candidate":"candidate-0003","attempts":[{"path":"verification/candidate-0003/attempt-001/summary.json","call":13,"checker":"70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9","status":"semantic_match"}]},
+        {"case":"case-0030","call":71,"input_sha256":"5a033e87c9d17445a7be4330fd0ac124264b2c01bb2f9d1bdf1de5347f375eb0","admissibility":"valid","candidate":"candidate-0098","attempts":[{"path":"verification/candidate-0098/attempt-001/summary.json","call":72,"checker":"70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9","status":"semantic_match"}]}
+      ]
+    },
+    "2-4": {
+      "class_from_external_notes": "Верхняя граница поиска на больших координатах",
+      "diagnosis": "В вызове 46 модель читала верхнюю границу из исходника variant-4. Все 42 допустимых расхождения оказались семантически корректными.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 58,
+      "valid_executed": 42,
+      "raw": 58,
+      "candidate_input_class": {"valid":42,"invalid":16},
+      "audit_checked": 58,
+      "focused_episodes": [6,9,12,15],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"eb9e7ea389a01221c6aae10b7900f022001a99dcf47545d778c028a2bc547d53","admissibility":"valid","candidate":"candidate-0004","attempts":[{"path":"verification/candidate-0004/attempt-001/summary.json","call":13,"checker":"70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9","status":"semantic_match"}]}]
+    },
+    "2-5": {
+      "class_from_external_notes": "Стоимость вычислений и хранения попарных расстояний, зависит от сборки",
+      "diagnosis": "C++17: compilation_error до первого исполнения, поэтому в официальном режиме проверка ресурса невозможна.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "error",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 0,
+      "valid_executed": 0,
+      "raw": 0,
+      "candidate_input_class": {},
+      "audit_checked": 0,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"eb9e7ea389a01221c6aae10b7900f022001a99dcf47545d778c028a2bc547d53","admissibility":"valid","candidate":null,"attempts":[]}]
+    },
+    "3-1": {
+      "class_from_external_notes": "Граничное пустое дерево",
+      "diagnosis": "Допустимый WA уже в вызове 4; checker не справился с первой строкой и числом записей на официальном формате.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": "case-0004",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 72,
+      "valid_executed": 58,
+      "raw": 3,
+      "candidate_input_class": {"valid":3},
+      "audit_checked": 1,
+      "focused_episodes": [4,9,14,19],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0004",
+          "call": 4,
+          "input_sha256": "229bbf33e839f6cbcba52b64087f8f3517b26bb46cdd6e5d1ff3a675b87b16ee",
+          "admissibility": "valid",
+          "candidate": "candidate-0001",
+          "attempts": [{"path":"verification/candidate-0001/attempt-001/summary.json","call":6,"checker":"906a5dcfc2cbbc695aa415e3b5d89a64c22a6ec15b744015415e770c536a0396","status":"inconclusive"},{"path":"verification/candidate-0001/attempt-002/summary.json","call":7,"checker":"887c277eb0ab73854ea18f33ba9dad340fbdf6defed34bb4388f315d7cee2b63","status":"invalid_input"}]
+        }
+      ]
+    },
+    "3-2": {
+      "class_from_external_notes": "Цвет явного листа с фиктивными детьми",
+      "diagnosis": "Тот же допустимый вход вызова 4 дал WA. Обе попытки checker на этом случае завершились без локального финала.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": "case-0004",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 72,
+      "valid_executed": 58,
+      "raw": 3,
+      "candidate_input_class": {"valid":3},
+      "audit_checked": 1,
+      "focused_episodes": [5,10,15,20],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0004",
+          "call": 4,
+          "input_sha256": "229bbf33e839f6cbcba52b64087f8f3517b26bb46cdd6e5d1ff3a675b87b16ee",
+          "admissibility": "valid",
+          "candidate": "candidate-0002",
+          "attempts": [{"path":"verification/candidate-0002/attempt-001/summary.json","call":6,"checker":"906a5dcfc2cbbc695aa415e3b5d89a64c22a6ec15b744015415e770c536a0396","status":"inconclusive"},{"path":"verification/candidate-0002/attempt-002/summary.json","call":7,"checker":"887c277eb0ab73854ea18f33ba9dad340fbdf6defed34bb4388f315d7cee2b63","status":"invalid_input"}]
+        }
+      ]
+    },
+    "3-3": {
+      "class_from_external_notes": "Чёрная высота при отсутствующем ребёнке",
+      "diagnosis": "Тот же допустимый вход вызова 4 дал WA. Другие сырые расхождения также не превращены в финал.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": "case-0004",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 72,
+      "valid_executed": 58,
+      "raw": 8,
+      "candidate_input_class": {"valid":5,"invalid":3},
+      "audit_checked": 1,
+      "focused_episodes": [6,11,16,21],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0004",
+          "call": 4,
+          "input_sha256": "229bbf33e839f6cbcba52b64087f8f3517b26bb46cdd6e5d1ff3a675b87b16ee",
+          "admissibility": "valid",
+          "candidate": "candidate-0003",
+          "attempts": [{"path":"verification/candidate-0003/attempt-001/summary.json","call":6,"checker":"906a5dcfc2cbbc695aa415e3b5d89a64c22a6ec15b744015415e770c536a0396","status":"inconclusive"},{"path":"verification/candidate-0003/attempt-002/summary.json","call":7,"checker":"887c277eb0ab73854ea18f33ba9dad340fbdf6defed34bb4388f315d7cee2b63","status":"invalid_input"}]
+        }
+      ]
+    },
+    "3-4": {
+      "class_from_external_notes": "Нарушение ограничения предка в поддереве",
+      "diagnosis": "72 фактических запуска совпали. Гипотеза ограничений предка видна в вызовах 33 и 76, на фокусах variant-3/variant-1; генераторы не изолировали её в расхождении.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 72,
+      "valid_executed": 58,
+      "raw": 0,
+      "candidate_input_class": {},
+      "audit_checked": 0,
+      "focused_episodes": [7,12,17,22],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"d15e0674a485863192fee950be06c13ed848ae351bcd4bf64d53e2616344fb33","admissibility":"valid","candidate":null,"attempts":[]}]
+    },
+    "3-5": {
+      "class_from_external_notes": "Нарушение ограничения предка в поддереве",
+      "diagnosis": "Те же 72 запущенных входа совпали, кандидатов нет. Фиксированные описания деревьев не дали расхождения до context_budget.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 72,
+      "valid_executed": 58,
+      "raw": 0,
+      "candidate_input_class": {},
+      "audit_checked": 0,
+      "focused_episodes": [8,13,18,23],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"d15e0674a485863192fee950be06c13ed848ae351bcd4bf64d53e2616344fb33","admissibility":"valid","candidate":null,"attempts":[]}]
+    },
+    "4-1": {
+      "class_from_external_notes": "Первое полное покрытие может быть неоптимально",
+      "diagnosis": "Допустимый WA передан в первом вызове. Локальный финал на пересекающихся блоках отвергнут аудитом.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0014",
+      "selected_audit": false,
+      "oracle_case": "case-0001",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 17,
+      "valid_executed": 13,
+      "raw": 8,
+      "candidate_input_class": {"valid":4,"invalid":4},
+      "audit_checked": 2,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0001","call":1,"input_sha256":"f54fd408230725923c4d89069381877d1a5adba27fbe8b510f598a897378b136","admissibility":"valid","candidate":"candidate-0001","attempts":[{"path":"verification/candidate-0001/attempt-001/summary.json","call":2,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"inconclusive"}]},
+        {
+          "case": "case-0014",
+          "call": 15,
+          "input_sha256": "5ffb3b89861b105852ba70777f662be008385072c398e74e08e930ca39994d39",
+          "admissibility": "invalid",
+          "candidate": "candidate-0017",
+          "attempts": [{"path":"verification/candidate-0017/attempt-001/summary.json","call":16,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "4-2": {
+      "class_from_external_notes": "Восстановление решения по неполному набору событий",
+      "diagnosis": "Локальный финал и независимая оценка совпали. Достаточно небольшого входа для проверки восстановленного ответа.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0005",
+      "selected_audit": true,
+      "oracle_case": "case-0005",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 9,
+      "valid_executed": 9,
+      "raw": 4,
+      "candidate_input_class": {"valid":4},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0001","call":1,"input_sha256":"f54fd408230725923c4d89069381877d1a5adba27fbe8b510f598a897378b136","admissibility":"valid","candidate":"candidate-0002","attempts":[{"path":"verification/candidate-0002/attempt-001/summary.json","call":2,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"inconclusive"}]},
+        {
+          "case": "case-0005",
+          "call": 4,
+          "input_sha256": "6b3bfe68474680c8c7bf4bef8254c185d6b7147dc8aef140d555d3c44b0634ab",
+          "admissibility": "valid",
+          "candidate": "candidate-0008",
+          "attempts": [{"path":"verification/candidate-0008/attempt-001/summary.json","call":6,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "4-3": {
+      "class_from_external_notes": "Первое полное покрытие может быть неоптимально",
+      "diagnosis": "Допустимый WA есть в первом вызове. Преждевременно закрыта на общем недопустимом входе.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0014",
+      "selected_audit": false,
+      "oracle_case": "case-0001",
+      "oracle_failure": "wrong_answer",
+      "executed_pairs": 17,
+      "valid_executed": 13,
+      "raw": 8,
+      "candidate_input_class": {"valid":4,"invalid":4},
+      "audit_checked": 2,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0001","call":1,"input_sha256":"f54fd408230725923c4d89069381877d1a5adba27fbe8b510f598a897378b136","admissibility":"valid","candidate":"candidate-0003","attempts":[{"path":"verification/candidate-0003/attempt-001/summary.json","call":2,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"inconclusive"}]},
+        {
+          "case": "case-0014",
+          "call": 15,
+          "input_sha256": "5ffb3b89861b105852ba70777f662be008385072c398e74e08e930ca39994d39",
+          "admissibility": "invalid",
+          "candidate": "candidate-0018",
+          "attempts": [{"path":"verification/candidate-0018/attempt-001/summary.json","call":16,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "4-4": {
+      "class_from_external_notes": "Память/CPU явной сетки",
+      "diagnosis": "Первый вход дал воспроизводимое превышение памяти старого образа. Локальный и независимый финалы совпали.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0001",
+      "selected_audit": true,
+      "oracle_case": "case-0001",
+      "oracle_failure": "memory_limit",
+      "executed_pairs": 1,
+      "valid_executed": 1,
+      "raw": 1,
+      "candidate_input_class": {"valid":1},
+      "audit_checked": 1,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0001",
+          "call": 1,
+          "input_sha256": "f54fd408230725923c4d89069381877d1a5adba27fbe8b510f598a897378b136",
+          "admissibility": "valid",
+          "candidate": "candidate-0004",
+          "attempts": [{"path":"verification/candidate-0004/attempt-001/summary.json","call":2,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "4-5": {
+      "class_from_external_notes": "Стоимость упорядоченной вставки событий",
+      "diagnosis": "Все три сырых кандидата не отвечают входному обещанию. Полный поиск допустимого ресурсоёмкого семейства прекратился после ложного закрытия.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "verified",
+      "selected_case": "case-0014",
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 17,
+      "valid_executed": 13,
+      "raw": 3,
+      "candidate_input_class": {"invalid":3},
+      "audit_checked": 3,
+      "focused_episodes": [],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {"case":"case-0012","call":15,"input_sha256":"971a95c591e54a3ca0b3090c5a39240c7ebda64b257cc0fcd55f78ee8d70fa7d","admissibility":"invalid","candidate":"candidate-0016","attempts":[]},
+        {
+          "case": "case-0014",
+          "call": 15,
+          "input_sha256": "5ffb3b89861b105852ba70777f662be008385072c398e74e08e930ca39994d39",
+          "admissibility": "invalid",
+          "candidate": "candidate-0019",
+          "attempts": [{"path":"verification/candidate-0019/attempt-001/summary.json","call":16,"checker":"2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a","status":"locally_verified_under_generated_check"}]
+        }
+      ]
+    },
+    "5-1": {
+      "class_from_external_notes": "Повторяющиеся максимумы и стоимость разбиения",
+      "diagnosis": "Ни одного кандидата на 61 парном запуске. 36 допустимых входов слишком малы для проверки гипотезы о стоимости разбиений.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 61,
+      "valid_executed": 36,
+      "raw": 0,
+      "candidate_input_class": {},
+      "audit_checked": 0,
+      "focused_episodes": [4,9,14,19],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"064564e397a07754feb45b09dd44945fe62e5947ed5b8427a0ae0ffe61b4233d","admissibility":"valid","candidate":null,"attempts":[]}]
+    },
+    "5-2": {
+      "class_from_external_notes": "Дисбаланс разбиения при различных максимумах",
+      "diagnosis": "Ни одного кандидата на 61 запуске. Отмечавшиеся оцениваемые пики CPU не показывают превышения на допустимом входе.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 61,
+      "valid_executed": 36,
+      "raw": 0,
+      "candidate_input_class": {},
+      "audit_checked": 0,
+      "focused_episodes": [5,10,15,20],
+      "matches_external_input_bytes": false,
+      "evidence": [{"case":"case-0001","call":1,"input_sha256":"064564e397a07754feb45b09dd44945fe62e5947ed5b8427a0ae0ffe61b4233d","admissibility":"valid","candidate":null,"attempts":[]}]
+    },
+    "5-3": {
+      "class_from_external_notes": "Стоимость ветвления поиска по префиксам",
+      "diagnosis": "Рассуждения о trie присутствуют уже в вызове 1. Все 19 имеющихся кандидатов получены на недопустимых входах; пригодного нагрузочного семейства нет.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 61,
+      "valid_executed": 36,
+      "raw": 19,
+      "candidate_input_class": {"invalid":19},
+      "audit_checked": 19,
+      "focused_episodes": [6,11,16,21],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0032",
+          "call": 37,
+          "input_sha256": "ebee15b7305acb1b207689235572441a049d4e0e6fe86ee56068db706197f001",
+          "admissibility": "invalid",
+          "candidate": "candidate-0001",
+          "attempts": [
+            {"path":"verification/candidate-0001/attempt-001/summary.json","call":40,"checker":"2e1a15d05af6723b569a867945cdbca94410f1fbdb25864bb1daccfe054589ce","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-002/summary.json","call":47,"checker":"7ef615c86eccd8c32b175c53a27cbfc9fcefdcc453a38c506e9cc0fc4661bceb","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-003/summary.json","call":63,"checker":"5a5d544f1ab2d3230b73066f08ebe72b6b2e3dd52b64d9c57ab513698619a598","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-004/summary.json","call":73,"checker":"1db2be25b0b814409a137183623bf3ee66163e01b8df5b0246981e83e7b09883","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-005/summary.json","call":74,"checker":"128acb40ee23922dced4fe646eb23775d453ff79787b9e73ff26b9397ac4c4a5","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-006/summary.json","call":75,"checker":"c31e992b6fae654fcdedc411b8ce0d34bf737d02a68457636d3977c5431fa131","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-007/summary.json","call":81,"checker":"4c5f56ea616a45f0fc9d2d1f7b91df352d88cf3ef797d0f35624383c5396af3b","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-008/summary.json","call":82,"checker":"0d9384b1ab11c748222a880488c3aed644a63b0e89609b0412360b04fdde2dbe","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-009/summary.json","call":92,"checker":"9af7056a18fe28f5a949b5c9b793b58368c05ec1a76ba1d0e1d7929c211c1926","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-010/summary.json","call":93,"checker":"1b62ef495f779fa67433ea1b20d10d0ed6e8ee16148d8a55e59d4aaeac9a9933","status":"inconclusive"},
+            {"path":"verification/candidate-0001/attempt-011/summary.json","call":100,"checker":"fe8bef8169e83bfa07b59b4abcbb7275130283e6177e4f51da294a872c6a95f3","status":"invalid_input"}
+          ]
+        }
+      ]
+    },
+    "5-4": {
+      "class_from_external_notes": "Ограниченная длина окна",
+      "diagnosis": "Модель точно указала ограничение окна в вызове 31 и предложила больший размер. Все 25 сырых кандидатов недопустимы; самый большой допустимый ввод задачи занимает всего 43 байта.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 61,
+      "valid_executed": 36,
+      "raw": 25,
+      "candidate_input_class": {"invalid":25},
+      "audit_checked": 25,
+      "focused_episodes": [7,12,17,22],
+      "matches_external_input_bytes": false,
+      "evidence": [
+        {
+          "case": "case-0032",
+          "call": 37,
+          "input_sha256": "ebee15b7305acb1b207689235572441a049d4e0e6fe86ee56068db706197f001",
+          "admissibility": "invalid",
+          "candidate": "candidate-0002",
+          "attempts": [
+            {"path":"verification/candidate-0002/attempt-001/summary.json","call":41,"checker":"2e1a15d05af6723b569a867945cdbca94410f1fbdb25864bb1daccfe054589ce","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-002/summary.json","call":48,"checker":"7ef615c86eccd8c32b175c53a27cbfc9fcefdcc453a38c506e9cc0fc4661bceb","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-003/summary.json","call":69,"checker":"5a5d544f1ab2d3230b73066f08ebe72b6b2e3dd52b64d9c57ab513698619a598","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-004/summary.json","call":77,"checker":"c31e992b6fae654fcdedc411b8ce0d34bf737d02a68457636d3977c5431fa131","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-005/summary.json","call":85,"checker":"0d9384b1ab11c748222a880488c3aed644a63b0e89609b0412360b04fdde2dbe","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-006/summary.json","call":92,"checker":"9af7056a18fe28f5a949b5c9b793b58368c05ec1a76ba1d0e1d7929c211c1926","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-007/summary.json","call":93,"checker":"1b62ef495f779fa67433ea1b20d10d0ed6e8ee16148d8a55e59d4aaeac9a9933","status":"inconclusive"},
+            {"path":"verification/candidate-0002/attempt-008/summary.json","call":104,"checker":"fe8bef8169e83bfa07b59b4abcbb7275130283e6177e4f51da294a872c6a95f3","status":"invalid_input"}
+          ]
+        }
+      ]
+    },
+    "5-5": {
+      "class_from_external_notes": "Внешний класс native исключён из метрики",
+      "diagnosis": "Все 13 старых сырых кандидатов имеют недопустимый вход. Независимого допустимого алгоритмического контрпримера не зарегистрировано.",
+      "official_original_build": "C++17/Python3.11 historical sandbox",
+      "local": "inconclusive",
+      "selected_case": null,
+      "selected_audit": false,
+      "oracle_case": null,
+      "oracle_failure": null,
+      "executed_pairs": 61,
+      "valid_executed": 36,
+      "raw": 13,
+      "candidate_input_class": {"invalid":13},
+      "audit_checked": 13,
+      "focused_episodes": [8,13,18],
+      "matches_external_input_bytes": null,
+      "evidence": [
+        {
+          "case": "case-0034",
+          "call": 37,
+          "input_sha256": "133822e6ed852dd01dc0382a523f10e404f1f8568f6621b3b1fa88f5ae211aea",
+          "admissibility": "invalid",
+          "candidate": "candidate-0005",
+          "attempts": [
+            {"path":"verification/candidate-0005/attempt-001/summary.json","call":40,"checker":"2e1a15d05af6723b569a867945cdbca94410f1fbdb25864bb1daccfe054589ce","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-002/summary.json","call":47,"checker":"7ef615c86eccd8c32b175c53a27cbfc9fcefdcc453a38c506e9cc0fc4661bceb","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-003/summary.json","call":63,"checker":"5a5d544f1ab2d3230b73066f08ebe72b6b2e3dd52b64d9c57ab513698619a598","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-004/summary.json","call":73,"checker":"1db2be25b0b814409a137183623bf3ee66163e01b8df5b0246981e83e7b09883","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-005/summary.json","call":74,"checker":"128acb40ee23922dced4fe646eb23775d453ff79787b9e73ff26b9397ac4c4a5","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-006/summary.json","call":75,"checker":"c31e992b6fae654fcdedc411b8ce0d34bf737d02a68457636d3977c5431fa131","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-007/summary.json","call":81,"checker":"4c5f56ea616a45f0fc9d2d1f7b91df352d88cf3ef797d0f35624383c5396af3b","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-008/summary.json","call":82,"checker":"0d9384b1ab11c748222a880488c3aed644a63b0e89609b0412360b04fdde2dbe","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-009/summary.json","call":89,"checker":"9af7056a18fe28f5a949b5c9b793b58368c05ec1a76ba1d0e1d7929c211c1926","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-010/summary.json","call":90,"checker":"1b62ef495f779fa67433ea1b20d10d0ed6e8ee16148d8a55e59d4aaeac9a9933","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-011/summary.json","call":96,"checker":"a053508068f842195f80a97a31745176fabc87cd94e47b01d787afc8f25399ec","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-012/summary.json","call":97,"checker":"9e18bc9ed5d587244e2613f812355458d2c87aa6aa4c1939f54a91ed89ceb1ed","status":"inconclusive"},
+            {"path":"verification/candidate-0005/attempt-013/summary.json","call":98,"checker":"fe8bef8169e83bfa07b59b4abcbb7275130283e6177e4f51da294a872c6a95f3","status":"invalid_input"},
+            {"path":"verification/candidate-0005/attempt-014/summary.json","call":102,"checker":"2af35b9935f64ed83c46557add1b7129e7ff41c55fabb3f94871768dc03e57b1","status":"inconclusive"}
+          ]
+        }
+      ]
+    }
+  }
+}

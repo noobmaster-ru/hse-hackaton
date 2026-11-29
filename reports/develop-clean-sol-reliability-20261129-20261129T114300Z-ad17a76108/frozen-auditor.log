@@ -1,0 +1,12 @@
+test_ordinary_status_attribution (test_reliability.Evidence.test_ordinary_status_attribution) ... ok
+test_recorded_bytes_match_stream_hash (test_reliability.Evidence.test_recorded_bytes_match_stream_hash) ... ok
+test_array_empty_line (test_reliability.Statements.test_array_empty_line) ... ok
+test_cover_optimal_witness_and_unknown_layout (test_reliability.Statements.test_cover_optimal_witness_and_unknown_layout) ... ok
+test_multiple_arrays_and_bounds (test_reliability.Statements.test_multiple_arrays_and_bounds) ... ok
+test_radio_frequency_permutation_and_tolerance (test_reliability.Statements.test_radio_frequency_permutation_and_tolerance) ... ok
+test_tree_headers_and_structural_promise (test_reliability.Statements.test_tree_headers_and_structural_promise) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

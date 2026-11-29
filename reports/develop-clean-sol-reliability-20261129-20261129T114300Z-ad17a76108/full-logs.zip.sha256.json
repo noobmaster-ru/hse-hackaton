@@ -1,0 +1,10 @@
+{
+  "run_id": "20261129T114300Z-ad17a76108",
+  "archive": "full-logs.zip",
+  "bytes": 101233059,
+  "files": 31861,
+  "raw_bytes": 587320335,
+  "sha256": "7fed540562a9ea81496157ec72293493402a64058f89beef993001d61c056e63",
+  "verified_at": "2026-11-29T13:31:13.576295+00:00",
+  "zip_crc": "passed"
+}

@@ -1,0 +1,164 @@
+{
+  "smoke.tgz": {
+    "digits": {
+      "status": "completed",
+      "stop": "all_locally_verified",
+      "physical": 2,
+      "verified": 1,
+      "solutions": {
+        "digits-a": {
+          "status": "verified",
+          "case": "case-0001"
+        }
+      },
+      "checks": [
+        [
+          2,
+          "ok",
+          "",
+          [
+            "locally_verified_under_generated_check"
+          ]
+        ]
+      ]
+    },
+    "neighbors": {
+      "status": "inconclusive",
+      "stop": "llm_call_budget",
+      "physical": 8,
+      "verified": 0,
+      "solutions": {
+        "neighbors-a": {
+          "status": "inconclusive",
+          "case": null
+        },
+        "neighbors-b": {
+          "status": "inconclusive",
+          "case": null
+        }
+      },
+      "checks": [
+        [
+          4,
+          "ok",
+          "",
+          [
+            "locally_verified_under_generated_check",
+            "locally_verified_under_generated_check",
+            "awaiting_checker_review",
+            "awaiting_checker_review",
+            "awaiting_checker_review",
+            "awaiting_checker_review"
+          ]
+        ],
+        [
+          5,
+          "invalid_request",
+          "A targeted revision needs python_code and revision_reason.",
+          []
+        ],
+        [
+          6,
+          "invalid_request",
+          "Inspect exact witness rows, including blank lines and global promises. Review alternative output feasibility a",
+          []
+        ],
+        [
+          7,
+          "invalid_request",
+          "A targeted revision needs python_code and revision_reason.",
+          []
+        ],
+        [
+          8,
+          "invalid_request",
+          "A targeted revision needs python_code and revision_reason.",
+          []
+        ]
+      ]
+    }
+  },
+  "smoke2.tgz": {
+    "digits": {
+      "status": "completed",
+      "stop": "all_locally_verified",
+      "physical": 2,
+      "verified": 1,
+      "solutions": {
+        "digits-a": {
+          "status": "verified",
+          "case": "case-0001"
+        }
+      },
+      "checks": [
+        [
+          2,
+          "ok",
+          "",
+          [
+            "locally_verified_under_generated_check"
+          ]
+        ]
+      ]
+    },
+    "neighbors": {
+      "status": "inconclusive",
+      "stop": "llm_call_budget",
+      "physical": 8,
+      "verified": 0,
+      "solutions": {
+        "neighbors-a": {
+          "status": "inconclusive",
+          "case": null
+        },
+        "neighbors-b": {
+          "status": "inconclusive",
+          "case": null
+        }
+      },
+      "checks": [
+        [
+          3,
+          "ok",
+          "",
+          [
+            "locally_verified_under_generated_check",
+            "locally_verified_under_generated_check",
+            "awaiting_checker_review",
+            "awaiting_checker_review"
+          ]
+        ],
+        [
+          4,
+          "invalid_request",
+          "Inspect exact witness rows, including blank lines and global promises. Use the output section to decide whethe",
+          []
+        ],
+        [
+          5,
+          "invalid_request",
+          "Inspect exact witness rows, including blank lines and global promises. Use the output section to decide whethe",
+          []
+        ],
+        [
+          6,
+          "invalid_request",
+          "Inspect exact witness rows, including blank lines and global promises. Use the output section to decide whethe",
+          []
+        ],
+        [
+          7,
+          "invalid_request",
+          "Include both executable functions in python_code in this call. A prose reply cannot replay provisional finals.",
+          []
+        ],
+        [
+          8,
+          "invalid_request",
+          "Include both executable functions in python_code in this call. A prose reply cannot replay provisional finals.",
+          []
+        ]
+      ]
+    }
+  }
+}

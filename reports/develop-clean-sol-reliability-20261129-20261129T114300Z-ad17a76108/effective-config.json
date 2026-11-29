@@ -1,0 +1,50 @@
+{
+  "output_comparison": "tokens",
+  "restart": {
+    "enabled": true,
+    "hard_turns": 3,
+    "soft_turns": 7,
+    "min_episode_turns": 4,
+    "min_remaining_calls": 3,
+    "min_remaining_seconds": 15,
+    "max_context_bytes": 786432
+  },
+  "target_search": {
+    "enabled": true,
+    "min_general_restarts": 2,
+    "max_calls": 600,
+    "max_cases_per_task": 5000,
+    "task_seconds": 7200,
+    "max_episode_turns": 8
+  },
+  "model": {
+    "provider": "openrouter",
+    "model": "qwen/qwen3-coder-next",
+    "temperature": 0.3,
+    "max_tokens": 8192,
+    "timeout_seconds": 240,
+    "retry_limit": 4,
+    "request_interval_seconds": 2
+  },
+  "sandbox": {
+    "image": "sha256:f2c7b276839cfcd9d6086706d3b84b4d0dba09fc0b0fcac5defb54e800e152fd",
+    "wall_timeout_seconds": 10,
+    "max_input_bytes": 10000000,
+    "max_stdout_bytes": 10000000,
+    "max_stderr_bytes": 1000000,
+    "pids_limit": 64,
+    "disk_bytes": 134217728,
+    "build_seconds": 60,
+    "build_memory_mib": 768
+  },
+  "verification": {
+    "repetitions": 1
+  },
+  "tracking": {
+    "langfuse": {
+      "enabled": false,
+      "base_url": "http://127.0.0.1:3137",
+      "timeout_seconds": 5
+    }
+  }
+}

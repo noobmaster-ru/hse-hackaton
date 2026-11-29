@@ -1,0 +1,564 @@
+{
+  "image": "sha256:f2c7b276839cfcd9d6086706d3b84b4d0dba09fc0b0fcac5defb54e800e152fd",
+  "model_calls": 0,
+  "task_submission_executions": 0,
+  "results": [
+    {
+      "task": "1",
+      "digest": "474a5743ae0e238b46defbcd278e1a615214361f879b7e5d89390cc113273867",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "passed_available_controls"
+    },
+    {
+      "task": "2",
+      "digest": "0a82ced247ea197f6542a1539590e3ad683d0e7b696ff34a8d1a03f5df35c60f",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 19, in compare_outputs\nValueError: invalid literal for int() with base 10: '4\\n0 0\\n0 1\\n1 0\\n1 1'\n"
+        }
+      ],
+      "official_example_count": 2,
+      "negative_control": "unknown",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 19, in compare_outputs\nValueError: invalid literal for int() with base 10: '4\\n0 0\\n0 1\\n1 0\\n1 1'\n"
+    },
+    {
+      "task": "2",
+      "digest": "70a20ff4586f81e6b826f9d7a298898fc922dce5ec3d907a7347680c2480aeb9",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "example 1 reference self-comparison",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "example 1 official alternative",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "official example 2 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 2 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "example 2 reference self-comparison",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "example 2 official alternative",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 5, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 2,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 5, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "3",
+      "digest": "887c277eb0ab73854ea18f33ba9dad340fbdf6defed34bb4388f315d7cee2b63",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "official_example_count": 3,
+      "negative_control": "unknown",
+      "status": "failed_control",
+      "diagnostic": "Checker failed official example 1 input: validate_input returned False, expected True"
+    },
+    {
+      "task": "3",
+      "digest": "906a5dcfc2cbbc695aa415e3b5d89a64c22a6ec15b744015415e770c536a0396",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: '5 1'\n"
+        }
+      ],
+      "official_example_count": 3,
+      "negative_control": "unknown",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: '5 1'\n"
+    },
+    {
+      "task": "4",
+      "digest": "2790d864403d8bca6d8d0c90963914a4619ec4234fc4d42a4bc525e3a3b5718a",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "official example 2 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 2 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        }
+      ],
+      "official_example_count": 2,
+      "negative_control": "unknown",
+      "status": "passed_available_controls"
+    },
+    {
+      "task": "5",
+      "digest": "0d9384b1ab11c748222a880488c3aed644a63b0e89609b0412360b04fdde2dbe",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "128acb40ee23922dced4fe646eb23775d453ff79787b9e73ff26b9397ac4c4a5",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "1b62ef495f779fa67433ea1b20d10d0ed6e8ee16148d8a55e59d4aaeac9a9933",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "1db2be25b0b814409a137183623bf3ee66163e01b8df5b0246981e83e7b09883",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "2af35b9935f64ed83c46557add1b7129e7ff41c55fabb3f94871768dc03e57b1",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "2e1a15d05af6723b569a867945cdbca94410f1fbdb25864bb1daccfe054589ce",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "4c5f56ea616a45f0fc9d2d1f7b91df352d88cf3ef797d0f35624383c5396af3b",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "5a5d544f1ab2d3230b73066f08ebe72b6b2e3dd52b64d9c57ab513698619a598",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 5, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 5, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "7ef615c86eccd8c32b175c53a27cbfc9fcefdcc453a38c506e9cc0fc4661bceb",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "9af7056a18fe28f5a949b5c9b793b58368c05ec1a76ba1d0e1d7929c211c1926",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "9e18bc9ed5d587244e2613f812355458d2c87aa6aa4c1939f54a91ed89ceb1ed",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "unknown",
+      "status": "failed_control",
+      "diagnostic": "Checker failed official example 1 input: validate_input returned False, expected True"
+    },
+    {
+      "task": "5",
+      "digest": "a053508068f842195f80a97a31745176fabc87cd94e47b01d787afc8f25399ec",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "c31e992b6fae654fcdedc411b8ce0d34bf737d02a68457636d3977c5431fa131",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "error": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "failed_control",
+      "diagnostic": "Helper run: runtime_error. Traceback (most recent call last):\n  File \"/work/job/solution.py\", line 49, in <module>\n    result = scope[entry](*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"<session helper>\", line 3, in validate_input\nValueError: invalid literal for int() with base 10: ''\n"
+    },
+    {
+      "task": "5",
+      "digest": "fe8bef8169e83bfa07b59b4abcbb7275130283e6177e4f51da294a872c6a95f3",
+      "controls": [
+        {
+          "control": "official example 1 input",
+          "entry": "validate_input",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "control": "official example 1 output",
+          "entry": "compare_outputs",
+          "expected": "match",
+          "actual": "match"
+        },
+        {
+          "control": "empty stdin lacks the required number on the first row",
+          "entry": "validate_input",
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "official_example_count": 1,
+      "negative_control": "empty stdin lacks the required number on the first row",
+      "status": "passed_available_controls"
+    }
+  ]
+}
