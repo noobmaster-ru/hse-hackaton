@@ -1,0 +1,419 @@
+{
+  "format": "minimal-harness/4",
+  "run_id": "456b5d9c96e549da8945e9014670d678",
+  "source_sha256": "bc9cc3597e74059525fd3276deb66c9426d0b6590ccb780231ba521cfc14dbe5",
+  "config_sha256": "f5dbf710052c9523758859126100bc730fd3cb0ac1b45c469690ba72bada1efa",
+  "route": "openrouter-coder-next",
+  "model": "qwen/qwen3-coder-next",
+  "started_at": "2026-11-28T23:21:57.168619+00:00",
+  "finished_at": "2026-11-29T00:06:06.227818+00:00",
+  "elapsed_seconds": 2649.059230203042,
+  "status": "completed_with_errors",
+  "stop_reason": "inventory_processed",
+  "planned_pairs": 50,
+  "processed_pairs": 50,
+  "executed_pairs": 50,
+  "tasks_reaching_search": 10,
+  "raw_candidate_pairs": 33,
+  "locally_verified_pairs": 31,
+  "pending_count": 0,
+  "pairs_with_verification_attempt": 33,
+  "verification_pairs": 81,
+  "unique_inputs": 1521,
+  "reference_executions": 1521,
+  "submission_executions": 3565,
+  "helper_executions": 335,
+  "execution_counts": {
+    "search_reference_executions": 1521,
+    "search_submission_executions": 3565,
+    "helper_executions": 335,
+    "duplicates": 355,
+    "known_inputs_skipped": 465,
+    "verification_groups": 35,
+    "checker_source_submissions": 16,
+    "checker_creations": 9,
+    "candidate_checks": 77,
+    "checker_builds": 9,
+    "verification_reference_executions": 81,
+    "verification_submission_executions": 81,
+    "verification_pairs": 81,
+    "already_verified_skips": 43,
+    "whitespace_equivalent": 160,
+    "checker_reuses": 20,
+    "inconclusive_observations": 14,
+    "suppressed_generator_calls": 12,
+    "already_checked_skips": 8,
+    "argument_errors": 1
+  },
+  "milestones": {
+    "first_input": {
+      "task": "1",
+      "elapsed_seconds": 8.45343168801628,
+      "physical_calls": 1
+    },
+    "first_candidate": {
+      "task": "1",
+      "elapsed_seconds": 19.3506013849983,
+      "physical_calls": 4
+    },
+    "first_verification": {
+      "task": "1",
+      "elapsed_seconds": 37.53316487907432,
+      "physical_calls": 6
+    }
+  },
+  "provider": {
+    "search": {
+      "physical": 292,
+      "retry_requests": 12,
+      "forced_verify": 10,
+      "http": {
+        "200": 278,
+        "429": 14
+      },
+      "finish_reason": {
+        "tool_calls": 278,
+        "None": 14
+      },
+      "transport_status": {
+        "received": 278,
+        "provider_error": 14
+      },
+      "request_bytes": {
+        "known_sum": 21517431,
+        "known": 292,
+        "unknown": 0
+      },
+      "archived_response_bytes": {
+        "known_sum": 769406,
+        "known": 292,
+        "unknown": 0
+      },
+      "duration_seconds": {
+        "known_sum": 1563.4729743,
+        "known": 292,
+        "unknown": 0
+      },
+      "usage": {
+        "prompt_tokens": {
+          "known_sum": 6834101,
+          "known": 278,
+          "unknown": 14
+        },
+        "completion_tokens": {
+          "known_sum": 114528,
+          "known": 278,
+          "unknown": 14
+        },
+        "total_tokens": {
+          "known_sum": 6948629,
+          "known": 278,
+          "unknown": 14
+        },
+        "cost": {
+          "known_sum": 0.71967612,
+          "known": 278,
+          "unknown": 14
+        }
+      }
+    },
+    "episode_summary": {
+      "physical": 25,
+      "retry_requests": 0,
+      "forced_verify": 0,
+      "http": {
+        "200": 25
+      },
+      "finish_reason": {
+        "stop": 25
+      },
+      "transport_status": {
+        "received": 25
+      },
+      "request_bytes": {
+        "known_sum": 2151652,
+        "known": 25,
+        "unknown": 0
+      },
+      "archived_response_bytes": {
+        "known_sum": 141466,
+        "known": 25,
+        "unknown": 0
+      },
+      "duration_seconds": {
+        "known_sum": 357.846760988,
+        "known": 25,
+        "unknown": 0
+      },
+      "usage": {
+        "prompt_tokens": {
+          "known_sum": 746699,
+          "known": 25,
+          "unknown": 0
+        },
+        "completion_tokens": {
+          "known_sum": 29624,
+          "known": 25,
+          "unknown": 0
+        },
+        "total_tokens": {
+          "known_sum": 776323,
+          "known": 25,
+          "unknown": 0
+        },
+        "cost": {
+          "known_sum": 0.11171908,
+          "known": 25,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "all_requests": {
+    "physical": 317,
+    "retry_requests": 12,
+    "forced_verify": 10,
+    "http": {
+      "200": 303,
+      "429": 14
+    },
+    "finish_reason": {
+      "tool_calls": 278,
+      "stop": 25,
+      "None": 14
+    },
+    "transport_status": {
+      "received": 303,
+      "provider_error": 14
+    },
+    "request_bytes": {
+      "known_sum": 23669083,
+      "known": 317,
+      "unknown": 0
+    },
+    "archived_response_bytes": {
+      "known_sum": 910872,
+      "known": 317,
+      "unknown": 0
+    },
+    "duration_seconds": {
+      "known_sum": 1921.319735289,
+      "known": 317,
+      "unknown": 0
+    },
+    "usage": {
+      "prompt_tokens": {
+        "known_sum": 7580800,
+        "known": 303,
+        "unknown": 14
+      },
+      "completion_tokens": {
+        "known_sum": 144152,
+        "known": 303,
+        "unknown": 14
+      },
+      "total_tokens": {
+        "known_sum": 7724952,
+        "known": 303,
+        "unknown": 14
+      },
+      "cost": {
+        "known_sum": 0.8313952,
+        "known": 303,
+        "unknown": 14
+      }
+    }
+  },
+  "tasks": {
+    "1": {
+      "cpu_search_seconds": {
+        "known_sum": 204.457286,
+        "known": 1846,
+        "unknown": 0
+      },
+      "elapsed_seconds": 384.6182290830184,
+      "stop": "case_budget",
+      "calls": 29,
+      "inputs": 450,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 2
+      },
+      "fallbacks": 1,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "10": {
+      "cpu_search_seconds": {
+        "known_sum": 0.755252,
+        "known": 166,
+        "unknown": 0
+      },
+      "elapsed_seconds": 378.34436082898173,
+      "stop": "llm_call_budget",
+      "calls": 41,
+      "inputs": 71,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 4
+      },
+      "fallbacks": 3,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "2": {
+      "cpu_search_seconds": {
+        "known_sum": 11.201558,
+        "known": 154,
+        "unknown": 0
+      },
+      "elapsed_seconds": 79.87826824595686,
+      "stop": "all_locally_verified",
+      "calls": 10,
+      "inputs": 43,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 5
+      },
+      "fallbacks": 0,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "3": {
+      "cpu_search_seconds": {
+        "known_sum": 4.137609,
+        "known": 883,
+        "unknown": 0
+      },
+      "elapsed_seconds": 353.7337068390334,
+      "stop": "llm_call_budget",
+      "calls": 45,
+      "inputs": 393,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 4
+      },
+      "fallbacks": 4,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "4": {
+      "cpu_search_seconds": {
+        "known_sum": 1.284402,
+        "known": 80,
+        "unknown": 0
+      },
+      "elapsed_seconds": 44.549475317006,
+      "stop": "all_locally_verified",
+      "calls": 9,
+      "inputs": 18,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 5
+      },
+      "fallbacks": 0,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "5": {
+      "cpu_search_seconds": {
+        "known_sum": 4.731286,
+        "known": 288,
+        "unknown": 0
+      },
+      "elapsed_seconds": 450.8139332199935,
+      "stop": "llm_call_budget",
+      "calls": 53,
+      "inputs": 57,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 3
+      },
+      "fallbacks": 5,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "6": {
+      "cpu_search_seconds": {
+        "known_sum": 23.457649,
+        "known": 1474,
+        "unknown": 0
+      },
+      "elapsed_seconds": 266.5924447189318,
+      "stop": "case_budget",
+      "calls": 32,
+      "inputs": 450,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 3
+      },
+      "fallbacks": 3,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "7": {
+      "cpu_search_seconds": {
+        "known_sum": 6.638526,
+        "known": 102,
+        "unknown": 0
+      },
+      "elapsed_seconds": 420.18654767097905,
+      "stop": "llm_call_budget",
+      "calls": 60,
+      "inputs": 19,
+      "pending": 0,
+      "candidate_checks": {
+        "inconclusive": 44,
+        "semantic_match": 2,
+        "locally_verified_under_generated_check": 3
+      },
+      "fallbacks": 6,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "8": {
+      "cpu_search_seconds": {
+        "known_sum": 0.05498,
+        "known": 12,
+        "unknown": 0
+      },
+      "elapsed_seconds": 22.704425125033595,
+      "stop": "rate_limit",
+      "calls": 5,
+      "inputs": 2,
+      "pending": 0,
+      "candidate_checks": {},
+      "fallbacks": 0,
+      "protocol_errors": 0,
+      "argument_errors": 0,
+      "tool_errors": 0
+    },
+    "9": {
+      "cpu_search_seconds": {
+        "known_sum": 30.917879,
+        "known": 81,
+        "unknown": 0
+      },
+      "elapsed_seconds": 247.55110956099816,
+      "stop": "rate_limit",
+      "calls": 33,
+      "inputs": 18,
+      "pending": 0,
+      "candidate_checks": {
+        "locally_verified_under_generated_check": 2
+      },
+      "fallbacks": 2,
+      "protocol_errors": 0,
+      "argument_errors": 1,
+      "tool_errors": 1
+    }
+  }
+}

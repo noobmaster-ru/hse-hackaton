@@ -1,0 +1,387 @@
+{
+  "run_id": "456b5d9c96e549da8945e9014670d678",
+  "task_pairs": 50,
+  "total_episodes": 35,
+  "fresh_received": 25,
+  "physical_requests": 317,
+  "local": 31,
+  "replayed": 31,
+  "accepted_final": 26,
+  "oracle": 26,
+  "all_input_validity": {
+    "valid": 1492,
+    "invalid": 29
+  },
+  "restart_outcomes": {
+    "new_inputs": {
+      "fresh_episodes_with_gain": 19,
+      "total": 1256
+    },
+    "new_raw_candidates": {
+      "fresh_episodes_with_gain": 7,
+      "total": 51
+    },
+    "new_raw_pairs": {
+      "fresh_episodes_with_gain": 4,
+      "total": 5
+    },
+    "new_local_pairs": {
+      "fresh_episodes_with_gain": 5,
+      "total": 7
+    },
+    "new_accepted_final_pairs": {
+      "fresh_episodes_with_gain": 4,
+      "total": 6
+    },
+    "selected_accepted_inputs_generated": {
+      "fresh_episodes_with_gain": 4,
+      "total": 6
+    },
+    "raw_candidates_accepted_by_evaluator": {
+      "fresh_episodes_with_gain": 4,
+      "total": 10
+    },
+    "local_confirms_on_prior_episode_input": {
+      "fresh_episodes_with_gain": 0,
+      "total": 0
+    },
+    "new_oracle_pairs": {
+      "fresh_episodes_with_gain": 4,
+      "total": 6
+    }
+  },
+  "recorded_signals": {
+    "soft_stagnation": 15,
+    "hard_stagnation": 18,
+    "verification_stall": 1
+  },
+  "reason_decisions": {
+    "prepared/None": 25,
+    "skipped/call_reserve": 6,
+    "skipped/summary_overhead": 3,
+    "verify_first/None": 1
+  },
+  "wire_pass_count": {
+    "no_old_dialogue": 25,
+    "task_sources_and_limits_exact": 25,
+    "journal_complete": 25,
+    "model_interpretations_exact": 25,
+    "checker_sha_matches_boundary": 25,
+    "open_pending_and_verified_match_boundary": 25,
+    "remaining_physical_exact": 25
+  },
+  "wire_modes": {
+    "detailed": 25
+  },
+  "handed_off_hypothesis_count": 4,
+  "distinct_exact_hypothesis_phrasings_per_task": 4,
+  "fresh_results": [
+    {
+      "task": "1",
+      "episode": 2,
+      "physical_until_progress": null,
+      "valid_inputs": 130,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "1",
+      "episode": 3,
+      "physical_until_progress": null,
+      "valid_inputs": 281,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 4
+    },
+    {
+      "task": "3",
+      "episode": 2,
+      "physical_until_progress": 2,
+      "valid_inputs": 40,
+      "new_local": [
+        "3-3"
+      ],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "3",
+      "episode": 3,
+      "physical_until_progress": null,
+      "valid_inputs": 6,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "3",
+      "episode": 4,
+      "physical_until_progress": null,
+      "valid_inputs": 139,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "3",
+      "episode": 5,
+      "physical_until_progress": null,
+      "valid_inputs": 174,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "5",
+      "episode": 2,
+      "physical_until_progress": 4,
+      "valid_inputs": 11,
+      "new_local": [
+        "5-1",
+        "5-4"
+      ],
+      "old_input_verified": [],
+      "new_accepted": [
+        "5-1",
+        "5-4"
+      ],
+      "new_oracle": [
+        "5-1",
+        "5-4"
+      ],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "5",
+      "episode": 3,
+      "physical_until_progress": 7,
+      "valid_inputs": 19,
+      "new_local": [
+        "5-5"
+      ],
+      "old_input_verified": [],
+      "new_accepted": [
+        "5-5"
+      ],
+      "new_oracle": [
+        "5-5"
+      ],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "5",
+      "episode": 4,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "5",
+      "episode": 5,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "5",
+      "episode": 6,
+      "physical_until_progress": null,
+      "valid_inputs": 3,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "6",
+      "episode": 2,
+      "physical_until_progress": null,
+      "valid_inputs": 45,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "6",
+      "episode": 3,
+      "physical_until_progress": null,
+      "valid_inputs": 198,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "6",
+      "episode": 4,
+      "physical_until_progress": null,
+      "valid_inputs": 124,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 2,
+      "physical_until_progress": 2,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 3,
+      "physical_until_progress": 2,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 4,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 5,
+      "physical_until_progress": 3,
+      "valid_inputs": 1,
+      "new_local": [
+        "7-1",
+        "7-2"
+      ],
+      "old_input_verified": [],
+      "new_accepted": [
+        "7-1",
+        "7-2"
+      ],
+      "new_oracle": [
+        "7-1",
+        "7-2"
+      ],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 6,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "7",
+      "episode": 7,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "9",
+      "episode": 2,
+      "physical_until_progress": 3,
+      "valid_inputs": 7,
+      "new_local": [
+        "9-2"
+      ],
+      "old_input_verified": [],
+      "new_accepted": [
+        "9-2"
+      ],
+      "new_oracle": [
+        "9-2"
+      ],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "9",
+      "episode": 3,
+      "physical_until_progress": null,
+      "valid_inputs": 4,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "10",
+      "episode": 2,
+      "physical_until_progress": null,
+      "valid_inputs": 33,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "10",
+      "episode": 3,
+      "physical_until_progress": null,
+      "valid_inputs": 16,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    },
+    {
+      "task": "10",
+      "episode": 4,
+      "physical_until_progress": null,
+      "valid_inputs": 0,
+      "new_local": [],
+      "old_input_verified": [],
+      "new_accepted": [],
+      "new_oracle": [],
+      "visible_hypotheses": 0
+    }
+  ]
+}
