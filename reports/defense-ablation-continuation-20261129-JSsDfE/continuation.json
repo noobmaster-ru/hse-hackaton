@@ -1,0 +1,33 @@
+{
+  "route": "hse-coder-next",
+  "status": "stopped",
+  "before": 942,
+  "after": 944,
+  "remaining_of_2000": 1056,
+  "new_physical_requests": 2,
+  "new_model_replies": 0,
+  "new_scored_experiments": 0,
+  "requests": {
+    "no_restart": {
+      "task": "agc021_e",
+      "physical_requests": 1,
+      "http": 401,
+      "provider_error": "INVALID_TOKEN",
+      "model_reply_received": false,
+      "score": null
+    },
+    "no_fewshot": {
+      "task": "agc021_e",
+      "physical_requests": 1,
+      "http": 401,
+      "provider_error": "INVALID_TOKEN",
+      "model_reply_received": false,
+      "score": null
+    }
+  },
+  "direct_multi_attempts": {
+    "abc156_c": 45,
+    "agc012_d": 27,
+    "agc045_b": 42
+  }
+}
