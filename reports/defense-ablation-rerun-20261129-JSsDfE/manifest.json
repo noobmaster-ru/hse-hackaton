@@ -1,0 +1,55 @@
+{
+  "branch": "agent-v3/defense-ablation-rerun",
+  "previous_report_sha": "a7fa6a870cf86b134345d77c2ff669368fb57c42",
+  "production_sha": "56a51caaa5192ce1a7dd0544c70031953b426ec4",
+  "measurement_sha": "2bfbba51b38660a8bbc852c839a48c0136dd8ad5",
+  "dataset": "TrickyBugs v2.0; 10 eligible full-domain semantic pairs from seeded TrickyBugs50 order",
+  "sample_manifest": "sample_manifest.json",
+  "sample_sha256": "1744c5aa0bc47819493004e73d45a6a8cb8044bb069d1d4a7f04bf8320aac867",
+  "route": "hse-coder-next",
+  "model": "Qwen/Qwen3-Coder-Next",
+  "settings": {
+    "calls": 50,
+    "cases": 450,
+    "seconds": 600,
+    "workers": 4,
+    "model_concurrency": 2,
+    "model_budget": 2000,
+    "pilot_calls": 6,
+    "seed": 20261129
+  },
+  "temperature": 0.3,
+  "max_output_tokens": 8192,
+  "production_diff_empty": true,
+  "scope": "semantic WA; other outcomes separately recorded",
+  "runtime": {
+    "python3": "Python 3.11.2",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0"
+  },
+  "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+  "cpp_flags": [
+    "-std=gnu++17",
+    "-O2",
+    "-pipe",
+    "-DONLINE_JUDGE"
+  ],
+  "python_command": "/usr/bin/python3 -IB program",
+  "lang": "C.UTF-8",
+  "search_first": "2026-11-29T11:48:18.465729+00:00",
+  "search_last": "2026-11-29T12:50:00.002715+00:00",
+  "cutoff_local": "2026-11-29T15:50:00+03:00",
+  "physical": 942,
+  "usage": {
+    "total_tokens": 6303501,
+    "prompt_tokens": 5826740,
+    "completion_tokens": 476761
+  },
+  "cost_usd": null,
+  "commands": [
+    "python3 -B ablation/rerun_study.py --data \"$DATA\" --translations \"$TRANSLATIONS\" --out \"$OUT\" --end \"$END\"",
+    "python3 -B ablation/rerun_replay.py --data \"$DATA\" --manifest ablation/rerun_sample.json --out \"$OUT\" --generated",
+    "python3 -B ablation/rerun_analysis.py \"$OUT\" ablation/rerun_plan.json \"$REPORT\"",
+    "python3 -B \"$REPORT/cohort_accounting.py\" \"$REPORT\" ablation/rerun_sample.json reports/defense-ablation-20261129-hse/sample_manifest.json"
+  ],
+  "archive": "artifact_manifest.json"
+}

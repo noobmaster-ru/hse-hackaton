@@ -1,0 +1,2138 @@
+{
+  "cohorts": {
+    "original_15": [
+      "abc160_d",
+      "abc154_e",
+      "arc069_d",
+      "arc082_a",
+      "abc123_b",
+      "agc021_e",
+      "agc033_a",
+      "abc172_c",
+      "abc129_d",
+      "arc100_d",
+      "agc034_a",
+      "arc061_b",
+      "abc156_c",
+      "abc127_e",
+      "abc138_f"
+    ],
+    "overlap_4": [
+      "agc021_e",
+      "agc034_a",
+      "abc156_c",
+      "abc127_e"
+    ],
+    "reserve_6": [
+      "agc027_b",
+      "abc153_e",
+      "abc164_b",
+      "abc100_a",
+      "agc012_d",
+      "agc045_b"
+    ],
+    "omitted_original_11": [
+      "abc160_d",
+      "abc154_e",
+      "arc069_d",
+      "arc082_a",
+      "abc123_b",
+      "agc033_a",
+      "abc172_c",
+      "abc129_d",
+      "arc100_d",
+      "arc061_b",
+      "abc138_f"
+    ],
+    "eligible_10": [
+      "agc021_e",
+      "agc034_a",
+      "abc156_c",
+      "abc127_e",
+      "agc027_b",
+      "abc153_e",
+      "abc164_b",
+      "abc100_a",
+      "agc012_d",
+      "agc045_b"
+    ]
+  },
+  "arms": {
+    "direct_one": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            0.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            0.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            0.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 6,
+        "finished": 6,
+        "finished_audited": 6,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            16.67
+          ],
+          "success_rate_among_known_pct": 16.67
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            16.67
+          ],
+          "success_rate_among_known_pct": 16.67
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            16.67
+          ],
+          "success_rate_among_known_pct": 16.67
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 10,
+        "finished": 10,
+        "finished_audited": 10,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 9,
+          "unknown": 0,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            10.0
+          ],
+          "success_rate_among_known_pct": 10.0
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 9,
+          "unknown": 0,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            10.0
+          ],
+          "success_rate_among_known_pct": 10.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 9,
+          "unknown": 0,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            10.0
+          ],
+          "success_rate_among_known_pct": 10.0
+        }
+      }
+    },
+    "direct_multi": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 4,
+        "finished": 3,
+        "finished_audited": 3,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 4,
+        "finished": 3,
+        "finished_audited": 3,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 1,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 1,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 1,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 6,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 2,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            50.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 2,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            50.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 2,
+          "observed_yield_pct": 16.67,
+          "possible_final_range_pct": [
+            16.67,
+            50.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 10,
+        "finished": 7,
+        "finished_audited": 7,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 6,
+          "unknown": 3,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            40.0
+          ],
+          "success_rate_among_known_pct": 14.29
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 6,
+          "unknown": 3,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            40.0
+          ],
+          "success_rate_among_known_pct": 14.29
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 6,
+          "unknown": 3,
+          "observed_yield_pct": 10.0,
+          "possible_final_range_pct": [
+            10.0,
+            40.0
+          ],
+          "success_rate_among_known_pct": 14.29
+        }
+      }
+    },
+    "basic_agent": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 6,
+        "finished": 6,
+        "finished_audited": 6,
+        "final": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "generated_oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 10,
+        "finished": 10,
+        "finished_audited": 10,
+        "final": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        },
+        "oracle": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        }
+      }
+    },
+    "full": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 6,
+        "finished": 6,
+        "finished_audited": 6,
+        "final": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "generated_oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 10,
+        "finished": 10,
+        "finished_audited": 10,
+        "final": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        },
+        "oracle": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 6,
+          "known_negatives": 4,
+          "unknown": 0,
+          "observed_yield_pct": 60.0,
+          "possible_final_range_pct": [
+            60.0,
+            60.0
+          ],
+          "success_rate_among_known_pct": 60.0
+        }
+      }
+    },
+    "no_fewshot": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      }
+    },
+    "no_restart": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      }
+    },
+    "no_target": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 4,
+        "finished": 4,
+        "finished_audited": 4,
+        "final": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 0,
+          "observed_yield_pct": 25.0,
+          "possible_final_range_pct": [
+            25.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 0,
+          "observed_yield_pct": 25.0,
+          "possible_final_range_pct": [
+            25.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 0,
+          "observed_yield_pct": 25.0,
+          "possible_final_range_pct": [
+            25.0,
+            25.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 6,
+        "unscheduled": 0,
+        "started": 6,
+        "finished": 6,
+        "finished_audited": 6,
+        "final": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        },
+        "generated_oracle": {
+          "confirmed_hits": 4,
+          "known_negatives": 2,
+          "unknown": 0,
+          "observed_yield_pct": 66.67,
+          "possible_final_range_pct": [
+            66.67,
+            66.67
+          ],
+          "success_rate_among_known_pct": 66.67
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 10,
+        "unscheduled": 0,
+        "started": 10,
+        "finished": 10,
+        "finished_audited": 10,
+        "final": {
+          "confirmed_hits": 5,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "oracle": {
+          "confirmed_hits": 5,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        },
+        "generated_oracle": {
+          "confirmed_hits": 5,
+          "known_negatives": 5,
+          "unknown": 0,
+          "observed_yield_pct": 50.0,
+          "possible_final_range_pct": [
+            50.0,
+            50.0
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      }
+    },
+    "ru_translation": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 1,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 5,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      }
+    },
+    "black_box": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 1,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 5,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      }
+    },
+    "hidden_reference": {
+      "original_15": {
+        "tasks": 15,
+        "scheduled": 4,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "overlap_4": {
+        "tasks": 4,
+        "scheduled": 4,
+        "unscheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 4,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "reserve_6": {
+        "tasks": 6,
+        "scheduled": 1,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 6,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "omitted_original_11": {
+        "tasks": 11,
+        "scheduled": 0,
+        "unscheduled": 11,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "eligible_10": {
+        "tasks": 10,
+        "scheduled": 5,
+        "unscheduled": 5,
+        "started": 0,
+        "finished": 0,
+        "finished_audited": 0,
+        "final": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        },
+        "generated_oracle": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 10,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      }
+    }
+  },
+  "sources_sha256": {
+    "results_csv": "49885f8a4edec384c9ed05330ae800fcc35076d2bf267202b3da93c68ffd6fb4",
+    "original_manifest": "49bef2ea4a52a23de1383f6e96e0ac93e6a0b9c189de7f0bd319eb4f89104fe0",
+    "eligible_manifest": "1744c5aa0bc47819493004e73d45a6a8cb8044bb069d1d4a7f04bf8320aac867",
+    "previous_results": "a785568aeb0688e93fa5578f5bd40e7f010834266d7713b78abc9a4e8e4c7259"
+  }
+}

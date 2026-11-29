@@ -1,0 +1,1307 @@
+{
+  "arms": {
+    "direct_one": {
+      "planned": 10,
+      "started": 10,
+      "finished": 10,
+      "partial": 0,
+      "finished_audited": 10,
+      "final": {
+        "known_hits": 1,
+        "unknown": 0,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.1
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.1,
+        "finished_audited_wilson95": [
+          0.017876,
+          0.40415
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "oracle": {
+        "known_hits": 1,
+        "unknown": 0,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.1
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.1,
+        "finished_audited_wilson95": [
+          0.017876,
+          0.40415
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 1,
+        "unknown": 0,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.1
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.1,
+        "finished_audited_wilson95": [
+          0.017876,
+          0.40415
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 4,
+          "unknown": 11,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            73.33
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "direct_multi": {
+      "planned": 10,
+      "started": 10,
+      "finished": 7,
+      "partial": 3,
+      "finished_audited": 7,
+      "final": {
+        "known_hits": 1,
+        "unknown": 3,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.4
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 7,
+        "finished_audited_rate": 0.14285714285714285,
+        "finished_audited_wilson95": [
+          0.02568,
+          0.513128
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "oracle": {
+        "known_hits": 1,
+        "unknown": 3,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.4
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 7,
+        "finished_audited_rate": 0.14285714285714285,
+        "finished_audited_wilson95": [
+          0.02568,
+          0.513128
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 1,
+        "unknown": 3,
+        "planned_yield": 0.1,
+        "planned_identification_bounds": [
+          0.1,
+          0.4
+        ],
+        "finished_audited_hits": 1,
+        "finished_and_evaluated": 7,
+        "finished_audited_rate": 0.14285714285714285,
+        "finished_audited_wilson95": [
+          0.02568,
+          0.513128
+        ],
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 3,
+          "unknown": 12,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            80.0
+          ],
+          "success_rate_among_known_pct": 0.0
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "basic_agent": {
+      "planned": 10,
+      "started": 10,
+      "finished": 10,
+      "partial": 0,
+      "finished_audited": 10,
+      "final": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "oracle": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "full": {
+      "planned": 10,
+      "started": 10,
+      "finished": 10,
+      "partial": 0,
+      "finished_audited": 10,
+      "final": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "oracle": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 6,
+        "unknown": 0,
+        "planned_yield": 0.6,
+        "planned_identification_bounds": [
+          0.6,
+          0.6
+        ],
+        "finished_audited_hits": 6,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.6,
+        "finished_audited_wilson95": [
+          0.312674,
+          0.83182
+        ],
+        "original_15": {
+          "confirmed_hits": 2,
+          "known_negatives": 2,
+          "unknown": 11,
+          "observed_yield_pct": 13.33,
+          "possible_final_range_pct": [
+            13.33,
+            86.67
+          ],
+          "success_rate_among_known_pct": 50.0
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "no_fewshot": {
+      "planned": 10,
+      "started": 0,
+      "finished": 0,
+      "partial": 0,
+      "finished_audited": 0,
+      "final": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "oracle": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "no_restart": {
+      "planned": 10,
+      "started": 0,
+      "finished": 0,
+      "partial": 0,
+      "finished_audited": 0,
+      "final": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "oracle": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 0,
+        "unknown": 10,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "no_target": {
+      "planned": 10,
+      "started": 10,
+      "finished": 10,
+      "partial": 0,
+      "finished_audited": 10,
+      "final": {
+        "known_hits": 5,
+        "unknown": 0,
+        "planned_yield": 0.5,
+        "planned_identification_bounds": [
+          0.5,
+          0.5
+        ],
+        "finished_audited_hits": 5,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.5,
+        "finished_audited_wilson95": [
+          0.236593,
+          0.763407
+        ],
+        "original_15": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "oracle": {
+        "known_hits": 5,
+        "unknown": 0,
+        "planned_yield": 0.5,
+        "planned_identification_bounds": [
+          0.5,
+          0.5
+        ],
+        "finished_audited_hits": 5,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.5,
+        "finished_audited_wilson95": [
+          0.236593,
+          0.763407
+        ],
+        "original_15": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 5,
+        "unknown": 0,
+        "planned_yield": 0.5,
+        "planned_identification_bounds": [
+          0.5,
+          0.5
+        ],
+        "finished_audited_hits": 5,
+        "finished_and_evaluated": 10,
+        "finished_audited_rate": 0.5,
+        "finished_audited_wilson95": [
+          0.236593,
+          0.763407
+        ],
+        "original_15": {
+          "confirmed_hits": 1,
+          "known_negatives": 3,
+          "unknown": 11,
+          "observed_yield_pct": 6.67,
+          "possible_final_range_pct": [
+            6.67,
+            80.0
+          ],
+          "success_rate_among_known_pct": 25.0
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "ru_translation": {
+      "planned": 5,
+      "started": 0,
+      "finished": 0,
+      "partial": 0,
+      "finished_audited": 0,
+      "final": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "black_box": {
+      "planned": 5,
+      "started": 0,
+      "finished": 0,
+      "partial": 0,
+      "finished_audited": 0,
+      "final": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    },
+    "hidden_reference": {
+      "planned": 5,
+      "started": 0,
+      "finished": 0,
+      "partial": 0,
+      "finished_audited": 0,
+      "final": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "generated_oracle": {
+        "known_hits": 0,
+        "unknown": 5,
+        "planned_yield": 0.0,
+        "planned_identification_bounds": [
+          0.0,
+          1.0
+        ],
+        "finished_audited_hits": 0,
+        "finished_and_evaluated": 0,
+        "finished_audited_rate": null,
+        "finished_audited_wilson95": null,
+        "original_15": {
+          "confirmed_hits": 0,
+          "known_negatives": 0,
+          "unknown": 15,
+          "observed_yield_pct": 0.0,
+          "possible_final_range_pct": [
+            0.0,
+            100.0
+          ],
+          "success_rate_among_known_pct": null
+        }
+      },
+      "denominators": {
+        "original_15": 15,
+        "overlap_4": 4,
+        "reserve_6": 6,
+        "omitted_original_11": 11,
+        "eligible_10": 10
+      }
+    }
+  },
+  "paired": [
+    {
+      "left": "full",
+      "right": "direct_one",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc156_c",
+        "abc164_b",
+        "agc012_d",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a",
+        "agc045_b"
+      ],
+      "final": {
+        "n": 10,
+        "wins": 5,
+        "losses": 0,
+        "ties": 5,
+        "delta_pp": 50.0,
+        "ci95_pp": [
+          -19.63,
+          84.15
+        ],
+        "sign_test_p": 0.0625
+      },
+      "oracle": {
+        "n": 10,
+        "wins": 5,
+        "losses": 0,
+        "ties": 5,
+        "delta_pp": 50.0,
+        "ci95_pp": [
+          -19.63,
+          84.15
+        ],
+        "sign_test_p": 0.0625
+      }
+    },
+    {
+      "left": "full",
+      "right": "direct_multi",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc164_b",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a"
+      ],
+      "final": {
+        "n": 7,
+        "wins": 4,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 57.143,
+        "ci95_pp": [
+          -31.392,
+          92.325
+        ],
+        "sign_test_p": 0.125
+      },
+      "oracle": {
+        "n": 7,
+        "wins": 4,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 57.143,
+        "ci95_pp": [
+          -31.392,
+          92.325
+        ],
+        "sign_test_p": 0.125
+      }
+    },
+    {
+      "left": "full",
+      "right": "basic_agent",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc156_c",
+        "abc164_b",
+        "agc012_d",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a",
+        "agc045_b"
+      ],
+      "final": {
+        "n": 10,
+        "wins": 0,
+        "losses": 0,
+        "ties": 10,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -35.48,
+          35.48
+        ],
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 10,
+        "wins": 0,
+        "losses": 0,
+        "ties": 10,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -35.48,
+          35.48
+        ],
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_fewshot",
+      "planned_common": 10,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_restart",
+      "planned_common": 10,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_target",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc156_c",
+        "abc164_b",
+        "agc012_d",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a",
+        "agc045_b"
+      ],
+      "final": {
+        "n": 10,
+        "wins": 1,
+        "losses": 0,
+        "ties": 9,
+        "delta_pp": 10.0,
+        "ci95_pp": [
+          -35.355,
+          49.064
+        ],
+        "sign_test_p": 1
+      },
+      "oracle": {
+        "n": 10,
+        "wins": 1,
+        "losses": 0,
+        "ties": 9,
+        "delta_pp": 10.0,
+        "ci95_pp": [
+          -35.355,
+          49.064
+        ],
+        "sign_test_p": 1
+      }
+    },
+    {
+      "left": "full",
+      "right": "ru_translation",
+      "planned_common": 5,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "full",
+      "right": "black_box",
+      "planned_common": 5,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "full",
+      "right": "hidden_reference",
+      "planned_common": 5,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "no_target",
+      "right": "no_restart",
+      "planned_common": 10,
+      "matched_tasks": [],
+      "final": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "delta_pp": null,
+        "ci95_pp": null,
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "direct_multi",
+      "right": "direct_one",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc164_b",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a"
+      ],
+      "final": {
+        "n": 7,
+        "wins": 0,
+        "losses": 0,
+        "ties": 7,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -46.528,
+          46.528
+        ],
+        "sign_test_p": null
+      },
+      "oracle": {
+        "n": 7,
+        "wins": 0,
+        "losses": 0,
+        "ties": 7,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -46.528,
+          46.528
+        ],
+        "sign_test_p": null
+      }
+    },
+    {
+      "left": "basic_agent",
+      "right": "direct_one",
+      "planned_common": 10,
+      "matched_tasks": [
+        "abc100_a",
+        "abc127_e",
+        "abc153_e",
+        "abc156_c",
+        "abc164_b",
+        "agc012_d",
+        "agc021_e",
+        "agc027_b",
+        "agc034_a",
+        "agc045_b"
+      ],
+      "final": {
+        "n": 10,
+        "wins": 5,
+        "losses": 0,
+        "ties": 5,
+        "delta_pp": 50.0,
+        "ci95_pp": [
+          -19.63,
+          84.15
+        ],
+        "sign_test_p": 0.0625
+      },
+      "oracle": {
+        "n": 10,
+        "wins": 5,
+        "losses": 0,
+        "ties": 5,
+        "delta_pp": 50.0,
+        "ci95_pp": [
+          -19.63,
+          84.15
+        ],
+        "sign_test_p": 0.0625
+      }
+    }
+  ],
+  "physical_resource_totals": {
+    "physical": 936,
+    "http_429": 13,
+    "prompt_tokens": 5808457,
+    "completion_tokens": 475521,
+    "known_total_tokens": 6283978,
+    "unknown_usage": 25,
+    "search_program_runs": 4174
+  },
+  "uncertainty": "Wilson 95% for the finished/audited binary task outcomes. Paired difference uses a conservative simultaneous exact interval for within-task wins and losses. Exact conditional sign test excludes tied tasks. Single runs, curated sample.",
+  "accounting": "Direct One shares the first physical attempt of Direct Multi. Planned and original-manifest yields are lower bounds where observations are missing; missing audits do not count as measured negatives.",
+  "cohort_accounting": "planned_yield uses the scheduled eligible pairs for each arm. original_15 draws positive outcomes only from the four matching original pairs. Eleven original tasks were outside this rerun. Unknowns include unscheduled or unassessed pairs. See cohort_accounting.json for all five cohorts."
+}

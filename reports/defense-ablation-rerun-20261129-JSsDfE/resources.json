@@ -1,0 +1,184 @@
+{
+  "physical_calls": 942,
+  "main_calls": 936,
+  "wire_meta": 936,
+  "main_http": {
+    "200": 911,
+    "429": 13,
+    "None": 12
+  },
+  "main_finish": {
+    "stop": 431,
+    "None": 25,
+    "tool_calls": 462,
+    "length": 18
+  },
+  "tokens_known": {
+    "total_tokens": 6303501,
+    "prompt_tokens": 5826740,
+    "completion_tokens": 476761
+  },
+  "usage_unknown": 25,
+  "cost_usd": null,
+  "provider_returns_price": false,
+  "pilot": {
+    "parallel_short_calls": 2,
+    "parallel_seconds": [
+      2.5303032398223877,
+      3.281153678894043
+    ],
+    "harness_calls": 4,
+    "harness_seconds": 18.032032483024523,
+    "harness_http": {
+      "200": 4
+    },
+    "harness_finish": {
+      "tool_calls": 4
+    }
+  },
+  "preflight": {
+    "reference": {
+      "pass": 31
+    },
+    "submission": {
+      "pass": 31
+    }
+  },
+  "toolchain": {
+    "python3": "Python 3.11.2",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0"
+  },
+  "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+  "worker_cpu": {
+    "agent_search_build": {
+      "execution_records": 60,
+      "cpu_known": 60,
+      "cpu_seconds": 95.548877,
+      "wall_seconds": 96.006622,
+      "status": {
+        "success": 60
+      }
+    },
+    "helper_build": {
+      "execution_records": 206,
+      "cpu_known": 206,
+      "cpu_seconds": 7.744028,
+      "wall_seconds": 8.642166,
+      "status": {
+        "success": 206
+      }
+    },
+    "helper_run": {
+      "execution_records": 240,
+      "cpu_known": 240,
+      "cpu_seconds": 8.891121,
+      "wall_seconds": 9.936857,
+      "status": {
+        "success": 233,
+        "runtime_error": 7
+      }
+    },
+    "agent_search_run": {
+      "execution_records": 3370,
+      "cpu_known": 3370,
+      "cpu_seconds": 21.990316,
+      "wall_seconds": 36.600178,
+      "status": {
+        "success": 3370
+      }
+    },
+    "direct_selection_run": {
+      "execution_records": 804,
+      "cpu_known": 804,
+      "cpu_seconds": 4.230943,
+      "wall_seconds": 7.720265,
+      "status": {
+        "success": 804
+      }
+    },
+    "direct_selection_build": {
+      "execution_records": 56,
+      "cpu_known": 56,
+      "cpu_seconds": 87.728983,
+      "wall_seconds": 88.195053,
+      "status": {
+        "success": 56
+      }
+    },
+    "verification_run": {
+      "execution_records": 34,
+      "cpu_known": 34,
+      "cpu_seconds": 0.195204,
+      "wall_seconds": 0.337317,
+      "status": {
+        "success": 34
+      }
+    },
+    "verification_build": {
+      "execution_records": 34,
+      "cpu_known": 34,
+      "cpu_seconds": 46.239765,
+      "wall_seconds": 46.295255,
+      "status": {
+        "success": 34
+      }
+    },
+    "independent_replay_run": {
+      "execution_records": 3176,
+      "cpu_known": 3176,
+      "cpu_seconds": 20.259919,
+      "wall_seconds": 33.235564,
+      "status": {
+        "success": 3176
+      }
+    },
+    "independent_replay_build": {
+      "execution_records": 100,
+      "cpu_known": 100,
+      "cpu_seconds": 154.333211,
+      "wall_seconds": 154.546874,
+      "status": {
+        "success": 100
+      }
+    },
+    "preflight_run": {
+      "execution_records": 62,
+      "cpu_known": 62,
+      "cpu_seconds": 0.333384,
+      "wall_seconds": 0.594493,
+      "status": {
+        "success": 62
+      }
+    },
+    "preflight_build": {
+      "execution_records": 20,
+      "cpu_known": 20,
+      "cpu_seconds": 31.129522,
+      "wall_seconds": 31.172134,
+      "status": {
+        "success": 20
+      }
+    },
+    "pilot_build": {
+      "execution_records": 13,
+      "cpu_known": 13,
+      "cpu_seconds": 0.428105,
+      "wall_seconds": 0.476754,
+      "status": {
+        "success": 13
+      }
+    },
+    "pilot_run": {
+      "execution_records": 20,
+      "cpu_known": 20,
+      "cpu_seconds": 0.478592,
+      "wall_seconds": 0.546817,
+      "status": {
+        "success": 20
+      }
+    }
+  },
+  "search_first_utc": "2026-11-29T11:48:18.465729+00:00",
+  "search_last_utc": "2026-11-29T12:50:00.002715+00:00",
+  "usage_note": "Search + both pilot components. CPU sums cover saved process executions inside cgroups; no scheduler or provider CPU."
+}

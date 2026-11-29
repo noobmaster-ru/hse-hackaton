@@ -1,0 +1,53 @@
+{
+  "agc021_e": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match",
+    "sample-4": "semantic_match",
+    "sample-5": "semantic_match"
+  },
+  "agc034_a": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  },
+  "abc156_c": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match"
+  },
+  "abc127_e": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  },
+  "agc027_b": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match",
+    "sample-4": "semantic_match"
+  },
+  "abc153_e": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  },
+  "abc164_b": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match"
+  },
+  "abc100_a": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  },
+  "agc012_d": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  },
+  "agc045_b": {
+    "sample-1": "semantic_match",
+    "sample-2": "semantic_match",
+    "sample-3": "semantic_match"
+  }
+}

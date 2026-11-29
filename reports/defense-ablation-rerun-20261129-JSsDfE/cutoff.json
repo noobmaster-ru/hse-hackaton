@@ -1,0 +1,688 @@
+{
+  "cutoff": "2026-11-29T15:50:00+03:00",
+  "completed_by_cutoff": 45,
+  "terminal_completed": 47,
+  "unit": "task by arm; Direct One shares its first request with Direct Multi",
+  "rows": [
+    {
+      "task": "agc021_e",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3697.453,
+      "accepted": false
+    },
+    {
+      "task": "agc021_e",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -990.263,
+      "accepted": false
+    },
+    {
+      "task": "agc021_e",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2582.562,
+      "accepted": true
+    },
+    {
+      "task": "agc021_e",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3473.457,
+      "accepted": true
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc021_e",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -770.321,
+      "accepted": false
+    },
+    {
+      "task": "agc021_e",
+      "arm": "ru_translation",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc021_e",
+      "arm": "black_box",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc021_e",
+      "arm": "hidden_reference",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3695.645,
+      "accepted": false
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -1005.632,
+      "accepted": false
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2096.492,
+      "accepted": false
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3101.249,
+      "accepted": false
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -770.314,
+      "accepted": false
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3580.116,
+      "accepted": false
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": -609.658,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2430.233,
+      "accepted": true
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3503.037,
+      "accepted": true
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -809.767,
+      "accepted": true
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "black_box",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3572.363,
+      "accepted": false
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -505.458,
+      "accepted": false
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -1947.044,
+      "accepted": false
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2971.237,
+      "accepted": false
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -169.903,
+      "accepted": false
+    },
+    {
+      "task": "abc127_e",
+      "arm": "ru_translation",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "black_box",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "hidden_reference",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc027_b",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3483.499,
+      "accepted": false
+    },
+    {
+      "task": "agc027_b",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -453.276,
+      "accepted": false
+    },
+    {
+      "task": "agc027_b",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2315.086,
+      "accepted": true
+    },
+    {
+      "task": "agc027_b",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3278.32,
+      "accepted": true
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc027_b",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -642.809,
+      "accepted": true
+    },
+    {
+      "task": "agc027_b",
+      "arm": "ru_translation",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc027_b",
+      "arm": "black_box",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc027_b",
+      "arm": "hidden_reference",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc153_e",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3422.378,
+      "accepted": false
+    },
+    {
+      "task": "abc153_e",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -251.652,
+      "accepted": false
+    },
+    {
+      "task": "abc153_e",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2373.557,
+      "accepted": true
+    },
+    {
+      "task": "abc153_e",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3426.638,
+      "accepted": true
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc153_e",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -580.281,
+      "accepted": true
+    },
+    {
+      "task": "abc164_b",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3299.834,
+      "accepted": false
+    },
+    {
+      "task": "abc164_b",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -93.482,
+      "accepted": false
+    },
+    {
+      "task": "abc164_b",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2232.153,
+      "accepted": true
+    },
+    {
+      "task": "abc164_b",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3335.203,
+      "accepted": true
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc164_b",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -426.517,
+      "accepted": true
+    },
+    {
+      "task": "abc100_a",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3292.825,
+      "accepted": true
+    },
+    {
+      "task": "abc100_a",
+      "arm": "direct_multi",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3292.414,
+      "accepted": true
+    },
+    {
+      "task": "abc100_a",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -1944.988,
+      "accepted": true
+    },
+    {
+      "task": "abc100_a",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3264.454,
+      "accepted": true
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "abc100_a",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -402.522,
+      "accepted": true
+    },
+    {
+      "task": "agc012_d",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3274.147,
+      "accepted": false
+    },
+    {
+      "task": "agc012_d",
+      "arm": "direct_multi",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": 0.628,
+      "accepted": null
+    },
+    {
+      "task": "agc012_d",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -1526.941,
+      "accepted": false
+    },
+    {
+      "task": "agc012_d",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2673.522,
+      "accepted": false
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc012_d",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": false,
+      "offset_seconds": 0.755,
+      "accepted": false
+    },
+    {
+      "task": "agc045_b",
+      "arm": "direct_one",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -3258.759,
+      "accepted": false
+    },
+    {
+      "task": "agc045_b",
+      "arm": "direct_multi",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": 0.735,
+      "accepted": null
+    },
+    {
+      "task": "agc045_b",
+      "arm": "basic_agent",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -1370.725,
+      "accepted": false
+    },
+    {
+      "task": "agc045_b",
+      "arm": "full",
+      "finished": true,
+      "by_cutoff": true,
+      "offset_seconds": -2657.998,
+      "accepted": false
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_fewshot",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_restart",
+      "finished": false,
+      "by_cutoff": false,
+      "offset_seconds": null,
+      "accepted": null
+    },
+    {
+      "task": "agc045_b",
+      "arm": "no_target",
+      "finished": true,
+      "by_cutoff": false,
+      "offset_seconds": 0.715,
+      "accepted": false
+    }
+  ]
+}

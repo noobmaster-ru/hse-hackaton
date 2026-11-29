@@ -1,0 +1,700 @@
+{
+  "outside_cohort_verdict": "unsupported",
+  "python": "3.14.6",
+  "system": "Darwin",
+  "machine": "arm64",
+  "release": "25.3.0",
+  "dataset_code_sha256": {
+    "rerun_dataset.py": "94f6cc198544c433f39aa9ae79ddfe58ab7bfc1a62c275979a352c6f1bf2fbfd",
+    "rerun_dataset_extra.py": "37c759239926f0992c5f37b94fb6b394f2aee2f996912be6807432973529044d",
+    "dataset_eval.py": "cf9f3646504d43c028acfad545fc97408182d3e187b7ef8ba82575328ff9c9f6"
+  },
+  "constructed_valid": 31,
+  "constructed_invalid": 10,
+  "passed_fixtures": 41,
+  "stock_unittest_passed": true,
+  "stock_unittest_tail": [
+    "Ran 10 tests in 0.049s",
+    "",
+    "OK"
+  ],
+  "fixtures": [
+    {
+      "task": "agc021_e",
+      "fixture": "invalid",
+      "stdin_bytes": 9,
+      "sha256": "4e37dd022afefd10f509f8e9e2df53d3f4ce870b967ceaef3c1d6f76df44242e",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 9.4e-05,
+      "judge_cpu_s": 9.6e-05,
+      "peak_process_rss_bytes": 27099136
+    },
+    {
+      "task": "agc021_e",
+      "fixture": "single_ball",
+      "stdin_bytes": 3,
+      "sha256": "020a7c91e30725bb191818987340dec6040aff93923840de685e1e1d7b3d071a",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000143,
+      "judge_cpu_s": 0.000145,
+      "peak_process_rss_bytes": 27181056
+    },
+    {
+      "task": "agc021_e",
+      "fixture": "balls_equal_chameleons_max",
+      "stdin_bytes": 13,
+      "sha256": "d1cab3a6dc169d668b771368ed81d3bfa41078d7d5e593ad42c57803c274f8bf",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.168381,
+      "judge_cpu_s": 0.167238,
+      "peak_process_rss_bytes": 67026944
+    },
+    {
+      "task": "agc021_e",
+      "fixture": "one_chameleon_many_balls",
+      "stdin_bytes": 8,
+      "sha256": "c7c8ef9910474732a52d28b77fe8e67aebca2955d2741ba43729a967c8fe24a5",
+      "formula_expected": 97555046,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.337893,
+      "judge_cpu_s": 0.337811,
+      "peak_process_rss_bytes": 66912256
+    },
+    {
+      "task": "agc034_a",
+      "fixture": "invalid",
+      "stdin_bytes": 14,
+      "sha256": "fe4a43f72be431a01b903046af553c287ffca4f2f3876743bc197d6266b9ef47",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000288,
+      "judge_cpu_s": 0.000236,
+      "peak_process_rss_bytes": 27066368
+    },
+    {
+      "task": "agc034_a",
+      "fixture": "small_track",
+      "stdin_bytes": 14,
+      "sha256": "39796c6c077261ed10c47ac76769baf7a169d8f8796ae041fd752dedc5bcea3e",
+      "formula_expected": "Yes",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000179,
+      "judge_cpu_s": 0.000182,
+      "peak_process_rss_bytes": 27033600
+    },
+    {
+      "task": "agc034_a",
+      "fixture": "long_passing",
+      "stdin_bytes": 200025,
+      "sha256": "5474eba1e1dc4c8cbc1baeb3e91277fe6d46a763ef434afb996e9b03813dd00a",
+      "formula_expected": "Yes",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.00629,
+      "judge_cpu_s": 0.006292,
+      "peak_process_rss_bytes": 27262976
+    },
+    {
+      "task": "agc034_a",
+      "fixture": "long_blocked",
+      "stdin_bytes": 200025,
+      "sha256": "c23c26e657cb2f39b9f97d28dd9f3f5e81547b1493cfe8dcb11a3ee0ae23988b",
+      "formula_expected": "No",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.006505,
+      "judge_cpu_s": 0.006507,
+      "peak_process_rss_bytes": 27181056
+    },
+    {
+      "task": "abc156_c",
+      "fixture": "invalid",
+      "stdin_bytes": 7,
+      "sha256": "b8c0f01736b30d546c0f47c24d6da3f426b8c679508d7367498990cda2ce7eef",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000115,
+      "judge_cpu_s": 0.000117,
+      "peak_process_rss_bytes": 27082752
+    },
+    {
+      "task": "abc156_c",
+      "fixture": "one_person",
+      "stdin_bytes": 5,
+      "sha256": "dec42248b560b4e54e3ca0185984cdc63a2b3229a2928333c196df758b02111c",
+      "formula_expected": 0,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.00024,
+      "judge_cpu_s": 0.000243,
+      "peak_process_rss_bytes": 27164672
+    },
+    {
+      "task": "abc156_c",
+      "fixture": "max_constant",
+      "stdin_bytes": 403,
+      "sha256": "95780efe907580f529fae36a44881afbb03a0b8316843bd3b9adcbccc564b5b1",
+      "formula_expected": 0,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.001293,
+      "judge_cpu_s": 0.001294,
+      "peak_process_rss_bytes": 27131904
+    },
+    {
+      "task": "abc156_c",
+      "fixture": "balanced_extremes",
+      "stdin_bytes": 303,
+      "sha256": "9566153360cbd1271955ef6d2a2501b7597a32a6e7904f775d38ded5548c15c9",
+      "formula_expected": 245050,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.001355,
+      "judge_cpu_s": 0.001356,
+      "peak_process_rss_bytes": 27164672
+    },
+    {
+      "task": "abc127_e",
+      "fixture": "invalid",
+      "stdin_bytes": 10,
+      "sha256": "2a690f85c45059d95d49a7fc6019436426dbc2fac0eae257f6e6d6383d8765db",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 9.7e-05,
+      "judge_cpu_s": 9.9e-05,
+      "peak_process_rss_bytes": 27131904
+    },
+    {
+      "task": "abc127_e",
+      "fixture": "two_squares",
+      "stdin_bytes": 5,
+      "sha256": "81cdcbfc5efc6410ba32d11328c49e1c3ec89c8045ee5c27c36c784789221c01",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000145,
+      "judge_cpu_s": 0.000146,
+      "peak_process_rss_bytes": 27099136
+    },
+    {
+      "task": "abc127_e",
+      "fixture": "line_max",
+      "stdin_bytes": 10,
+      "sha256": "6829ff2d714f4e9ebe7341eaab8fe428e21bcd4cb36b61a39679b1667f00cdbf",
+      "formula_expected": 323966669,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.065098,
+      "judge_cpu_s": 0.065097,
+      "peak_process_rss_bytes": 42762240
+    },
+    {
+      "task": "abc127_e",
+      "fixture": "filled_rectangle_max",
+      "stdin_bytes": 14,
+      "sha256": "c8d6906063518aeb8ce759774c903d56951723cafe5c66cc7dbdc3dee1ddf799",
+      "formula_expected": 969958007,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.065273,
+      "judge_cpu_s": 0.065264,
+      "peak_process_rss_bytes": 42860544
+    },
+    {
+      "task": "agc027_b",
+      "fixture": "invalid",
+      "stdin_bytes": 7,
+      "sha256": "bd405f15c76b5234359a3f1437ea08a61ba7052e187eb5139e184d2b79c24602",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000105,
+      "judge_cpu_s": 0.000107,
+      "peak_process_rss_bytes": 27017216
+    },
+    {
+      "task": "agc027_b",
+      "fixture": "one_nearby",
+      "stdin_bytes": 5,
+      "sha256": "3395383e4be34732f4581f2a01a4b58f211f4c2bb80997e1055b25108114280d",
+      "formula_expected": 7,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000145,
+      "judge_cpu_s": 0.000147,
+      "peak_process_rss_bytes": 27033600
+    },
+    {
+      "task": "agc027_b",
+      "fixture": "max_price_coordinate",
+      "stdin_bytes": 23,
+      "sha256": "8786ee2fbd93ead1bbb34535a931c7b4e145601ddb68f71e8a64757a226a4f13",
+      "formula_expected": 7000000000,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000145,
+      "judge_cpu_s": 0.000147,
+      "peak_process_rss_bytes": 27246592
+    },
+    {
+      "task": "agc027_b",
+      "fixture": "largest_even_pair_trips",
+      "stdin_bytes": 2000009,
+      "sha256": "41b8c39e2d761ec9f064d15cd8110782eafa7d9a4bb01ea0ef3041459e0f6821",
+      "formula_expected": 999900000800000,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.782941,
+      "judge_cpu_s": 0.78185,
+      "peak_process_rss_bytes": 51494912
+    },
+    {
+      "task": "abc153_e",
+      "fixture": "invalid",
+      "stdin_bytes": 11,
+      "sha256": "f7c27e19ef1c744ac8396ee8e623f340403c88406e51f6fa7abf3d47d6655588",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000116,
+      "judge_cpu_s": 0.000118,
+      "peak_process_rss_bytes": 27082752
+    },
+    {
+      "task": "abc153_e",
+      "fixture": "one_spell",
+      "stdin_bytes": 7,
+      "sha256": "641869d4918929c5f4dae0c03c3b1ddce4dea61a4f079ad00972536b033e9f03",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000165,
+      "judge_cpu_s": 0.000167,
+      "peak_process_rss_bytes": 27426816
+    },
+    {
+      "task": "abc153_e",
+      "fixture": "expensive_unit_damage",
+      "stdin_bytes": 15,
+      "sha256": "2a58f39e76c25ba0acab1b0e1b2eaf1b5f2a3f6f444be989f24352b3f0dd7b2a",
+      "formula_expected": 100000000,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.007616,
+      "judge_cpu_s": 0.007618,
+      "peak_process_rss_bytes": 27246592
+    },
+    {
+      "task": "abc153_e",
+      "fixture": "many_spells_max_health",
+      "stdin_bytes": 7796,
+      "sha256": "5f4899ec489f13f123fd9dfa112f7429f0564dc76a9502beaf5c4eb59f712943",
+      "formula_expected": 10000,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 2.00345,
+      "judge_cpu_s": 1.939554,
+      "peak_process_rss_bytes": 27394048
+    },
+    {
+      "task": "abc164_b",
+      "fixture": "invalid",
+      "stdin_bytes": 15,
+      "sha256": "cae84bce034ac03865df7c7b984d59c36b2ac42ec4214bdaad64de00cb4458fd",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000112,
+      "judge_cpu_s": 0.000115,
+      "peak_process_rss_bytes": 27131904
+    },
+    {
+      "task": "abc164_b",
+      "fixture": "first_strike",
+      "stdin_bytes": 7,
+      "sha256": "1bf779d349708b908004d305b1238039b48396e4627f14ff11ed6f77ecc82694",
+      "formula_expected": "Yes",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000148,
+      "judge_cpu_s": 0.00015,
+      "peak_process_rss_bytes": 27082752
+    },
+    {
+      "task": "abc164_b",
+      "fixture": "all_max",
+      "stdin_bytes": 15,
+      "sha256": "7ef003be0fda02b06b5ec6e47fa8ea3b9689c645794af40b1b2aaa11eeef7774",
+      "formula_expected": "Yes",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000149,
+      "judge_cpu_s": 0.000151,
+      "peak_process_rss_bytes": 27197440
+    },
+    {
+      "task": "abc164_b",
+      "fixture": "different_attack_speeds",
+      "stdin_bytes": 11,
+      "sha256": "5802870d3d4804c584213161fbba64fb5a7de05c61e9ed410d602151b192ccca",
+      "formula_expected": "No",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000149,
+      "judge_cpu_s": 0.00015,
+      "peak_process_rss_bytes": 27115520
+    },
+    {
+      "task": "abc100_a",
+      "fixture": "invalid",
+      "stdin_bytes": 3,
+      "sha256": "e001785b7a034b9c1b34cef08f5915842a85c93f6c38776931dcb8ff166c0392",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000111,
+      "judge_cpu_s": 0.000114,
+      "peak_process_rss_bytes": 27000832
+    },
+    {
+      "task": "abc100_a",
+      "fixture": "two_slices",
+      "stdin_bytes": 3,
+      "sha256": "020a7c91e30725bb191818987340dec6040aff93923840de685e1e1d7b3d071a",
+      "formula_expected": "Yay!",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000948,
+      "judge_cpu_s": 0.00095,
+      "peak_process_rss_bytes": 26968064
+    },
+    {
+      "task": "abc100_a",
+      "fixture": "full_alternating",
+      "stdin_bytes": 3,
+      "sha256": "0d19935697a0920640bbcd634a48c74c4ecf4120d63b1bc005973d80ef31ddcc",
+      "formula_expected": "Yay!",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.001186,
+      "judge_cpu_s": 0.001155,
+      "peak_process_rss_bytes": 27066368
+    },
+    {
+      "task": "abc100_a",
+      "fixture": "large_single_owner",
+      "stdin_bytes": 4,
+      "sha256": "595237ab12873ad078562fe7a07e13b7f826c43367e1f9f536d8aee1ee26bb1d",
+      "formula_expected": ":(",
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000927,
+      "judge_cpu_s": 0.000929,
+      "peak_process_rss_bytes": 27082752
+    },
+    {
+      "task": "agc012_d",
+      "fixture": "invalid",
+      "stdin_bytes": 9,
+      "sha256": "5677591e8ad56c9742721d4448b69930ecbc32e937a348fc5a6adc29d387a570",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000104,
+      "judge_cpu_s": 0.000107,
+      "peak_process_rss_bytes": 27148288
+    },
+    {
+      "task": "agc012_d",
+      "fixture": "one_ball",
+      "stdin_bytes": 9,
+      "sha256": "d332a5f9961d988859e259e53e5a76f2124d80b2044a9ea9c4a2d7c483fd8f6e",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000208,
+      "judge_cpu_s": 0.00021,
+      "peak_process_rss_bytes": 27000832
+    },
+    {
+      "task": "agc012_d",
+      "fixture": "two_heavy_colors",
+      "stdin_bytes": 49,
+      "sha256": "33812f1b247f3ee265074f7503d2cf01a85ad1fdef8c66817941a899712800a7",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000202,
+      "judge_cpu_s": 0.000204,
+      "peak_process_rss_bytes": 27049984
+    },
+    {
+      "task": "agc012_d",
+      "fixture": "all_labels_swappable_max",
+      "stdin_bytes": 800029,
+      "sha256": "282bc84add72106e56f16aada719b2b944c12bcc84fccaea31e8cb137bf0831a",
+      "formula_expected": 879467333,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 1.541287,
+      "judge_cpu_s": 1.536775,
+      "peak_process_rss_bytes": 86278144
+    },
+    {
+      "task": "agc045_b",
+      "fixture": "invalid",
+      "stdin_bytes": 3,
+      "sha256": "683c726ed070f792a0d517b684826f6e695ff0eec765b94237f1545155ea40dc",
+      "formula_expected": null,
+      "admissible": false,
+      "observed": [
+        "invalid_input"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.000285,
+      "judge_cpu_s": 0.000278,
+      "peak_process_rss_bytes": 27295744
+    },
+    {
+      "task": "agc045_b",
+      "fixture": "one_hole",
+      "stdin_bytes": 1,
+      "sha256": "8a8de823d5ed3e12746a62ef169bcf372be0ca44f0a1236abc35df05d96928e1",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.002112,
+      "judge_cpu_s": 0.000398,
+      "peak_process_rss_bytes": 29016064
+    },
+    {
+      "task": "agc045_b",
+      "fixture": "max_fixed",
+      "stdin_bytes": 1000000,
+      "sha256": "ba4b3010e2d91c08bd1987998d82b89b52ae1bdbc360f066607c7ee5a9c5830e",
+      "formula_expected": 1000000,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.209389,
+      "judge_cpu_s": 0.205576,
+      "peak_process_rss_bytes": 87916544
+    },
+    {
+      "task": "agc045_b",
+      "fixture": "max_wildcards",
+      "stdin_bytes": 1000000,
+      "sha256": "10ebc4276d283db943d6bf99e8ad5a28ebea7cf6928257605b868d4ddff59df8",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.055389,
+      "judge_cpu_s": 0.055026,
+      "peak_process_rss_bytes": 28852224
+    },
+    {
+      "task": "agc045_b",
+      "fixture": "mixed_wildcards",
+      "stdin_bytes": 4096,
+      "sha256": "c4f6684aa1fa77e0f53975628a3dcba38bb005554cdd80e9d88c7419a738071e",
+      "formula_expected": 1,
+      "admissible": true,
+      "observed": [
+        "semantic_match",
+        "accepted",
+        "reference_failure"
+      ],
+      "passed": true,
+      "judge_wall_s": 0.086672,
+      "judge_cpu_s": 0.086089,
+      "peak_process_rss_bytes": 28950528
+    }
+  ]
+}

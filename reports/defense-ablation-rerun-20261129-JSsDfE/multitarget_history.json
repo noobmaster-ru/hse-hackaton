@@ -1,0 +1,663 @@
+{
+  "seed": 20261129,
+  "task_ids": [
+    "1",
+    "6",
+    "4"
+  ],
+  "variants_per_task": 5,
+  "cutoffs": [
+    1,
+    5,
+    10,
+    20,
+    40
+  ],
+  "series": {
+    "target": {
+      "run_id": "cf8e66bbfbb64d6e8584a88150b49399",
+      "route": "hse-coder-next",
+      "model": "Qwen/Qwen3-Coder-Next",
+      "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+      "evaluator": "c0d2cf92827e82babc3f106ee83153a9f3b5197d",
+      "archive": "target-computational-cf8e66bbfbb64d6e8584a88150b49399.zip",
+      "sha256": "197c863ef6dd0af6e91a5a98de1a4a163a6244c04acf3aa79c48f9e703971a04",
+      "tasks": {
+        "1": {
+          "pairs": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "calls": 54,
+          "stop": "all_locally_verified",
+          "general_restarts": 2,
+          "focus_history": [
+            "variant-4",
+            "variant-4",
+            "variant-4"
+          ],
+          "target_wire": {
+            "38": [
+              "episode_summary",
+              "variant-4",
+              3
+            ],
+            "39": [
+              "search",
+              "variant-4",
+              4
+            ],
+            "40": [
+              "search",
+              "variant-4",
+              4
+            ],
+            "41": [
+              "search",
+              "variant-4",
+              4
+            ],
+            "42": [
+              "search",
+              "variant-4",
+              4
+            ],
+            "43": [
+              "episode_summary",
+              "variant-4",
+              4
+            ],
+            "44": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "45": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "46": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "47": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "48": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "49": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "50": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "51": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "52": [
+              "search",
+              "variant-4",
+              5
+            ],
+            "53": [
+              "episode_summary",
+              "variant-4",
+              5
+            ],
+            "54": [
+              "search",
+              "variant-4",
+              6
+            ]
+          },
+          "cuts": {
+            "1": {
+              "status": "exact",
+              "observed_calls": 1,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "5": {
+              "status": "exact",
+              "observed_calls": 5,
+              "accepted": [],
+              "oracle": [
+                "1-1",
+                "1-5"
+              ],
+              "target_calls": 0
+            },
+            "10": {
+              "status": "exact",
+              "observed_calls": 10,
+              "accepted": [
+                "1-1",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-5"
+              ],
+              "target_calls": 0
+            },
+            "20": {
+              "status": "exact",
+              "observed_calls": 20,
+              "accepted": [
+                "1-1",
+                "1-3",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-3",
+                "1-5"
+              ],
+              "target_calls": 0
+            },
+            "40": {
+              "status": "exact",
+              "observed_calls": 40,
+              "accepted": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-5"
+              ],
+              "target_calls": 3
+            }
+          }
+        },
+        "6": {
+          "pairs": [
+            "6-1",
+            "6-2",
+            "6-3",
+            "6-4",
+            "6-5"
+          ],
+          "calls": 0,
+          "stop": "unprocessed",
+          "general_restarts": null,
+          "focus_history": null,
+          "target_wire": {},
+          "cuts": {
+            "1": {
+              "status": "unstarted",
+              "observed_calls": 0,
+              "accepted": null,
+              "oracle": null,
+              "target_calls": null
+            },
+            "5": {
+              "status": "unstarted",
+              "observed_calls": 0,
+              "accepted": null,
+              "oracle": null,
+              "target_calls": null
+            },
+            "10": {
+              "status": "unstarted",
+              "observed_calls": 0,
+              "accepted": null,
+              "oracle": null,
+              "target_calls": null
+            },
+            "20": {
+              "status": "unstarted",
+              "observed_calls": 0,
+              "accepted": null,
+              "oracle": null,
+              "target_calls": null
+            },
+            "40": {
+              "status": "unstarted",
+              "observed_calls": 0,
+              "accepted": null,
+              "oracle": null,
+              "target_calls": null
+            }
+          }
+        },
+        "4": {
+          "pairs": [
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4",
+            "4-5"
+          ],
+          "calls": 8,
+          "stop": "all_locally_verified",
+          "general_restarts": 0,
+          "focus_history": [],
+          "target_wire": {},
+          "cuts": {
+            "1": {
+              "status": "exact",
+              "observed_calls": 1,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "5": {
+              "status": "exact",
+              "observed_calls": 5,
+              "accepted": [],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            },
+            "10": {
+              "status": "ended_earlier",
+              "observed_calls": 8,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            },
+            "20": {
+              "status": "ended_earlier",
+              "observed_calls": 8,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            },
+            "40": {
+              "status": "ended_earlier",
+              "observed_calls": 8,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "cooldown": {
+      "run_id": "dac821937eed4f3e85f5bd51161355f1",
+      "route": "openrouter-coder-next",
+      "model": "qwen/qwen3-coder-next",
+      "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+      "evaluator": "c0d2cf92827e82babc3f106ee83153a9f3b5197d",
+      "archive": "history-cooldown.zip",
+      "sha256": "a7ab174e28a6d1a3bfef5f90ef8371880499c30287ba8c6a4da483ef962a5a81",
+      "tasks": {
+        "1": {
+          "pairs": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "calls": 18,
+          "stop": "all_locally_verified",
+          "general_restarts": null,
+          "focus_history": null,
+          "target_wire": {},
+          "cuts": {
+            "1": {
+              "status": "exact",
+              "observed_calls": 1,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "5": {
+              "status": "exact",
+              "observed_calls": 5,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "10": {
+              "status": "exact",
+              "observed_calls": 10,
+              "accepted": [
+                "1-1",
+                "1-4",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-4",
+                "1-5"
+              ],
+              "target_calls": 0
+            },
+            "20": {
+              "status": "ended_earlier",
+              "observed_calls": 18,
+              "accepted": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-4",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-4",
+                "1-5"
+              ],
+              "target_calls": 0
+            },
+            "40": {
+              "status": "ended_earlier",
+              "observed_calls": 18,
+              "accepted": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-4",
+                "1-5"
+              ],
+              "oracle": [
+                "1-1",
+                "1-2",
+                "1-3",
+                "1-4",
+                "1-5"
+              ],
+              "target_calls": 0
+            }
+          }
+        },
+        "6": {
+          "pairs": [
+            "6-1",
+            "6-2",
+            "6-3",
+            "6-4",
+            "6-5"
+          ],
+          "calls": 74,
+          "stop": "llm_call_budget",
+          "general_restarts": null,
+          "focus_history": null,
+          "target_wire": {},
+          "cuts": {
+            "1": {
+              "status": "exact",
+              "observed_calls": 1,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "5": {
+              "status": "exact",
+              "observed_calls": 5,
+              "accepted": [],
+              "oracle": [
+                "6-2"
+              ],
+              "target_calls": 0
+            },
+            "10": {
+              "status": "exact",
+              "observed_calls": 10,
+              "accepted": [
+                "6-2"
+              ],
+              "oracle": [
+                "6-2"
+              ],
+              "target_calls": 0
+            },
+            "20": {
+              "status": "exact",
+              "observed_calls": 20,
+              "accepted": [
+                "6-2"
+              ],
+              "oracle": [
+                "6-2"
+              ],
+              "target_calls": 0
+            },
+            "40": {
+              "status": "exact",
+              "observed_calls": 40,
+              "accepted": [
+                "6-2",
+                "6-3"
+              ],
+              "oracle": [
+                "6-2",
+                "6-3"
+              ],
+              "target_calls": 0
+            }
+          }
+        },
+        "4": {
+          "pairs": [
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4",
+            "4-5"
+          ],
+          "calls": 11,
+          "stop": "all_locally_verified",
+          "general_restarts": null,
+          "focus_history": null,
+          "target_wire": {},
+          "cuts": {
+            "1": {
+              "status": "exact",
+              "observed_calls": 1,
+              "accepted": [],
+              "oracle": [],
+              "target_calls": 0
+            },
+            "5": {
+              "status": "exact",
+              "observed_calls": 5,
+              "accepted": [
+                "4-1",
+                "4-2"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2"
+              ],
+              "target_calls": 0
+            },
+            "10": {
+              "status": "exact",
+              "observed_calls": 10,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            },
+            "20": {
+              "status": "ended_earlier",
+              "observed_calls": 11,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            },
+            "40": {
+              "status": "ended_earlier",
+              "observed_calls": 11,
+              "accepted": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "oracle": [
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5"
+              ],
+              "target_calls": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "shared_exact": {
+    "1": {
+      "tasks": [
+        "1",
+        "4"
+      ],
+      "pairs": 10,
+      "target": {
+        "accepted": 0,
+        "oracle": 0
+      },
+      "cooldown": {
+        "accepted": 0,
+        "oracle": 0
+      }
+    },
+    "5": {
+      "tasks": [
+        "1",
+        "4"
+      ],
+      "pairs": 10,
+      "target": {
+        "accepted": 0,
+        "oracle": 7
+      },
+      "cooldown": {
+        "accepted": 2,
+        "oracle": 2
+      }
+    },
+    "10": {
+      "tasks": [
+        "1"
+      ],
+      "pairs": 5,
+      "target": {
+        "accepted": 2,
+        "oracle": 2
+      },
+      "cooldown": {
+        "accepted": 3,
+        "oracle": 3
+      }
+    },
+    "20": {
+      "tasks": [],
+      "pairs": 0,
+      "target": {
+        "accepted": null,
+        "oracle": null
+      },
+      "cooldown": {
+        "accepted": null,
+        "oracle": null
+      }
+    },
+    "40": {
+      "tasks": [],
+      "pairs": 0,
+      "target": {
+        "accepted": null,
+        "oracle": null
+      },
+      "cooldown": {
+        "accepted": null,
+        "oracle": null
+      }
+    }
+  }
+}

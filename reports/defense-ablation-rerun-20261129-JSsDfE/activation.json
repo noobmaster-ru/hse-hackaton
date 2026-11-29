@@ -1,0 +1,197 @@
+{
+  "source": [
+    "activation.csv",
+    "results.csv",
+    "full_traces.json"
+  ],
+  "arms": {
+    "direct_one": {
+      "planned": 10,
+      "status": {
+        "finished": 10
+      },
+      "physical": 10,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "direct_multi": {
+      "planned": 10,
+      "status": {
+        "finished": 7,
+        "partial": 3
+      },
+      "physical": 415,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "basic_agent": {
+      "planned": 10,
+      "status": {
+        "finished": 10
+      },
+      "physical": 260,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 76,
+      "verification_actions": 63,
+      "verification_events": 6
+    },
+    "full": {
+      "planned": 10,
+      "status": {
+        "finished": 10
+      },
+      "physical": 129,
+      "restarts": 10,
+      "restarted_tasks": [
+        "agc034_a",
+        "abc127_e",
+        "agc012_d",
+        "agc045_b"
+      ],
+      "target_physical": 18,
+      "target_tasks": [
+        "agc045_b"
+      ],
+      "generator_actions": 54,
+      "verification_actions": 9,
+      "verification_events": 6
+    },
+    "no_fewshot": {
+      "planned": 10,
+      "status": {
+        "not_run": 10
+      },
+      "physical": 0,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "no_restart": {
+      "planned": 10,
+      "status": {
+        "not_run": 10
+      },
+      "physical": 0,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "no_target": {
+      "planned": 10,
+      "status": {
+        "finished": 10
+      },
+      "physical": 132,
+      "restarts": 11,
+      "restarted_tasks": [
+        "agc021_e",
+        "agc034_a",
+        "abc127_e",
+        "agc012_d",
+        "agc045_b"
+      ],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 65,
+      "verification_actions": 5,
+      "verification_events": 5
+    },
+    "ru_translation": {
+      "planned": 5,
+      "status": {
+        "not_run": 5
+      },
+      "physical": 0,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "black_box": {
+      "planned": 5,
+      "status": {
+        "not_run": 5
+      },
+      "physical": 0,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    },
+    "hidden_reference": {
+      "planned": 5,
+      "status": {
+        "not_run": 5
+      },
+      "physical": 0,
+      "restarts": 0,
+      "restarted_tasks": [],
+      "target_physical": 0,
+      "target_tasks": [],
+      "generator_actions": 0,
+      "verification_actions": 0,
+      "verification_events": 0
+    }
+  },
+  "full_target": {
+    "agc045_b": {
+      "task": "agc045_b",
+      "call_ids": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "kinds": {
+        "episode_summary": 2,
+        "search": 16
+      },
+      "cases": 76,
+      "reference_and_submission_runs": 152,
+      "new_candidate_case_events": 0,
+      "verification_events": 0
+    }
+  },
+  "interpretation": "Count task-scoped search events. Target physical calls include target summaries. The two direct arms share physical calls. A winning task outside the activated phase cannot establish target-search yield."
+}

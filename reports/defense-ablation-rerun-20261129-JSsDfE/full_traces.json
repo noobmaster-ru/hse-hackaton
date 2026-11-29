@@ -1,0 +1,2734 @@
+{
+  "agc021_e": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "length",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "no_pending_candidates",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 19,
+      "role_runs": 38,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 19,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 27,
+      "role_runs": 54,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 27,
+          "duplicates": 3,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 20,
+      "role_runs": 40,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 20,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0070",
+          "candidates": [
+            "candidate-0001"
+          ]
+        },
+        {
+          "case": "case-0074",
+          "candidates": [
+            "candidate-0002"
+          ]
+        }
+      ],
+      "cases": 15,
+      "role_runs": 30,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 15,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 7,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "agc034_a": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "length",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 10
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 5,
+      "role_runs": 10,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 5,
+          "duplicates": 1,
+          "inadmissible": 14
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 9
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 7,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 8,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 9,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 4
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 10,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "no_pending_candidates",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 11,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 4
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 12,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 9
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 13,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 14,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 15,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 2,
+      "role_runs": 4,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 2,
+          "duplicates": 0,
+          "inadmissible": 3
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 16,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 17,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 18,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 19,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 20,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 21,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    },
+    {
+      "call": 22,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 23,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 24,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 1
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 25,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    }
+  ],
+  "abc156_c": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0001",
+          "candidates": [
+            "candidate-0001"
+          ]
+        }
+      ],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "abc127_e": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "length",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "no_pending_candidates",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 7,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 3,
+      "role_runs": 6,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 3,
+          "duplicates": 7,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 8,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 9,
+      "role_runs": 18,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 9,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 9,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 10,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 11,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "duplicate_input",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 12,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 5,
+      "role_runs": 10,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 5,
+          "duplicates": 5,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 13,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 15,
+      "role_runs": 30,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 15,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 14,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 15,
+      "role_runs": 30,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 15,
+          "duplicates": 5,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 15,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    },
+    {
+      "call": 16,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 2,
+      "role_runs": 4,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 2,
+          "duplicates": 8,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 17,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 7,
+      "role_runs": 14,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 7,
+          "duplicates": 3,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 18,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 19,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 2,
+      "role_runs": 4,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 2,
+          "duplicates": 8,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 20,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 21,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 22,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 23,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 24,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 7,
+      "role_runs": 14,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 7,
+          "duplicates": 3,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 25,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 9,
+      "role_runs": 18,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 9,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 26,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    }
+  ],
+  "agc027_b": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0002",
+          "candidates": [
+            "candidate-0001"
+          ]
+        }
+      ],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0017",
+          "candidates": [
+            "candidate-0002"
+          ]
+        }
+      ],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "abc153_e": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0001",
+          "candidates": [
+            "candidate-0001"
+          ]
+        }
+      ],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "abc164_b": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0001",
+          "candidates": [
+            "candidate-0001"
+          ]
+        },
+        {
+          "case": "case-0002",
+          "candidates": [
+            "candidate-0002"
+          ]
+        },
+        {
+          "case": "case-0003",
+          "candidates": [
+            "candidate-0003"
+          ]
+        },
+        {
+          "case": "case-0004",
+          "candidates": [
+            "candidate-0004"
+          ]
+        },
+        {
+          "case": "case-0005",
+          "candidates": [
+            "candidate-0005"
+          ]
+        },
+        {
+          "case": "case-0006",
+          "candidates": [
+            "candidate-0006"
+          ]
+        },
+        {
+          "case": "case-0007",
+          "candidates": [
+            "candidate-0007"
+          ]
+        },
+        {
+          "case": "case-0008",
+          "candidates": [
+            "candidate-0008"
+          ]
+        },
+        {
+          "case": "case-0009",
+          "candidates": [
+            "candidate-0009"
+          ]
+        },
+        {
+          "case": "case-0010",
+          "candidates": [
+            "candidate-0010"
+          ]
+        }
+      ],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "abc100_a": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [
+        {
+          "case": "case-0001",
+          "candidates": [
+            "candidate-0001"
+          ]
+        }
+      ],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [
+        {
+          "candidate": "candidate-0001",
+          "verified": true,
+          "status": "locally_verified_under_generated_check"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "verify_candidates",
+          "status": "ok",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    }
+  ],
+  "agc012_d": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "duplicate_input",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "duplicate_generator",
+          "tested": 0,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "length",
+      "status": "received"
+    },
+    {
+      "call": 7,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "duplicate_input",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 8,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 9,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 10,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 11,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 12,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 13,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 14,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    }
+  ],
+  "agc045_b": [
+    {
+      "call": 1,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "length",
+      "status": "received"
+    },
+    {
+      "call": 2,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 48,
+      "role_runs": 96,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 48,
+          "duplicates": 2,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 3,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 20,
+      "role_runs": 40,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 20,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 4,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 20,
+      "role_runs": 40,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 20,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 5,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 27,
+      "role_runs": 54,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 27,
+          "duplicates": 3,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 6,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 14,
+      "role_runs": 28,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 14,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 7,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 14,
+      "role_runs": 28,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 14,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 8,
+      "phase": "general",
+      "kind": "search",
+      "episode": 1,
+      "targets": [],
+      "cases": 14,
+      "role_runs": 28,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 14,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 9,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 1,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 10,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 11,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 17,
+      "role_runs": 34,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 17,
+          "duplicates": 3,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 12,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 7,
+      "role_runs": 14,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 7,
+          "duplicates": 13,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 13,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 18,
+      "role_runs": 36,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 18,
+          "duplicates": 2,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 14,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 12,
+      "role_runs": 24,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 12,
+          "duplicates": 38,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 15,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 11,
+      "role_runs": 22,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 11,
+          "duplicates": 9,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 16,
+      "phase": "general",
+      "kind": "search",
+      "episode": 2,
+      "targets": [],
+      "cases": 9,
+      "role_runs": 18,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 9,
+          "duplicates": 9,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 17,
+      "phase": "general",
+      "kind": "episode_summary",
+      "episode": 2,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 18,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 19,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 20,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 20,
+      "role_runs": 40,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 20,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 21,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "no_new_inputs",
+          "tested": 0,
+          "duplicates": 50,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 22,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 23,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 24,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 25,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    },
+    {
+      "call": 26,
+      "phase": "general",
+      "kind": "search",
+      "episode": 3,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 27,
+      "phase": "target",
+      "kind": "episode_summary",
+      "episode": 3,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 28,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 4,
+      "role_runs": 8,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 4,
+          "duplicates": 16,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 29,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 9,
+      "role_runs": 18,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 9,
+          "duplicates": 11,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 30,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 12,
+      "role_runs": 24,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 12,
+          "duplicates": 8,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 31,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 6,
+      "role_runs": 12,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 6,
+          "duplicates": 14,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 32,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 9,
+      "role_runs": 18,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 9,
+          "duplicates": 7,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 33,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 19,
+      "role_runs": 38,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 19,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 34,
+      "phase": "target",
+      "kind": "search",
+      "episode": 4,
+      "targets": [],
+      "cases": 10,
+      "role_runs": 20,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "duplicates": 8,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 35,
+      "phase": "target",
+      "kind": "episode_summary",
+      "episode": 4,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": "stop",
+      "status": "received"
+    },
+    {
+      "call": 36,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 37,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 38,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "duplicate_input",
+          "tested": 0,
+          "duplicates": 1,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 39,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 40,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 41,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 42,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 43,
+      "phase": "target",
+      "kind": "search",
+      "episode": 5,
+      "targets": [],
+      "cases": 1,
+      "role_runs": 2,
+      "verification_events": [],
+      "tools": [
+        {
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "duplicates": 0,
+          "inadmissible": 0
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "status": "received"
+    },
+    {
+      "call": 44,
+      "phase": "target",
+      "kind": "search",
+      "episode": 6,
+      "targets": [],
+      "cases": 0,
+      "role_runs": 0,
+      "verification_events": [],
+      "tools": [],
+      "finish_reason": null,
+      "status": "provider_error"
+    }
+  ]
+}

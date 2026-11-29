@@ -1,0 +1,279 @@
+{
+  "archive_sha256": "34a78909d406cbaf0740c05b006e8d3b703f3096cc96fbe3c3f751b4a7314b4f",
+  "calls": {
+    "length_without_tool": 18,
+    "native_tool": 53,
+    "other": 11
+  },
+  "stop": {
+    "case_budget": 11,
+    "call_cap": 3,
+    "llm_call_budget": 8,
+    "all_locally_verified": 2
+  },
+  "arms": {
+    "basic_agent": {
+      "runs": 3,
+      "length_without_tool": 3,
+      "physical": 11,
+      "native_tool": 8,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0
+    },
+    "direct_multi": {
+      "runs": 3,
+      "other": 11,
+      "physical": 12,
+      "length_without_tool": 1
+    },
+    "full": {
+      "runs": 3,
+      "length_without_tool": 3,
+      "physical": 12,
+      "native_tool": 9,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0
+    },
+    "no_fewshot": {
+      "runs": 3,
+      "native_tool": 8,
+      "physical": 10,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0,
+      "length_without_tool": 2
+    },
+    "no_restart": {
+      "runs": 3,
+      "native_tool": 8,
+      "physical": 10,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0,
+      "length_without_tool": 2
+    },
+    "no_target": {
+      "runs": 3,
+      "native_tool": 8,
+      "physical": 10,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0,
+      "length_without_tool": 2
+    },
+    "black_box": {
+      "runs": 2,
+      "native_tool": 4,
+      "physical": 5,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0,
+      "length_without_tool": 1
+    },
+    "hidden_reference": {
+      "runs": 2,
+      "length_without_tool": 2,
+      "physical": 7,
+      "native_tool": 5,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0
+    },
+    "ru_translation": {
+      "runs": 2,
+      "length_without_tool": 2,
+      "physical": 5,
+      "native_tool": 3,
+      "restarts": 0,
+      "restart_attempts": 0,
+      "target_calls": 0
+    }
+  },
+  "full": {
+    "abc127_e": {
+      "first_response": {
+        "finish_reason": "length",
+        "native_tool": false,
+        "output_tokens": 1800
+      },
+      "calls": 4,
+      "tools": [
+        {
+          "call_id": 2,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 10,
+          "domain_rejections": 0
+        },
+        {
+          "call_id": 3,
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 1,
+          "domain_rejections": 0
+        },
+        {
+          "call_id": 4,
+          "tool": "test_input",
+          "status": "ok",
+          "tested": 0,
+          "domain_rejections": 1
+        }
+      ],
+      "stop": "llm_call_budget",
+      "outcomes": {
+        "semantic_match": 11,
+        "unsupported": 1
+      },
+      "request_cap": 4,
+      "output_cap": 1800,
+      "case_cap": 12,
+      "restart": {
+        "enabled": true,
+        "hard_turns": 3,
+        "soft_turns": 7,
+        "min_episode_turns": 4,
+        "min_remaining_calls": 3,
+        "min_remaining_seconds": 15,
+        "max_context_bytes": 262144
+      },
+      "target": {
+        "enabled": true,
+        "min_general_restarts": 2,
+        "max_calls": 1,
+        "max_cases_per_task": 1,
+        "task_seconds": 1,
+        "max_episode_turns": 8
+      }
+    },
+    "abc156_c": {
+      "first_response": {
+        "finish_reason": "length",
+        "native_tool": false,
+        "output_tokens": 1800
+      },
+      "calls": 4,
+      "tools": [
+        {
+          "call_id": 2,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 8,
+          "domain_rejections": 0
+        },
+        {
+          "call_id": 3,
+          "tool": "run_generator",
+          "status": "no_new_inputs",
+          "tested": 0,
+          "domain_rejections": 0
+        },
+        {
+          "call_id": 4,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 4,
+          "domain_rejections": 0
+        }
+      ],
+      "stop": "case_budget",
+      "outcomes": {
+        "semantic_match": 12
+      },
+      "request_cap": 4,
+      "output_cap": 1800,
+      "case_cap": 12,
+      "restart": {
+        "enabled": true,
+        "hard_turns": 3,
+        "soft_turns": 7,
+        "min_episode_turns": 4,
+        "min_remaining_calls": 3,
+        "min_remaining_seconds": 15,
+        "max_context_bytes": 262144
+      },
+      "target": {
+        "enabled": true,
+        "min_general_restarts": 2,
+        "max_calls": 1,
+        "max_cases_per_task": 1,
+        "task_seconds": 1,
+        "max_episode_turns": 8
+      }
+    },
+    "agc034_a": {
+      "first_response": {
+        "finish_reason": "length",
+        "native_tool": false,
+        "output_tokens": 1800
+      },
+      "calls": 4,
+      "tools": [
+        {
+          "call_id": 2,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 6,
+          "domain_rejections": 4
+        },
+        {
+          "call_id": 3,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 4,
+          "domain_rejections": 6
+        },
+        {
+          "call_id": 4,
+          "tool": "run_generator",
+          "status": "ok",
+          "tested": 2,
+          "domain_rejections": 6
+        }
+      ],
+      "stop": "case_budget",
+      "outcomes": {
+        "semantic_match": 12,
+        "invalid_input": 16
+      },
+      "request_cap": 4,
+      "output_cap": 1800,
+      "case_cap": 12,
+      "restart": {
+        "enabled": true,
+        "hard_turns": 3,
+        "soft_turns": 7,
+        "min_episode_turns": 4,
+        "min_remaining_calls": 3,
+        "min_remaining_seconds": 15,
+        "max_context_bytes": 262144
+      },
+      "target": {
+        "enabled": true,
+        "min_general_restarts": 2,
+        "max_calls": 1,
+        "max_cases_per_task": 1,
+        "task_seconds": 1,
+        "max_episode_turns": 8
+      }
+    }
+  },
+  "direct_formats": {
+    "fenced_json": 5,
+    "other": 1,
+    "strict": 6
+  },
+  "direct_first_sample": 11,
+  "exhaustive_small_domain": {
+    "task": "abc127_e",
+    "eligible": 436,
+    "outcomes": {
+      "semantic_match": 436
+    },
+    "domain": "All positive N,M, 2 <= K <= N*M <= 16, one canonical whitespace representation per triple",
+    "accounting": "Post-search independent audit, excluded from all arms and Oracle HSR",
+    "llm_calls": 0
+  }
+}
