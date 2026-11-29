@@ -234,7 +234,7 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(entry["checker_sha256"],key)
         base=self.memory.restart_messages(state=self.state,trigger=self.trigger)
         self.assertEqual(json.loads(base[1]["content"])["task_checker"]["source"],code)
-        self.assertTrue(json.loads(base[1]["content"])["task_checker"]["frozen"])
+        self.assertFalse(json.loads(base[1]["content"])["task_checker"]["frozen"])
         self.memory.max_context_bytes=100
         with self.assertRaisesRegex(HandoffContextError,"context_budget"):
             self.memory.restart_messages(state=self.state,trigger=self.trigger)
@@ -252,7 +252,7 @@ class HandoffTests(unittest.TestCase):
                                           "result":{"status":"ok","tested":1,"returned":31}})
             self.close(reply([hypothesis(n)]),n,n,(n+1)//2)
         detailed=self.memory.restart_messages(state=self.state,trigger=self.trigger)
-        self.memory.max_context_bytes=wire_size(detailed)-1
+        self.memory.max_context_bytes=wire_size(detailed)-1200
         small=self.memory.restart_messages(state=self.state,trigger=self.trigger)
         memory=json.loads(small[1]["content"])["episode_memory"]
         self.assertEqual(memory["view"],"compact")

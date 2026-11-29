@@ -1,0 +1,6 @@
+{
+  "restart": {"max_context_bytes": 786432},
+  "target_search": {"enabled": true, "min_general_restarts": 2, "max_calls": 600,
+                    "max_cases_per_task": 5000, "task_seconds": 7200, "max_episode_turns": 8},
+  "model": {"max_tokens": 8192, "timeout_seconds": 240}
+}

@@ -13,7 +13,7 @@ from .runtime.trace import environment_secrets, sanitize
 
 
 PROMPTS = Path(__file__).with_name("prompts")
-MAX_CONTEXT_BYTES = 262144
+MAX_CONTEXT_BYTES = 640 * 1024
 
 
 class HandoffContextError(ValueError):
@@ -204,6 +204,10 @@ def facts_for_action(cases):
             if result.get("candidate_id"):
                 candidates[alias].append(result["candidate_id"])
     facts["cases"]=ranges(case_ids)
+    failures = [c for c in cases if c.get("reference_issue")]
+    if failures:
+        facts["reference_failure_example"] = {"case_id": failures[0]["id"],
+                                             "reference": failures[0].get("reference", {})}
     if cases:
         facts["input_bytes_range"]=interval([c["stdin"]["bytes"] for c in cases])
     for alias, results in per_target.items():
@@ -215,6 +219,85 @@ def facts_for_action(cases):
     return facts
 
 
+def failure_sample(sample):
+    example = {k:v for k,v in sample.items() if k in ("case_id", "reason", "execution_status", "returncode")}
+    for key in ("stdin", "stderr", "stdout"):
+        preview = sample.get(key)
+        if isinstance(preview, dict) and {"bytes", "text", "truncated"} <= preview.keys():
+            example[key] = bounded_preview(preview, 96)
+    return example
+
+
+def digest_episode(entry):
+    """Aggregate detailed historical results; preserve ID ranges and measurement extrema."""
+    counts, coverage, failures = Counter(), Counter(), Counter()
+    sample = None
+    evidence = defaultdict(lambda: {"cases": [], "candidates": [], "statuses": Counter(), "measurements": {}})
+    for row in entry["facts"]:
+        for action in row["actions"]:
+            repeats = len(row.get("calls", [None]))
+            counts[action["status"]] += repeats
+            for key in ("new_unique_inputs", "reference_successes", "executed_target_pairs"):
+                if key in action:
+                    coverage[key] += action[key] * repeats
+            for key, value in action.get("reference_failures", {}).items():
+                failures[key] += value * repeats
+            if sample is None and action.get("reference_failure_example"):
+                record = action["reference_failure_example"]
+                sample = failure_sample({**record.get("reference", {}), **record})
+            for alias, outcome in action.get("outcomes", {}).items():
+                item = evidence[alias]
+                item["cases"].extend(action.get("cases", []))
+                item["candidates"].extend(outcome.get("candidates", []))
+                item["statuses"].update(outcome.get("statuses", {}))
+                for key, value in {**outcome, "input_bytes_range": action.get("input_bytes_range")}.items():
+                    if key.endswith("_range") and isinstance(value, list) and len(value) == 2:
+                        old = item["measurements"].get(key, value)
+                        item["measurements"][key] = [min(old[0], value[0]), max(old[1], value[1])]
+            for check in action.get("checks", []):
+                item = evidence[check.get("target") or "shared"]
+                if check.get("candidate_id"):
+                    item["candidates"].append(check["candidate_id"])
+                item["statuses"][check.get("status", "unknown")] += 1
+    for item in evidence.values():
+        for key in ("cases", "candidates"):
+            item[key] = list(dict.fromkeys(item[key]))
+    return {k: v for k, v in entry.items() if k not in ("facts", "state_at_close", "trigger")} | {
+        "reason": entry.get("trigger", {}).get("reason"), "action_statuses": counts, "evidence": dict(evidence),
+        "coverage": coverage, "reference_failures": failures, "reference_failure_example": sample}
+
+
+def deduplicate_notes(memory):
+    """Keep each identical interpretation or hypothesis once, with an episode backreference."""
+    seen = {}
+    def distinct(value, episode):
+        key = content(value)
+        if key in seen:
+            return {"see_episode": seen[key]} if len(key) > 24 else value
+        seen[key] = episode
+        return value
+
+    for entry in memory["episodes"]:
+        number = entry["episode"]
+        note = entry.get("model_interpretation")
+        if isinstance(note, dict) and isinstance(note.get("hypotheses"), list):
+            note = {**note, "hypotheses": [distinct(h, number) for h in note["hypotheses"]]}
+        if note:
+            entry["model_interpretation"] = distinct(note, number)
+        entry["visible_fallback_notes"] = [distinct(n, number) for n in entry.get("visible_fallback_notes", [])]
+    return memory
+
+
+def digest_memory(memory):
+    if memory.get("view") == "digest":
+        return memory
+    return deduplicate_notes({**memory, "view": "digest",
+        "detail_policy": "Per-episode outcomes and measurement ranges. Exact records remain in each handoff.json.",
+        "episodes": [digest_episode(e) for e in memory["episodes"]],
+        "generator_sources": [{k:v for k,v in g.items() if k != "source"}
+                              for g in memory.get("generator_sources", [])]})
+
+
 class EpisodeMemory:
     def __init__(self, engine, *, max_context_bytes=MAX_CONTEXT_BYTES):
         self.tools=engine
@@ -223,7 +306,7 @@ class EpisodeMemory:
         self.entries=[]
         self._prepared=None
 
-    def _checker(self):
+    def checker(self):
         engine=getattr(self.tools,"engine",None)
         digest=getattr(engine,"checker_sha256",None)
         if digest is None:
@@ -233,7 +316,7 @@ class EpisodeMemory:
         src=(self.files.root/"checker"/digest/"source.py").read_bytes()
         if sha256(src).hexdigest()!=digest:
             raise HandoffContextError("task_checker_integrity_mismatch")
-        return {"ready":engine.checker_ready,"frozen":any(r["status"]=="verified" for r in engine.solutions.values()),
+        return {"ready":engine.checker_ready,"frozen":False,
                 "sha256":digest,"source":src.decode("utf-8")}
 
     def _verified_sample(self, candidate, item, tool_artifact):
@@ -307,7 +390,8 @@ class EpisodeMemory:
                 except (ValueError,TypeError,RecursionError):parsed=None
                 args=parsed if isinstance(parsed,dict) else {}
                 a={"tool":record["name"],"ref":relative,"status":result["status"], **facts_for_action(cases[relative])}
-                for field in ("tested","duplicates","reference_issues","requested","returned","known_inputs_skipped","repeat_of_call"):
+                for field in ("tested","duplicates","reference_issues","requested","returned","known_inputs_skipped","repeat_of_call",
+                              "new_unique_inputs","reused_for_new_pairs","reference_successes","executed_target_pairs","reference_failures"):
                     if field in result:a[field]=result[field]
                 if "error" in result:a["error"]=excerpt(str(result["error"]),512)
                 if a["tool"]=="run_generator":
@@ -427,7 +511,7 @@ class EpisodeMemory:
             programs.update(episode["generators"])
         programs.update(dict(active_programs))
         limit=600 if compact else 2400
-        return {"view":"compact" if compact else "detailed",
+        view = {"view":"compact" if compact else "detailed",
                 "detail_policy":("Evidence about the focused alias and shared or uncertain notes are shown. "
                                  "Exact copies of other submissions in notes and evidence are omitted. "
                                  "Full records remain in the task journal." if focus else
@@ -437,6 +521,8 @@ class EpisodeMemory:
                                  if compact else "Long generator sources and visible comments may be excerpted with byte counts."),
                 "episodes":[self._journal_view(e,compact,focus) for e in self.entries],
                 "generator_sources":[dict(p,source=excerpt(p["source"],limit)) for p in programs.values()]}
+
+        return digest_memory(view) if compact == "digest" else view
 
     def _payload(self, focus, **records):
         context = self.tools.context
@@ -465,14 +551,20 @@ class EpisodeMemory:
         rows,programs,comments=self._episode(episode_id,transcript,first_call,last_call)
         system=(PROMPTS/"episode-summary.prompt.md").read_text()
         last_bytes=0
-        for compact in (False,True):
-            memory=self._memory(compact,programs,focus)
+        for mode in ("full", "unique", "compact", "digest"):
+            compact = mode in ("compact", "digest")
+            memory=self._memory("digest" if mode == "digest" else compact,programs,focus)
+            if mode == "unique":
+                memory = deduplicate_notes(memory)
+                memory["view"] = "deduplicated"
             current=self._journal_view({"episode_id":episode_id,"first_search_call":first_call,"last_search_call":last_call,
                     "trigger":trigger,"checker_sha256":None,"fallback":False,"fallback_reason":None,
                     "facts":rows,"model_interpretation":None},compact,focus)
+            if mode == "digest":
+                current = digest_episode(current)
             notes=comments
             if compact and len(comments)>4:notes=comments[:2]+comments[-2:]
-            payload=self._payload(focus, state=state, task_checker=self._checker(), episode_memory=memory,
+            payload=self._payload(focus, state=state, task_checker=self.checker(), episode_memory=memory,
                     completed_episode=current, visible_assistant_comments=notes,
                     omitted_visible_comments=len(comments)-len(notes))
             messages=[{"role":"system","content":system},{"role":"user","content":content(clean(payload))}]
@@ -491,7 +583,7 @@ class EpisodeMemory:
                 interpretation = parse_interpretation(reply)
             except (ValueError,RecursionError,UnicodeError) as exc:
                 why=str(exc)
-        checker=self._checker()
+        checker=self.checker()
         entry=clean({"episode_id":episode_id,"first_search_call":first_call,"last_search_call":last_call,
                      "summary_call":summary_call,"trigger":trigger,"state_at_close":state,"checker_sha256":checker["sha256"],
                      "facts":rows,"generators":programs,"model_interpretation":interpretation,
@@ -508,15 +600,20 @@ class EpisodeMemory:
         return entry
 
     def restart_messages(self, *, state, trigger, focus=None):
-        if not self.entries:raise ValueError("cannot restart without a closed episode")
+        # A zero-call base allowance starts directly with the first focused episode.
         instructions=(PROMPTS/"episode-restart.prompt.md").read_text().strip()
         if focus:
             instructions = (PROMPTS/"target-search.prompt.md").read_text().strip()
         required=0
-        for compact in (False,True):
+        for mode in ("full", "unique", "compact", "digest"):
+            compact = mode in ("compact", "digest")
+            memory = self._memory("digest" if mode == "digest" else compact, focus=focus)
+            if mode == "unique":
+                memory = deduplicate_notes(memory)
+                memory["view"] = "deduplicated"
             payload=self._payload(focus, restart={"episode_id":len(self.entries)+1,"reason":trigger},
-                    task_checker={**self._checker(),"as_of_episode_start":len(self.entries)+1},
-                    episode_memory=self._memory(compact, focus=focus))
+                    task_checker={**self.checker(),"as_of_episode_start":len(self.entries)+1},
+                    episode_memory=memory)
             messages=initial_messages(clean(payload),state)
             messages[0]={**messages[0],"content":messages[0]["content"].rstrip()+"\n\n"+instructions}
             required=wire_size(messages)

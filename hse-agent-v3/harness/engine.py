@@ -3,12 +3,13 @@ from collections import Counter
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
+import json
 import re
 from itertools import islice, zip_longest
 import time
 
-from harness.runtime.sandbox import Docker, Failure, remaining
-from .coverage import resources, summarize
+from harness.runtime.sandbox import Docker, Execution, Failure, remaining
+from .coverage import resources, summarize, update_peaks
 from .execution import classify, perform, prepare, usable
 
 
@@ -43,11 +44,14 @@ class ExperimentEngine:
         self.image_id = None
         self.by_digest = {}
         self.cases = {}
+        self.resource_peaks = {}
         self.candidates = {}
         self.attempts = Counter()
         self.checked = set()
         self.checker_sha256 = None
         self.checker_ready = False
+        self.checker_review = {}
+        self.review_finals = {}
         self.output_comparison = config.get("output_comparison", "tokens")
         self.counts = Counter()
         self.call_origin = None
@@ -130,7 +134,10 @@ class ExperimentEngine:
         visible = list(dict.fromkeys([*selected, *opened]))[:PREVIEW_TARGETS]
         return {"open_targets": visible, "open_target_count": len(opened),
                 "verified_targets": verified[:PREVIEW_TARGETS], "verified_target_count": len(verified),
-                "checker_ready": self.checker_ready, "remaining_cases": self.remaining_cases,
+                "checker_ready": self.checker_ready, "checker_sha256": self.checker_sha256,
+                **({"checker_review": self.checker_review} if self.checker_review else {}),
+                "resource_peaks": {t: self.resource_peaks[t] for t in visible if t in self.resource_peaks},
+                "remaining_cases": self.remaining_cases,
                 "remaining_task_seconds": (None if self.deadline == float("inf") else
                                            max(0, round(self.deadline - time.monotonic(), 2))),
                 "pending_count": sum(map(len, pending.values())), "pending_by_target": selected,
@@ -138,7 +145,7 @@ class ExperimentEngine:
 
     @property
     def complete(self):
-        return not self.open_targets or (self.remaining_cases <= 0 and not self.pending())
+        return not self.checker_review and (not self.open_targets or (self.remaining_cases <= 0 and not self.pending()))
 
     @property
     def stop_reason(self):
@@ -174,7 +181,7 @@ class ExperimentEngine:
                 "pairs_with_verification_attempt": sum(r["verification_attempts"] > 0 for r in rows.values()),
                 "pending_count": sum(map(len, pending.values())),
                 "checker_sha256": self.checker_sha256, "checker_ready": self.checker_ready,
-                "helper_executions": self.counts["helper_executions"], "counts": dict(self.counts),
+                "checker_review": self.checker_review, "helper_executions": self.counts["helper_executions"], "counts": dict(self.counts),
                 "milestones": self.milestones}
 
     def _box(self, stack, directory):
@@ -223,6 +230,8 @@ class ExperimentEngine:
         candidate = {"candidate_id": candidate_id, "case_id": info["id"], "target": target,
                      "status": status, "failure_type": failure_type, "artifact": info["artifact"],
                      "sha256": info["sha256"], "call_origin": info["call_origin"]}
+        if self.call_origin and (info["call_origin"] or {}).get("tool_artifact") != self.call_origin.get("tool_artifact"):
+            candidate["discovery_origin"] = self.call_origin
         self.files.json(f"candidates/{candidate_id}.json", candidate)
         self.candidates[candidate_id] = candidate
         self.solutions[target]["raw_candidates"] += 1
@@ -230,23 +239,36 @@ class ExperimentEngine:
         return candidate_id
 
     def _test(self, data, digest, origin):
-        case = f"case-{len(self.cases) + 1:04}"
+        known = self.by_digest.get(digest)
+        case = known or f"case-{len(self.cases) + 1:04}"
         base = Path("observations") / case
-        info = {"id": case, "artifact": str(base / "input.txt"), "sha256": digest,
-                "call_origin": origin, "size": len(data)}
-        self.files.bytes(info["artifact"], data)
-        self.files.json(base / "origin.json", info)
-        self.by_digest[digest] = case
-        obs = {"id": case, "stdin": preview(data), "outcomes": {}, "reference_issue": False}
-        self.cases[case] = obs
-        ref = self._run(self._search_box(None), None, data, base / "reference", "search")
-        obs["reference"] = execution_preview(ref)
+        if known:
+            # Pair coverage can be missing when a previously closed target reopens.
+            info = json.loads((self.files.root / base / "origin.json").read_bytes())
+            old = self.cases[case]
+            refdir = self.files.root / base / "reference"
+            meta = json.loads((refdir / "execution.json").read_bytes())
+            ref = Execution(meta["status"], (refdir / "stdout.txt").read_bytes(), (refdir / "stderr.txt").read_bytes(), meta)
+            if sha256(ref.stdout).hexdigest() != meta["streams"]["stdout"]["sha256"]:
+                raise Failure("infrastructure_error", "saved reference output hash mismatch")
+            obs = {**old, "outcomes": {}}
+        else:
+            info = {"id": case, "artifact": str(base / "input.txt"), "sha256": digest,
+                    "call_origin": origin, "size": len(data)}
+            self.files.bytes(info["artifact"], data)
+            self.files.json(base / "origin.json", info)
+            self.by_digest[digest] = case
+            obs = {"id": case, "stdin": preview(data), "outcomes": {}, "reference_issue": False,
+                   "generator_index": (origin or {}).get("generator_index")}
+            self.cases[case] = obs
+            ref = self._run(self._search_box(None), None, data, base / "reference", "search")
+            obs["reference"] = execution_preview(ref)
         if ref.status != "success" or not usable(ref):
             obs["reference_issue"] = True
             self.counts["reference_issues"] += 1
         else:
             for target, row in self.solutions.items():
-                if row["status"] != "open":
+                if row["status"] != "open" or self.aliases[target] in self.cases[case]["outcomes"]:
                     continue
                 try:
                     box = self._search_box(target)
@@ -273,8 +295,13 @@ class ExperimentEngine:
                     self.counts["inconclusive_observations"] += 1
                 self.files.json(base / target / "comparison.json", decision)
                 obs["outcomes"][self.aliases[target]] = decision
-        self.files.json(base / "comparison.json", obs)
-        self.trace.event("case_completed", info, obs)
+        if known:
+            self.cases[case]["outcomes"].update(obs["outcomes"])
+            self.trace.event("additional_case_pairs", {"case_id": case, "call_origin": origin}, obs["outcomes"])
+        update_peaks(self.resource_peaks, obs, self.task.limits)
+        self.files.json(base / "comparison.json", self.cases[case])
+        if not known:
+            self.trace.event("case_completed", info, obs)
         return obs
 
     def test_inputs(self, inputs, *, detailed=False):
@@ -282,6 +309,7 @@ class ExperimentEngine:
             return self.summary("case_budget_exhausted")
         observations = []
         duplicates = 0
+        reused = {}
         errors = []
         last = None
         for index, stdin in enumerate(inputs):
@@ -295,6 +323,12 @@ class ExperimentEngine:
                 continue
             digest = sha256(data).hexdigest()
             if digest in self.by_digest:
+                previous = self.cases[self.by_digest[digest]]
+                if not previous["reference_issue"] and any(alias not in previous["outcomes"] for alias in self.open_targets):
+                    last = self._test(data, digest, self.call_origin)
+                    observations.append(last)
+                    reused[last["id"]] = list(last["outcomes"])
+                    continue
                 duplicates += 1
                 self.counts["duplicates"] += 1
                 self.counts["known_inputs_skipped"] += 1
@@ -315,11 +349,17 @@ class ExperimentEngine:
                 return result
             if self.remaining_cases <= 0:
                 return self.summary("case_budget_exhausted")
-        stats = summarize(observations)
-        result = self.summary(tested=len(observations), duplicates=duplicates, known_inputs_skipped=duplicates,
+        stats = summarize(observations, PREVIEW_TARGETS)
+        status = "reference_failures_only" if observations and not stats["reference_successes"] else "ok"
+        result = self.summary(status, tested=len(observations), generated_inputs=len(inputs),
+                              new_unique_inputs=len(observations) - len(reused), reused_for_new_pairs=len(reused),
+                              **({"reused_case_pairs": reused} if reused else {}),
+                              duplicates=duplicates, known_inputs_skipped=duplicates,
                               reference_issues=sum(obs["reference_issue"] for obs in observations),
-                              **{k: dict(list(v.items())[:PREVIEW_TARGETS]) for k, v in stats.items()},
+                              **stats,
                               previews_truncated=len(self.aliases) > PREVIEW_TARGETS)
+        if stats["reference_failures"] and stats["reference_successes"] < len(observations) / 2:
+            result["guidance"] = "Check input grammar, counts, lines and constraints against a small control before scaling."
         if errors:
             self.counts["argument_errors"] += 1
             result.update(status="invalid_request", error=errors[0], rejected_inputs=len(errors))
@@ -356,7 +396,7 @@ class ExperimentEngine:
                 return checker(entry, *args)
             except ValueError:
                 # Distinguish a broken checker invocation from a valid uncertain verdict.
-                report["checker_error"] = entry
+                report.update(checker_error=entry, reason="checker_error")
                 raise
 
         repeats = self.config["verification"]["repetitions"]
@@ -368,6 +408,7 @@ class ExperimentEngine:
             valid = check("validate_input", stdin)
             if valid is not True:
                 report["status"] = "invalid_input" if valid is False else "inconclusive"
+                report["reason"] = "invalid_input" if valid is False else "unknown_input"
                 report["diagnostic"] = "validate_input returned " + repr(valid)[:100]
                 return report
             with ExitStack() as stack:
@@ -380,6 +421,7 @@ class ExperimentEngine:
                     self.files.bytes(dest / "input.txt", data)
                     ref = self._run(box, None, data, dest / "reference", "verification")
                     if ref.status != "success" or not usable(ref):
+                        report["reason"] = "reference_failure" if ref.status != "success" else "incomplete_reference"
                         report["diagnostic"] = "fresh reference failed or produced incomplete output"
                         break
                     sub = self._run(box, target, data, dest / "submission", "verification")
@@ -387,14 +429,18 @@ class ExperimentEngine:
                         self.counts["verification_pairs"] += 1
                     observed, kind = classify(ref, sub, self.output_comparison)
                     decision = kind or observed
-                    if kind == expected == "wrong_answer":
+                    if not usable(sub):
+                        report["reason"] = "incomplete_or_unexecuted_submission"
+                    if kind == expected:
                         ref_text = ref.stdout.decode("utf-8")
                         if check("compare_outputs", stdin, ref_text, ref_text) != "match":
                             decision = "inconclusive"
-                            report["diagnostic"] = "comparator rejected reference self-comparison"
-                        else:
+                            report.update(reason="self_comparison_failed", diagnostic="comparator rejected reference self-comparison")
+                        elif expected == "wrong_answer":
                             verdict = check("compare_outputs", stdin, ref_text, sub.stdout.decode("utf-8"))
                             decision = {"wrong_answer": "wrong_answer", "match": "semantic_match"}.get(verdict, "inconclusive")
+                            if decision == "inconclusive":
+                                report["reason"] = "ambiguous_output"
                     report["observed"].append(decision)
                     self.files.json(dest / "comparison.json", {"status": decision})
                     if decision != expected:
@@ -410,7 +456,7 @@ class ExperimentEngine:
             report["diagnostic"] = str(exc)
         return report
 
-    def verify_one(self, candidate_id, checker, checker_sha256, checker_path, *, group):
+    def verify_one(self, candidate_id, checker, checker_sha256, checker_path, *, group, stage=False):
         if candidate_id not in self.candidates:
             raise ValueError("unknown candidate_id")
         candidate = self.candidates[candidate_id]
@@ -428,18 +474,41 @@ class ExperimentEngine:
         self.solutions[target]["verification_attempts"] += 1
         self.counts["candidate_checks"] += 1
         report = self.replay(data, target, candidate["failure_type"], checker, directory)
-        self.checked.add((candidate_id, checker_sha256))
         manifest.update(report)
         self.files.json(summary, manifest)
-        solution = self.solutions[target]
-        if report["verified"] and solution["status"] != "verified":
-            artifact = f"solutions/{target}/final_counterexample.in"
-            self.files.bytes(artifact, data)
-            solution.update(status="verified", artifact=artifact, failure_type=candidate["failure_type"],
-                            evidence_status=VERIFIED, candidate_id=candidate_id, case_id=candidate["case_id"],
-                            verification=summary, stop_reason="confirmed_in_fresh_sandbox")
-            self.files.json(f"solutions/{target}/result.json", solution)
-            self._milestone("first_verification")
+        row = {**report, "candidate_id": candidate_id, "target": self.aliases[target], "verification": summary}
         self.trace.event("verification_completed", {"candidate_id": candidate_id}, report)
-        self.files.json("progress.json", self.report())
-        return {**report, "candidate_id": candidate_id, "target": self.aliases[target]}
+        if not stage:
+            self.apply_verification(row, checker_sha256)
+            self.files.json("progress.json", self.report())
+        return row
+
+    def apply_verification(self, row, checker_hash):
+        candidate_id = row["candidate_id"]
+        self.checked.add((candidate_id, checker_hash))
+        if not row["verified"]:
+            return
+        candidate = self.candidates[candidate_id]
+        target = candidate["target"]
+        artifact = f"solutions/{target}/final_counterexample.in"
+        # Copy the exact bytes already hashed and replayed in this specific attempt.
+        self.files.bytes(artifact, (self.files.root / Path(row["verification"]).parent / "input.in").read_bytes())
+        solution = self.solutions[target]
+        solution.pop("reopen_reason", None)
+        solution.update(status="verified", artifact=artifact, failure_type=candidate["failure_type"],
+                        evidence_status=VERIFIED, candidate_id=candidate_id, case_id=candidate["case_id"],
+                        checker_sha256=checker_hash, verification=row["verification"], stop_reason="confirmed_in_fresh_sandbox")
+        self.files.json(f"solutions/{target}/result.json", solution)
+        self._milestone("first_verification")
+
+    def reopen(self, target, reason):
+        row = self.solutions[target]
+        artifact = row.get("artifact")
+        for key in ("artifact", "failure_type", "evidence_status", "candidate_id", "case_id", "verification",
+                    "checker_sha256", "stop_reason"):
+            row.pop(key, None)
+        row.update(status="open", reopen_reason=reason)
+        self.files.json(f"solutions/{target}/result.json", row)
+        if artifact:
+            # Each attempt retains an immutable input.in, including superseded finals.
+            (self.files.root / artifact).unlink(missing_ok=True)

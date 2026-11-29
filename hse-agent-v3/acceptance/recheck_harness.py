@@ -144,8 +144,19 @@ def witness(folder, sid, row, repetitions):
     ensure(re.fullmatch(r"verification/groups/group-[0-9]+\.json", saved["group"]), "invalid group path")
     group = record(folder, saved["group"])
     check_call = model_call(folder, saved["origin"], {"verify_candidates"})
+    previously_selected = group.get("replay_from", {}).get(candidate_id)
+    if previously_selected:
+        ensure(re.fullmatch(rf"verification/{candidate_id}/attempt-[0-9]+/summary.json", previously_selected) and
+               previously_selected != summary, "previous verification path mismatch")
+        previous = record(folder, previously_selected)
+        ensure(previous["verified"] and previous["candidate_id"] == candidate_id and previous["target"] == sid and
+               previous["checker_sha256"] == group["active_checker_before"] and
+               group.get("revision_status") == "activated" and group.get("revision_reason") and
+               group["revision_reason"] == check_call.get("revision_reason", "").strip() and
+               group["staged_replays"][sid]["verification"] == summary,
+               "checker revision replay provenance mismatch")
     ensure(group["origin"] == saved["origin"] and checker_hash == group["checker_sha256"] and
-           candidate_id in group["candidate_ids"] and
+           (candidate_id in group["candidate_ids"] or previously_selected) and
            group["candidate_ids"] == check_call.get("candidate_ids", group["candidate_ids"]), "verification group mismatch")
     if "python_code" in check_call:
         ensure(check_call["python_code"].encode() == source, "group checker mismatch")

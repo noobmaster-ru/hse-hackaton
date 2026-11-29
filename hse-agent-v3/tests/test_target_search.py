@@ -10,6 +10,9 @@ from unittest.mock import patch
 from harness import batch
 from harness.agent import run_agent
 from harness.handoff import EpisodeMemory, HandoffContextError
+from harness.history import wire_size
+from harness.runtime.sandbox import Deadline
+from harness.runtime.requests import RequestTimeout
 from harness.profile import PROMPT
 from harness.runtime.config import ROOT, configuration
 from harness.runtime.openrouter import ProviderError, Reply
@@ -185,14 +188,115 @@ class TargetEpisodes(unittest.TestCase):
         self.assertEqual(stats["stop_reason"], "wall_budget")
         self.assertEqual(stats["target_search"]["target_cases"], 0)
 
-    def test_model_finish_continues_without_faking_stagnation(self):
+    def test_model_finish_enters_reserved_phase_without_faking_stagnation(self):
         def finish(data,n):
             return Reply("All finished.",{},finish_reason="stop") if n < 3 else "aa\n"
         stats = self.run_script(finish)
-        self.assertEqual(stats["llm_calls"], 2)
+        diag = stats["target_search"]
+        self.assertEqual((diag["base_calls"], diag["target_calls"]), (1, 16))
+        self.assertEqual(diag["transition"]["reason"], "model_finished")
         self.assertEqual(stats["finish_reminders"], 0)
-        self.assertEqual(stats["target_search"]["status"], "general_restart_threshold_not_reached")
+        self.assertEqual(diag["status"], "entered")
         self.assertEqual(stats["target_search"]["general_restarts"], 0)
+
+
+    def test_call_cap_before_stagnation_and_compile_error_exclusion(self):
+        self.core.solutions["p-good"]["status"] = "error"
+        provider = Script(lambda data,n: "aa\n", "Boundary values matched")
+        stats = run_agent(self.tools, provider=provider, max_calls=1,
+                          model_config={"request_interval_seconds": 0},
+                          target_config={**TARGET,"max_calls":4}, restart_config=RESTART)
+        diag = stats["target_search"]
+        self.assertEqual(diag["transition"]["reason"], "llm_call_budget")
+        self.assertEqual((diag["base_calls"],diag["target_calls"]), (1,4))
+        self.assertEqual(set(diag["focus_history"]), {"variant-1"})
+
+    def test_wall_cap_and_heavy_first_focus_get_distinct_time_slices(self):
+        def work(data,n):
+            if "focused_target" not in data:
+                self.clock.sleep(101)
+            elif data["focused_target"] == "variant-1":
+                self.clock.sleep(32)
+            return "aa\n"
+        stats = self.run_script(work)
+        diag = stats["target_search"]
+        self.assertEqual(diag["transition"]["reason"], "wall_budget")
+        self.assertEqual(diag["focus_history"][:2], ["variant-1","variant-2"])
+        # The loop refused the first two stale calls; only a target with time ran the case.
+        self.assertGreater(diag["target_cases"], 0)
+        expired = json.loads((self.root / "agent/calls/001/tool-01.json").read_text())
+        self.assertEqual(expired["result"]["reason"], "wall_budget")
+
+    def test_http_request_interrupted_by_base_clock_unlocks_target_reserve(self):
+        def work(data,n):
+            if "focused_target" not in data:
+                self.clock.sleep(101)
+                raise RequestTimeout("base timer expired")
+            return "aa\n"
+        stats = self.run_script(work)
+        self.assertEqual(stats["target_search"]["transition"]["reason"],"wall_budget")
+        self.assertEqual(stats["provider_failure_counts"],{"request_timeout":1})
+        self.assertEqual(stats["target_search"]["base_calls"],1)
+
+    def test_sandbox_deadline_unlocks_reserved_search(self):
+        dispatch = self.tools.dispatch
+        def expire_once(name,args):
+            if self.tools.call_origin["search_mode"] == "general":
+                raise Deadline()
+            return dispatch(name,args)
+        with patch.object(self.tools,"dispatch",side_effect=expire_once):
+            stats=self.run_script(lambda data,n:"aa\n")
+        self.assertEqual(stats["target_search"]["transition"]["reason"],"wall_budget")
+        self.assertIn("variant-2",stats["target_search"]["focus_history"])
+        saved = json.loads((self.root / "agent/episodes/001/messages.json").read_text())
+        self.assertEqual(json.loads(saved[-1]["content"])["reason"], "wall_budget")
+
+    def test_zero_base_calls_enters_focus_without_summary_or_phantom_general_request(self):
+        provider = Script(lambda data,n:"aa\n", "Check the endpoint")
+        stats = run_agent(self.tools, provider=provider, max_calls=0, restart_config=RESTART,
+                          target_config={**TARGET,"max_calls":2},model_config={"request_interval_seconds":0})
+        self.assertEqual((stats["target_search"]["base_calls"],stats["target_search"]["target_calls"]),(0,2))
+        self.assertEqual([json.loads(r["messages"][1]["content"])["focused_target"] for r in provider.requests],
+                         ["variant-1","variant-2"])
+
+    def test_case_boundary_with_pending_and_context_recovery_for_summary_and_focus(self):
+        self.core.max_cases = 1
+        rejected = {}
+        def work(data,n):
+            if data.get("focused_target") and data["state"]["pending_count"]:
+                return answer(call("verify","verify_candidates",{"python_code":CHECKER}))
+            return "ab\n"
+        provider = Script(work,"Mixed words produced two different outputs")
+        normal = provider.complete
+        def reject_once(request):
+            data = json.loads(request["messages"][1]["content"])
+            kind = "summary" if not request.get("tools") else "focused" if data.get("focused_target") else None
+            if kind and kind not in rejected:
+                rejected[kind] = len(provider.requests)
+                provider.requests.append(request)
+                raise ProviderError("too large", http_status=413)
+            return normal(request)
+        provider.complete = reject_once
+        stats = run_agent(self.tools,provider=provider,max_calls=20,model_config={"request_interval_seconds":0},
+                          restart_config=RESTART,target_config=TARGET)
+        self.assertEqual(stats["target_search"]["transition"]["reason"],"case_budget")
+        self.assertEqual(stats["context_recoveries"],2)
+        self.assertEqual(set(rejected),{"summary","focused"})
+        for n in rejected.values():
+            previous, smaller = provider.requests[n:n+2]
+            self.assertLess(wire_size(smaller), wire_size(previous))
+            for field in ("statement","submissions","reference"):
+                self.assertEqual(json.loads(smaller["messages"][1]["content"])[field],
+                                 json.loads(previous["messages"][1]["content"])[field])
+        first = rejected["focused"] + 1
+        self.assertEqual(provider.requests[first]["tool_choice"]["function"]["name"], "verify_candidates")
+
+    def test_api_quota_does_not_activate_reserve(self):
+        def unavailable(data, n):
+            raise ProviderError("quota exhausted", http_status=402)
+        stats = self.run_script(unavailable)
+        self.assertEqual(stats["stop_reason"],"insufficient_quota")
+        self.assertIsNone(stats["target_search"]["transition"])
 
 
 class TargetBatch(unittest.TestCase):

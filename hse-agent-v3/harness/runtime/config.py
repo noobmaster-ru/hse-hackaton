@@ -48,6 +48,8 @@ def configuration(path, *, harness=False, llm=None):
         if not harness or llm not in LLM_PROFILES:
             raise ValueError("unknown harness LLM profile")
         model["provider"], model["model"] = LLM_PROFILES[llm]
+    if model["max_tokens"] >= 262144 - 4096:
+        raise ValueError("model.max_tokens must leave room for the prompt and chat template in the 262144-token window")
     route = model["provider"], model["model"]
     if harness and route not in LLM_PROFILES.values():
         raise ValueError("unknown harness provider/model pair")

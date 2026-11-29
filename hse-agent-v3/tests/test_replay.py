@@ -13,7 +13,9 @@ from harness import batch
 from harness.agent import run_agent
 from harness.engine import ExperimentEngine
 from harness.generated import ExperimentTools
-from tests.fixtures.session import CORRECT, FixtureBox, REFERENCE, STATEMENT, SUBMISSION, scripted_provider
+from tests.fixtures.session import (CHECKER, CORRECT, GENERATOR, FixtureBox, REFERENCE, STATEMENT, SUBMISSION,
+                                    compare_outputs, scripted_provider)
+from tests.test_harness_agent import QueueProvider, answer, call
 
 
 class ReplayTests(unittest.TestCase):
@@ -58,6 +60,44 @@ class ReplayTests(unittest.TestCase):
         original = (self.evidence / "solutions/p-bad/final_counterexample.in").read_bytes()
         self.assertEqual((self.root / "reproduced/p/replays/p-bad/input.in").read_bytes(), original)
         self.assertFalse((self.root / "reproduced/p/observations").exists())
+
+    def test_revision_replay_keeps_native_provenance_with_an_independent_requested_batch(self):
+        loose = CHECKER.replace("1 <= len(word) <= 50", "1 <= len(word)")
+        self.assertNotEqual(loose, CHECKER)
+        class RevisionBox(FixtureBox):
+            def perform(self, phase, role, language, data):
+                if phase == "build" and repr(loose).encode() in data:
+                    from harness.runtime.sandbox import Execution
+                    self.programs[role] = {"validate_input": lambda stdin: bool(stdin.strip()),
+                                           "compare_outputs": compare_outputs}
+                    return Execution("success")
+                return super().perform(phase, role, language, data)
+
+        provider = QueueProvider(
+            answer(call("generate", "run_generator", {"seed": 0, "count": 1, "python_code": GENERATOR})),
+            answer(call("initial", "verify_candidates", {"python_code": loose})),
+            answer(call("revise", "verify_candidates", {"candidate_ids": ["missing"], "python_code": CHECKER,
+                                                         "revision_reason": "Enforce the 50-letter upper bound."})))
+        runs = self.root / "revision-runs"
+        with patch.object(batch, "ExperimentEngine", partial(ExperimentEngine, factory=RevisionBox)), \
+             patch.object(batch, "ExperimentTools", partial(ExperimentTools, factory=RevisionBox)), \
+             patch.object(batch, "run_agent", partial(run_agent, provider=provider)), redirect_stdout(io.StringIO()):
+            result = batch.main(["--dataset", str(self.dataset), "--config", str(self.root / "settings.json"),
+                                 "--llm", "hse-coder-next", "--max-calls", "3", "--runs-dir", str(runs)])
+        self.assertEqual(result, 0)
+        run, = runs.iterdir()
+        folder = run / "tasks/p"
+        selected = json.loads((folder / "result.json").read_bytes())["solutions"]["p-bad"]
+        attempt = json.loads((folder / selected["verification"]).read_bytes())
+        group = json.loads((folder / attempt["group"]).read_bytes())
+        self.assertEqual(group["candidate_ids"], ["missing"])
+        self.assertEqual(group["revision_status"], "activated")
+        self.assertEqual(audit(run, self.dataset, self.root / "replayed-revision", factory=RevisionBox)["status"],
+                         "reproduced")
+        prior = folder / group["replay_from"][selected["candidate_id"]]
+        prior.write_text(json.dumps({**json.loads(prior.read_bytes()), "verified": False}))
+        with self.assertRaisesRegex(ValueError, "provenance mismatch"):
+            audit(run, self.dataset, self.root / "tampered-revision", factory=RevisionBox)
 
     def test_changed_statement_sources_or_limits_refuse_replay(self):
         for i, (name, edited) in enumerate((("statement.md", STATEMENT.replace("Read", "Accept").encode()),

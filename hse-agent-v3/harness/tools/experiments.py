@@ -24,7 +24,8 @@ TOOLS = [
     }),
     function("verify_candidates", "Use only after a search has returned a pending candidate. "
              "An empty queue cannot initialize a checker. Supply the task checker on the first actual "
-             "verification, then omit its code to reuse it in fresh replays.", {
+             "verification, then omit its code to reuse it. For a specific defect, submit revised code and revision_reason.", {
+        "revision_reason": {"type": "string", "description": "For a replacement, identify the missed constraint, output rule or failed control and how the code corrects it."},
         "candidate_ids": {"type": "array", "minItems": 1, "maxItems": MAX_VERIFY_BATCH, "items": {"type": "string"},
                           "description": "Current candidate IDs to check. Omit to check a recommended batch across open targets."},
         "python_code": {"type": "string", "description":

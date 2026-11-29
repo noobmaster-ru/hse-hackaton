@@ -14,7 +14,7 @@ import time
 CONTROL = Path("/control")
 JOB = Path("/jail/work/job")
 ROLE_UID = {"reference": 61001, "submission": 61002}
-FLAGS = ["-std=gnu++17", "-O2", "-pipe", "-DONLINE_JUDGE"]
+FLAGS = ["-std=c++17", "-O2", "-pipe", "-fmax-errors=3"]
 
 
 def publish(path, data):
@@ -65,7 +65,8 @@ def child(args, uid, file_limit, pipes, stdin, gate):
         os.umask(0o077)
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)
         os.execve(args[0], args, {"PATH": "/usr/bin:/bin", "HOME": "/work/job",
-                                  "TMPDIR": "/work/job", "LANG": "C.UTF-8"})
+                                  "TMPDIR": "/work/job", "LANG": "C.UTF-8",
+                                  "PYTHONINTMAXSTRDIGITS": "0"})
     except BaseException as exc:
         os.write(pipes[2][1], type(exc).__name__.encode())
         os._exit(126)
@@ -79,17 +80,18 @@ def perform(folder, req):
     if JOB.exists():
         shutil.rmtree(JOB)
     JOB.mkdir()
-    name = "main." + lang if build else "program"
+    name = "solution." + lang if build or lang == "py" else "program"
     shutil.copyfile(folder / "source" if build else prepared, JOB / name)
     (JOB / name).chmod(0o555)
     os.chown(JOB, uid, uid)
     if build and lang == "cpp":
         args = ["/usr/bin/g++", *FLAGS, name, "-o", "program"]
     elif build:
-        args = ["/usr/bin/python3", "-IB", "-c",
-                "import py_compile; py_compile.compile('main.py', cfile='program', doraise=True)"]
+        # Check syntax without executing the contestant or replacing their script with bytecode.
+        args = ["/usr/bin/python3", "-B", "-c",
+                "import sys; compile(open(sys.argv[1], 'rb').read(), sys.argv[1], 'exec')", name]
     else:
-        args = ["/usr/bin/python3", "-IB", "program"] if lang == "py" else ["/work/job/program"]
+        args = ["/usr/bin/python3", "-B", name] if lang == "py" else ["/work/job/program"]
     pipes = [os.pipe() for _ in range(3)]
     gate = os.pipe()
     with (folder / "stdin").open("rb") as stdin:
@@ -139,7 +141,8 @@ def perform(folder, req):
         except ChildProcessError:
             break
     if build and status == 0 and not any(truncated):
-        fd = os.open(JOB / "program", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        artifact = name if lang == "py" else "program"
+        fd = os.open(JOB / artifact, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, "rb") as source:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise ValueError("invalid build output")

@@ -23,8 +23,13 @@ class TargetSearch:
             if self.first_target_reply is None:
                 self.first_target_reply = number
 
+    @property
+    def available(self):
+        return (self.enabled and self.switch is None and self.config["max_calls"] > 0
+                and self.config["task_seconds"] > 0 and self.config["max_cases_per_task"] > 0)
+
     def eligible(self, trigger, grace, tracker):
-        return (self.enabled and self.focus is None and self.config["max_calls"] > 0
+        return (self.available
                 and len(self.general_episodes) >= self.config["min_general_restarts"]
                 and trigger and trigger["reason"] in STAGNATION and not grace
                 and tracker.turns and not tracker.turns[-1]["signal_targets"])

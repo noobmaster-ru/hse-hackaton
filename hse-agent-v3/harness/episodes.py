@@ -1,7 +1,7 @@
 """Task-local, execution-based stagnation detection after complete native tool turns."""
 from collections import Counter
 from hashlib import sha256
-from itertools import islice
+from itertools import chain, islice
 import json
 
 
@@ -17,6 +17,9 @@ def action_facts(tools, name, raw, result, first_case):
     fact = {"tool": name, "status": result.get("status"), "replayed": replayed, "tested": tested,
             "duplicates": 0 if replayed else result.get("duplicates", 0), "samples": {}, "candidates": {},
             "tested_targets": [], "verification": []}
+    for key in ("new_unique_inputs", "reference_successes", "executed_target_pairs", "reference_failures"):
+        if key in result and not replayed:
+            fact[key] = result[key]
     if replayed:
         return fact
     if name == "verify_candidates":
@@ -43,7 +46,9 @@ def action_facts(tools, name, raw, result, first_case):
     targets = set()
     candidates = {}
     cases = []
-    for case in islice(engine.cases.values(), first_case, None):
+    reused = (dict(engine.cases[cid], outcomes={a: engine.cases[cid]["outcomes"][a] for a in aliases})
+              for cid, aliases in result.get("reused_case_pairs", {}).items())
+    for case in chain(islice(engine.cases.values(), first_case, None), reused):
         cases.append(case["id"])
         if case["reference_issue"]:
             continue
@@ -115,7 +120,7 @@ class ProgressTracker:
             name, status = fact["tool"], fact["status"]
             if name in SEARCH and (fact["tested"] or status in NO_INPUT):
                 search = True
-                novel |= bool(fact["tested"])
+                novel |= bool(fact.get("executed_target_pairs", fact["tested"]))
                 tested.update(fact["tested_targets"])
                 searched.update(fact["candidates"])
                 for target, kinds in fact["candidates"].items():

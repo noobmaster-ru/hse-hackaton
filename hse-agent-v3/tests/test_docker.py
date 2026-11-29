@@ -34,7 +34,7 @@ elif cmd == "memory": blob = bytearray(96 * 1024**2)
 elif cmd == "signal": os.kill(os.getpid(), 9)
 elif cmd == "overflow": print("x"*2048)
 else:
-    assert not any(Path(p).exists() for p in ["/control", "/proc", "/work/job/previous", "main.cpp"])
+    assert not any(Path(p).exists() for p in ["/control", "/proc", "/work/job/previous", "solution.cpp"])
     assert not any("KEY" in k for k in os.environ)
     Path("previous").touch()
     try: socket.socket()
@@ -60,6 +60,47 @@ else:
                     if cmd == "overflow":
                         self.assertEqual(len(result.stdout), 1024)
                         self.assertTrue(result.metrics["stdout_truncated"])
+
+    def test_organizer_command_lines_and_python_script(self):
+        probe = b'''import os, sys
+from pathlib import Path
+assert sys.version_info[:3] == (3, 12, 3)
+assert os.environ["LANG"] == "C.UTF-8" and os.environ["PYTHONINTMAXSTRDIGITS"] == "0"
+assert not sys.flags.isolated and sys.dont_write_bytecode and sys.get_int_max_str_digits() == 0
+assert __name__ == "__main__" and __spec__ is None
+assert sys.argv == ["solution.py"] and Path(__file__).name == "solution.py"
+assert Path(__file__).read_bytes().startswith(b"import os")
+if input() == "exception":
+    raise ValueError("contestant exception")
+print(len(str(int(input()))))
+'''
+        cpp = b'''#ifdef ONLINE_JUDGE
+#error unexpected contest macro
+#endif
+#if __cplusplus != 201703L || !defined(__STRICT_ANSI__)
+#error wrong standard
+#endif
+int main() {}
+'''
+        with self.box() as box:
+            self.assertEqual(box.metadata["toolchain"]["python3"], "Python 3.12.3")
+            for role in ("reference", "submission"):
+                with self.subTest(role=role):
+                    build = box.perform("build", role, "py", probe)
+                    self.assertEqual(build.status, "success", build.stderr)
+                    result = box.perform("run", role, "py", b"digits\n" + b"1" * 5000 + b"\n")
+                    self.assertEqual((result.status, result.stdout), ("success", b"5000\n"), result.stderr)
+                    self.assertEqual(result.metrics["args"], ["/usr/bin/python3", "-B", "solution.py"])
+                    self.assertGreater(result.metrics["cpu_seconds"], 0)
+                    self.assertGreater(result.metrics["peak_memory_bytes"], 0)
+                    error = box.perform("run", role, "py", b"exception\n")
+                    self.assertEqual(error.status, "runtime_error")
+                    self.assertIn(b"ValueError: contestant exception", error.stderr)
+                    build = box.perform("build", role, "cpp", cpp)
+                    self.assertEqual(build.status, "success", build.stderr)
+                    self.assertEqual(build.metrics["args"], ["/usr/bin/g++", "-std=c++17", "-O2",
+                                     "-pipe", "-fmax-errors=3", "solution.cpp", "-o", "program"])
+                    self.assertEqual(box.perform("run", role, "cpp", b"").status, "success")
 
     def test_cleanup_and_compilation(self):
         with self.assertRaises(KeyboardInterrupt):

@@ -36,16 +36,18 @@ def rate_limit_delay(retries, reset_ms):
     return delay
 
 
+class RequestTimeout(ProviderError):
+    """The local timer interrupted the provider request."""
+
+
 def timed_request(provider, payload, timeout):
     # Socket read timeouts alone do not bound a trickling HTTP response.
     def expire(*_):
-        raise TimeoutError("request deadline")
+        raise RequestTimeout(f"{provider.name} request timeout")
     previous = signal.signal(signal.SIGALRM, expire)
     signal.setitimer(signal.ITIMER_REAL, timeout)
     try:
         return provider.complete(payload)
-    except TimeoutError:
-        raise ProviderError(f"{provider.name} request timeout") from None
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)

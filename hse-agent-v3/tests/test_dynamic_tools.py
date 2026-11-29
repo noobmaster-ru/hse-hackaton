@@ -201,7 +201,7 @@ class ToolsTest(unittest.TestCase):
         self.assertEqual([item["status"] for item in result["results"]], ["unknown_candidate", "semantic_match", VERIFIED])
         self.assertTrue(result["state"]["checker_ready"])
         self.assertEqual(result["state"]["pending_count"], 1)
-        self.assertIn("fixed after confirmation", self.verify(python_code=CHECKER+"\n")["error"])
+        self.assertIn("revision_reason", self.verify(python_code=CHECKER+"\n")["error"])
         result = self.verify(candidate_ids=["candidate-0001", "candidate-0002", "candidate-0003", "candidate-0003"])
         self.assertEqual([row["status"] for row in result["results"]],
                          ["already_checked", "already_verified", VERIFIED, "already_verified"])
@@ -323,6 +323,18 @@ class ToolsTest(unittest.TestCase):
         self.assertEqual((retry["status"], retry["tested"], retry["duplicates"]), ("invalid_request", 0, 1))
         self.assertEqual(self.engine.counts["helper_executions"], 3)
         self.assertEqual(self.engine.counts["suppressed_generator_calls"], 0)
+
+    def test_fully_returned_reference_failure_series_is_not_repeated(self):
+        self.letter_experiment()
+        for program in self.engine.task.submissions:
+            self.assertEqual(self.engine.solutions[program]["observations"], 0)
+        self.engine.factory = lambda *_: MemoryBox(0, lambda *_: Execution("runtime_error"))
+        self.box.result = ["x", "y"]
+        first = self.generate()
+        self.assertEqual((first["status"], first["tested"], first["returned"]), ("reference_failures_only", 2, 2))
+        self.assertEqual(self.generate()["status"], "duplicate_generator")
+        self.assertEqual(self.engine.counts["search_reference_executions"], 2)
+        self.assertEqual(self.engine.counts["helper_executions"], 1)
 
     def test_empty_successful_series_has_zero_known_rows_when_suppressed(self):
         self.letter_experiment()

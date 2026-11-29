@@ -282,7 +282,7 @@ class RestartTests(unittest.TestCase):
             self.assertEqual(engine.report()["counts"]["checker_builds"],1)
             fresh=json.loads(requests[7]["messages"][1]["content"])
             self.assertEqual(fresh["state"]["checker_sha256"],engine.checker_sha256)
-            self.assertTrue(fresh["task_checker"]["frozen"])
+            self.assertFalse(fresh["task_checker"]["frozen"])
             self.assertEqual(fresh["task_checker"]["source"],CHECKER)
             self.assertEqual(fresh["state"]["verified_targets"],["variant-1"])
             row=json.loads((root/"agent/calls/008/tool-01.json").read_bytes())

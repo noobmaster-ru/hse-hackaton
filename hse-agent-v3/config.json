@@ -7,7 +7,7 @@
     "min_episode_turns": 4,
     "min_remaining_calls": 3,
     "min_remaining_seconds": 15,
-    "max_context_bytes": 262144
+    "max_context_bytes": 655360
   },
   "target_search": {
     "enabled": false,
@@ -27,7 +27,7 @@
     "request_interval_seconds": 2
   },
   "sandbox": {
-    "image": "hse-agent-v3:1",
+    "image": "hse-agent-v3:official-3.12.3-v2",
     "wall_timeout_seconds": 10,
     "max_input_bytes": 10000000,
     "max_stdout_bytes": 10000000,

@@ -179,9 +179,37 @@ class EngineTest(unittest.TestCase):
         engine = self.start(failed)
         r = engine.test_inputs(["1", "2"])
         self.assertEqual(r["reference_issues"], 2)
+        self.assertEqual(r["status"], "reference_failures_only")
+        self.assertEqual(r["reference_failures"], {"incomplete_capture": 1, "runtime_error": 1})
+        self.assertEqual((r["reference_successes"], r["executed_target_pairs"]), (0, 0))
+        self.assertEqual([x["case_id"] for x in r["reference_failure_samples"]], ["case-0001", "case-0002"])
         self.assertEqual(engine.report()["executed_pairs"], 0)
         self.assertEqual(engine.report()["raw_candidate_pairs"], 0)
         self.assertEqual(len(self.boxes), 1)
+
+    def test_measurements_and_partial_pair_coverage_after_reopen(self):
+        def measured(box, prog, data):
+            duration = int(data) / (10 if prog == b"ref" else 5)
+            return Execution("success", data, metrics={"cpu_seconds": duration, "peak_memory_bytes": 128})
+
+        engine = self.start(measured, max_cases=3)
+        engine.task.limits = {"cpu": {"effective": 2}, "memory": {"effective": 1024}}
+        engine.call_origin = {"call_id": 1, "generator_manifest": "generated.json"}
+        engine.solutions["letters-Y"]["status"] = "verified"
+        r = engine.test_inputs(["2", "9", "3", "3"])
+        self.assertEqual((r["generated_inputs"], r["new_unique_inputs"], r["duplicates"]), (4, 3, 1))
+        self.assertEqual((r["reference_successes"], r["executed_target_pairs"]), (3, 3))
+        top = r["state"]["resource_peaks"]["variant-1"]
+        self.assertEqual([row["case_id"] for row in top], ["case-0002", "case-0003"])
+        self.assertEqual((top[0]["generator_index"], top[0]["limit_fractions"]["cpu"]), (1, .9))
+        engine.solutions["letters-Y"]["status"] = "open"
+        engine.call_origin = {"call_id": 2}
+        r = engine.test_inputs(["9"], detailed=True)
+        self.assertEqual((r["reused_for_new_pairs"], r["new_unique_inputs"], r["executed_target_pairs"]), (1, 0, 1))
+        self.assertEqual(list(r["outcome_counts"]), ["variant-2"])
+        self.assertEqual(engine.report()["reference_executions"], 3)
+        self.assertEqual(engine.report()["submission_executions"], 4)
+        self.assertEqual(engine.test_inputs(["9"], detailed=True)["status"], "duplicate_input")
 
     def test_byte_limits_previews_case_budget_dedup_and_provenance(self):
         engine = self.start(max_cases=2)
