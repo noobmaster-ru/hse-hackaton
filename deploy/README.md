@@ -1,23 +1,28 @@
-# Self-hosted traces
+# Optional Langfuse tracing
 
-Run these commands as root from the repository root on the work server. Docker Engine and the Compose v2 plugin are required.
+The harness writes local events on every run. To send traces to Langfuse, start the stack explicitly on the Linux host with Docker Engine and Compose v2. Run from the repository root as root.
 
 ```sh
 python3 deploy/init-tracing.py
 docker compose --env-file /etc/hackathon-v2/langfuse.env -f deploy/compose.yaml up -d
 curl --fail http://127.0.0.1:3137/api/public/health
+. deploy/load-tracing-env.sh
 ```
 
-The initializer generates root-readable credentials in `/etc/hackathon-v2` and preserves the existing secrets on subsequent starts. Before starting a semantic harness run with Langfuse enabled, source `deploy/load-tracing-env.sh` in the trusted shell to export the project keys and ID. Compose starts the Langfuse web service, ingestion worker, PostgreSQL, ClickHouse, Redis and an S3-compatible SeaweedFS store. Data lives in project-scoped named volumes. Only the web service publishes a host port.
+The initializer creates owner-readable credentials under `/etc/hackathon-v2/` and reuses them on subsequent starts. Source the environment in the shell that will launch the harness. Save the following JSON in a local file and pass its path with `--config`.
 
-To open Langfuse from your workstation, keep this forward running and visit `http://127.0.0.1:3137`.
+```json
+{"tracking":{"langfuse":{"enabled":true,"base_url":"http://127.0.0.1:3137"}}}
+```
+
+Compose starts the web service, ingestion worker, PostgreSQL, ClickHouse, Redis and SeaweedFS. Only the web service publishes a host port. To access a remote instance, run this tunnel on your workstation and open `http://127.0.0.1:3137`.
 
 ```sh
-ssh -N -L 3137:127.0.0.1:3137 root@work-server.example
+ssh -N -L 3137:127.0.0.1:3137 user@work-server.example
 ```
 
-Sign in as `owner@hackathon-v2.local` with the `UI_PASSWORD` from the protected server credentials file. The authenticated trace API also supports project-key access. Each run appends sanitized events immediately to `events.jsonl`. At completion the client sends size-bounded batches and verifies acknowledgments for every event. A delivery error records the cause in the report and journal. Langfuse’s worker indexes acknowledged events asynchronously.
+Use the initial user email configured in [compose.yaml](compose.yaml) and the generated `UI_PASSWORD` from the protected environment file. To stop the stack while keeping data in its named volumes, run the following on the host.
 
-The deployment uses Langfuse 3.150.0 and its versioned public ingestion contract. [Headless project initialization](https://langfuse.com/self-hosting/administration/headless-initialization) · [Versioned ingestion schema](https://github.com/langfuse/langfuse/blob/v3.150.0/fern/apis/server/definition/ingestion.yml)
-
-For v3 provider settings and the optional Langfuse configuration, see the [v3 run guide](../hse-agent-v3/README.md).
+```sh
+docker compose --env-file /etc/hackathon-v2/langfuse.env -f deploy/compose.yaml down
+```

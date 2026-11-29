@@ -1,5 +1,5 @@
-# Разработка HSE Hack Contest Harness
+# Repository development
 
-Рабочий проект находится в `hse-agent-v3/`. Следуйте его AGENTS.md и руководству запуска. Изменения поисковой логики проверяйте на независимых синтетических задачах. Храните датасеты, ключи и сырые конкурсные артефакты вне Git. Каждый поиск начинается с пустой сессии. Архивные эксперименты принадлежат истории проекта.
+Work on the harness in `hse-agent-v3/`. Follow its [development instructions](hse-agent-v3/AGENTS.md) and [run guide](hse-agent-v3/README.md). Test changes to search logic on independent synthetic tasks. Start each task with an empty search session.
 
-Для исполнения программ используйте выделенный Linux-сервер с rootful Docker и cgroup v2. Настройка трассировки описана в deploy/README.md. В публичных примерах используйте подстановочные имена хостов.
+Use a dedicated Linux host or VM with rootful Docker and cgroup v2 for program execution. Keep contest datasets, raw submissions, run archives and credentials outside Git. Use placeholder hostnames and credentials in examples. See the [tracing guide](deploy/README.md) for optional instrumentation.

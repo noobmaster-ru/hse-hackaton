@@ -1,2 +1,0 @@
-{"task": "1", "case_id": "case-0051", "candidate_id": "candidate-0043", "target": "1-1", "status": "semantic_match", "verified": false, "expected": "wrong_answer", "observed": ["semantic_match"]}
-{"task": "1", "case_id": "case-0052", "candidate_id": "candidate-0044", "target": "1-3", "status": "semantic_match", "verified": false, "expected": "wrong_answer", "observed": ["semantic_match"]}

@@ -1,36 +1,32 @@
-# Свидетельства и аудит
+# Inspect and replay a run
 
-Пакет до первого запроса сохраняет инвентарь, SHA-256 условия и каждой программы, конфигурацию, идентичность исполняемого кода и бюджеты. Статус каждой пары обновляется по мере завершения задачи. `processed_pairs` учитывает начатые задачи, `executed_pairs` — пары с хотя бы одним фактическим поисковым исполнением варианта. `raw_candidate_pairs` и `locally_verified_pairs` считают каждую пару один раз независимо от числа входов. Отдельные счётчики учитывают исполнения эталона, вариантов, helper и проверки. `milestones` фиксирует время и номер физического запроса до первого исполненного входа, сырого кандидата и локального подтверждения. `token_usage` содержит сумму предоставленных провайдером значений и число запросов без соответствующего показателя.
+The CLI prints the path to `result.json` when a run starts. The run directory records the task inventory, effective configuration, input and source hashes, model requests and executions. Keep the directory private because it contains statements, source code and model exchanges.
 
-| Наблюдение | Интерпретация |
-|---|---|
-| `observed_match` | Полные выводы эквивалентны в заданном режиме сравнения |
-| `candidate_output_difference` | Последовательности токенов различаются |
-| `candidate_layout_difference` | Токены совпали, разметка по строкам различается при режиме `lines` |
-| `candidate_runtime_failure` | Эталон завершился, у варианта наблюдается измеренный класс ошибки |
-| `invalid_input`, `semantic_match` | Проверка отклонила вход либо приняла альтернативный правильный ответ |
-| `inconclusive`, техническая ошибка | Свидетельства недостаточно. Статус и потоки доступны в журнале |
-| `locally_verified_under_generated_check` | Отдельная песочница воспроизвела класс, сгенерированный validator и при необходимости comparator приняли свидетельство |
+| Path inside the run directory | What it contains |
+| --- | --- |
+| `result.json`, `summary.md` | Batch status, stop reasons, counters and paths to locally verified inputs. |
+| `events.jsonl` | Local event stream, also available when tracing is disabled. |
+| `tasks/ID/observations/`, `tasks/ID/candidates/` | Exact input bytes, captured program streams and candidate records. |
+| `tasks/ID/checker/SHA256/`, `tasks/ID/verification/CANDIDATE/attempt-NNN/` | Checker source, provenance, controls and verification attempts. |
+| `tasks/ID/solutions/VARIANT/final_counterexample.in` | Current locally verified input for the variant, when available. Copy its bytes to a file named after the contest variant for submission. |
+| `tasks/ID/agent/calls/NNN/` | The physical request, response, metadata and tool outputs. Use `request.json` to see what the model received. |
+| `tasks/ID/agent/episodes/NNN/` | Episode boundaries, messages, progress and handoff when a restart occurs. |
 
-Сырые находки лежат в `tasks/ID/candidates/`, точные входы и потоки — в `observations/`. Просмотр в сообщении модели может быть укорочен. Исходник общего чекера и его происхождение находятся под `checker/SHA256/`. Запись группы содержит исходный запрос и выбранные ID. Исходы и измерения каждой пары находятся под `verification/CANDIDATE/attempt-NNN/` со ссылкой на точный код чекера. Текущий подтверждённый вход варианта лежит в `solutions/ID/final_counterexample.in`. Ревизия сохраняет причину, исходы контролей, предыдущую попытку и новые replay в записи группы. При открытии цели прежние доказательства доступны в её неизменённых каталогах `attempt-NNN`. Счётчики `checker_revision_attempts`, `checker_finals_retained`, `checker_finals_reopened` и `checker_final_reviews` доступны в `counts`. Сборки, helper, запросы, ответы и результаты инструментов имеют собственные каталоги `build/`, `helpers/`, `agent/calls/`. `events.jsonl` хранит журнал событий, `agent/messages.json` — историю сессии. Модель получает только данные текущей задачи, выдачу инструментов и свои предыдущие ходы.
+A raw candidate records a discrepancy. Local verification checks input validity and reproduces the failure under the task checker. The contest service supplies the official verdict after upload. [Contest client commands](../../README.md#submit-a-counterexample-from-your-workstation)
+
+## Reproduce a local counterexample
+
+Run from `hse-agent-v3/` on a prepared Linux sandbox host. Use the matching harness revision, original dataset and recorded Docker image. Choose a new output directory.
 
 ```sh
-python3 -I acceptance/recheck_harness.py --run /data/runs/RUN_ID \
-  --dataset /data/problems --out /data/audits/RUN_ID
+python3 -I acceptance/recheck_harness.py \
+  --run /data/runs/RUN_ID --dataset /data/problems --out /data/audits/RUN_ID
 ```
 
-Аудит завершённого запуска сверяет версию формата, конфигурацию, исходники, хеши и происхождение входа и checker по сохранённым native tool calls. Он заново исполняет исходные программы и проверяющий код в образе с записанным Docker image ID, используя тот же stdin и лимиты. Генератор повторно не нужен. Результат записывается в новый каталог. Воспроизведённые пары получают статус `reproduced`. При отсутствии локальных находок аудит возвращает `no_witnesses`.
+| Required flag | Value |
+| --- | --- |
+| `--run` | Completed run directory containing `result.json`. |
+| `--dataset` | Dataset root with the same statements and sources. |
+| `--out` | New directory where the audit writes its findings. |
 
-Проверяющий код может ошибаться в семантике, даже если он принимает эталон при сравнении с собой. Аудит тем же checker оценивает воспроизводимость. Поля `externally_verified_pairs` и `external_hsr` остаются null, пока нет отдельного независимого оценщика. На пограничные результаты по времени влияет окружение. Архивы завершённых запусков хранятся вне Git, старый формат воспроизводится на соответствующей ревизии.
-
-Формат `minimal-harness/3` различает вызовы `verify_candidates`, реально начатые проверки кандидатов и физические исполнения пары программ. Валидатор может отклонить вход до парного исполнения. По каждой задаче записываются число различных пар с попыткой и число ожидающих кандидатов при остановке. Старые результаты `minimal-harness/2` воспроизводятся аудитором из `0b0536c`. Ретроспективный Oracle HSR вычисляется вне поиска по замороженному корпусу как число пар с хотя бы одним независимо принятым свидетельством, делённое на число запланированных пар.
-
-При анализе повторов учитывайте `duplicate_input` (известный stdin), `duplicate_generator` (та же успешно обработанная программа, seed и count) и `no_new_inputs` (новое исполнение helper не дало новых входов). `suppressed_generator_calls` считает пропуски до создания helper, а `known_inputs_skipped` также учитывает размер ранее обработанных серий. Поле `returned` считает только реально возвращённые строки текущего запуска. В metadata физического запроса `history.omitted_duplicate_groups` показывает, сколько старых групп точных повторов убрано из представления для модели.
-
-## Аудит смены эпизода
-
-Формат `minimal-harness/4` сохраняет глобальный номер физического запроса внутри задачи. В `agent/calls/NNN/` по-прежнему находятся фактические запросы, ответы, метаданные и результаты инструментов. Поля `request_kind` (`search` либо `episode_summary`) и `episode_id` показывают назначение обращения. Внешняя оценка и свежий replay принимают доказательство из поискового нативного вызова. Старую серию формата 3 можно повторить на записанном кодовом коммите.
-
-`agent/episodes/NNN/messages.json` хранит диалог эпизода, `progress.json` — измеренные действия и сигналы, `episode.json` — его границы, состояние и решения контроллера. При суммаризации создаётся `handoff.json` с фактической сводкой и отдельной модельной интерпретацией либо причиной fallback. `agent/hypotheses.json` сохраняет последовательно накопленные версии, включая первые гипотезы при поздних переходах. `agent/messages.json` содержит полный архив поисковых диалогов. Для точного восстановления того, что видел провайдер, используйте именно соответствующий `request.json`.
-
-Решение детектора, подготовленный новый контекст и фактически начатый новый поисковый запрос — разные события. В отчёте учитываются все три, включая откладывание перехода ради pending, недостаточный остаток времени или числа обращений. Прирост находок после границы эпизода измеряется постфактум. При сравнении с прежней серией учитывайте недетерминированность LLM и то, что её физическое обращение для резюме вытесняет один возможный поисковый ход.
+Replay validates hashes and traces the saved input and checker to the tool call that produced them. It executes the original programs and checker in a fresh sandbox using the recorded image ID, input and limits. Replay uses no model requests. A reproduced witness confirms repeatability under that checker.
