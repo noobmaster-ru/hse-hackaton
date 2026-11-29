@@ -1,0 +1,16 @@
+{
+  "restart": {
+    "enabled": true,
+    "min_episode_turns": 2,
+    "hard_turns": 2,
+    "soft_turns": 3
+  },
+  "target_search": {
+    "enabled": true,
+    "min_general_restarts": 2,
+    "max_calls": 600,
+    "max_cases_per_task": 900,
+    "task_seconds": 1800,
+    "max_episode_turns": 8
+  }
+}
