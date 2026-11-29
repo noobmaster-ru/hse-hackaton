@@ -1,0 +1,11 @@
+{
+  "archive": "defense-ablation-20261129-hse.zip",
+  "private_server_path": "/root/hackathon_experiments/defense-ablation-W4iDjq/defense-ablation-20261129-hse.zip",
+  "local_workspace_relative": "defense-ablation-private-20261129/defense-ablation-20261129-hse.zip",
+  "bytes": 6227944,
+  "sha256": "34a78909d406cbaf0740c05b006e8d3b703f3096cc96fbe3c3f751b4a7314b4f",
+  "entries": 10693,
+  "remote_crc_verified": true,
+  "download_crc_verified": true,
+  "contents": "Search wire prompts and responses, generated helpers, observed inputs/outputs, retries, Docker executions and checks, offline replay, logs, supplementary checks, public input snapshot and translations; historical ZIP references in figures/historical_runs.json."
+}

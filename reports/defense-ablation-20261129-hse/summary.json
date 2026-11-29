@@ -1,0 +1,621 @@
+{
+  "units": "one problem, one target, one arm",
+  "arms": {
+    "direct_one": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "direct_multi": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "basic_agent": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "full": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 1
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 1
+      }
+    },
+    "no_fewshot": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 1,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 6.67,
+        "inconclusive_semantics": 1
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 1,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 33.33,
+        "inconclusive_semantics": 1
+      }
+    },
+    "no_restart": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 21
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 21
+      }
+    },
+    "no_target": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 1,
+        "oracle": 1,
+        "final_hsr_pct": 6.67,
+        "oracle_hsr_pct": 6.67,
+        "inconclusive_semantics": 2
+      },
+      "scheduled": {
+        "planned": 3,
+        "scheduled": 3,
+        "started": 3,
+        "finished": 3,
+        "accepted": 1,
+        "oracle": 1,
+        "final_hsr_pct": 33.33,
+        "oracle_hsr_pct": 33.33,
+        "inconclusive_semantics": 2
+      }
+    },
+    "ru_translation": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 1,
+        "oracle": 1,
+        "final_hsr_pct": 6.67,
+        "oracle_hsr_pct": 6.67,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 2,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 1,
+        "oracle": 1,
+        "final_hsr_pct": 50.0,
+        "oracle_hsr_pct": 50.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "black_box": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 2,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "hidden_reference": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 2,
+        "scheduled": 2,
+        "started": 2,
+        "finished": 2,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": 0.0,
+        "oracle_hsr_pct": 0.0,
+        "inconclusive_semantics": 0
+      }
+    },
+    "no_computational": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 0,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      }
+    },
+    "reference_free": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 0,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      }
+    },
+    "no_statement": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 0,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      }
+    },
+    "minimal_information": {
+      "manifest": {
+        "planned": 15,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      },
+      "scheduled": {
+        "planned": 0,
+        "scheduled": 0,
+        "started": 0,
+        "finished": 0,
+        "accepted": 0,
+        "oracle": 0,
+        "final_hsr_pct": null,
+        "oracle_hsr_pct": null,
+        "inconclusive_semantics": 0
+      }
+    }
+  },
+  "paired": [
+    {
+      "left": "full",
+      "right": "direct_one",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "direct_multi",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "basic_agent",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_fewshot",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 2,
+        "delta_pp": -33.33
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_restart",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "no_target",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 2,
+        "delta_pp": -33.33
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 2,
+        "delta_pp": -33.33
+      }
+    },
+    {
+      "left": "full",
+      "right": "ru_translation",
+      "tasks": [
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 2,
+      "accepted": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 1,
+        "delta_pp": -50.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 1,
+        "delta_pp": -50.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "black_box",
+      "tasks": [
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 2,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "full",
+      "right": "hidden_reference",
+      "tasks": [
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 2,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "basic_agent",
+      "right": "direct_one",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "left": "no_target",
+      "right": "no_restart",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 33.33
+      },
+      "oracle": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 2,
+        "delta_pp": 33.33
+      }
+    },
+    {
+      "left": "direct_multi",
+      "right": "direct_one",
+      "tasks": [
+        "abc127_e",
+        "abc156_c",
+        "agc034_a"
+      ],
+      "matched": 3,
+      "accepted": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      },
+      "oracle": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "delta_pp": 0.0
+      }
+    }
+  ],
+  "route": "hse-coder-next",
+  "price_usd": null,
+  "direct_one": "First physical attempt of direct_multi, shares calls and billing.",
+  "prefix": "Separate per-pair physical call budgets. Oracle credits first issued case that later passed offline replay. Agent finals require local verification by cutoff. Independent replay occurs afterwards.",
+  "coverage": "All saved proposals in finished rows receive outcomes. Outside-domain/parse items are not semantic trials. Manifest rates count accepted or oracle hits over the full declared denominator and are coverage-aware yields. Unstarted/partial outcomes are unknown.",
+  "measured_usage": {
+    "physical_calls": 82,
+    "http_429": 0,
+    "provider_errors": 0,
+    "prompt_tokens_known": 336606,
+    "completion_tokens_known": 53405,
+    "total_tokens_known": 390011,
+    "token_usage_missing": 0,
+    "audit_items": 309,
+    "accepted_items": 4,
+    "unknown_semantics": 25
+  }
+}

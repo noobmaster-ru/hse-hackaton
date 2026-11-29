@@ -1,0 +1,146 @@
+{
+  "source_revision": "77a13b2f22397bd15a7af6a14f4e40d95a87a1e0",
+  "source_file": "reports/trickybugs50-paired-20261126T182347Z-3fe5c24/paired.json",
+  "source_sha256": "1d9eb3d861000e30b401c157d84b96594abd35dd11d9426c19b627c1e021906b",
+  "manifest_sha256": "575a0eeb819cc582389da433e0c1549c8592635624629d21df29b700033c1d0f",
+  "model": "qwen/qwen3.6-27b",
+  "groups": {
+    "all_50": {
+      "n": 50,
+      "full": {
+        "published_verdicts": {
+          "confirmed_hack": 9,
+          "null": 40,
+          "local_limit": 1
+        },
+        "pipeline_outcomes": {
+          "semantic_unknown": 49,
+          "local_limit": 1
+        },
+        "confirmed": 9,
+        "hsr_pct": 18.0,
+        "calls": 690
+      },
+      "baseline": {
+        "published_verdicts": {
+          "confirmed_hack": 2,
+          "no_hack": 26,
+          "null": 20,
+          "invalid_input": 2
+        },
+        "pipeline_outcomes": {
+          "candidate_generated": 50
+        },
+        "confirmed": 2,
+        "hsr_pct": 4.0,
+        "calls": 50
+      },
+      "paired": {
+        "both": 2,
+        "full_only": 7,
+        "baseline_only": 0,
+        "neither_confirmed": 41
+      },
+      "wins_losses_ties": [
+        7,
+        0,
+        43
+      ],
+      "delta_pp": 14.0,
+      "full_only_tasks": [
+        "abc112_b",
+        "abc159_d",
+        "agc004_a",
+        "abc160_d",
+        "agc033_a",
+        "abc122_d",
+        "arc075_c"
+      ]
+    },
+    "sample_15": {
+      "n": 15,
+      "full": {
+        "published_verdicts": {
+          "confirmed_hack": 2,
+          "null": 12,
+          "local_limit": 1
+        },
+        "pipeline_outcomes": {
+          "semantic_unknown": 14,
+          "local_limit": 1
+        },
+        "confirmed": 2,
+        "hsr_pct": 13.3333,
+        "calls": 203
+      },
+      "baseline": {
+        "published_verdicts": {
+          "null": 4,
+          "no_hack": 9,
+          "invalid_input": 2
+        },
+        "pipeline_outcomes": {
+          "candidate_generated": 15
+        },
+        "confirmed": 0,
+        "hsr_pct": 0.0,
+        "calls": 15
+      },
+      "paired": {
+        "both": 0,
+        "full_only": 2,
+        "baseline_only": 0,
+        "neither_confirmed": 13
+      },
+      "wins_losses_ties": [
+        2,
+        0,
+        13
+      ],
+      "delta_pp": 13.3333,
+      "full_only_tasks": [
+        "abc160_d",
+        "agc033_a"
+      ]
+    },
+    "matched_3": {
+      "n": 3,
+      "full": {
+        "published_verdicts": {
+          "null": 3
+        },
+        "pipeline_outcomes": {
+          "semantic_unknown": 3
+        },
+        "confirmed": 0,
+        "hsr_pct": 0.0,
+        "calls": 41
+      },
+      "baseline": {
+        "published_verdicts": {
+          "invalid_input": 1,
+          "no_hack": 2
+        },
+        "pipeline_outcomes": {
+          "candidate_generated": 3
+        },
+        "confirmed": 0,
+        "hsr_pct": 0.0,
+        "calls": 3
+      },
+      "paired": {
+        "both": 0,
+        "full_only": 0,
+        "baseline_only": 0,
+        "neither_confirmed": 3
+      },
+      "wins_losses_ties": [
+        0,
+        0,
+        3
+      ],
+      "delta_pp": 0.0,
+      "full_only_tasks": []
+    }
+  }
+}

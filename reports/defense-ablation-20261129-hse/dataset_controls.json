@@ -1,0 +1,82 @@
+{
+  "abc123_b": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match"
+  },
+  "abc127_e": {
+    "1": "semantic_match",
+    "2": "unsupported",
+    "3": "unsupported"
+  },
+  "abc129_d": {
+    "1": "semantic_match",
+    "2": "semantic_match"
+  },
+  "abc138_f": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "unsupported"
+  },
+  "abc154_e": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match",
+    "4": "semantic_match"
+  },
+  "abc156_c": {
+    "1": "semantic_match",
+    "2": "semantic_match"
+  },
+  "abc160_d": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match",
+    "4": "semantic_match"
+  },
+  "abc172_c": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match"
+  },
+  "agc021_e": {
+    "1": "semantic_match",
+    "2": "unsupported",
+    "3": "unsupported",
+    "4": "unsupported",
+    "5": "unsupported"
+  },
+  "agc033_a": {
+    "1": "semantic_match",
+    "2": "semantic_match"
+  },
+  "agc034_a": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match"
+  },
+  "arc061_b": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match"
+  },
+  "arc069_d": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "unsupported"
+  },
+  "arc082_a": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match"
+  },
+  "arc100_d": {
+    "1": "semantic_match",
+    "2": "semantic_match",
+    "3": "semantic_match",
+    "4": "semantic_match",
+    "5": "semantic_match",
+    "6": "unsupported",
+    "7": "unsupported"
+  }
+}

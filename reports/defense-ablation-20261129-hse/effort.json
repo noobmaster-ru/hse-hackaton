@@ -1,0 +1,1018 @@
+{
+  "методика": "Для каждой завершённой пары восстановлен порядок получения ответа модели, завершения проверки входа и локального подтверждения финала. Oracle засчитывается с момента появления впоследствии принятого входа, финал агента — с момента его локального подтверждения. После остановки последнее наблюдение сохраняется. Время поиска заканчивается до независимого replay. CPU поиска и replay учитывается раздельно. Direct One заимствует первый запрос Direct Multi.",
+  "unit": "task and arm. Only real online runs enter CPU and all-row totals; direct_one shares direct_multi call 1.",
+  "effort_axes": {
+    "known_tokens": "Total reported tokens at response completion, including successful and failed responses with reported usage. After missing usage the axis is a lower bound.",
+    "seconds": "From search start through each recorded model response, case completion or verification; excludes independent replay.",
+    "valid_unique_inputs": "Distinct byte sequences per task/arm with an in-domain independent oracle, counted when the agent's case completes or direct response arrives.",
+    "search_program_runs": "Search-time reference plus target executions for completed cases. Baseline direct arms run no program during search and can reach hits at zero executions.",
+    "active": "Finished rows whose final consumption on this axis exceeds the selected cutoff. Partial or unstarted rows give no known hits."
+  },
+  "verification_realization": "Per agent arm: local_final_independently_accepted / with_local_final (precision); accepted / oracle (realization of available witnesses). A zero denominator gives no estimate. Direct choices use first parseable proposal and have no local verification.",
+  "cpu_scope": "One record per saved execution.json in current study arms. search_program/replay_program count individual reference and target executions; helper and verification stages are separate. CPU seconds are reported inside each sandbox. Excludes scheduler, provider, setup overhead, synthetic smoke, preflight and demo. Replay program records cross-checked against two per in-domain replay item in every finished row.",
+  "per_arm": {
+    "direct_one": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "known_tokens": 3016,
+      "calls_without_usage": 0,
+      "search_seconds": 1.729467,
+      "valid_unique_inputs": 2,
+      "search_program_runs": 0
+    },
+    "direct_multi": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "known_tokens": 13837,
+      "calls_without_usage": 0,
+      "search_seconds": 42.528556,
+      "valid_unique_inputs": 4,
+      "search_program_runs": 0
+    },
+    "basic_agent": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 33423,
+      "calls_without_usage": 0,
+      "search_seconds": 96.174162,
+      "valid_unique_inputs": 26,
+      "search_program_runs": 52
+    },
+    "full": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 73945,
+      "calls_without_usage": 0,
+      "search_seconds": 128.282029,
+      "valid_unique_inputs": 35,
+      "search_program_runs": 70
+    },
+    "no_fewshot": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 1,
+      "accepted": 0,
+      "oracle_without_accepted_final": 1,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 36329,
+      "calls_without_usage": 0,
+      "search_seconds": 103.729976,
+      "valid_unique_inputs": 36,
+      "search_program_runs": 72
+    },
+    "no_restart": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 63156,
+      "calls_without_usage": 0,
+      "search_seconds": 108.08368,
+      "valid_unique_inputs": 24,
+      "search_program_runs": 48
+    },
+    "no_target": {
+      "planned": 3,
+      "started": 3,
+      "finished": 3,
+      "oracle": 1,
+      "accepted": 1,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 1,
+      "with_verification_attempt": 1,
+      "candidate_check_attempts": 1,
+      "local_final_independently_accepted": 1,
+      "known_tokens": 62502,
+      "calls_without_usage": 0,
+      "search_seconds": 101.205193,
+      "valid_unique_inputs": 24,
+      "search_program_runs": 48
+    },
+    "ru_translation": {
+      "planned": 2,
+      "started": 2,
+      "finished": 2,
+      "oracle": 1,
+      "accepted": 1,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 1,
+      "with_verification_attempt": 1,
+      "candidate_check_attempts": 1,
+      "local_final_independently_accepted": 1,
+      "known_tokens": 29772,
+      "calls_without_usage": 0,
+      "search_seconds": 69.917109,
+      "valid_unique_inputs": 24,
+      "search_program_runs": 48
+    },
+    "black_box": {
+      "planned": 2,
+      "started": 2,
+      "finished": 2,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 35802,
+      "calls_without_usage": 0,
+      "search_seconds": 76.676125,
+      "valid_unique_inputs": 13,
+      "search_program_runs": 26
+    },
+    "hidden_reference": {
+      "planned": 2,
+      "started": 2,
+      "finished": 2,
+      "oracle": 0,
+      "accepted": 0,
+      "oracle_without_accepted_final": 0,
+      "with_local_final": 0,
+      "with_verification_attempt": 0,
+      "candidate_check_attempts": 0,
+      "local_final_independently_accepted": 0,
+      "known_tokens": 41245,
+      "calls_without_usage": 0,
+      "search_seconds": 72.351618,
+      "valid_unique_inputs": 15,
+      "search_program_runs": 30
+    }
+  },
+  "partial_rows": [],
+  "cpu_by_stage": {
+    "replay_program": {
+      "records": 406,
+      "measured": 406,
+      "cpu_seconds": 1.736083
+    },
+    "replay_build": {
+      "records": 46,
+      "measured": 46,
+      "cpu_seconds": 77.783401
+    },
+    "helpers_run": {
+      "records": 36,
+      "measured": 36,
+      "cpu_seconds": 1.331493
+    },
+    "helpers_build": {
+      "records": 32,
+      "measured": 32,
+      "cpu_seconds": 1.19489
+    },
+    "search_build": {
+      "records": 42,
+      "measured": 42,
+      "cpu_seconds": 74.294216
+    },
+    "search_program": {
+      "records": 394,
+      "measured": 394,
+      "cpu_seconds": 1.779356
+    },
+    "verification_build": {
+      "records": 4,
+      "measured": 4,
+      "cpu_seconds": 6.121456
+    },
+    "verification_run": {
+      "records": 4,
+      "measured": 4,
+      "cpu_seconds": 0.016827
+    }
+  },
+  "cpu_all_stages": {
+    "records": 964,
+    "measured": 964,
+    "cpu_seconds": 164.257722
+  },
+  "cpu_by_pair": [
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "stages": {}
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.12582
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.883091
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.030986
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.036937
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.89917
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.11712000000000004
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.09613100000000001
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.787192
+        },
+        "helpers_run": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.111108
+        },
+        "helpers_build": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.109186
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.191714
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.11996899999999999
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.093245
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.7672860000000004
+        },
+        "helpers_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.079464
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.082756
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.986184
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10679199999999998
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "stages": {
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.925144
+        },
+        "replay_program": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.007101
+        },
+        "helpers_run": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.123369
+        },
+        "helpers_build": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.136901
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.318742
+        },
+        "search_program": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.007459
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "stages": {
+        "replay_program": {
+          "records": 20,
+          "measured": 20,
+          "cpu_seconds": 0.07340700000000001
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.7284569999999997
+        },
+        "helpers_run": {
+          "records": 5,
+          "measured": 5,
+          "cpu_seconds": 0.166155
+        },
+        "helpers_build": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.096721
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.009361999999999
+        },
+        "search_program": {
+          "records": 20,
+          "measured": 20,
+          "cpu_seconds": 0.077624
+        },
+        "verification_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.70234
+        },
+        "verification_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.007179
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10020499999999999
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.243468
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.064816
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.050441
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.7899519999999995
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.105123
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "stages": {
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.951915
+        },
+        "replay_program": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.007572000000000001
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.019443
+        },
+        "search_program": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.008312
+        }
+      }
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "stages": {
+        "replay_program": {
+          "records": 6,
+          "measured": 6,
+          "cpu_seconds": 0.02304
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.9146300000000003
+        },
+        "helpers_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.077045
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.07029
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.087462
+        },
+        "search_program": {
+          "records": 6,
+          "measured": 6,
+          "cpu_seconds": 0.026156
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "stages": {
+        "replay_program": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.0148
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.665987
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "stages": {
+        "replay_program": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.016087
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.5121089999999997
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.561375
+        },
+        "search_program": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.01651
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.100784
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.6334969999999998
+        },
+        "helpers_run": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.10534199999999999
+        },
+        "helpers_build": {
+          "records": 3,
+          "measured": 3,
+          "cpu_seconds": 0.109798
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.536372
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.11579400000000001
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.127553
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.098089
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.057441
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.043954
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.065963
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.15917499999999998
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10272199999999998
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.753953
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.032581
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.034115
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.6461900000000003
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.087774
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10587
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.565996
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.033065
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.038249
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.7400040000000003
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.092812
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.09498599999999999
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.404277
+        },
+        "helpers_run": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.12148500000000001
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.06417
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.390414
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.086839
+        },
+        "verification_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.419116
+        },
+        "verification_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.009648
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "black_box",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10643600000000003
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.519645
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.031002
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.030209
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.8777179999999998
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10579599999999997
+        }
+      }
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10102199999999999
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.567329
+        },
+        "helpers_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.067122
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.07531299999999999
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 2.563219
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10723599999999998
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "stages": {
+        "replay_program": {
+          "records": 8,
+          "measured": 8,
+          "cpu_seconds": 0.041146
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.8739
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.102612
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.8737969999999997
+        },
+        "helpers_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.069167
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.06770000000000001
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.90154
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.10706099999999999
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "stages": {
+        "replay_program": {
+          "records": 22,
+          "measured": 22,
+          "cpu_seconds": 0.09828100000000002
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.978713
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.03236
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.032545
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.782668
+        },
+        "search_program": {
+          "records": 22,
+          "measured": 22,
+          "cpu_seconds": 0.08262199999999999
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "stages": {
+        "replay_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.09297500000000002
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.8132479999999997
+        },
+        "helpers_run": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.06354
+        },
+        "helpers_build": {
+          "records": 1,
+          "measured": 1,
+          "cpu_seconds": 0.040782
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.825173
+        },
+        "search_program": {
+          "records": 24,
+          "measured": 24,
+          "cpu_seconds": 0.133027
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "stages": {
+        "replay_program": {
+          "records": 22,
+          "measured": 22,
+          "cpu_seconds": 0.08980199999999999
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.6905520000000003
+        },
+        "helpers_run": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.065445
+        },
+        "helpers_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 0.074823
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 4.275031
+        },
+        "search_program": {
+          "records": 22,
+          "measured": 22,
+          "cpu_seconds": 0.09991700000000002
+        }
+      }
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "stages": {
+        "replay_program": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.014485999999999999
+        },
+        "replay_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.631126
+        },
+        "search_build": {
+          "records": 2,
+          "measured": 2,
+          "cpu_seconds": 3.82652
+        },
+        "search_program": {
+          "records": 4,
+          "measured": 4,
+          "cpu_seconds": 0.016238
+        }
+      }
+    }
+  ],
+  "actual_search_seconds_sum_finished": 798.948447,
+  "all_saved_proposals_finished_actual_arms": {
+    "parse_error": 6,
+    "semantic_match": 199,
+    "invalid_input": 75,
+    "accepted": 4,
+    "unsupported": 25
+  }
+}

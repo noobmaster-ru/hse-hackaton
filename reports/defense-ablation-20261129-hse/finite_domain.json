@@ -1,0 +1,10 @@
+{
+  "task": "abc127_e",
+  "eligible": 436,
+  "outcomes": {
+    "semantic_match": 436
+  },
+  "domain": "All positive N,M, 2 <= K <= N*M <= 16, one canonical whitespace representation per triple",
+  "accounting": "Post-search independent audit, excluded from all arms and Oracle HSR",
+  "llm_calls": 0
+}

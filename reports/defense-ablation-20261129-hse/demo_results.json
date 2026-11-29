@@ -1,0 +1,142 @@
+{
+  "agc034_a": {
+    "primary_generation": "parse_error",
+    "generated": "parse_error",
+    "repair": null,
+    "repair_witness": null,
+    "full_search": {
+      "status": "not_run_budget_or_no_program"
+    },
+    "tests": {
+      "reference": {
+        "sample": {
+          "pass": 3
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      },
+      "initial": {
+        "sample": {},
+        "diagnostic": {},
+        "holdout": {}
+      },
+      "final": {
+        "sample": {},
+        "diagnostic": {},
+        "holdout": {}
+      }
+    }
+  },
+  "abc156_c": {
+    "primary_generation": "provider_error",
+    "generated": "generated",
+    "repair": null,
+    "repair_witness": null,
+    "full_search": {
+      "status": "finished",
+      "calls": 3,
+      "stop": "case_budget",
+      "accepted": false,
+      "oracle": false,
+      "replayed_proposals": 12,
+      "tokens": {
+        "prompt_tokens": 14255,
+        "completion_tokens": 2374,
+        "total_tokens": 16629
+      }
+    },
+    "tests": {
+      "reference": {
+        "sample": {
+          "pass": 2
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      },
+      "initial": {
+        "sample": {
+          "pass": 2
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      },
+      "final": {
+        "sample": {
+          "pass": 2
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      }
+    }
+  },
+  "abc127_e": {
+    "primary_generation": "not_run_provider_stop",
+    "generated": "generated",
+    "repair": null,
+    "repair_witness": null,
+    "full_search": {
+      "status": "finished",
+      "calls": 3,
+      "stop": "case_budget",
+      "accepted": false,
+      "oracle": false,
+      "replayed_proposals": 12,
+      "tokens": {
+        "prompt_tokens": 18727,
+        "completion_tokens": 2122,
+        "total_tokens": 20849
+      }
+    },
+    "tests": {
+      "reference": {
+        "sample": {
+          "pass": 1
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      },
+      "initial": {
+        "sample": {
+          "pass": 1
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      },
+      "final": {
+        "sample": {
+          "pass": 1
+        },
+        "diagnostic": {
+          "pass": 6
+        },
+        "holdout": {
+          "pass": 6
+        }
+      }
+    }
+  }
+}

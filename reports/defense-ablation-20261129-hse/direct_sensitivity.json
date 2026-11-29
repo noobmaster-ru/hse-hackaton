@@ -1,0 +1,62 @@
+{
+  "remaining_before": 7,
+  "tasks": {
+    "agc034_a": {
+      "calls": [
+        {
+          "request_at": 1795951462.937191,
+          "http": 200,
+          "usage": {
+            "prompt_tokens": 1103,
+            "total_tokens": 1126,
+            "completion_tokens": 23
+          },
+          "finished_at": 1795951463.470312
+        }
+      ],
+      "chosen": "1",
+      "outcomes": {
+        "1": "semantic_match"
+      },
+      "stop": "call_cap"
+    },
+    "abc156_c": {
+      "calls": [
+        {
+          "request_at": 1795951468.491816,
+          "http": 200,
+          "usage": {
+            "prompt_tokens": 630,
+            "total_tokens": 641,
+            "completion_tokens": 11
+          },
+          "finished_at": 1795951468.8389256
+        }
+      ],
+      "chosen": "1",
+      "outcomes": {
+        "1": "semantic_match"
+      },
+      "stop": "call_cap"
+    },
+    "abc127_e": {
+      "calls": [
+        {
+          "request_at": 1795951472.5072286,
+          "http": 200,
+          "usage": {
+            "prompt_tokens": 1299,
+            "total_tokens": 1309,
+            "completion_tokens": 10
+          },
+          "finished_at": 1795951472.9708707
+        }
+      ],
+      "chosen": "1",
+      "outcomes": {
+        "1": "semantic_match"
+      },
+      "stop": "call_cap"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-29",
+  "branch": "develop_clean_sol_ablation",
+  "base_sha": "56a51caaa5192ce1a7dd0544c70031953b426ec4",
+  "measurement_code_sha": "83652addeea4a9c8e992debcf1318fd70a797109",
+  "supplemental_code_sha": "1dca43554a6f1fe6dac972421641501cf3a98b9b",
+  "diagnostic_code_sha": "5ea82504c3ef629bcfc166db275c076177d8c056",
+  "dataset": "TrickyBugs v2.0 / existing TrickyBugs50",
+  "sample_manifest_sha256": "49bef2ea4a52a23de1383f6e96e0ac93e6a0b9c189de7f0bd319eb4f89104fe0",
+  "model_route": "hse-coder-next",
+  "model": "Qwen/Qwen3-Coder-Next",
+  "provider": "HSE",
+  "seed": 20261129,
+  "cohort_n": 15,
+  "paired_tasks": [
+    "agc034_a",
+    "abc156_c",
+    "abc127_e"
+  ],
+  "information_tasks": [
+    "agc034_a",
+    "abc156_c"
+  ],
+  "selection": "Random 15 from 50; purposive mathematical subdomain for 3 of 15 before new measured outcomes. Single run per arm.",
+  "budgets": {
+    "authorization": 100,
+    "pilot": 1,
+    "shared_ledger": 99,
+    "per_arm": 4,
+    "inputs": 12,
+    "seconds": 150,
+    "workers": 1,
+    "temperature": 0.3,
+    "max_output_tokens": 1800,
+    "retry_limit": 0
+  },
+  "budget_used": {
+    "total_physical": 96,
+    "pilot": 1,
+    "search_experiment": 82,
+    "demo_generation_and_repair": 4,
+    "demo_full": 6,
+    "direct_sensitivity": 3,
+    "tokens_known": {
+      "total_tokens": 434784,
+      "prompt_tokens": 373799,
+      "completion_tokens": 60985
+    },
+    "unknown_usage": 1,
+    "cost": null,
+    "currency": null,
+    "provider_price_fields": 0
+  },
+  "period_utc": {
+    "worktree_created": "2026-11-29T10:54:55Z",
+    "pilot": "2026-11-29T10:55:53.764206+00:00",
+    "first_measured_request": "2026-11-29T11:03:40.154667+00:00",
+    "last_measured_response": "2026-11-29T11:18:43.342907+00:00",
+    "last_research_response": "2026-11-29T11:24:32.970871+00:00",
+    "report_verified_utc": "2026-11-29T11:26:11.656844+00:00"
+  },
+  "runtime": {
+    "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+    "python3": "Python 3.11.2",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "cpp_flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-pipe",
+      "-DONLINE_JUDGE"
+    ],
+    "python_launch": "/usr/bin/python3 -IB program",
+    "lang": "C.UTF-8",
+    "pythonintmaxstrdigits": "not set in worker",
+    "cpu_memory": "Per statement. Existing rootful Docker/cgroup v2 on Linux.",
+    "resource_findings_scored": false
+  },
+  "commands": [
+    "python3 -B ablation/preflight.py --data \"$DATA\" --manifest \"$MANIFEST\" --translations \"$TRANSLATIONS\" --out \"$OUT\"",
+    "python3 -B ablation/study.py --data \"$DATA\" --manifest \"$MANIFEST\" --translations \"$TRANSLATIONS\" --out \"$OUT\"",
+    "python3 -B ablation/demo.py --data \"$DATA\" --manifest \"$MANIFEST\" --translations \"$TRANSLATIONS\" --out \"$OUT\"",
+    "python3 -B ablation/analyze_study.py \"$OUT\" \"$MANIFEST\" \"$REPORT\"",
+    "python3 wire_audit.py \"$OUT\" \"$DATA\" \"$TRANSLATIONS\" \"$REPORT/wire_audit.json\""
+  ],
+  "tests": {
+    "precommit_unit": 15,
+    "synthetic_docker_integration": 1,
+    "synthetic_docker_seconds": 17.395,
+    "pilot_http": 200,
+    "pilot_response_seconds": 0.16369644494261593
+  },
+  "sample_preflight": {
+    "references_built": 15,
+    "targets_built": 15,
+    "reference_samples_pass": 50,
+    "target_samples_pass": 50
+  },
+  "translation": {
+    "original": "en",
+    "intervention": "ru_translation",
+    "review": "Separately read against original; numeric literals, limits, I/O layouts and sample payloads checked by language.py."
+  },
+  "model_errors": {
+    "http_429": 1,
+    "other_measured_or_transport": 0
+  },
+  "results_csv_enrichment": "For finished rows, invalid_input and unsupported come from outcome_counts, published outside_domain = invalid_input + unsupported. Non-started rows are null.",
+  "supplementary_commands": [
+    "python3 -B ablation/corpus_supplement.py --ablation ablation --run \"$OUT\" --manifest \"$MANIFEST\" --data \"$DATA\" --translations \"$TRANSLATIONS\" --out \"$SUPPLEMENT\"",
+    "python3 -B ablation/direct_format_audit.py . \"$OUT\" \"$MANIFEST\" \"$DATA\" \"$TRANSLATIONS\" \"$FORMAT\"",
+    "python3 -B ablation/finite_domain_audit.py . \"$DATA\" \"$MANIFEST\" \"$FINITE\"",
+    "python3 -B ablation/resume_demo.py . \"$DATA\" \"$MANIFEST\" \"$TRANSLATIONS\" \"$OUT\"",
+    "python3 -B ablation/generated_full.py . \"$DATA\" \"$MANIFEST\" \"$TRANSLATIONS\" \"$OUT/recovered_demo\"",
+    "python3 -B ablation/explicit_direct.py . \"$DATA\" \"$MANIFEST\" \"$TRANSLATIONS\" \"$OUT\""
+  ],
+  "supplementary_commands_note": "resume_demo is specific to the recorded proxy_concurrency_limit event; final additional HSE checks debit the same ledger. Offline audit outputs do not change primary selection."
+}

@@ -1,0 +1,307 @@
+{
+  "basis": "Supplied public statement samples and their published outputs",
+  "model_calls": 0,
+  "image": "sha256:783bde5b9df7e95f807a7d29656685d15445f890e46b4fc4db10b555b7d66d44",
+  "pairs": {
+    "abc160_d": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 4,
+        "sample_status_counts": {
+          "pass": 4
+        },
+        "all_samples_pass": true,
+        "evidence": "abc160_d/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 4,
+        "sample_status_counts": {
+          "pass": 4
+        },
+        "all_samples_pass": true,
+        "evidence": "abc160_d/submission/results.json"
+      }
+    },
+    "abc154_e": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 4,
+        "sample_status_counts": {
+          "pass": 4
+        },
+        "all_samples_pass": true,
+        "evidence": "abc154_e/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 4,
+        "sample_status_counts": {
+          "pass": 4
+        },
+        "all_samples_pass": true,
+        "evidence": "abc154_e/submission/results.json"
+      }
+    },
+    "arc069_d": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc069_d/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc069_d/submission/results.json"
+      }
+    },
+    "arc082_a": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc082_a/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc082_a/submission/results.json"
+      }
+    },
+    "abc123_b": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc123_b/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc123_b/submission/results.json"
+      }
+    },
+    "agc021_e": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 5,
+        "sample_status_counts": {
+          "pass": 5
+        },
+        "all_samples_pass": true,
+        "evidence": "agc021_e/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 5,
+        "sample_status_counts": {
+          "pass": 5
+        },
+        "all_samples_pass": true,
+        "evidence": "agc021_e/submission/results.json"
+      }
+    },
+    "agc033_a": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "agc033_a/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "agc033_a/submission/results.json"
+      }
+    },
+    "abc172_c": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc172_c/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc172_c/submission/results.json"
+      }
+    },
+    "abc129_d": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "abc129_d/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "abc129_d/submission/results.json"
+      }
+    },
+    "arc100_d": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 7,
+        "sample_status_counts": {
+          "pass": 7
+        },
+        "all_samples_pass": true,
+        "evidence": "arc100_d/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 7,
+        "sample_status_counts": {
+          "pass": 7
+        },
+        "all_samples_pass": true,
+        "evidence": "arc100_d/submission/results.json"
+      }
+    },
+    "agc034_a": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "agc034_a/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "agc034_a/submission/results.json"
+      }
+    },
+    "arc061_b": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc061_b/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "arc061_b/submission/results.json"
+      }
+    },
+    "abc156_c": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "abc156_c/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 2,
+        "sample_status_counts": {
+          "pass": 2
+        },
+        "all_samples_pass": true,
+        "evidence": "abc156_c/submission/results.json"
+      }
+    },
+    "abc127_e": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc127_e/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc127_e/submission/results.json"
+      }
+    },
+    "abc138_f": {
+      "reference": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc138_f/reference/results.json"
+      },
+      "submission": {
+        "build_status": "success",
+        "sample_count": 3,
+        "sample_status_counts": {
+          "pass": 3
+        },
+        "all_samples_pass": true,
+        "evidence": "abc138_f/submission/results.json"
+      }
+    }
+  }
+}

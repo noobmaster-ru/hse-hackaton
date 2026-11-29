@@ -1,0 +1,569 @@
+{
+  "definition": "Independent retrospective replay of all complete successful generator arrays and handled literal test_input, deduplicated by exact input bytes in each arm; includes the original replay corpus. Primary metric remains frozen. Direct one is the first direct_multi attempt. Malformed or failed tool outputs counted separately. Unknown outcomes retained.",
+  "dry_source": false,
+  "rows": [
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": true,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_failed_or_truncated": 1,
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 7,
+        "accepted": 1
+      },
+      "all_outcomes": {
+        "semantic_match": 17,
+        "accepted": 3
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": true,
+      "first_accepted_origin_call": 4
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "status": "audited",
+      "unique_all": 2,
+      "primary_unique": 2,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "direct_tool_records": 3
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 1,
+        "invalid_input": 1
+      },
+      "independently_classified": 2,
+      "semantic_decisions": 1,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "status": "audited",
+      "unique_all": 7,
+      "primary_unique": 7,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 3,
+        "generator_elements": 36
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 1,
+        "invalid_input": 6
+      },
+      "independently_classified": 7,
+      "semantic_decisions": 1,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "status": "audited",
+      "unique_all": 11,
+      "primary_unique": 11,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 2,
+        "generator_elements": 20,
+        "direct_tool_records": 1
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 3,
+        "invalid_input": 8
+      },
+      "independently_classified": 11,
+      "semantic_decisions": 3,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "status": "audited",
+      "unique_all": 17,
+      "primary_unique": 12,
+      "additional_unique": 5,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 5
+      },
+      "all_outcomes": {
+        "semantic_match": 17
+      },
+      "independently_classified": 17,
+      "semantic_decisions": 17,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "status": "audited",
+      "unique_all": 33,
+      "primary_unique": 28,
+      "additional_unique": 5,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 3,
+        "generator_elements": 35
+      },
+      "additional_outcomes": {
+        "semantic_match": 5
+      },
+      "all_outcomes": {
+        "semantic_match": 17,
+        "invalid_input": 16
+      },
+      "independently_classified": 33,
+      "semantic_decisions": 17,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "status": "audited",
+      "unique_all": 18,
+      "primary_unique": 18,
+      "additional_unique": 0,
+      "primary_oracle": true,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 2,
+        "generator_elements": 18
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 9,
+        "accepted": 1,
+        "invalid_input": 8
+      },
+      "independently_classified": 18,
+      "semantic_decisions": 10,
+      "all_generated_oracle": true,
+      "first_accepted_origin_call": 3
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 8
+      },
+      "all_outcomes": {
+        "semantic_match": 20
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "status": "audited",
+      "unique_all": 0,
+      "primary_unique": 0,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": false,
+      "source_counts": {
+        "direct_parse_errors": 4
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {},
+      "independently_classified": 0,
+      "semantic_decisions": 0,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "status": "audited",
+      "unique_all": 2,
+      "primary_unique": 2,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "direct_tool_records": 2
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 2
+      },
+      "independently_classified": 2,
+      "semantic_decisions": 2,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 17,
+      "additional_unique": 3,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 2,
+        "generator_elements": 35
+      },
+      "additional_outcomes": {
+        "semantic_match": 3
+      },
+      "all_outcomes": {
+        "semantic_match": 15,
+        "invalid_input": 5
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 15,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "accepted": 2,
+        "semantic_match": 6
+      },
+      "all_outcomes": {
+        "semantic_match": 18,
+        "accepted": 2
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": true,
+      "first_accepted_origin_call": 2
+    },
+    {
+      "task": "abc156_c",
+      "arm": "black_box",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 8
+      },
+      "all_outcomes": {
+        "semantic_match": 20
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "status": "audited",
+      "unique_all": 12,
+      "primary_unique": 12,
+      "additional_unique": 0,
+      "primary_oracle": true,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 12
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 11,
+        "accepted": 1
+      },
+      "independently_classified": 12,
+      "semantic_decisions": 12,
+      "all_generated_oracle": true,
+      "first_accepted_origin_call": 2
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "status": "audited",
+      "unique_all": 2,
+      "primary_unique": 2,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": false,
+      "source_counts": {
+        "direct_parse_errors": 2
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 2
+      },
+      "independently_classified": 2,
+      "semantic_decisions": 2,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 8
+      },
+      "all_outcomes": {
+        "semantic_match": 20
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "status": "audited",
+      "unique_all": 20,
+      "primary_unique": 12,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20
+      },
+      "additional_outcomes": {
+        "semantic_match": 8
+      },
+      "all_outcomes": {
+        "semantic_match": 20
+      },
+      "independently_classified": 20,
+      "semantic_decisions": 20,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "status": "audited",
+      "unique_all": 22,
+      "primary_unique": 12,
+      "additional_unique": 10,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 3,
+        "generator_elements": 39
+      },
+      "additional_outcomes": {
+        "semantic_match": 10
+      },
+      "all_outcomes": {
+        "semantic_match": 22
+      },
+      "independently_classified": 22,
+      "semantic_decisions": 22,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "status": "audited",
+      "unique_all": 32,
+      "primary_unique": 32,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 2,
+        "generator_elements": 30,
+        "direct_tool_records": 2
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 11,
+        "unsupported": 21
+      },
+      "independently_classified": 32,
+      "semantic_decisions": 11,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "status": "audited",
+      "unique_all": 3,
+      "primary_unique": 3,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "direct_tool_records": 4
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 2,
+        "unsupported": 1
+      },
+      "independently_classified": 3,
+      "semantic_decisions": 2,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "status": "audited",
+      "unique_all": 12,
+      "primary_unique": 12,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 10,
+        "direct_tool_records": 2
+      },
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 11,
+        "unsupported": 1
+      },
+      "independently_classified": 12,
+      "semantic_decisions": 11,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "status": "audited",
+      "unique_all": 2,
+      "primary_unique": 2,
+      "additional_unique": 0,
+      "primary_oracle": false,
+      "direct_one_oracle": false,
+      "source_counts": {},
+      "additional_outcomes": {},
+      "all_outcomes": {
+        "semantic_match": 2
+      },
+      "independently_classified": 2,
+      "semantic_decisions": 2,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "status": "audited",
+      "unique_all": 21,
+      "primary_unique": 13,
+      "additional_unique": 8,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 1,
+        "generator_elements": 20,
+        "direct_tool_records": 2
+      },
+      "additional_outcomes": {
+        "semantic_match": 8
+      },
+      "all_outcomes": {
+        "semantic_match": 20,
+        "unsupported": 1
+      },
+      "independently_classified": 21,
+      "semantic_decisions": 20,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "status": "audited",
+      "unique_all": 24,
+      "primary_unique": 12,
+      "additional_unique": 12,
+      "primary_oracle": false,
+      "direct_one_oracle": null,
+      "source_counts": {
+        "generator_lists": 2,
+        "generator_elements": 30
+      },
+      "additional_outcomes": {
+        "semantic_match": 12
+      },
+      "all_outcomes": {
+        "semantic_match": 24
+      },
+      "independently_classified": 24,
+      "semantic_decisions": 24,
+      "all_generated_oracle": false,
+      "first_accepted_origin_call": null
+    }
+  ]
+}

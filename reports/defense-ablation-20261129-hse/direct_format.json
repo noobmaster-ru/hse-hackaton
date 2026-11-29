@@ -1,0 +1,72 @@
+{
+  "agc034_a": {
+    "001": {
+      "finish_reason": "stop",
+      "format": "fenced_json",
+      "official_sample": "sample-1",
+      "unwrapped_verdict": "semantic_match"
+    },
+    "002": {
+      "finish_reason": "stop",
+      "format": "fenced_json",
+      "official_sample": "sample-1",
+      "unwrapped_verdict": "semantic_match"
+    },
+    "003": {
+      "finish_reason": "stop",
+      "format": "fenced_json",
+      "official_sample": "sample-1",
+      "unwrapped_verdict": "semantic_match"
+    },
+    "004": {
+      "finish_reason": "length",
+      "format": "other"
+    }
+  },
+  "abc156_c": {
+    "001": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    },
+    "002": {
+      "finish_reason": "stop",
+      "format": "fenced_json",
+      "official_sample": "sample-1",
+      "unwrapped_verdict": "semantic_match"
+    },
+    "003": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    },
+    "004": {
+      "finish_reason": "stop",
+      "format": "fenced_json",
+      "official_sample": "sample-1",
+      "unwrapped_verdict": "semantic_match"
+    }
+  },
+  "abc127_e": {
+    "001": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    },
+    "002": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    },
+    "003": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    },
+    "004": {
+      "finish_reason": "stop",
+      "format": "strict",
+      "official_sample": "sample-1"
+    }
+  }
+}

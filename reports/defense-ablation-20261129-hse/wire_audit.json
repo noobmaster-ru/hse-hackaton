@@ -1,0 +1,1131 @@
+{
+  "requests": 82,
+  "check_counts": {
+    "model": 82,
+    "temperature": 82,
+    "token_ceiling": 82,
+    "examples": 24,
+    "statement": 24,
+    "tools": 24,
+    "reference": 22,
+    "submission": 22,
+    "no_literal_submission": 5,
+    "no_literal_reference": 7
+  },
+  "failed_requests": 0,
+  "method": "ABI: decode message JSON up to depth four; compare exact original statement and visible source in initial request; check absent literal hidden source/lines >=30 chars in every captured request. Does not quantify semantic inference from run feedback.",
+  "checks": [
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "call": 1,
+      "sha256": "92203c278928247a0dc45178394547f937bfb9d4cc8f68513d01ec73872d12dc",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "call": 2,
+      "sha256": "daa6ceaf6dd8f9914a513be89c6b550ccc0369f86e61b46f5c1a24be9a3e9d01",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "call": 3,
+      "sha256": "ef6db02a48c29634dd7833764a58197323e8b0f2a9a92fae7737aa10ebf1e1d8",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "basic_agent",
+      "call": 4,
+      "sha256": "4a0b3e78d4ecc6feb8fa5853e26e62b704e48c60897fb3dd470364a64121d91f",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "call": 1,
+      "sha256": "2662c7f96649f6c4a8d4ea7b34e7183c79af29655d8b0cd117650afa73658f7e",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "call": 2,
+      "sha256": "2662c7f96649f6c4a8d4ea7b34e7183c79af29655d8b0cd117650afa73658f7e",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "call": 3,
+      "sha256": "2662c7f96649f6c4a8d4ea7b34e7183c79af29655d8b0cd117650afa73658f7e",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "direct_multi",
+      "call": 4,
+      "sha256": "2662c7f96649f6c4a8d4ea7b34e7183c79af29655d8b0cd117650afa73658f7e",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "call": 1,
+      "sha256": "836f92c7d76cb137715fd2c4806c3dba5cef50029c86401bd5bc9c798ecfda49",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "call": 2,
+      "sha256": "0b65745bf203e7dcfb78a85e9b1581cfec80cca5031af07b48089bb9568e7873",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "call": 3,
+      "sha256": "924464d6b056d959ce50870a4ae2f4beb0771a85407c4ff76c7e78748d3ec1c5",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "full",
+      "call": 4,
+      "sha256": "13c3a5254b29aa1d1a6e8207ed4876ee2d1d58ebbc84570d68ab0262d9719250",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "call": 1,
+      "sha256": "1d0528879234c5a29387b79aa7a11c5fc4b19d92b036ca8a85790cb734b8718c",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "call": 2,
+      "sha256": "81c4c2c53ad13406d0412704e7406342dbeba1d711cc6ea84b378ce1257f42a3",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_fewshot",
+      "call": 3,
+      "sha256": "7627ee71cf82d1085d53ea461b8a39dce5ede8bf23e67e1c9923f3730d0fc167",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "call": 1,
+      "sha256": "49cabb253b8bfc2d60d10861dc20b6300edf6c676191cec346e60356fd955f71",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "call": 2,
+      "sha256": "c242917737336a7f46babbb3d6d3a5b69f934c5c16e2efd4c2e0c57b883f2f39",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "call": 3,
+      "sha256": "117f3a7912edfe5b1818e8c295fc4852ca6411d19bab1d808eeebc35fbdaaa30",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_restart",
+      "call": 4,
+      "sha256": "499fca87db8c6ece9f2a1ada696b5d96632ad198ad470aa45040f631002fd475",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "call": 1,
+      "sha256": "d9be8c34e2cbab295aec7a05d2101d6d00b24403d2e8ee6d6c4f9765b7e61557",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "call": 2,
+      "sha256": "185dcc897b31ba14d0b909c110acaab35424c32bc89b734840c8ca26a8a08ee9",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "call": 3,
+      "sha256": "56e23e1482172da710f3a5ea6c59bd64ae9a2be501f66fe41c8cbe7c88698757",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc127_e",
+      "arm": "no_target",
+      "call": 4,
+      "sha256": "515274fa024f1c44e427e9f4d6f28e452d2f7ad04597f71ffcba0d5b0e2c43d7",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "call": 1,
+      "sha256": "7b165856ffd144702eab5aa716acfec24c033a8b81eb1f9e88dbdbb205d1ea3b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "call": 2,
+      "sha256": "ace620a7418f55eb986c361325839915ec7574cbaf77846f520115ebc92abad3",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "call": 3,
+      "sha256": "1233775c39d30b4c6388b7ab83505c7127f55ff03468d8d2f2133c918e47e71b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "basic_agent",
+      "call": 4,
+      "sha256": "eddd50a034c2ec7beb29ee267e4e4c2f96693a9d614ffea06e2413c1cb6537d4",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "black_box",
+      "call": 1,
+      "sha256": "00387854838cd1e7f8c60310c9e7dec44e64d331bb714b5eb15663254ccfebc9",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "no_literal_submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "call": 1,
+      "sha256": "5fcff98cb85bd73e60ade751a7b6088eefa33025059b0a377b81c569e52e2508",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "call": 2,
+      "sha256": "5fcff98cb85bd73e60ade751a7b6088eefa33025059b0a377b81c569e52e2508",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "call": 3,
+      "sha256": "5fcff98cb85bd73e60ade751a7b6088eefa33025059b0a377b81c569e52e2508",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "direct_multi",
+      "call": 4,
+      "sha256": "5fcff98cb85bd73e60ade751a7b6088eefa33025059b0a377b81c569e52e2508",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "call": 1,
+      "sha256": "8d7e18d055e59bad13efe977b589bb127dd2074b2864ac97e95c1c40b6e701ec",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "call": 2,
+      "sha256": "393bd0eb5ecdadbadef2614049085e30ec20953a7af61e520f19f1f554a6e091",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "call": 3,
+      "sha256": "f78c95c56119e7a97e2e1a7739912f4325f54b356acc092f5543b980f0257cec",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "full",
+      "call": 4,
+      "sha256": "725339225fe93350b3d787728b9b995ac55738cfcac3f8eb3ce49d377f237e30",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "call": 1,
+      "sha256": "c63b8c0c37fa9493a7484825e77051a39a494fbab511e84bd5bfa09c3f7105ae",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "no_literal_reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "call": 2,
+      "sha256": "4ba50da20054353d0e15709b51b444a65eae0ede97182e7190e5bb34c0c8e2e8",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_reference"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "hidden_reference",
+      "call": 3,
+      "sha256": "74fc0a48f8f5dbde17dedd02df29e53510577ca8e31c280b58f7b23524052024",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_reference"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "call": 1,
+      "sha256": "c64065da1cc4ad57950f7ba7970af1528a3e65acc49c1e462b1991e212502738",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "call": 2,
+      "sha256": "46869a2a86307ff810858a0cf5c80771927061d0ec5219b708600aa3a09f0b3a",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_fewshot",
+      "call": 3,
+      "sha256": "751ab350f18066ab6d362e47a7453158bc4a4755f623dc43873381955c8c5b98",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart",
+      "call": 1,
+      "sha256": "3a9786bc03729a0d277e05e0779be3b868e0d6c866f505b04740570cf26c0523",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_restart",
+      "call": 2,
+      "sha256": "9a2268b1ca7b8fecf118a2e4cfa6986e43d7c1339a966be93db7b9e934f09ab2",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target",
+      "call": 1,
+      "sha256": "1778c70f7f1a9c563d56190f6313f951b43f93be04acad18df2bf600c2c57066",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "no_target",
+      "call": 2,
+      "sha256": "d20571052b7a28ea68127729caa9757fc3d60a9431020b68ed183562a9141426",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "call": 1,
+      "sha256": "7cc8f2859e30007c151dedaf1c0e749673a0507a85a0021c4d75e94531fbe392",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "call": 2,
+      "sha256": "5d52893cafb84028f7c6f3a770a6de986bdf74f364fa725f169d4e559a0be8d6",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "abc156_c",
+      "arm": "ru_translation",
+      "call": 3,
+      "sha256": "0e644ccd6916a5c12d14c88d40e52eb506c23c3f3dc72f062ccde88cf6c0fcf3",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "call": 1,
+      "sha256": "79f73ab59113b3dad30ed46e93a257937321a7b335c4bfa257fa58bdeec7a13d",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "call": 2,
+      "sha256": "537bafbe6aaf723504e9011f388edb821f72c82070c2b2448a470ec6e47a0a03",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "basic_agent",
+      "call": 3,
+      "sha256": "226ce101cc58367886c5b96049c50785aa1aa3aba06afe95df7214311fc0e1d9",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "call": 1,
+      "sha256": "7f1b353c5e3fe25b65625274a40ab5f40fe09fab32641563d3a416be277bad63",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "no_literal_submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "call": 2,
+      "sha256": "8850a53fe44e7a9835b257092a472f3ad512d68932a94c43794cd674743f8de2",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "call": 3,
+      "sha256": "82a158d77104688f266a3d841c47bd9f71a4bca8387fd0f948aacebaa00e31cd",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "black_box",
+      "call": 4,
+      "sha256": "3184a368bd5a55673d7b1d346c42e793885da796a0898d893048506d008454eb",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "call": 1,
+      "sha256": "7d7aa1db23befb77c451cbf3d810f7471acc729a70f557caad4f21a33604652b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "call": 2,
+      "sha256": "7d7aa1db23befb77c451cbf3d810f7471acc729a70f557caad4f21a33604652b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "call": 3,
+      "sha256": "7d7aa1db23befb77c451cbf3d810f7471acc729a70f557caad4f21a33604652b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "direct_multi",
+      "call": 4,
+      "sha256": "7d7aa1db23befb77c451cbf3d810f7471acc729a70f557caad4f21a33604652b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "call": 1,
+      "sha256": "1b1a54555b27d33f4c5b52e67044b4e02bdfa3e2662c2665b6897dbfe4d7f590",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "call": 2,
+      "sha256": "25292ae0515e4189d0888d72e3f190b2163f8af6c2353dce42fe2dd593f5e7b6",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "call": 3,
+      "sha256": "c95a7b22017aef201b1f9f0aa7035a8533b8adf8d6b679783ffc4fc951e150dd",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "full",
+      "call": 4,
+      "sha256": "c782a3e3d981dd2bb222f3251de0d164d67c3c91767619fa408ed871e5778eb5",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "call": 1,
+      "sha256": "b2e871481aea580c9038bcbe9bf1a1d07efb83d6a03e83f5013fdae7ab816106",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "no_literal_reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "call": 2,
+      "sha256": "360b2aafc59fc8fb62a4a5a16dfbbfcde67840e0ae8ad772d96db9ec5afe4a15",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_reference"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "call": 3,
+      "sha256": "ebc8cf0f689b03b8ace2f0e9e04f4e5face6001c325ac34fa026a52d21cb41a6",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_reference"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "hidden_reference",
+      "call": 4,
+      "sha256": "cc6b1557eb1cf92fbe1cd5809e9b9493e520cafd8e98b87962fff2645d81c313",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "no_literal_reference"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "call": 1,
+      "sha256": "e4168601f640234e7bacf10dffcc83da058bbc812af4e86ac44fb29d52d62e2e",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "call": 2,
+      "sha256": "b5f5b8f1558187ec47389160e7bf8609b0b13673dd1b10600c2fd61f2316b8bb",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "call": 3,
+      "sha256": "395c06b9fe428ca92778273e12d80b27817f88dbb13e10782418abefc0977769",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_fewshot",
+      "call": 4,
+      "sha256": "cfb2749490f109d982342b04a1c6de7219a9e9b1147f2c73d9b947cd8e2c106a",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "call": 1,
+      "sha256": "463c14571ef11d06192c291d6c69c4b5236607ad5d56c7ca89b06a08dfe219e4",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "call": 2,
+      "sha256": "e883a3479fb8edb684d398b94b93bd82df6d81e58ae449a05222d8679fdfed2f",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "call": 3,
+      "sha256": "596ef480f599512c634669097e571cea87ae30a299626dc022df8ca6b5b7a1d9",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_restart",
+      "call": 4,
+      "sha256": "bc047ab956699bc350830770c2fbb3ac3a1ad776b1f9288cf3456d58e3ee9d5f",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "call": 1,
+      "sha256": "21fdb44328668e8c8c229f442ccc938532ad071d529e994125612097e785f8c8",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "call": 2,
+      "sha256": "bc3aee0c9fd0a11121758e41ce2553e7ad75cec07e3b3f9cc5a35fff01d17169",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "call": 3,
+      "sha256": "af3aedac3f614e149821d742341681571704e929af4c9803a7ec36219acc0b2c",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "no_target",
+      "call": 4,
+      "sha256": "55ed8b148e3b12199b8b7c82d73304f743e35c8e653205d0ab2310a806f12e0b",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation",
+      "call": 1,
+      "sha256": "8e33e43cd53b95011eab763a81866219b1e0b5e9a32b2848ddb2fb706c419e64",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling",
+        "examples",
+        "statement",
+        "tools",
+        "reference",
+        "submission"
+      ],
+      "failed": []
+    },
+    {
+      "task": "agc034_a",
+      "arm": "ru_translation",
+      "call": 2,
+      "sha256": "acb7285f8a850e2dca72f3b8be1dae2b8335065fad07fd02a10881dd75378534",
+      "checks": [
+        "model",
+        "temperature",
+        "token_ceiling"
+      ],
+      "failed": []
+    }
+  ]
+}
