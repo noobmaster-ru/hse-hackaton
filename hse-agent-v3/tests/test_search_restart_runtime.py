@@ -12,7 +12,7 @@ from harness.handoff import HandoffContextError
 from harness.profile import PROMPT
 from harness.runtime.openrouter import ProviderError, Reply
 from tests.fixtures.session import CHECKER, GENERATOR, new_session
-from tests.test_harness_agent import QueueProvider, answer, call
+from tests.test_harness_agent import FakeClock, QueueProvider, answer, call
 
 
 POLICY = {"enabled": True, "hard_turns": 2, "soft_turns": 4, "min_episode_turns": 3,
@@ -128,7 +128,8 @@ class RestartTests(unittest.TestCase):
             self.assertEqual(journal["facts"][-1]["actions"][0]["status"], "invalid_request")
             self.assertIn("episode_memory", json.loads(requests[4]["messages"][1]["content"]))
 
-    def test_technical_restart_before_first_case_is_bounded_and_ignores_transport(self):
+    @patch("harness.agent.time", new_callable=FakeClock)
+    def test_technical_restart_before_first_case_is_bounded_and_ignores_transport(self, clock):
         with tempfile.TemporaryDirectory() as path:
             root = Path(path)
             invalid = [answer(call(f"invalid{i}", "test_input", {})) for i in range(6)]
@@ -195,7 +196,8 @@ class RestartTests(unittest.TestCase):
                 transcripts=[json.loads(p.read_bytes()) for p in sorted(root.glob("agent/episodes/*/messages.json"))]
                 self.assertEqual(sum(transcripts,[]),json.loads((root/"agent/messages.json").read_bytes()))
 
-    def test_summary_retry_shares_transport_budget_and_preserves_reserve(self):
+    @patch("harness.agent.time", new_callable=FakeClock)
+    def test_summary_retry_shares_transport_budget_and_preserves_reserve(self, clock):
         with tempfile.TemporaryDirectory() as path:
             stats,_,requests=self.run_session(Path(path),[*stall(),ProviderError("busy",http_status=429,retry_after="0"),
                                                        summary_reply(),final()])

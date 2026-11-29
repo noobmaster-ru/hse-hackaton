@@ -15,7 +15,7 @@
     "temperature": 0.3,
     "max_tokens": 4096,
     "timeout_seconds": 120,
-    "retry_limit": 2,
+    "retry_limit": 4,
     "request_interval_seconds": 2
   },
   "sandbox": {

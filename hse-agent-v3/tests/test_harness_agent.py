@@ -26,6 +26,21 @@ def answer(*calls):
                  tool_calls=list(calls))
 
 
+class FakeClock:
+    time = staticmethod(time.time)
+
+    def __init__(self):
+        self.now = 1000.0
+        self.waits = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, delay):
+        self.waits.append(delay)
+        self.now += delay
+
+
 class QueueProvider:
     name = "offline"
 
@@ -110,7 +125,9 @@ class ModelLoop(unittest.TestCase):
 
     def test_retry_records_distinct_physical_call(self):
         provider = QueueProvider(ProviderError("busy", http_status=429, retry_after="0"), answer(call("x", "probe", {})))
-        summary = self.run_search(provider, 2)
+        self.cfg["max_wall_seconds"] = 30
+        with patch("harness.agent.time", FakeClock()):
+            summary = self.run_search(provider, 2)
         self.assertEqual((summary["llm_calls"], summary["provider_errors"], summary["stop_reason"]), (2, 1, "llm_call_budget"))
         self.assertEqual([request_state(r)["remaining_physical_requests"] for r in provider.requests], [2, 1])
         self.assertEqual([len(r["messages"]) for r in provider.requests], [2, 2])

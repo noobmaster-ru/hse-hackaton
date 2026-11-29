@@ -31,7 +31,7 @@ class BatchTests(unittest.TestCase):
 
     def simulate(self, reason, extra=(), exit_code=0):
         allowances = []
-        def search(task, cfg, files, trace, allowance, args):
+        def search(task, cfg, files, trace, allowance, args, *, pacing):
             initial = json.loads((files.root.parents[1] / "result.json").read_bytes())
             self.assertEqual(initial["planned_pairs"], len(initial["inventory"]))
             self.assertEqual(cfg["model"]["provider"], "hse")

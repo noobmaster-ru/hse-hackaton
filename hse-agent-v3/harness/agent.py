@@ -3,7 +3,7 @@ import json
 import time
 from pathlib import Path
 
-from harness.runtime.requests import retry_delay, timed_request
+from harness.runtime.requests import RequestPacing, rate_limit_delay, retry_delay, timed_request
 from harness.runtime.openrouter import MODEL, ChatCompletions, ProviderError
 from harness.runtime.providers import select_transport
 from harness.runtime.sandbox import Failure
@@ -57,6 +57,13 @@ def provider_failure(exc):
     status = exc.http_status
     body = exc.response if isinstance(exc.response, dict) else {}
     detail = body.get("error", body)
+    if status == 200 and isinstance(detail, dict) and type(detail.get("code")) is int:
+        status = detail["code"]
+    if status == 402 and isinstance(detail, dict):
+        metadata = detail.get("metadata")
+        if (isinstance(metadata, dict) and metadata.get("limit_source") == "openrouter_in_flight_budget"
+                and retry_delay(exc.retry_after) > 0):
+            return "rate_limit"
     if status == 402 or isinstance(detail, dict) and "insufficient_quota" in (detail.get("code"), detail.get("type")):
         return "insufficient_quota"
     detail_text = json.dumps(exc.response, default=str).lower()
@@ -150,10 +157,10 @@ def execute_turn(engine, messages, calls, text, number, parent, cache, stats, de
 class PhysicalRequests:
     """One task-wide clock, accounting ledger and backoff for both request kinds."""
 
-    def __init__(self, engine, adapter, provider, config, stats, deadline, parent):
+    def __init__(self, engine, adapter, provider, config, stats, deadline, parent, pacing):
         self.engine, self.adapter, self.provider = engine, adapter, provider
         self.config, self.stats, self.deadline, self.parent = config, stats, deadline, parent
-        self.earliest = time.monotonic()
+        self.pacing = pacing
         self.first_search = {}
 
     def ask(self, kind, episode, make, *, reserve=0, summary_limit=0):
@@ -164,9 +171,13 @@ class PhysicalRequests:
         while stats["llm_calls"] + reserve < stats["max_calls"]:
             if kind == "episode_summary" and stats["summary_calls"] >= summary_limit:
                 return None, last_number, "summary_overhead", last_event
-            delay = min(self.deadline, self.earliest) - time.monotonic()
+            if self.pacing.earliest >= self.deadline:
+                return None, last_number, "wall_budget", last_event
+            before_wait = time.monotonic()
+            delay = self.pacing.earliest - before_wait
             if delay > 0:
                 time.sleep(delay)
+                stats["provider_wait_seconds"] += time.monotonic() - before_wait
             if time.monotonic() >= self.deadline:
                 return None, last_number, "wall_budget", last_event
             number = stats["llm_calls"] + 1
@@ -210,12 +221,16 @@ class PhysicalRequests:
             stats["summary_calls" if kind == "episode_summary" else "search_calls"] += 1
             records = stats["request_kinds"][kind]
             records["request_bytes"] += size
-            self.earliest = time.monotonic() + cfg["request_interval_seconds"]
+            self.pacing.earliest = time.monotonic() + cfg["request_interval_seconds"]
+            if retry_of is not None:
+                stats["retry_calls"] += 1
             try:
                 timeout = min(cfg["timeout_seconds"], max(.001, self.deadline - time.monotonic()))
                 reply = timed_request(self.provider, request, timeout)
                 meta.update(status="received", request_id=reply.request_id, finish_reason=reply.finish_reason,
                             http_status=reply.http_status, usage=reply.usage or None, retry_after=reply.retry_after)
+                if retry_of is not None:
+                    stats["recovered_requests"] += 1
                 self.engine.files.json(folder / "response.json", reply.envelope)
                 if number == 1:
                     stats["initial_prompt_tokens"] = reply.usage.get("prompt_tokens")
@@ -237,11 +252,20 @@ class PhysicalRequests:
                     self.engine.files.json(folder / "response.json", exc.response)
                 temporary = cause in ("transport_error", "request_timeout", "rate_limit", "service_error")
                 if temporary:
-                    self.earliest = max(self.earliest, time.monotonic() + retry_delay(exc.retry_after))
-                retry_limit = cfg["retry_limit"] if kind == "search" else min(1, cfg["retry_limit"])
+                    pause = retry_delay(exc.retry_after)
+                    if cause == "rate_limit":
+                        meta["rate_limit_reset_ms"] = exc.rate_limit_reset_ms
+                        pause = max(pause, rate_limit_delay(retries, exc.rate_limit_reset_ms))
+                    now_mono = time.monotonic()
+                    self.pacing.earliest = max(self.pacing.earliest, now_mono + pause)
+                    meta["cooldown_seconds"] = self.pacing.earliest - now_mono
+                retry_limit = cfg["retry_limit"]
                 budget = (number + reserve < stats["max_calls"] and
                           (kind == "search" or stats["summary_calls"] < summary_limit))
                 if temporary and retries < retry_limit and budget:
+                    if self.pacing.earliest >= self.deadline:
+                        meta["retry_skipped"] = "cooldown_exceeds_deadline"
+                        return None, number, "wall_budget", event
                     retries += 1
                     retry_of = retry_of or number
                     continue
@@ -272,11 +296,11 @@ def token_counters():
     return {k: {"known_sum": 0, "unknown_calls": 0} for k in ("prompt_tokens", "completion_tokens", "total_tokens")}
 
 
-def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_config=None):
+def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_config=None, pacing=None):
     """Run one task. A restart replaces only the provider view and its native ID namespace."""
     if type(max_calls) is not int or max_calls < 0:
         raise ValueError("expected a nonnegative physical request budget")
-    cfg = {"provider": "openrouter", "model": MODEL, "timeout_seconds": 120, "retry_limit": 2,
+    cfg = {"provider": "openrouter", "model": MODEL, "timeout_seconds": 120, "retry_limit": 4,
            "temperature": .3, "max_tokens": 4096, "request_interval_seconds": 2, "max_wall_seconds": 600,
            **(model_config or {})}
     policy = {"enabled": False, "hard_turns": 3, "soft_turns": 7, "min_episode_turns": 4,
@@ -290,6 +314,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
         return session_state(engine, max_calls - stats["llm_calls"], deadline, include_checker=policy["enabled"])
 
     stats = {"model": adapter.model, "provider": provider.name, "max_calls": max_calls, "llm_calls": 0, "tool_calls": 0,
+             "retry_calls": 0, "recovered_requests": 0, "provider_wait_seconds": 0.0,
              "provider_errors": 0, "provider_failure_counts": {}, "protocol_errors": 0, "tool_errors": 0,
              "argument_errors": 0, "finish_reminders": 0, "token_usage": token_counters(),
              "summary_calls": 0, "search_calls": 0, "restarts": 0, "fresh_search_episodes": 0, "restart_attempts": 0,
@@ -302,7 +327,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
     tools = engine.tools
     offered = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
     parent = engine.trace.event("harness_started", {}, stats)
-    transport = PhysicalRequests(engine, adapter, provider, cfg, stats, deadline, parent)
+    transport = PhysicalRequests(engine, adapter, provider, cfg, stats, deadline, parent, pacing or RequestPacing())
     memory = EpisodeMemory(engine, max_context_bytes=policy["max_context_bytes"]) if policy["enabled"] else None
     tracker = ProgressTracker(policy) if memory else None
     if memory:
@@ -334,7 +359,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
             return "no_search_capacity"
         if live["remaining_physical_requests"] < max(3, policy["min_remaining_calls"]):
             return "call_reserve"
-        if deadline - max(time.monotonic(), transport.earliest) < policy["min_remaining_seconds"]:
+        if deadline - max(time.monotonic(), transport.pacing.earliest) < policy["min_remaining_seconds"]:
             return "wall_reserve"
         if stats["summary_calls"] >= summary_limit or stats["restart_attempts"] >= summary_limit:
             return "summary_overhead"
@@ -423,7 +448,7 @@ def run_agent(engine, *, max_calls, provider=None, model_config=None, restart_co
                         skip(disabled_reason)
                         trigger = None
                     else:
-                        if deadline - max(time.monotonic(), transport.earliest) < policy["min_remaining_seconds"]:
+                        if deadline - max(time.monotonic(), transport.pacing.earliest) < policy["min_remaining_seconds"]:
                             skip("wall_reserve_after_summary")
                             trigger = None
                         else:

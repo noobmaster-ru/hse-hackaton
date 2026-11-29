@@ -14,6 +14,7 @@ from .engine import ExperimentEngine
 from .generated import ExperimentTools
 from .runtime.artifacts import Artifacts
 from .runtime.config import ROOT, configuration
+from .runtime.requests import RequestPacing
 from .runtime.providers import LLM_PROFILES
 from .runtime.trace import Trace, utc
 from .smoke import smoke
@@ -37,7 +38,7 @@ def fingerprint():
     return digest.hexdigest()
 
 
-def search(task, cfg, files, trace, allowance, args):
+def search(task, cfg, files, trace, allowance, args, *, pacing=None):
     started = time.monotonic()
     deadline = started + args.task_seconds
     task.save(files)
@@ -48,7 +49,7 @@ def search(task, cfg, files, trace, allowance, args):
         with engine:
             tools = ExperimentTools(engine, cfg, deadline)
             with tools.helpers:
-                agent = run_agent(tools, max_calls=allowance, restart_config=cfg["restart"],
+                agent = run_agent(tools, max_calls=allowance, restart_config=cfg["restart"], pacing=pacing,
                                   model_config={**cfg["model"], "max_wall_seconds": max(0, deadline - time.monotonic())})
         reason = agent["stop_reason"]
     except KeyboardInterrupt:
@@ -92,6 +93,7 @@ def save_summary(files, batch):
         totals.update(item.get("counts", {}))
         agent = item.get("agent", {})
         for key in ("argument_errors", "protocol_errors", "tool_errors", "provider_errors",
+                    "retry_calls", "recovered_requests", "provider_wait_seconds",
                     "search_calls", "summary_calls", "restarts", "fresh_search_episodes",
                     "summary_fallbacks", "pending_verification_graces"):
             agent_totals[key] += agent.get(key, 0)
@@ -195,6 +197,7 @@ def main(argv=None):
                        for sid in t.submissions}} for t in tasks}, "llm_calls": 0}
     save_summary(files, batch)
     stop = None
+    pacing = RequestPacing()
     for i, task in enumerate(tasks):
         remaining = args.max_calls - batch["llm_calls"]
         if remaining <= 0:
@@ -208,7 +211,7 @@ def main(argv=None):
         allowance = max(1, remaining // (len(tasks) - i))
         task_offset = time.monotonic() - started
         try:
-            result = search(task, config, task_files, trace, allowance, args)
+            result = search(task, config, task_files, trace, allowance, args, pacing=pacing)
         except KeyboardInterrupt:
             result = {"status": "cancelled", "stop_reason": "cancelled"}
         except Exception as exc:

@@ -19,10 +19,11 @@ MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 class ProviderError(Exception):
     """The transport or provider did not deliver a complete chat response."""
 
-    def __init__(self, message, *, http_status=None, retry_after=None, response=None, request_id=None):
+    def __init__(self, message, *, http_status=None, retry_after=None, response=None, request_id=None, rate_limit_reset_ms=None):
         super().__init__(message)
         self.http_status = http_status
         self.retry_after = retry_after
+        self.rate_limit_reset_ms = rate_limit_reset_ms
         self.response = response
         self.request_id = request_id
 
@@ -99,6 +100,8 @@ class ChatCompletions:
             retry_after = response.getheader("Retry-After")
             body = response.read(MAX_RESPONSE_BYTES + 1)
             error_meta = {"http_status": response.status, "request_id": request_id, "retry_after": retry_after}
+            if response.status == 429 and self.provider == "openrouter":
+                error_meta["rate_limit_reset_ms"] = response.getheader("X-RateLimit-Reset")
             if len(body) > MAX_RESPONSE_BYTES:
                 raise ProviderError(f"{self.name} response exceeded the transport limit",
                                     response={"truncated": True, "prefix": sanitize(body[:MAX_RESPONSE_BYTES],
